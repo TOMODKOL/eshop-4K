@@ -59,7 +59,7 @@ for p in d['products']:
 # barevné varianty téhož modelu (samostatné karty na webu) → jedna skupina; ve výsledcích se ukáže jen jedna karta
 def toks(n): return re.sub(r'\s+', ' ', n.strip()).split(' ')
 def nodig(ts): return not any(re.search(r'\d', t) for t in ts)
-SKUPINY_NE = ('Komponenty', 'Výživa', 'Dárkové')
+SKUPINY_NE = ('Výživa', 'Dárkové')   # Komponenty seskupovat vždy (Tomáš 29. 11. 2026), dárkové poukazy nikdy
 # slova, která patří k názvu modelu (ne k barvě): „Cytal Lite“, „Cytal Carbon“, „SuperSix EVO 1 SL“ jsou jiné modely
 MODEL = {'sl', 'lite', 'race', 'aero', 'ultra', 'mips', 'team', 'comp', 'hi-mod', 'himod', 'lab71', 'spherical',
          'women', "women's", 'wmn', 'w', "w's", 'lady', 'man', 'men', "men's", 'jr', 'junior', 'kids', 'xc', 'gt',
