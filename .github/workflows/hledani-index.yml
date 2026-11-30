@@ -28,7 +28,7 @@ jobs:
           git config user.name "Otik (4 KLUCI OD KOL)"
           git config user.email "info@4kluciodkol.cz"
           git add web/hledani/index.json web/hledani/kody.json
-          git diff --cached --quiet || (git commit -m "Index vyhledávání $(date +%F)" && git push)
+          git diff --cached --quiet || (git commit -m "Index vyhledávání $(date +%F)" && (git push || (git pull --rebase origin main && git push)))
       - name: Obnovit cache jsDelivr
         run: |
           curl -s "https://purge.jsdelivr.net/gh/TOMODKOL/eshop-4K@main/web/hledani/index.json" || true
