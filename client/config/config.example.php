@@ -44,6 +44,8 @@ return [
         'xorder_prefix' => '991',          // přijaté objednávky v Pohodě pro výměny: 991 + 7 číslic (číslo dává Client)
         'return_days' => 14,               // od převzetí zásilky (datum z Zásilkovny)
         'return_days_from_invoice' => 21,  // odhad, když datum převzetí neznáme (GLS, PPL, osobní odběr)
+        // Vánoční akce: objednávky odeslané 1.–24. 12. (portál zná jen datum faktury, proto do 31. 12. – objednávka z 24. 12. bývá fakturovaná později) lze vrátit až do 31. 1. Po akci nechat, nic nedělá.
+        'vanoce' => ['from' => '2026-12-01', 'to' => '2026-12-31', 'until' => '2027-01-31'],
         // Reklamace do 24 měsíců od data faktury
         'claim_months' => 24,
         // Poštovné za vrácení (Kč s DPH), které se strhne z vrácené částky – jen u čistého vrácení přes Zásilkovnu.

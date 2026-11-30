@@ -133,6 +133,14 @@ final class Service
             $ret = $d->modify('+' . (int) Config::get('vratky.return_days_from_invoice', 21) . ' days');
             $basis = 'invoice';
         }
+        $isXmas = false;
+        // Vánoční akce: nákup v období from–to (podle data faktury) lze vrátit až do until (pokud je to později než běžná lhůta).
+        $xmas = (array) Config::get('vratky.vanoce', ['from' => '2026-12-01', 'to' => '2026-12-31', 'until' => '2027-01-31']);
+        if (!empty($xmas['from']) && !empty($xmas['to']) && !empty($xmas['until']) && !empty($order['invoice_date'])) {
+            $inv = (string) $order['invoice_date'];
+            $until = new \DateTimeImmutable($xmas['until']);
+            if ($inv >= $xmas['from'] && $inv <= $xmas['to'] && $until > $ret) { $ret = $until; $isXmas = true; }
+        }
         $claim = $d->modify('+' . $claimM . ' months');
         return [
             'return_until' => $ret->format('Y-m-d'),
@@ -140,6 +148,7 @@ final class Service
             'can_return' => $today <= $ret,
             'can_claim' => $today <= $claim,
             'basis' => $basis,
+            'xmas' => $isXmas,
             'delivered' => $basis === 'delivered' ? $d->format('Y-m-d') : null,
         ];
     }

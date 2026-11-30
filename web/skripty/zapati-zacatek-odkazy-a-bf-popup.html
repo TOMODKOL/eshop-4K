@@ -73,3 +73,62 @@
 })();
 </script>
 <!-- 4K BLACK FRIDAY POP-UP (konec) -->
+<!-- 4K VANOCE – VRACENI DO 31. 1. POP-UP (start) v1 | zobrazuje se 1. 12. – 24. 12. 2026 -->
+<div id="am4k-xm" class="am4k-xm" role="dialog" aria-modal="true" aria-labelledby="am4k-xm-nadpis" style="display:none">
+  <div class="am4k-xm__box">
+    <button type="button" class="am4k-xm__close" aria-label="Zavřít">×</button>
+    <div class="am4k-xm__kicker">Vánoce bez starostí</div>
+    <div id="am4k-xm-nadpis" class="am4k-xm__title">Vrácení až<br>do 31. 1. 2027</div>
+    <p class="am4k-xm__text">Co u nás objednáte od 1. do 24. prosince, můžete vrátit až do konce ledna. Dárek, který nesedne, vyměníte nebo vrátíte online, nebo přímo na prodejně.</p>
+    <a class="am4k-xm__btn" href="$PAGE-URL(4)#vanoce">Podmínky akce</a>
+  </div>
+</div>
+<style>
+.am4k-xm{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(11,11,11,.72);opacity:0;transition:opacity .25s ease}
+.am4k-xm.is-show{display:flex!important}
+.am4k-xm.is-open{opacity:1}
+.am4k-xm__box{position:relative;width:min(480px,100%);box-sizing:border-box;padding:44px 36px 36px;border:6px solid #ffc524;background:#0b0b0b;color:#fff;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:translateY(12px);transition:transform .25s ease}
+.am4k-xm.is-open .am4k-xm__box{transform:none}
+.am4k-xm__kicker{margin:0 0 14px;font-family:'GoodSans-Bold',Arial,sans-serif;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#ffc524}
+.am4k-xm__title{margin:0 0 18px;font-family:'FKScreamer-Upright',Impact,sans-serif;font-size:64px;line-height:.95;text-transform:uppercase;color:#fff}
+.am4k-xm__text{margin:0 0 26px!important;font-family:'GoodSans-Regular',Arial,sans-serif;font-size:16px;line-height:1.55;color:#e6e6e3!important}
+.am4k-xm__btn{display:inline-block;padding:14px 28px;background:#ffc524;color:#0b0b0b!important;font-family:'GoodSans-Bold',Arial,sans-serif;font-size:15px;text-decoration:none!important;border-radius:4px}
+.am4k-xm__btn:hover{background:#fff}
+.am4k-xm__close{position:absolute;top:8px;right:8px;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#ffc524;color:#0b0b0b;font:400 30px/40px Arial,sans-serif;cursor:pointer}
+.am4k-xm__close:hover{background:#fff}
+@media (max-width:480px){.am4k-xm__box{padding:40px 22px 28px;border-width:4px}.am4k-xm__title{font-size:50px}.am4k-xm__text{font-size:15px}.am4k-xm__close{width:36px;height:36px;line-height:36px;font-size:26px}}
+@media (prefers-reduced-motion:reduce){.am4k-xm,.am4k-xm__box{transition:none}}
+</style>
+<script>
+(function(){
+  var OD = '2026-12-01T00:00:00';      /* od kdy se pop-up ukazuje */
+  var KONEC = '2026-12-25T00:00:00';   /* od tohoto okamziku se pop-up uz nezobrazi */
+  var ZPOZDENI = 1500;                 /* ms po nacteni stranky */
+  var PAUZA_DNI = 7;                   /* po zavreni se znovu ukaze az za tolik dni */
+  var KLIC = 'am4k-xm-2026';           /* zmenou klice se pop-up ukaze znovu vsem */
+  var el = document.getElementById('am4k-xm');
+  var ted = new Date();
+  if (!el || ted < new Date(OD) || ted >= new Date(KONEC)) return;
+  if (/obchodni-podminky/.test(location.pathname)) return;
+  try { var z = +localStorage.getItem(KLIC); if (z && ted.getTime() - z < PAUZA_DNI * 864e5) return; } catch(e) {}
+  function ulozit(){ try { localStorage.setItem(KLIC, String(Date.now())); } catch(e) {} }
+  function zavrit(){
+    el.classList.remove('is-open');
+    setTimeout(function(){ el.classList.remove('is-show'); }, 250);
+    document.removeEventListener('keydown', esc);
+    ulozit();
+  }
+  function esc(e){ if (e.key === 'Escape') zavrit(); }
+  setTimeout(function(){
+    if (document.querySelector('.am4k-bf.is-show')) return; /* nikdy dva pop-upy naraz */
+    if (el.parentNode !== document.body) document.body.appendChild(el);
+    el.classList.add('is-show');
+    setTimeout(function(){ el.classList.add('is-open'); }, 30);
+    document.addEventListener('keydown', esc);
+  }, ZPOZDENI);
+  el.querySelector('.am4k-xm__close').addEventListener('click', zavrit);
+  el.addEventListener('click', function(e){ if (e.target === el) zavrit(); });
+  el.querySelector('.am4k-xm__btn').addEventListener('click', ulozit);
+})();
+</script>
+<!-- 4K VANOCE POP-UP (konec) -->
