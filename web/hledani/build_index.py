@@ -74,7 +74,9 @@ MODEL = {'sl', 'lite', 'race', 'aero', 'ultra', 'mips', 'team', 'comp', 'hi-mod'
          'lefty', 'eq', 'smartsense', 'bar',
          # jiný výrobek téže řady (26. 11.): „Resistance Enduro Glove“ × „… Adj Glove“, „Premio Glove“ × „Premio Evo Glove“,
          # „Flanders Warm“ × „… Neck“, „Core Jersey“ × „Core Lightweight Jersey“, „Winter Socks“ × „… EVO“, „Blinder Mini“ přední × zadní × Twinpack
-         'adj', 'adjustable', 'wf', 'evo', 'neck', 'lightweight', 'unisea', 'twinpack', 'přední', 'zadní'}
+         'adj', 'adjustable', 'wf', 'evo', 'neck', 'lightweight', 'unisea', 'twinpack', 'přední', 'zadní',
+         # Peaty's (30. 11.): gripy Monarch „Knurl Thick“ × „Mushroom Thin“, ventilky „Fast Flow MX“ = jiné výrobky
+         'thin', 'thick', 'knurl', 'mushroom', 'mx'}
 BARVA_I_MODEL = {'light', 'air', 'carbon'}   # „Light Black“, „Air Blue“: když za nimi jde další slovo, může to být barva
 def slova_modelu(r):   # slova modelu/velikosti ve zbytku názvu (kromě „Light Black“ apod., kde jde o barvu)
     out = []
@@ -138,6 +140,7 @@ def klic(z, f):   # jeden ze způsobů, jak z kódu výrobku udělat kód modelu
     if f[0] == 'p': n = int(f[1:]); return z[:n] if len(z) > n else None
 ZPUSOBY = ['sep', 'sep2'] + ['d%d' % n for n in range(1, 6)] + ['p%d' % n for n in range(4, 11)]
 
+def bez_apo(t): return t.lower().replace("'", '').replace('’', '')   # „Peaty's“ v názvu × značka „Peatys“ (30. 11. 2026)
 def seskupit(MK, vypis=False):   # skupiny barev; MK = kód modelu u každého produktu (nebo None)
     global parent, znacky
     parent = list(range(len(prods)))
@@ -149,7 +152,7 @@ def seskupit(MK, vypis=False):   # skupiny barev; MK = kód modelu u každého p
         for a in range(len(ids)):
             for b in range(a + 1, len(ids)):
                 x, y = T[ids[a]], T[ids[b]]
-                bpos = next((k for k, t in enumerate(x) if t.lower() == bl or bl.startswith(t.lower())), None)
+                bpos = next((k for k, t in enumerate(x) if bez_apo(t) == bez_apo(bl) or bez_apo(bl).startswith(bez_apo(t))), None)
                 if bpos is None: continue
                 l = 0
                 while l < min(len(x), len(y)) and x[l].lower() == y[l].lower(): l += 1
