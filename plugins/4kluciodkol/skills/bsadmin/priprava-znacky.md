@@ -1,0 +1,77 @@
+# Příprava značky z feedu Aspire – postup, dorozumívání a deník poučení
+
+Tento soubor je živý. Po každé značce (nebo když Tomáš opraví chybu) doplnit **Deník poučení** dole a, když jde o obecné pravidlo, upravit i postup. Cíl: s každou značkou méně chyb a méně dotazů.
+
+## Jak se s Tomášem dorozumíváme (aby bylo co nejméně chyb)
+
+1. **On vybírá klikáním, ne psaním.** Kategorie vybírá na stránce „Výběr kategorií z feedu“, doplňující otázky dostává jako klikací volby (AskUserQuestion, max. 4 otázky, každá 2–4 možnosti s krátkým popisem, co volba udělá). Nikdy po něm nechtít vypisovat seznamy kódů nebo kategorií.
+2. **Ptát se jen na to, co z dat nevyplývá a mění výsledek** (pravidlo zapnutí, staré modely, sporné zařazení). Co lze zjistit v Pohodě, na webu nebo u výrobce, zjistit sám.
+3. **Než něco řeknu, ověřím to v datech.** Žádné „asi“ o tom, kde karty leží nebo jak web funguje – podívat se (mServer, BSADMIN, web, kód webu v repozitáři eshop-4K). Když nevím, říct „nevím, zjistím“ – ne hádat (29. 11.: špatně jsem tvrdil, že barevné „Varianty“ dělá master; dělá je náš skript vyhledávání).
+4. **Nejdřív se podívat, jak to u nás už je** (stejný typ zboží u jiné značky: kategorie, názvy, mastery, duplicity) a udělat to stejně. Nevymýšlet nové uspořádání.
+5. **Screenshoty od Tomáše = konkrétní chyba na webu.** Vždy dohledat příčinu u všech podobných karet, ne jen u té jedné (řidítka Aero → všechna řidítka; jedna helma i-vo 2 → celá řada i i-volute).
+6. **Výsledek ověřit na webu**, ne v BSADMIN (synchronizace ~30 min). Hlídat skriptem na pozadí (curl stránek: 404 / H1 / class="am4k" / og:image / tlačítka velikostí) a hlásit až ověřený stav.
+7. **Hlášení stručně a česky:** co je hotovo (ověřeno), co čeká a proč, co jsem vynechal a proč, max. jedna otázka na konci. Zprávy z robotů a čekání také česky.
+8. **Když něco selže, říct to hned a přesně** (která odpověď mServeru, kolik karet), opravit a znovu ověřit. Odpověď mServeru vždy otevřít – prázdný soubor = nic se nezapsalo (29. 11. 9817 při plném disku).
+
+## Postup krok za krokem
+
+1. **Načíst stav z Pohody (mServer, jen čtení, bez ptaní):**
+   - `listStock` podle storage `SKLAD/!Importy/Import Aspire/<ZNAČKA>` (prefix bere i ZNAČKA Focus / ZIMNÍ – počítat po složkách)
+   - a `queryFilter` `SKz.Nazev LIKE '%značka%'` (najde i karty s vypnutým Internetem přímo v kategoriích e-shopu – tam leží „chybějící“ karty, ne v importu; řidítka Cannondale 29. 11.).
+   - Odpověď může mít stovky MB (Fizik 178 MB) – parsovat iterparse. Z odpovědi si vzít i ID členění (`stk:storage/typ:id`).
+2. **Oddělit duplicity:** karta z importu se stejným kódem nebo EAN jako karta v SKLAD/Eshop = duplicita (na stránku nedávat). TEST karty vynechat.
+3. **Stránka „Výběr kategorií z feedu“** (https://claude.ai/artifact/RUNGd6k18ATivxWR3AGr8t, soubor `scratchpad/vyber/vyber-kategorii.html`, data v `const DATA = {...}`):
+   - publikovat VŽDY na tuto adresu (parametr `url`), ne jako novou – nová kopie nemá databázi a Odeslat nefunguje (29. 11. Fizik).
+   - U velkých skupin (tretry) rozdělit po řadách modelů a do názvu dát počet barev.
+   - Do `naweb` dát, co už na webu je.
+4. **Po „hotovo“ přečíst volby** (ArtifactData `vybery/<značka>`). Když dokument chybí, nepsat „hotovo“ – zeptat se, jestli vybíral v původní stránce; když pošle screenshoty, vzít volby z nich.
+5. **Doplňující otázky klikáním:**
+   - pravidlo zapnutí (jen skladem / s cenou / vše),
+   - jen aktuální modely? (ověřit na webu výrobce – Fizik: Shopify `/en-eu/products.json?limit=250&page=N`, Peaty's `/products/<handle>.json`, Uvex stránky produktů),
+   - sporné typy (městské helmy).
+6. **Plán karet (skript):** cílová kategorie podle existujících kategorií webu (typ → značka → model), jednotný název `typ Značka model barva velikost` (FIZIK → Fizik, bez kódů výrobce v závorce), u variant název masteru + velikost.
+   - Vyřadit: staré modely, které výrobce už nemá, POS/merch podle volby, zdvojené karty.
+7. **Chybějící podkategorie založit** přes mServer `str:storage` (cesta po `code`, i `MTB/Gravel` funguje). Odpověď vrátí ID → v updatu karet použít `stk:storage/typ:id` (spolehlivější než cesta s lomítky). **Číslo kategorie na webu = ID členění** (`-c1944` = 1944).
+8. **Zapnutí:** jeden mServer update (`stk:name` max 90 znaků, `stk:isInternet true`, `stk:storage/typ:id`) + CSV názvů do Importy (`Kod;KratkyNazev;DlouhyNazev`).
+   - Ověřit odpověď (počet `state="ok"`, poznámky).
+9. **BSADMIN:**
+   - Nahrávat na eshop u nových kategorií (strom → filtr názvu → klik na uzel → zkontrolovat nadpis „Kategorie:“ → zaškrtnout dole vlevo; při aktivním SQL filtru je panel šedý → Zrušit filtr).
+   - Robot Aspire – stažení obrázků je ve **2. frontě** (Ovládání robotů → záložka 2. fronta → Automatická úloha → „Automatický import Aspire - stažení obrázků“ → Spustit).
+10. **Mastery (velikosti):** Aspire posílá master („text“) + varianty u helem, treter, oblečení. Karty bez masteru (Peaty's, sedla po šířkách) seskupit ručně jen tam, kde jde o velikost/délku (ventilky 42/60/80 mm); barvy zůstávají samostatné produkty.
+    - **Každá varianta musí mít správný a jedinečný parametr Velikost**, jinak web ukáže seznam celých názvů.
+11. **Popisy:** nejdřív zkontrolovat web – karty z feedu často už popis mají (Fizik 29. 11.: všech 106). U nových barev stejného modelu převzít popis z webu a změnit větu „Tato varianta je v barvě …“.
+    - Starší karty značky, které na webu byly už dřív, mají často staré popisy – projít i ty (Peaty's).
+12. **Ověřit na webu** skriptem (všechny stránky: 404 = ještě nesynchronizováno; H1 = nový název; am4k = náš popis; og:image = fotka; u variant tlačítka velikostí).
+13. **Barevné skupiny („Varianty (N)“ s dlaždicemi):** dělá je náš skript vyhledávání (repozitář TOMODKOL/eshop-4K, `web/hledani/build_index.py`), index se přepočítá každou noc kolem 4:00 (crawl webu). Spojuje barvy téhož modelu podle názvu/kódu.
+    - Vynechané kategorie jsou v `SKUPINY_NE`: od 29. 11. jen Výživa a Dárkové poukazy (Komponenty a Příslušenství se seskupují).
+    - Ráno po zavedení značky zkontrolovat, že se skupiny vytvořily.
+14. **Hlášení Tomášovi + zapsat poučení** do deníku níže.
+
+## BSADMIN – osvědčené kroky (výběr více řádků, seskupení, koš)
+
+- **Výběr řádků:** klik na první řádek + `shift+Down` (Ctrl/Shift+klik přes vzdálenou plochu nefunguje). V mřížce Zásob nikdy Esc ani Ctrl+A.
+- **SQL filtr** platí jen v aktuálně vybrané kategorii stromu. Ve stromu vybrat kategorii, kde karty leží, nebo zrušit „Jen položky z hlavní kategorie“.
+- **Seskupit:** pravé tlačítko na řádku → Seskupení → Seskupit položky. Při přidání karet k existujícímu masteru označit i master.
+- **Uložit** tlačítkem v levé liště detailu (první ikona „Uložit všechny změny“), ne v kontextovém menu – v menu je hned pod ním „Vytvořit novou položku“ (29. 11. omylem vznikla prázdná karta „Nová“, poslána do koše).
+- **Hláška „Některé produkty byly změněny jiným uživatelem“** = mezitím zapisoval mServer. Ano = přepíše; potom znovu poslat XML parametrů.
+- **Oddělit položky** (od masteru) je ve stejném podmenu.
+- **Koš:** pravé tlačítko → Přesunout do koše → Ano. Trvale odstranit nikdy bez potvrzení.
+
+## mServer – osvědčené kroky
+
+- **Parametr Velikost (ID 5)** na kartě, která ho už má, změnit jen `stk:intParameter` s `stk:actionType/typ:update/ftr:filter/ftr:id`=5 + `stk:intParameterID` 5 + hodnota. Bez actionType vrátí jen varování „lze přiřadit pouze jednou“ a nic nezmění. Na kartě bez parametru stačí přidat (bez actionType, s `stk:intParameterType textValue`).
+- **`lst:listStorageRequest` členění nevypíše** (vrací sklady). Strom členění zjišťovat z `stk:storage` načtených karet nebo z webu.
+- **Členění, které neexistuje** → chyba 108 „Neznámé členění“, karta se nezmění (bezpečné na zkoušku).
+- **Čísla dataPack** se sdílí s jinými úlohami (GP výpisy) – před odesláním zkontrolovat odpovedi/odeslano, ať se číslo neopakuje.
+- **Velké výpisy** (`listStock`) parsovat iterparse; odpověď do 200 MB se stáhne přes device_stage_files.
+
+## Deník poučení (přidávat dole, nejnovější poslední)
+
+- 29. 11. Cannondale: brašny podsedlové = kapsičky; rámy jsou u kol v kategorii modelu; láhve = Bidony.
+- 29. 11. Uvex: městské/univerzální helmy (i-vo 2, i-volute, Stride, City) na web nejdou; typ helmy brát z webu výrobce; každý typ má svou kategorii.
+- 29. 11. Plný disk serveru: clipboard do RDP nefungoval a odpověď mServeru byla prázdná (0 B) → příkaz se nezapsal. Po uvolnění místa poslat znovu a ověřit.
+- 29. 11. Řidítka SystemBar Aero: tři naše karty mimo master + kopírovaný EAN a Velikost z jiné velikosti; duplicitní karty z Aspire → do koše (smí se bez ptaní). Chybějící karty značky ležely v Eshop kategoriích s vypnutým Internetem, ne v importu.
+- 29. 11. Fizik: výběrová stránka publikovaná omylem jako nová kopie bez databáze → volby se neuložily; vždy publikovat s `url`. Duplicitní sedla Argo X z feedu (druhý EAN z jiné továrny) → Tomáš: do koše.
+- 29. 11. Fizik tretry: „jen aktuální modely“ = podle produktů na fizik.com po barvách (Aubergine, Navy, Pink… vyřazeny).
+- 29. 11. Fotky z feedu s nápisem „Embargo“ (Fizik Aeris R1 Light) nahradit čistou fotkou z webu výrobce (galerie CSV `Kod;Obrazky`), jinak vypnout.
+- 29. 11. „Seskupení“ u Tomáše může znamenat barevné „Varianty“ (skript vyhledávání), ne master s velikostmi – doptat se, když není jasné, o čem mluví.

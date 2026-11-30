@@ -1,0 +1,439 @@
+---
+name: "bsadmin"
+description: "E-shop 4kluciodkol.cz (BSSHOP/BSADMIN): karty a mastery, CSV importy, názvy, parametry, popisy produktů, obrázky, CSS a design webu, SEO, e-maily, vyhledávání, feedy, koš. Použij při čemkoli kolem webu a BSADMIN."
+---
+
+# BSADMIN a e-shop 4kluciodkol.cz
+
+> **Aktuální verze skillu:** tento text mohl být načtený na začátku chatu a mezitím se změnit. Když uživatel napíše „aktualizuj skilly“ (nebo před větší prací v dlouhém chatu), přečti si aktuální soubory z GitHubu, repozitář **TOMODKOL/eshop-4k**: `plugins/4kluciodkol/skills/bsadmin/SKILL.md`, `…/pohoda/SKILL.md`, `…/popisy-produktu/SKILL.md` (verze je v `plugins/4kluciodkol/.claude-plugin/plugin.json`). Když se liší od toho, co máš načtené, řiď se verzí z GitHubu a krátce napiš, co se změnilo. Nový chat kvůli tomu zakládat není potřeba.
+
+E-shop běží na BSSHOP; BSADMIN je program na vzdáleném serveru iPodnik (ne webová administrace). Data karet pocházejí z Pohody (viz skill **pohoda**). Je jeden e-shop s jednou jazykovou mutací. Podpora BSSHOP je pomalá, takže co jde, řešíme sami.
+
+### Co patří sem a co do skillu pohoda
+- **Sem (bsadmin):** vše, co vidí zákazník na 4kluciodkol.cz a jak se tam dostane – názvy karet, kategorie (členění SKLAD/Eshop/… z pohledu webu), hodnoty parametrů a filtry, mastery, popisy, fotky a videa, CSV importy, ovládání BSADMIN, CSS a design, SEO, e-maily, vyhledávání, koš, cenovky (vycházejí z designu webu).
+- **Do pohoda:** doklady, banka, dodavatelé a jejich faktury/proformy, mServer, XML a SQL. I když jde o kartu pro web, technika zápisu do Pohody (XML pro kartu, členění, parametr, ID polí) je ve skillu pohoda.
+- **Překryv:** pravidlo je jen v jednom skillu, druhý na něj odkazuje jednou větou. Nové pravidlo zapsat podle toho, KDE se provádí (v BSADMIN / na webu vs. v Pohodě).
+
+**Než začneš pracovat na webu, přečti dokument „E-shop 4K – stav a rozhodnutí“** (https://claude.ai/artifact/7DcPoZeGC2Z7UcDWVkGNCu, Claude Docs). Je v něm aktuální stav, rozhodnutí a otevřené úkoly. Když se něco rozhodne, dopiš to tam.
+
+## Kdo co smí (platí pro každého Clauda – Tomášova i Ondrova)
+- **Obsah karet bez ptaní:** popisy, krátké popisy, názvy, tabulky velikostí, klíčová slova, fotky a videa připravit a nahrát přes složku Importy (soubory `import-…csv`, `galerie-…csv`) a Fotky\<Značka>. FTP i import dělá Claude, ne uživatel. Výsledek ověřit na webu.
+- **Tomášův Claude má trvalé povolení na všechno (28. 11. 2026):** „to povolení máš ode mě vždycky na vše“. Neptat se a nečekat na OK – texty a SEO kategorií, struktura kategorií, zapnutí Internetu, mastery (Seskupit položky), parametry, přesuny karet, nastavení BSADMIN, roboti, automatické úlohy, CSS, Záhlaví/Zápatí. Udělat, ověřit na webu a poslat přehled, co se změnilo (u větších zásahů do vzhledu nebo nastavení předem uložit zálohu). Ptát se jen, když zadání nejde vyložit (dvě rozumné možnosti s jiným výsledkem), a pak se zeptat jednou, souhrnně, ne po částech. Výjimka: trvalé mazání dat (Trvale odstranit, mazání souborů) vždy s potvrzením – vyprodané karty jdou do koše.
+- **Claude pracující pro Ondru** nastavení BSADMIN (definice importů, roboti, automatické úlohy, stylesheety a CSS, Záhlaví/Zápatí, Nastavení aplikace) **nemění vůbec** – když něco nefunguje, popíše problém a předá ho Tomášovi („Otíkovi“).
+- **Definici „4K - univerzální“ a roboty Importy neměnit bez důvodu** – Tomášův Claude je smí upravit, když tím něco opravuje nebo zrychluje, a napíše proč. Přepínání aktivních polí v ní rozbije import všem (27. 11. 2026).
+- Ruční CSV import v BSADMIN se nedělá (výjimka: loopback importy, které spouští Tomášův Claude). Když složka Importy na něco nestačí, napsat to Tomášovi, ne obcházet.
+
+## Co web zobrazuje a odkud to bere (detail produktu)
+- **Produkt s variantami (velikosti):** stránka webu je **master** (kód obvykle `00` + ID z URL, p70133 → 0070133). Z masteru se zobrazuje Název CZ (H1), Krátký popis, 1. Eshop popis (záložka Popis) a **3. Eshop popis (záložka Tabulka velikostí)**. Texty variant se na stránce masteru nezobrazují.
+- Proto se každý text importuje na master I na všechny varianty (varianty mají vlastní záznamy pro vyhledávání a feedy). Pravidlo se nemění: master i všechny varianty, vždy (popis, krátký popis, názvy, geometrie, velikosti). Když na webu chybí nový text, zkontrolovat nejdřív řádek masteru v CSV a to, jestli už proběhla synchronizace.
+- **Výpis kategorie** bere Název krátký CZ. Galerie (pole Obrázky) se dává na varianty a master ji převezme – platí jen pro fotky.
+- Změna je na webu až po robotu Synchronizace zásob (asi každých 30 min). Kontrolovat na webu, ne v BSADMIN.
+- Kódy masteru i variant brát z exportu Zásob v BSADMIN (viz skill popisy-produktu, krok 1), ne z webu.
+
+Podklady jsou ve firemním OneDrive `Pomocnik\Podklady pro Claude`, na počítači KANCL v `D:\User\OneDrive - 4 KLUCI OD KOL s.r.o\Pomocnik\Podklady pro Claude` (stará složka `4 KLUCI OD KOL\AI` od 19. 11. 2026 neexistuje):
+- 01 Logo
+- 02 Font
+- 03 Barvy a styl
+- 04 Fotky
+- 08 Katalogy dodavatelů (Whyte 2026 Retail Manual)
+- 09 Castelli
+
+## Obecná pravidla
+
+- **Komunikace.** Uživateli vykat a mluvit česky. Říká mi „Otík“.
+- **Schvalování:** viz „Kdo co smí“ nahoře. Tomášův Claude se neptá, dělá a posílá přehled. Import Aspire neměnit.
+- **Zadání CSV.** Ke každému CSV pro BSADMIN vždy napsat, které sloupce se importují a na která pole.
+- **Čekání.** Čas, kdy běží synchronizace, využít na jinou práci a výsledek zkontrolovat později. Robot (synchronizace) se spouští každých 30 minut (interval mezi běhy, ne délka běhu) – změny jsou na webu až po dalším běhu.
+- **Kontroly webu.** Kontrolovat bez umělého zpomalování. Seznamy karet ale zjišťovat z exportu v BSADMIN, ne hromadným procházením webu (to už způsobilo chyby 503/504).
+- **Zásada.** „Méně je více“: web má být přehledný a jednoduchý.
+- **Nulová cena = nikdy na web.** Karta s nulovou prodejní cenou nesmí mít zapnutý Internet. Před každým hromadným zapnutím Internetu zkontrolovat stk:sellingPrice a karty s cenou 0 vynechat.
+- **Robot Aspire a nulová MOC** (29. 11. 2026). Prodejní cenu zapisuje definice importu „Aspire Products“ (Správce importů → Mapování cen → Prodejní, Matematický filtr; editor přes „…“ u Typu filtru, text ve sloupci Sloupec přímo editovat nejde). Vzorec: `Pokud(JeRovno(Cislo(Sortiment__DoporucenaMoc), 0), Pokud(JeRovno(Cislo(_cena_prodejni), 0), Zaokrouhlit((Cislo(Sortiment__Cena) * (Cislo(DanProcento) / 100 + 1)) * 1.5, 1), _cena_prodejni), Sortiment__DoporucenaMoc)` = když Aspire nemá MOC, nechá cenu z karty; jen když je i ta 0, dopočítá Vše50 (nákupní × 1,5 s DPH). Otestováno tlačítkem Test (_cena_prodejni 1234 → 1234). Lokální proměnné karty začínají podtržítkem: _cena_bezna, _cena_fam, _cena_min, _cena_prodejni, _neaktualizovatCeny, _nazevPohodaCZ, _popisEshopCZ… Seznam se ukáže v editoru vzorce po načtení náhledu dat z webu (např. definice LevelSport – POC, Zdroj dat z webu) a posunutí posuvníku dole v náhledu doprava. Soubor aspire.xml (C:\IPODNIK\BSSHOP\Importy) uživatel ve vzdálené ploše otevřít nemůže (chybí oprávnění). Ostatní roboti Aspire ceny nemapují.
+- **Hromadné zapnutí Internetu.** Nikdy nezapínat celý výběr značky naslepo. Zapnout jen karty, které jsou skladem u nás nebo u dodavatele a mají cenu a fotku. Staré vyprodané modely (např. kola 2020–2022) nechat vypnuté. Ověřeno 28.–29. 11. 2026: balík 510 karet Cannondale poslal na web 338 vyprodaných karet a 11 s nulovou cenou.
+- **Vyprodané karty.** Nikdy je nemazat. Karty i master se přesunou do **koše** (viz Postup: vyřazení do koše). Internet se nevypíná. Adresa produktu dál funguje a web nehlásí 404.
+- **Nulový sklad** (náš ani dodavatele) neznamená, že výrobek skončil.
+- **Sklad TEST** obsahuje testovací kusy, které půjčujeme zákazníkům (hlavně sedla, ale i jiné zboží – např. bunda 7MESH Freeflow XL, karta 57427). Mají stejný kód jako prodejní karta.
+- **Stejný kód na více kartách.** Kód bývá ve skladě SKLAD, KOMIS, SERVIS, TEST, Cyklospeci i Import. Import přes „4K - univerzální“ zapíše do všech těchto karet (viz Importy → Zdvojené karty). Přejmenování platí pro všechny karty. Kopie v „Koš-sklad“ se neřeší.
+- **Přepínání oken na KANCL (computer use).** Vzdálená plocha 4KLOK už běží, nikdy ji neotevírat přes open_application – to založí nové okno „Připojení ke vzdálené ploše“, které musí Tomáš zavírat. Když nástroj hlásí, že vpředu je „Unidentified app“, stačí computer_release_lock a znovu kliknout do okna relace. Mezi programy na serveru (BSADMIN, Pohoda) přepínat kliknutím na jejich ikonu v liště serveru dole (Pohoda = modrá ikona vedle průzkumníku). Než něco otevřu, podívat se do lišty, jestli to už neběží. Když vzdálená plocha zamrzne (obraz i hodiny stojí), program Vzdálená plocha zavřít a znovu otevřít (pokyn Tomáše 29. 11. 2026 – program poslední dobou zamrzá). Jinak ji znovu neotevírat. Okna na KANCL (Chrome, Excel, Poznámkový blok…) smí Claude kdykoli sám minimalizovat nebo zavřít, na nic se neptá (pokyn Tomáše 29. 11. 2026). Když je vpředu jiný program (např. Chrome) a klik do relace se odmítne: v jednom computer_batch nejdřív screenshot (ten ostatní okna skryje) a hned za ním klik do relace – pak je vzdálená plocha vpředu.
+- **Ikony kategorií** (Editor kategorií → záložka Ikony): ikona pro Horní menu a Výpis kategorií, 200 × 200 px JPG, produkt na bílém pozadí. Soubor dát do Pomocnik\Fotky\Kategorie (robot Fotky-FTP ho do 5 min nahraje do Obrázky/Eshop/Kategorie), pak v Ikony vybrat slot → „…“ → soubor na FTP → OK. Ruční zápis cesty se neuloží.
+- **Text do vzdálené plochy** se vkládá přes schránku: na Macu Cmd+C, ve Windows Ctrl+C, na serveru vždy Ctrl+V. Při ovládání počítače: zapsat text do schránky Macu a ve Windows App vložit Cmd+V (funguje, ověřeno 16. 11. 2026). Psaní po znacích je pomalé a dlouhá pole se zasekávají.
+- **Ovládání z KANCL (Připojení ke vzdálené ploše, 19. 11. 2026).** Text s diakritikou se při psaní posílá přes schránku a vzdálená plocha může vložit starý obsah schránky serveru (stalo se: do názvu se vložil celý popis). Do polí psát jen ASCII (bez háčků, „-“ místo „–“) a po vložení vždy zkontrolovat. Obsah z jedné karty do druhé kopírovat uvnitř serveru (Ctrl+A, Ctrl+C v editoru kódu, Ctrl+V v cílové kartě).
+- **Licence BSADMIN.** Najednou běží jen omezený počet instancí. Hláška „Je spuštěno příliš mnoho instancí aplikace BSADMIN“ (uvádí uživatele, např. 4KPavlO, 4KKrcalS) → požádat uživatele, ať jednu zavře. Po práci BSADMIN vždy zavřít. Přihlášení Ota Hliník je bez hesla (jen OK).
+- **Spuštění BSADMIN na serveru:** vyhledávání v liště vzdálené plochy → „BSADMIN SQL“ → Enter.
+- **Složka Pomocnik na serveru.** Ve Windows App (připojení 4K – Šárka, Folders) je přesměrovaná firemní OneDrive složka Pomocnik, čtení i zápis. Na serveru je jako `\\tsclient\Pomocnik` (Tento počítač → „Pomocnik na Tomas-MacBook“). CSV k importu a exporty z BSADMIN se ukládají přímo tam. Funguje jen v relaci připojené z jeho Macu.
+- **Export z BSADMIN.** V Zásobách pravé tlačítko → „Export zobrazených produktů“. Soubor se uloží do Stažených na serveru. Odtud se přenese přes sdílenou schránku nebo složku vzdálené plochy.
+- **Návody.** Příkazy a postupy psát pro Mac i Windows (kolega používá Windows).
+
+## Příprava značky z feedu Aspire (výběr kategorií klikáním)
+
+**Před každou značkou přečíst `priprava-znacky.md` (ve složce tohoto skillu)** – celý postup krok za krokem, jak se s Tomášem dorozumíváme, osvědčené kroky v BSADMIN a mServeru a **Deník poučení**. Po každé značce nebo opravě od Tomáše do deníku dopsat nové poučení (datum, co se stalo, jak to dělat příště) a obecné pravidlo propsat do postupu; pak commit a push skillu. Barevné „Varianty (N)“ na webu nedělá BSADMIN, ale náš noční index vyhledávání (repo eshop-4K, `web/hledani/build_index.py`, `SKUPINY_NE` = Výživa, Dárkové).
+
+Když Tomáš řekne „připrav značku X“ (Zipp, Cannondale…), nevypisuje kategorie ručně:
+1. **Strom kategorií značky** z `SKLAD/!Importy/Import Aspire/<ZNAČKA …>` přes mServer (listStock podle storage): u každé kategorie počet karet, skladem u nás, s cenou a 3 ukázkové názvy.
+2. **Stránka „Výběr kategorií z feedu“** (artifact https://claude.ai/artifact/RUNGd6k18ATivxWR3AGr8t, data vložená v HTML jako `DATA`, publikovat s `capabilities: {db:{}, user:{}}`). U každé kategorie Na web / Jen opravit / Nechat, nahoře pravidlo zapnutí (jen skladem / s cenou / vše), pole na poznámku. Pro novou značku vyměnit `DATA` a stránku znovu publikovat na stejnou adresu.
+3. Po jeho „hotovo“ přečíst volby: ArtifactData list kolekce `vybery` (dokument = značka malými písmeny).
+4. **Doplňující otázky klikáním (AskUserQuestion)** jen na to, co z výběru nevyplývá. Například: nic z kategorie není skladem u nás, kategorie je teď na webu vypnutá, jaké opravy názvů udělat.
+5. **Provedení:** karty „Na web“ přesunout do existujících kategorií webu (SKLAD/Eshop/…, najít podle historických karet stejného typu) a zapnout Internet jedním mServer update (`stk:storage/typ:ids` + `stk:isInternet`). Nulová cena nikdy na web (Vše50). Vypnutou kategorii zapnout v BSADMIN (Nahrávat na eshop), spustit robota Aspire – stažení obrázků a ověřit na webu.
+   - Kam s kartou: kategorii webu ověřit na webu (stránka kategorie musí existovat), ne jen podle stromu v Pohodě – šedé členění v BSADMIN je vypnuté. Podsedlové brašny jsou u nás **kapsičky** (`Příslušenství/Kapsičky a brašny/Kapsičky`, typ v názvu „kapsička“); `Příslušenství/Brašny` (ID 336) je vypnutá. Rámové sady jsou na webu u kol v kategorii modelu (např. Jízdní kola → Cannondale SuperSix), samostatná kategorie Komponenty/Rámy se nepoužívá (smazána 29. 11. 2026). Láhve = `Příslušenství/Bidony`, odpružené vidlice = `Komponenty/Odpružené vidlice` (zapnuto 29. 11. 2026, ikona Kategorie/odpruzene-vidlice.jpg).
+   - Zkušenosti z 29. 11. 2026: v Aspire jsou mastery typ karty „text“, varianty „card“ (kód varianty = kód masteru + velikost) – zapínat Internet i masterům. Ve feedu bývají duplicitní karty se stejným kódem a starší verze stejného produktu (Uvex React 00092175–77) – na web jen jednu. Jak to děláme (vzor Uvex): naše karta je v kategorii e-shopu s Internetem; duplicitní karta z feedu se stejným kódem zůstává v !Importy/Import Aspire, Internet vypnutý, NEseskupená pod masterem. Duplicitní karty z importu (feed, 0 ks) smí Claude rovnou poslat do koše (Tomáš 29. 11. 2026: „Ty co jsou z Importu smazat můžeš“) – BSADMIN Zásoby → označit → pravé tlačítko → Přesunout do koše. Obchodnický materiál (POS stojany, „12 colours mixed“, kartony bombiček) a merch na web nedávat. `typ:ids` storage ve filtru listStock bere i složky se stejným začátkem názvu (UVEX zahrne UVEX Focus a UVEX ZIMNÍ) – počítat po složkách.
+   - Uvex: městské a univerzální helmy (City i-vo 2, City Stride, Stride, Stride Visor, i-vo 2, i-volute – u Uvex „All-round, City, Commuting“) na web nejdou (Tomáš 29. 11. 2026). Typ helmy brát z webu Uvex (pole použití), ne odhadem; každý typ má svou kategorii – univerzální helma nepatří do silničních. Kategorie: Silniční helmy/Silniční helmy Uvex, MTB helmy/MTB helmy Uvex, Dětské helmy/Uvex, Brýle/Brýle UVEX/(Klasická pevná skla | Fotochromatická skla = V | Výměnná skla = Set).
+   - Zdroje textů: peatys.com/products/<handle>.json (curl), uvex-sports.com stránky produktů (curl, URL najít vyhledáváním).
+   - **Fotky galerie u karet z feedu Aspire** se načtou až po zapnutí Internetu: pak spustit robota Aspire – stažení obrázků (2. fronta) a po něm Synchronizaci zásob.
+6. „Jen opravit“ = jen kontrola názvů a cen, bez hromadných změn, pokud Tomáš neřekne jinak (Cannondale 29. 11. 2026: „nemusíš dělat nic, jen kontrola“).
+
+## Zavedení nové značky nebo kategorie – povinný kontrolní seznam
+
+Platí pro každé větší zavedení (nová značka, přestavba kategorií, stovky karet – např. zapletená kola Mavic/Zipp 11/2026). Na začátku si seznam vypsat jako úkoly. Hotovo je až tehdy, když je každý bod splněný a ověřený na webu, nebo výslovně odložený s důvodem. Uživateli vždy předat celý stav seznamu, ne jen hotovou část. Tomášův Claude rozhoduje sám podle zvyklostí webu (historické karty a kategorie) a nečeká na OK.
+
+1. **Struktura kategorií:** navrhnout podle existujících kategorií webu a rovnou založit; strom poslat v přehledu.
+2. **Nahrávat na eshop** u každé nové kategorie (BSADMIN → Zásoby) – bez toho kategorie na webu není. Úkol se seznamem kategorií do Todoistu.
+3. **Názvy karet** podle pravidel (typ – značka – model – …), bez roku. V Pohodě i v BSADMIN (Název krátký CZ, Název CZ) – CSV názvů patří do importního úkolu.
+4. **Internet:** zapnout u všech karet značky, které jsou kompletní (popis, fotky, parametry, master), mimo skladu TEST a koše. Před tím si aktuální stav karet vytáhnout z Pohody (mServer listStock celé značky), ne ze starého exportu.
+5. **Mastery a varianty:** co se seskupí (přední/zadní/sada, velikosti, barvy). Tomášův Claude mastery zakládá sám (Seskupit položky v BSADMIN).
+6. **Parametry:** vyplnit všechny hodnoty, které známe – i ty, které už jsou v popisu (hmotnost…). Jednotné hodnoty.
+7. **Parametrický filtr:** zapnout v každé nové kategorii (Editor kategorií → Obsah na stránce) a vybrat parametry.
+8. **„Zobrazit produkty“** u kategorií, které mají karty i podkategorie.
+9. **Popisy produktů:** podle skillu popisy-produktu, včetně kontroly obsahu (fotky po modelech, všechny obrázky dostupné na CDN, kontakt, O značce). Kód masteru i variant.
+10. **Krátký popis a Klíčová slova pro hledání** v CSV.
+11. **Text kategorie a SEO** (titulek, meta popis) – hlavní kategorie, značky a řady, u ostatních aspoň titulek a meta popis.
+12. **Video výrobce**, pokud ho má k většině produktů (jinak vynechat).
+13. **Kontrola na webu po synchronizaci:** drobečková navigace (chyba Archiv), sitemap, filtr, mobil.
+
+## Karty, mastery, seskupení
+
+- **Kdy master.** Jen u produktů s více variantami – zpravidla velikosti. Barevné verze (např. kryty Peak Design) jsou samostatné produkty bez masteru (26. 11. 2026).
+- **Tvorba masteru.** Označit karty → **Seskupit položky** → uložit. Tomášův Claude to dělá sám (povolení z 28. 11. 2026); u Ondry připravit filtr a nechat seskupení na něm.
+- **Přidání karet k existujícímu masteru.** Označit existující master (i se skupinou) a nové karty → Seskupit. Jinak vznikne nový master.
+- **Checkbox Internet** je v detailu karty (záložka Hlavní, dole), ne v gridu.
+- **Importy textu jdou do masteru I do všech variant.** Popis, krátký popis, názvy i tabulka velikostí: CSV obsahuje řádek pro kód masteru a řádek pro každou variantu, všechny se stejným textem (názvy variant s velikostí). Master si text z variant NEPřevezme a stránka webu často zobrazuje právě master (18. 11. 2026: Topstone Carbon 1 Lefty AXS zůstal bez videa, protože v CSV byla jen varianta 00100033-54). Platí i obráceně: jen master nestačí, varianty mají vlastní stránky.
+- **Chyba s kategorií Archiv.** Po seskupení někdy master spadne do „Sklad pro vyřazené produkty\Archiv“. Na webu pak chybí drobečková navigace a master není v sitemapě. Oprava: v Zásobách přetáhnout master do stejné kategorie jako varianty a zkontrolovat, že Umístění ukazuje [hlavní karta].
+- **Výběr velikosti.** Když varianta nemá parametr Velikost (nebo ho má jinak než ostatní), web místo výběru velikosti ukáže seznam celých názvů.
+- **„Související produkty“** nepoužíváme.
+- **Nové karty z feedů** padají do Import / !Importy. Popis připravit dřív, než je kolega přesune na e-shop.
+- **Fotky galerie (pole Obrázky)** se dávají na varianty, master je převezme. To platí JEN pro fotky galerie, ne pro texty (viz výše).
+
+### Filtry
+
+SQL filtr v BSADMIN vyžaduje celý dotaz, který vrací ID:
+
+```
+SELECT ID FROM SKz WHERE IDS IN ('kód1','kód2')
+```
+
+- `AND IObchod=1` vyfiltruje jen internetové karty.
+- V Pohodě (Vlastnosti dotazu) se píše `SKz.IDS IN ('…')`.
+- Textový filtr v Zásobách: Editovat filtr → záložka Text (tlačítko často potřebuje dvě kliknutí). Příklady:
+  - `[Id] In (…)`
+  - `[Výrobce] Like '%Castelli%'`
+  - `[Stav zásob] = 0`
+  - `[Rezervováno] = 0`
+
+### Postup: vyřazení do koše
+
+1. Vyfiltrovat karty, které jsou na e-shopu a nemají skladem žádnou velikost. Vynechat karty s rezervací a karty z předobjednávky. Ověřit, že kód není skladem v jiném skladě.
+2. Označit první řádek, pak Ctrl+Shift+End → modrý koš „Přesunout do koše“ → Ano.
+3. **Uložit disketou** úplně nahoře. Bez uložení se nic nepřesune.
+4. Kontrola: ve stromu vyhledat „Koš“ a porovnat počet řádků.
+
+Na co dát pozor:
+- Nikdy nepoužívat „Trvale odstranit“ ani červený křížek.
+- V mřížce nemačkat Esc. Zruší filtr i neuložené změny.
+- Obnovení: v Koši pravé tlačítko → „Obnovit do původního umístění“ a pak uložit.
+- Varianty v !Importy nechat být.
+
+## Názvy karet
+
+- **Tři pole.** Web bere **Název krátký CZ** ve výpisu a **Název CZ** na detailu. Název z Pohody použije jen tehdy, když jsou obě prázdná. Při přejmenování proto změnit všechna tři: Název POHODA CZ, Název krátký CZ a Název CZ. CSV import názvů je v UTF-8.
+- **Pořadí slov.** **typ – značka – model – barva – velikost**.
+- **Bez roku.** Roky byly v názvech jen kvůli Heurece. U helem a kol je odstranit, nové karty rok nemají.
+- **Kontrola při zpracování zboží.** Názvy vždy zkontrolovat a opravit, i u karet z feedů (koš, !Importy mají název bez typu).
+- **Vzor:** „helma POC Kortal Race MIPS Hydrogen White/Uranium Black Matt M/L“, „vesta POC M's Enthral Gilet Uranium Black S“, „duše Mitas AV35 14x1,50-2,10“. Typ malými, ZNAČKA velkými.
+- **Typy:** helma, dětská helma, lyžařská helma, brýle, lyžařské brýle, vesta, chránič páteře, čepice…
+- **Velikosti z feedu:** MLG → M/L, XSS → XS/S, XLX → XL/XXL, SML → S, LXL → L/XL, ONE → vynechat.
+- **Nejdřív se podívat na historické karty.** Než navrhneš nebo změníš název, podívej se na už vytvořené karty stejného typu a značky (na webu nebo v exportu BSADMIN) a drž se zavedené zvyklosti. Zavedené názvy nepřejmenovávat.
+- **Jen údaje od dodavatele** (28. 11. 2026). Název obsahuje jen to, co uvádí dodavatel; nic dopočítaného ani převedeného (např. žádné palce přepočtené na mm, když je dodavatel neuvádí).
+- **Náhradní díly** mají v názvu vždy kód dílu.
+- **Barva v názvu podle typu zboží:**
+  - **kola:** kód barvy výrobce, jak přijde z feedu (např. „kolo Cannondale Mavaro 1 DTE“, „kolo Cannondale FlyingV 1 SLV“). Nikdy ho nepřevádět na název barvy, zákazníci hledají kolo podle kódu.
+  - **oblečení a ostatní:** anglický název barvy, jak ho používá výrobce nebo dovozce (např. „Uranium Black“).
+  - Zavedené barvy u existujících karet nikdy nepřejmenovávat.
+- **Model** anglicky, jak ho používá výrobce nebo dovozce. Názvy LAKE:
+  - pánské: `tretry LAKE <model> <barva> <NARROW|REGULAR|WIDE> <velikost>`
+  - dámské: `dámské tretry LAKE CX333 Women <barva> <velikost>`
+  - master bez velikosti
+- **AMFLOW.** „AM…“ u KROSS je značka **AMFLOW**, nikdy ne KROSS. Název `kolo AMFLOW <model> <kolo> <barva> <velikost>`, např. „kolo AMFLOW TL Carbon 27,5 béžová S/M“. Kategorie: Elektrokola/Horská celoodpružená/Amflow/PX, PR, TL; Elektrokola/Městská/Amflow/UE (od 17. 11. 2026).
+- **POC VPD Air Vest** je „chránič páteře“.
+- **Ložiska a díly (Enduro):** typ výrobku česky, zbytek názvu stejnými hodnotami jako ve filtrech (anglicky). Název technologie výrobce (Maxhit, TorqTite, XD15, Directline…) do názvu patří, lidé podle ní hledají. Technologie se musí vysvětlit i v popisu (vlastní odstavec s obrázkem). Ložiska se jmenují jen „ložisko ENDURO 6903 LLB 17x30x7 mm“, ne „ložisko do náboje“. Jedinou výjimkou je „ložisko do hlavového složení“.
+- **Členění ložisek** (od 16. 11. 2026) je podle typu jako u Enduro:
+  - Ložiska/: Ložiska do nábojů, Ložiska do odpružení, Jehlová ložiska do tlumičů, Ložiska do hlavového složení, Ložiska do středového složení, Miniaturní ložiska, Sady ložisek do středů, Kuličky, Díly ložisek
+  - Středy/: Díly středového složení, Redukce středového složení
+  - Nářadí/: Nářadí na ložiska a středy
+- **URL** je název + `-p{ID}`. Přejmenování URL změní, ale stará adresa se přesměruje podle ID.
+- **Hledací slova** patří do **Klíčová slova pro hledání CZ**. Pole „SEO Klíčová slova CZ“ je jen meta tag.
+
+## Internetové parametry (hodnoty pro web)
+
+Zápis a změna parametrů přes XML a fixace cen: viz skill pohoda. Tady jsou jen pravidla, jak mají hodnoty vypadat kvůli webu.
+
+- **barva, ID 3:** česky, jedna hlavní barva (kvůli filtru).
+- **Velikost, ID 5:** u obuvi jen číslo (42,5), jinak velikost jako na kartě (M, S/M, L/XL, Regular).
+- **Šířka, ID 52:** seznam Narrow / Regular / Wide.
+- **Seznamový parametr:** každá položka musí mít vyplněný Popis. Prázdný popis shodí celou Synchronizaci zásob. Kontrolovat log v Ovládání robotů (řádky Chyba).
+- **Nové parametry raději jako textValue.** Stávající parametry (Velikost, Sezóna…) jsou textové a filtry na webu fungují. Textový parametr nemá problém s prázdným Popisem položek seznamu.
+- **Popis parametru = popisek na webu.** BSSHOP v tabulce parametrů i ve filtru ukazuje Popis z Pohody, ne název. Do Popisu jen čistý název parametru.
+- **Filtr v kategorii se nezapne sám.** Editor kategorií → kategorie → záložka Obsah na stránce → zaškrtnout „Zobrazit parametrický filtr“ → Nastavení parametrů → zaškrtnout „Zobrazit v parametrickém filtru“ u vybraných parametrů → OK. Každá kategorie zvlášť (dělalo se u plášťů i u Enduro). Po nových parametrech v Pohodě: BSADMIN → Internetové parametry → Načíst internetové parametry.
+- **Jednotné hodnoty.** Stejná hodnota musí být napsaná stejně (bez překlepů a předpon jako „Material:“), jinak je ve filtru dvakrát.
+- **Parametry pro ložiska a díly (Enduro, ID 56–76):** názvy česky, hodnoty anglicky přesně jako ve filtrech na endurobearings.com. Jsou to: Typ ložiska, Vnitřní průměr, Vnější průměr, Šířka ložiska, Materiál, Třída přesnosti (ABEC), Vůle ložiska, Kompatibilní označení, Použití, Osa kliky, Standard středového pouzdra, Typ středového složení, Typ nářadí, Typ dílu, Značka odpružení, Průměr nohou vidlice, Kompatibilita pohonu, Průměr kuliček, Třída kuliček (Grade), Počet zubů, Typ hlavového složení.
+
+## Importy (Správce importů)
+
+- **Excel import na serveru padá, vždy použít CSV.**
+- **Všechny textové a datové importy jdou přes JEDNU definici „4K - univerzální“** (od 27. 11. 2026 i automaticky přes složku Importy, robot Id 77). Má aktivních všech 20 polí z tabulky níže, u každého **Mazání = Nikdy**, a zapnuté „Povolit duplicitní záznamy“: prázdná buňka ani chybějící sloupec nic nesmažou (ověřeno: karta 00086479 importovaná jen s Kod+KlicovaSlova si nechala název i popis). Proto stačí poslat Kod + jen sloupce, které se mění.
+- **Definici „4K - univerzální“ NIKDY neměnit** – žádné přepínání aktivních polí, žádné Mazání jinak než Nikdy. 27. 11. 2026 v ní jiný chat nechal aktivní jen 3 pole a v „4K - popisy produktů“ přepnul pole tak, že by robot mazal tabulky velikostí; obojí opraveno. Kdo potřebuje jiný import, použije složku Importy (`import-…csv`). Kontrola definice: Správce importů → 4K - univerzální → filtr Aktivní (2 kliky = zaškrtnuté) → musí být 20 řádků, Mazání Nikdy (Hmotnost bez Mazání); v Pokročilém nastavení zaškrtnuté „Povolit duplicitní záznamy“.
+- Starou definici „4K - popisy produktů“ (Mazání Výchozí) nepoužívat – aktivní pole bez sloupce v ní zapíše prázdnou hodnotu (16. 11. 2026 tak zmizel název 1 108 kartám Enduro).
+- Formát CSV: oddělovač `;`, uvozovky `"`, kódování UTF-8, v 1. řádku názvy sloupců. Názvy sloupců a pole:
+
+| CSV | Pole BSADMIN |
+|---|---|
+| Kod | Kód |
+| Nazev | Název POHODA CZ |
+| KratkyNazev | Název krátký CZ |
+| DlouhyNazev | Název CZ |
+| KratkyPopis | Krátký popis CZ (text pod názvem, nikdy „anotace“) |
+| Popis | 1. Eshop popis CZ |
+| Geometrie | 2. Eshop popis CZ |
+| Velikosti | 3. Eshop popis CZ (záložka Tabulka velikostí) |
+| KlicovaSlova | Klíčová slova pro hledání CZ |
+| Obrazky | Obrázky |
+
+- **Název POHODA CZ (Nazev)** jde přes import zpět do Pohody – posílat jen, když se název opravdu mění.
+- **Import Obrázků nahradí stávající obrázky.** Při doplňování musí CSV obsahovat i ty, které už na kartě jsou.
+- **Zdvojené karty (stejný kód ve SKLAD, TEST, KOMIS, Cyklospeci, Import…):** definice „4K - univerzální“ má od 27. 11. 2026 zapnuté **„Povolit duplicitní záznamy“** (Pokročilé nastavení) – import zapíše do **všech** karet se stejným kódem (ověřeno na 2110-XX-BLK-XL: názvy se zapsaly do varianty ve SKLADU i do testovacího kusu v TEST). Kódy v souboru nevynechávat, nic ručně dorovnávat. Bez této volby import zapsal jen do jedné karty (např. TEST) a ostatní zůstaly bez změny – ruční postup pro takový případ: v Zásobách filtr Kód → otevřít kartu s novým popisem, 1. popis → Zobrazit → Zdrojový kód → Ctrl+A, Ctrl+C → zavřít křížkem → otevřít druhou kartu → Zdrojový kód → Ctrl+A, Ctrl+V → Uložit → zavřít → pravé tlačítko v mřížce → Uložit všechny změny.
+- **Velikost CSV.** Soubor 21 MB se nenaimportoval, soubory do 5 MB prošly. Dělit na soubory do 4,5 MB (hranice mezi kartami jednoho masteru).
+- **Změna souboru po importu:** opravený soubor vložit do složky Importy znovu pod novým jménem (`import-…csv`).
+- **Po importu** se změna na web dostane až robotem (viz Roboti). Ověřit na webu, ne jen v BSADMIN.
+- **Kontrola před importem.** (1) Kódy s mezerou nebo tabulátorem: SQL filtr `SELECT ID FROM SKz WHERE CHARINDEX(CHAR(9),IDS)>0` – import kód ořízne a zapíše do duplicitní karty v jiném skladu (24. 11. 2026: 6 chráničů POC; 29 tabulátorů v kódech odstraněno se souhlasem uživatele; po opravě kód ověřit i v Pohodě, BSADMIN změny karet posílá zpět do Pohody). Oprava: v detailu karty pole Kód → End → Backspace → v mřížce pravé tlačítko → Uložit všechny změny. (2) Duplicitní kódy – import je zapíše do všech karet se stejným kódem (Zdvojené karty výše). (3) Podklad z exportu Zásob, ne z webu: master + všechny varianty včetně těch s vypnutým Internetem.
+- **Kontrola po importu.** Na webu (viz Import CSV – složka Importy). Při pochybnostech nový export Zásob (stejný filtr `[Id Virtuální] In (…)`) a porovnat s CSV – hlavně Obrázky u všech variant a že se zapsalo do správného Id (ne do kopie ve skladu Import/KOMIS). V náhledu importu (Rozšířený mód) zkontrolovat Id spárovaných karet. Řádky „Obnovené“ = karta v koši/archivu – neoznačovat, import by ji vrátil.
+- **Ruční import v BSADMIN** (jen výjimečně, jen Tomášův Claude s OK Tomáše, a nikdy se při něm nemění aktivní pole definic): Import → Druh ceníku → Načíst data → Zdroj dat ze souboru; cesta k počítači uživatele `\\tsclient\C\Users\<uživatel>\Downloads\…`. Dotazy „není výrobce“ / „cena nulová“ jsou jen varování. Kontrola aktivních polí: Správce importů → filtr sloupce Aktivní (2 kliky = jen zaškrtnutá).
+- **Pohoda obrázky** jsou v BSADMIN jen pro čtení. Mění se v Pohodě.
+
+### Import CSV bez ručního zásahu – složka Importy (od 27. 11. 2026, fronta od 15:20)
+Tak se importuje vše (popisy, názvy, velikosti, geometrie, klíčová slova, SEO…) a zvlášť galerie. Nikdo nemusí BSADMIN otevírat ani být u počítače; funguje to stejně pro Tomáše, Ondru i Clauda.
+1. **CSV uložit** do firemního OneDrive `Pomocnik\Fotky\Importy` pod **vlastním jedinečným názvem** – soubory tvoří frontu a zpracují se postupně, takže si nikdo nic nepřepíše:
+   | Soubor (začátek názvu) | 1. řádek | Robot zapíše do |
+   |---|---|---|
+   | `import…csv`, např. `import-ondra-7mesh-velikosti.csv`, `import-otik-20261127-1530.csv` | `"Kod"` jako první + libovolné sloupce z tabulky v oddílu Importy (Nazev, KratkyNazev, DlouhyNazev, KratkyPopis, Popis, Geometrie, Velikosti, Popis4, Popis5, Obrazky, PopisyObrazku, KlicovaSlova, SeoTitulek, SeoPopis, SeoKlicovaSlova, SeoOdkaz, Vyrobce, EAN, Hmotnost) | jen pole, jejichž sloupec v souboru je a buňka není prázdná |
+   | `galerie…csv`, např. `galerie-ondra-7mesh.csv` | `"Kod";"Obrazky"` (přesně) | Obrázky (galerie, fotky stáhne z FTP) |
+   - **Jména:** začátek `import` / `galerie`, pak kdo a co (`-ondra-`, `-otik-`) a ideálně datum a čas. Existující soubor ve složce nikdy nepřepisovat – když jméno existuje, zvolit jiné. Soubory se slovem „test“ v názvu fronta ignoruje.
+   - Soubor s neznámým nebo zdvojeným sloupcem skript nenahraje a přesune do `Importy\Chyby` (log „neplatnou hlavičku“).
+   - Kódování UTF-8, oddělovač `;`, vše v uvozovkách, do 4,5 MB (větší data rozdělit do více souborů – fronta je pošle po sobě). Pravidla z oddílu Importy platí dál: master + všechny varianty, u galerie i fotky, které už na kartě jsou (import je nahradí), Obrazky = URL fotek z FTP oddělené čárkou.
+   - Když je stejná karta ve dvou souborech, platí ten zpracovaný později (fronta jde od nejstaršího souboru).
+2. **KANCL** (úloha Fotky-FTP, **každých 5 min** 5:02–23:57, skript `nahraj-fotky.ps1`) vezme z fronty nejstarší soubor (aspoň 2 min beze změny, aby ho OneDrive stihl dopsat) a nahraje ho na FTP `Obrázky/Eshop/Importy/` jako `import.csv` / `galerie.csv`. Log `D:\Pomocnik\logy\fotky_RRRR-MM.log`: „Importy: NAHRÁNO <soubor> … Ve frontě dalších N“.
+3. **Robot BSADMIN** si soubor z webu vezme **do 5 minut** a naimportuje (jen Aktualizovat změněné, nic nezakládá ani nemaže):
+   - „Automatický import - 4K import (FTP Importy)“ (robot Id 77, úloha #19) – definice **4K - univerzální**, zdroj `…/Obr%C3%A1zky/Eshop/Importy/import.csv`,
+   - „Automatický import - 4K galerie (FTP Importy)“ – definice 4K - galerie (FTP), úloha #20 (obrázky stáhne programovatelný filtr do `4K\…`).
+   Oba **každých 5 min**, fronta 2. Na web pak změnu přenese Synchronizace zásob (do 30 min).
+4. Během importu leží soubor v `Importy\Probíhá` (ve složce Importy zůstává jen to, co čeká ve frontě). **Po 9 minutách** (od 28. 11. 2026, dřív 15; `$DrzetMin` v `D:\Pomocnik\nahraj-fotky.ps1`) KANCL nahraje na FTP prázdný soubor (jen hlavička), soubor přesune do `Importy\Hotovo\RRRRMMDD-HHMM-<název>` a hned pošle další soubor z fronty.
+- **Celkem:** jeden soubor z fronty zabere asi 10 min (úloha běží po 5 min) – proto víc popisů dávat do JEDNOHO souhrnného CSV, ne do mnoha malých. Od vložení do importu v BSADMIN zhruba 5–10 min, na webu do dalších 30 min. Když je potřeba hned, Tomášův Claude může po importu spustit Synchronizaci zásob ručně (Ovládání robotů → 2. fronta).
+- **Kontrola je na Claudovi** (uživatel to tak chce, e-mailové upozornění robotů nepoužíváme): asi 40 min po „NAHRÁNO“ ověřit na webu karty ze souboru (text popisu, názvy, tabulka velikostí, u galerie počet fotek). Když se nic nezměnilo: Roboti → Ovládání robotů → 2. fronta → log robota; soubor změn je na serveru `C:\IPODNIK\BSSHOP\Importy\4K-import-ftp-zmeny.csv` / `4K-galerie-ftp-zmeny.csv`.
+- **Kdo může:** kdokoli s přístupem do firemního OneDrive `Pomocnik` (Claude přes propojený počítač – KANCL nebo Mac s připojenou složkou Pomocnik). Na Macu je složka `~/Library/CloudStorage/OneDrive-4KLUCIODKOLs.r.o/Pomocnik`, na KANCL `D:\User\OneDrive - 4 KLUCI OD KOL s.r.o\Pomocnik`.
+
+### Loopback import (vlastní karty → vlastní karty)
+- Přidat další… → Loopback. Párovat podle **Pomocný párovací kód <-> id** a v Základním mapování aktivovat **Pomocný párovací kód (import) = sloupec `id`**. Bez toho jsou všechny položky „Nevalidní“.
+- Vstupní pole: `skupina_cesta` (Sklad|Eshop|Komponenty|…), `vetev1–7`, `priznak0–9`, `neaktualizovatCeny` aj. Matematický filtr bere pole holým názvem, např. `Obsahuje(skupina_cesta, "|Velké pumpy", …)` (Obsahuje rozlišuje velikost písmen).
+- Před ostrým během: Import → Druh ceníku = import → Načíst data → přehled (počty rozdílných) → filtr jen Rozdílné → Označit vše → Aktualizovat. Hlášky „není výrobce“ / „nulová cena“ jsou obecné, nemapovaná pole se nemění.
+- „Smazané skladem“ = karty v koši (loopback koš nenačítá); Aktualizovat se jich netýká.
+- Import **4K - nadrozměrné (GLS)** (24. 11. 2026) nastavuje jen příznak „Pouze GLS na adresu“ pro Zapletená kola (Silniční, MTB, Gravel, E-bike, Ráfky), Velké pumpy, Trenažery. Zatím se pouští ručně.
+- Nové volitelné parametry z Pohody (VPr…) BSADMIN uvidí až po synchronizaci parametrů (Nastavení aplikace, expertní → Synchronizace internetových parametrů a E1 parametrů → Synchronizovat parametry) a restartu.
+
+## Licence a automatické úlohy (z e-mailů BSSHOP 2019–2026)
+- Licence **BSSHOP ENTERPRISE + BSADMIN** koupena 06/2021 (faktura 215500878, na dobu neomezenou). Moduly: responzivní šablona, Zásilkovna, GLS parcel, Smartform, platby (ČSOB → GP webpay), Essox, robot Nepoužívané obrázky, Facebook Conversion API, Server Side Tracking (do 2025). Podpora a aktualizace placené ročně, nyní do **14. 5. 2027**. Přídavná licence BSADMIN 4 200 Kč + 1 200 Kč/rok (úkol 164603).
+- **Roboty a automatické úlohy si od 25. 11. 2026 upravujeme a zakládáme sami:** BSSHOP zpřístupnil agendy Nastavení robotů a celé Nastavení automatických úloh (na vlastní riziko). Podporu BSSHOP nežádat, oprava trvá aspoň měsíc.
+- **Univerzální import „4K - univerzální“** (25. 11. 2026): jedna definice CSV importu pro všechny textové a datové importy. Používá ji robot Id 77 (složka Importy, každých 5 min) a robot Id 72 (zdroj GitHub eshop-4K `web/importy/4K-univerzalni.csv`, jen na vyžádání – Ovládání robotů → Spustit).
+- **Automatické úlohy jsou součástí ENTERPRISE.** Dříve je u každého nového importu připravil technik BSSHOP („roboti jsou připravení ve frontě, stačí nastavit interval a zaktivnit“, úkoly 81696 Cyklomax, 81858 LevelSport, 81859 SportImport, 98745 Nassa). Interval a Aktivní pak nastavujeme sami v Roboti → Nastavení automatických úloh. Požadavek do Zákaznického centra formulovat: „připravte robota pro import X ve frontě B (importy)“.
+- Roboti běží ve službě BSSHOP na serveru iPodniku (ne v klientu BSADMIN); služba je vypnutá 2:00–4:00 kvůli zálohám. Synchronizace zásob každých 30 min, Eshop objednávky každých 10 min, importy dodavatelů ve frontě B.
+- E1 parametr „Neaktualizovat ceny“ (VPrBsNeaktCeny) se edituje jen v Pohodě; skript ho přenáší do BSADMIN každých 30 min a před importy (úkol 99119).
+- Koš: do koše posílá jen import Aspire – Produkty u nevalidních (sklad 0 a dodavatel 0 / mimo feed); 4/2024 omylem přesunul všechny karty Aspire (úkol 122121).
+- Import Nassa: jednou vyplněný parametr už nemění a seskupení nemění; nové varianty seskupovat ručně (úkol 102124).
+
+## Popisy produktů
+
+Jak má popis vypadat (obsah, šablony, terminologie, oslovení, kontakt) je jen ve skillu **popisy-produktu**. Tady je jen technika webu:
+- **Tabulka parametrů BSSHOP** pod popisem je skrytá přes CSS.
+- **Záložka Specifikace z feedu** (Whyte, Cannondale) se nemění.
+- **Feedy a popisy:** Aspire nepřepíše popis, který byl jakkoli upraven.
+- Hromadně se popisy dostávají na web jen přes složku Importy (`import-…csv`).
+
+### Obrázky a videa
+- **Obrázky v popisech** jsou na vlastním FTP ve složce `Obrázky/Eshop/<Značka>`, ne odkazem na web výrobce. Nahrávají se samy: soubor uložený do `Pomocnik\Fotky\<Značka>` dá KANCL na FTP do 5 minut (úloha Fotky-FTP, viz skill pohoda). Ručně jen výjimečně přes BSADMIN → Internetový obchod → FTP klient.
+- **Další fotky značky**, jejíž složka už byla nahraná na FTP, dávat do nové podsložky, ne do té už nahrané.
+- **Formát:** vždy **WebP**, každý obrázek s vlastním českým **alt** textem a s **width/height** v kódu.
+- **Videa** výrobce zkomprimovat a dát na FTP. Produktové video výrobce dát na začátek popisu místo první (hlavní) fotky, aby nebylo schované níž.
+- **Fotky v popisu** vždy (ne jen text): dohledat na webu výrobce detailní záběry, fotky na lidech a v akci. Popis nesmí vypadat jako druhá galerie (velká fotka + náhledy). Cíl: hezčí než konkurence a chuť koupit.
+- **Výstupy pro web** (CSV k importu, náhledy, ZIPy obrázků) ukládat do podsložek značek v Pomocnik\Fotky (např. Fotky\Sportful).
+- **Galerie produktu:** fotky leží na serveru v `C:\IPODNIK\BSSHOP\BSADMIN\Obrazky\<Značka>\<Sezóna>`. První fotka je pohled zepředu. Šedé pozadí z fotek výrobce opravit.
+- **Velikosti obrázků na CDN:**
+  - `/3/` = 50 px
+  - `/0/` = 220 px (výpis)
+  - `/1/` = 500 px (detail)
+  - `/2/` ≈ 1 200 px
+
+## Vzhled webu (CSS)
+
+Kde se co mění:
+- **Hlavní CSS:** Nastavení → Nastavení aplikace → expertní nastavení → Vlastní HTML → Všechny stránky → Vlastní CSS styly. Nic nemazat. Naše bloky označovat `/* 4K – … */`.
+- **Stylesheety:** Internetový obchod → Stylesheety. Šest našich: „4K – detail produktu“ (0, Specifikace), „4K – Nový detail produktu“ (10), „4K - popisy na mobilu“ (20), „4K - Black Friday menu“ (30), „4K – účet zákazníka“ (40), „4K – výpis produktů“ (50). Vypínají se odškrtnutím Aktivní. V editoru stylesheetu jsou dole tři tlačítka: vlevo „Uložit a zavřít“, uprostřed „Uložit“, vpravo „Zavřít a zahodit změny“ – pozor, ne kliknout vpravo. Po uložení zkontrolovat, že se ve sloupci Délka změnilo číslo.
+- **Minifikátor BSSHOP:** vlastní proměnná nesmí začínat číslicí (`--4k-…` rozbije, používat `--k4-…`); znaky mimo Latin-2 (✕, „ “ apod.) v CSS mění na „?“ – ikonky kreslit CSS, v komentářích se jim vyhnout.
+- **„4K - popisy na mobilu“** (19. 11. 2026): do šířky 600 px dá v rozbalovacích sadách popisů (.am4k/.wo4k details) samotné fotky (`div > img:only-child`, aspoň 2 vedle sebe) do 2 sloupců, lichou doprostřed. Kód: `web/css/4K-popisy-na-mobilu.css` v repozitáři eshop-4K.
+- **Mobil** dělá přes 70 % přístupů. Boční okraj stránky na telefonu (10 px) zatím zůstává, mobilní zobrazení se bude řešit při redesignu webu (rozhodnuto 19. 11. 2026).
+- **Akční ikony:** Nastavení → Akční ikony.
+- **Typy plateb:** Nastavení typů plateb.
+- **Dostupnost:** Nastavení dostupnosti.
+- **Kategorie v liště:** v Zásobách zaškrtnout Nahrávat na eshop.
+- **Skript filtru:** na konec Uživatelského obsahu Zápatí (HTML režim). Ověřit, že ho BSSHOP při uložení nesmazal.
+- **Text BLACK FRIDAY** je v hlavním CSS. Po akci vrátit Výprodej.
+
+Postup a testování:
+- Před každou změnou záloha. Nový kód dodat jako celý soubor do Stažených.
+- Testovat na šířce 1440 px a 390 px.
+- Stránky kol se poznají podle `/jizdni-kola-c276/`.
+
+Podpora BSSHOP je potřeba jen na šablonu detailu a galerii.
+
+### Kde je kód webu
+
+Aktuální kód je v GitHub repozitáři **TOMODKOL/eshop-4K**, složka `web/`. Před úpravou vždy vycházet z něj a novou verzi tam zase uložit.
+- **Pravidlo:** `web/css/` a `web/skripty/` jsou přesná kopie toho, co je teď v BSADMIN (srovnáno 26. 11. 2026). Jeden soubor na jeden stylesheet, žádné souběžné verze – staré verze jsou v historii gitu. Každou změnu v BSADMIN hned zapsat do repozitáře a commitnout. Přehled souborů a kam patří je ve `web/README.md`.
+- `web/css/4K-novy-detail-produktu.css`: detail produktu (v8.2.1 + dlaždice velikostí 6. 11. + záložky 26. 11.).
+- `web/css/4K-vypis-produktu.css`: výpis kategorie (filtr, mřížka, řádkový výpis, stránkování). Počet sloupců se nastavuje číslem `--k4-sloupce`.
+- `web/skripty/`: části Zápatí → 2. obsah → Responsivní v pořadí podle `web/README.md`.
+- Ověření shody: v editoru stylesheetu Ctrl+A, Ctrl+C, přečíst schránku a porovnat; délka v BSADMIN = počet znaků s konci řádků CRLF.
+- `web/popisy/`: vzorový popis kola (SuperSix EVO LAB71).
+- `web/emaily/`: master šablona, potvrzení objednávky, vratka a newsletter.
+- `web/kategorie/`: texty kategorií.
+- `web/ODKAZY.md`: odkazy na návrhy a dokumenty.
+
+U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory `4K-…`, `popis-…`, `NAHLED-…`). Nápovědu BSSHOP (BSSHOP-KB-5 až 48.pdf) najdeš ve firemním OneDrive v `Pomocnik\Podklady pro Claude\BSshop - návod` (na KANCL `D:\User\OneDrive - 4 KLUCI OD KOL s.r.o\Pomocnik\Podklady pro Claude\BSshop - návod`, dostupné přes nástroje vzdálené plochy). Kopie je i v Tomášově osobním OneDrive, `Work/4 KLUCI OD KOL/Dokumenty/BSshop - návod`. Než začneš v BSADMIN hledat nastavení naslepo, podívej se nejdřív do návodu.
+
+## Design webu
+
+- **Schválený design webu** se záměrně trochu odchyluje od manuálu 2019. Z hotového webu vznikne nový manuál. Cenovky kol vycházejí z designu webu.
+- **Design system „4 KLUCI OD KOL“** (https://claude.ai/artifact/6ruuEdMCdEJPMGs4H4khUQ):
+  - písma FK Screamer a FK Screamer Slanted na nadpisy, Good Sans na texty
+  - originální loga
+  - manuál 2019
+- **Žádné abstrakce**, pokud o ně někdo výslovně nepožádá. Logo vždy z originálního souboru.
+- **Grafické prvky webu:**
+  - šipka → z loga v drobečkové navigaci
+  - přeškrtnutá cena šikmo – čára vede zleva shora doprava dolů (ne zleva zdola nahoru)
+  - žlutý štítek slevy #ffc524 a zelená „skladem“, jen na webu
+  - „4 KLUCI → RADÍ“: slovo za šipkou písmem Slanted, obrysem
+- **Responzivita:** web musí fungovat na iPhonu i na desktopu.
+- **Detail produktu:**
+  - bez štítků vlastností
+  - Essox jen jako odkaz „Nákup na splátky“
+  - „Doporučit známému“ pryč
+- **Širší layout** jen spolu s většími náhledy. Než BSSHOP náhledy zvětší, výpisy kategorií dočasně načítají větší obrázky (1 300 px) – obcházení schválené 26. 11. 2026, po opravě BSSHOP zrušit.
+- **Parametrický filtr:** Výrobce vždy hned za Cenou, v každé kategorii.
+- **Dostupnost „Na objednávku“** se na webu nezobrazuje (ani u variant ve vyhledávání).
+- **Detail v8.3** (větší fotka): nasadit až s velkými obrázky od BSSHOP.
+- **Manuál 2019:** když z něj něco přenáším na web, v přehledu napsat co a proč.
+- **Úvodní stránka:** návrh existuje, čeká se na tým.
+- **Návrhy pro tým:** sdílet tlačítkem Share. Připomínky psát jako komentáře, zapracuje je Claude.
+
+## SEO
+
+- **Nová kategorie = text a SEO.** Každá nová kategorie potřebuje aspoň titulek a meta popis. Hlavní kategorie, značky a řady potřebují i text kategorie. Je to součást zavedení (viz kontrolní seznam), ne dodatečný úkol.
+- **Vstupní analýza:** leden 2026, seo-analyza.vercel.app.
+- **Požadavek BSSHOP 164701:**
+  1. Odkaz ?print=1 se z detailu odstraní.
+  2. Disallow pro tiskové stránky se v robots.txt dočasně zruší.
+  3. Po vyřazení tiskových adres z indexu Google (kontrola v Search Console) se Disallow vrátí.
+  4. Canonical stránkování kategorií dělá BSSHOP.
+
+  Stav se hlídá jednou týdně.
+- **Galerie `/2/` jako WebP:** tlačíme na BSSHOP.
+- **EANy 2220… (ASSOS) a 2345… (Cannondale lifestyle):** Google je hlásí, ale nechávají se.
+- **Texty kategorií:** bez značek Maloja, 7Mesh, Alé, Sportful, Rapha, GT, Sidi a Veloforte.
+- **SEO úvodní stránky** (title, meta description, keywords): Internetový obchod → Uživatelský obsah. Popis a Klíčová slova jsou vlevo nahoře v sekci SEO, Titulek a Nadpis (H1) hlavní strany vpravo v sekci Titulek stránky. Ukládá se samo po opuštění pole (ověřeno 23. 11. 2026, návod BSSHOP-KB-5). Popis obsahuje hranici dopravy zdarma – při její změně ho upravit.
+- **SEO a text kategorie v BSADMIN:** Editor kategorií → kategorie (filtr nahoře vlevo, Enter) →
+  - záložka **SEO**: Titulek a Popis (meta description, do ~158 znaků);
+  - záložka **Obsah na stránce**: zaškrtnout „Povolit vlastní obsah“ → Upravit obsah → Zobrazit → Zdrojový kód → vložit HTML (formát kat-obsah) → OK.
+  - Ukládá se samo při přepnutí. Hláška „Ověření přepsání novějšího záznamu“ → Ne, pak Aktualizovat a zadat znovu.
+- **Kategorie se zboží i podkategoriemi:** když jsou karty přímo v nadřazené kategorii (např. Středy, Ložiska, Hlavové složení), musí mít v Obsahu na stránce zaškrtnuté „Zobrazit produkty“, jinak web ukáže jen podkategorie a 0 produktů.
+
+## Sortiment a dodavatelé
+
+- **Nové značky:** WHYTE, AMFLOW (modely PR, PX), ISADORE, GOBIK.
+- **Klíčové:** Whyte Karve / Karve EVO a Cannondale.
+- **Mavic** jen komponenty, **Rapha** jen vzorky.
+- **Zapletená kola (Mavic/Zipp):** hluboká struktura kategorií až na model (použití → značka → řada → model), aby zákazník mohl zůstat u řady nebo jít na konkrétní model. Internet u těchto karet zapíná uživatel sám. Na webu jen aktuální modely podle webů výrobců a modely, které má Aspire skladem (ty dostanou Internet).
+- **Feedy:**
+  - Aspire: B2B API
+  - Levelsport: POC RESULT15_POC, LEZYNE RESULT11_LEZYNE; ceny přes mywac.cloud; lyžařské POC ne na web
+  - Cyklomax: LAKE
+  - Schindler: feed na B2B
+  - Progress Cycle (plán 25. 11. 2026): feed přes robota BSADMIN, jen Giro, Vittoria a Crankbrothers, denně zakládá jen karty, které ještě nemáme. Kódy s předponou PS; stávající karty Progressu překódovat tak, aby se nerozbily feedy Facebook/Google/Heureka.
+  - Peak Design (plán 25. 11. 2026): feed OneFive jen pro data (EAN, kódy, názvy, popisy, ceny), dostupnost z něj nebrat; zakládá jen chybějící karty; párovat podle kódu (ne EAN), kód výrobce bez předpony. Nakupuje se od Agory.
+    - Ceny vždy porovnat s feedem OneFive, popisy z peakdesign.com, názvy podle zvyklostí (GNAR velkými). Barevné verze (např. kryty) jsou samostatné produkty bez masteru.
+    - Internetový parametr **Model telefonu** (iPhone 18 Pro, iPhone 15, Samsung …) na kartách Peak Design zakládá a plní Claude (přání 27. 11. 2026). Postup zápisu parametru je ve skillu pohoda.
+    - Everyday Case „s poutkem“: zatím se neprodávají, na web je nedávat (27. 11. 2026).
+- **Bez feedu:** Paul Lange.
+- **Dovozci:** Cyklospeciality (Woom, Rascal, FÍHA), Bottico (DT Swiss).
+- **Data pro nové karty** se berou z B2B portálů. Přihlašovací údaje ukládá uživatel přes pomocníka (viz skill pohoda).
+
+## Roboti a synchronizace na web
+
+- Změny z BSADMIN (popisy, názvy) přenáší na web robot **Eshop synchronizátor produktů** v úloze „Synchronizace zásob“ (fronta 2, zhruba každých 30 minut). Ceny a sklady mají vlastní roboty.
+- **Kontrola:** Roboti → Ovládání robotů → záložka 2. fronta. Odškrtnout Informace, zaškrtnout kompletní log → Filtrovat. Detail chyby je ve spodním panelu (Ctrl+End na konec). Vpravo je čas do dalšího běhu.
+- **OutOfMemoryException** (18. 11. 2026 ve 23:19 a 23:37, po velkých importech popisů): robot spadne a na web nejde nic z popisů ani názvů. V 0:08 prošel sám. Když se opakuje, je to pro podporu BSSHOP (paměť služby). Prevence: velké importy po dávkách a mezi nimi nechat robota doběhnout.
+- Chyba „Error reading item … Popis2/techspec“ v detailu není chyba konkrétní karty, ale důsledek nedostatku paměti.
+
+## Úklid a automatizace
+
+- **Úklid Aspire (!Importy):** karta není ve feedu, není skladem a 12 měsíců neměla pohyb → koš. Karta s pohybem má 12 měsíců ochranu.
+- **Úkol „Automatizace“:** pravidelná kontrola, výstupem je přehled ke schválení. Hlídá:
+  - texty kategorií proti skladu
+  - prázdné kategorie
+  - rozbité výpisy
+  - zakázané značky
+  - karty bez fotky nebo popisu a zdvojené karty
+- **Budoucnost:** popisy hromadně z odkazu nebo kódu produktu u výrobce.
+- **Odložené karty** (Galfer, Hiplok, Maxxis, Apidura, Sea to Summit, Zipp): připomenout, až se bude dělat daná značka.
+
+## Vyhledávání
+
+- **Vlastní vyhledávání:** objednávka Elasticsearch u BSSHOP je zrušená (24. 11. 2026). Vyhledávání (našeptávač + stránka výsledků) dělá Claude vlastním skriptem. Placené AI vyhledávání (Luigi's Box apod.) nechceme.
+- **Seskupování variant ve výsledcích jen podle barvy** v celém sortimentu. Jiný model, velikost nebo verze (iPhone Pro × Pro Max, Cytal × Cytal Lite, SuperSix EVO 1 × EVO 1 SL) je samostatný produkt.
+- **Ladění:** na skutečných dotazech ze Statistik vyhledávání.
+- **Synonyma:** navrhnout, nasadit až po OK.
+
+## E-maily
+
+- **Styl:** jednotný (logo_mail_v2.png, zelené ukazatele průběhu).
+- **Hotové e-maily:** potvrzení, zpracování, odběr, expedice, storno, odstoupení, vratka.
+- **Čeká na BSSHOP:** interní potvrzení.
+- **Komu:** pokročilé stavy jen pro objednávky 8810…
+- **Editor BSSHOP:**
+  - `and` místo `&&`
+  - po uložení zavřít a zkontrolovat konec kódu
+  - testovat jen v Testovacím režimu, nikdy na skutečných objednávkách
+- **Storno** přes Vyřízeno.
+- **Zpracování:** jen při vyplněné Poznámce pro zákazníka.
+- **Kopie na eshop@** stejná jako zákazníkovi. Pohoda posílá z info@.
+- **Číslo zásilky** patří do Poznámky vydané faktury, a to co nejdřív. Jinak robot pošle „Odesláno“ bez čísla.
+- **Plán:** Zásilkovna/GLS přes API.
+- **Doprava podle příznaků karty** (BSADMIN, Příznaky produktu): kola mají „Jízdní kola (A)“ (jen PPL, platí i pro rámy). Nadrozměrné zboží – zapletená kola, ráfky (Zapletená kola → Ráfky), velké pumpy, trenažéry – má „Pouze GLS na adresu (D)“: nejde přes Zásilkovnu a vratky jen vlastní dopravou zákazníka. Příznak se zatím nastavuje ručně u celých kategorií, u nových karet těchto kategorií ho zkontrolovat (24. 11. 2026).
+- **Dárkové poukazy:** zatím tištěné, uplatňují se číslem v poznámce.
+
+## Cenovky kol
+
+- **Formát:** A6, čtvrtina A4, kraftový papír, tenké ořezové linky. Tisk jako PDF A4.
+- **Design:** „Parametry“, vychází z webu, přeškrtnutí šikmo.
+- **Dlaždice podle kategorie:**
+  - Silniční a Gravel: Rám, Sada, Převody, Ráfky
+  - Horská celoodpružená: Rám se zdvihem, Vidlice se zdvihem, Přehazovačka, Ráfky
+  - Horská s pevným rámem: Rám, Vidlice se zdvihem, Přehazovačka, Ráfky
+  - Elektro celoodpružená: Rám se zdvihem, Vidlice se zdvihem, Motor, Baterie
+  - Elektro s pevným rámem: Rám, Vidlice se zdvihem, Motor, Baterie
+  - Elektro gravel: Rám, Motor, Baterie, Sada
+  - Dětská: Velikost, Věk, Výška, Počet převodů

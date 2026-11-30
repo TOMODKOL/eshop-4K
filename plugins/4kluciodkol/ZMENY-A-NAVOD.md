@@ -1,0 +1,28 @@
+# Skilly Claude – 4 KLUCI OD KOL
+
+Od 30. 11. 2026 jsou skilly (plugin marketplace „4k-skilly“) v repozitáři **TOMODKOL/eshop-4k** – složky `.claude-plugin/` a `plugins/4kluciodkol/`. Starý repozitář TOMODKOL/4k-skilly se už neaktualizuje. Důvod: naplánované úlohy mají přístup jen k eshop-4k.
+
+Soukromý repozitář. Jediný zdroj skillů **bsadmin**, **popisy-produktu** a **pohoda** pro všechny v 4 KLUCI OD KOL, kdo pracují s Claude.
+
+## Instalace (jednou)
+1. V aplikaci Claude: **Customize → Plugins → Add → Add marketplace** a zadat `TOMODKOL/eshop-4k`.
+2. U pluginu **4kluciodkol** kliknout **Install**.
+3. Pokud máte stejné skilly nahrané v účtu (Customize → Skills), vypněte je, ať nejsou dvakrát.
+
+## Aktualizace
+Aplikace kontroluje aktualizace sama. Ručně: Customize → Plugins → u marketplace **4k-skilly** (zdroj TOMODKOL/eshop-4k) kliknout **Update**.
+
+## Pravidla pro úpravy
+- Skilly mění Otík (Claude Tomáše). Večerní kontrola skillů (po–so 20:13) doplňuje nová pravidla z Tomášovy paměti přímo do `main` a pošle mu přehled změn.
+- Kolegové (jejich Claude) posílají vylepšení jako **pull request** do větve, nikdy přímo do `main`.
+- Při každé změně zvýšit `version` v `plugins/4kluciodkol/.claude-plugin/plugin.json` i v `.claude-plugin/marketplace.json` (kořen eshop-4k) a stručně zapsat změnu níže.
+- Hesla, tokeny ani čísla účtů sem nepatří.
+
+## Změny
+- 1.0.0 (26. 11. 2026): první verze – Tomášovy skilly z 26. 11. + doplnění z importu POC (kontroly před/po importu, Roboti, kontrola fotek) od Ondry.
+- 1.0.1 (26. 11. 2026): pohoda – samostatnost u B2B portálů (nastav-udaj.ps1), karty v !Importy jen navrhnout k přesunu, Agora/Peak Design párovat podle EAN na karty z OneFive, ZOOKEE; bsadmin – dočasně větší obrázky ve výpisech, Výrobce za Cenou ve filtru, „Na objednávku“ se nezobrazuje, přihlašovací údaje přes pomocníka.
+- 1.0.2 (26. 11. 2026): test automatické aktualizace (bez změny skillů).
+- 1.0.3 (26. 11. 2026): bsadmin – master jen u produktů s více variantami (velikosti), barvy jsou samostatné produkty.
+- 1.0.34 (29. 11. 2026): bsadmin – postup přípravy značky z feedu (priprava-znacky.md), jak se dorozumíváme, deník poučení.
+- 1.0.35 (30. 11. 2026): bsadmin – názvy jen z údajů dodavatele, kód u náhradních dílů, barvy nepřejmenovávat, fotky Aspire až po zapnutí Internetu.
+- 1.0.36 (30. 11. 2026): skilly přesunuty do repozitáře TOMODKOL/eshop-4k (marketplace „4k-skilly“ se přidá znovu z TOMODKOL/eshop-4k).

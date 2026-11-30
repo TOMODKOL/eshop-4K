@@ -1,0 +1,13 @@
+{
+  "name": "4k-skilly",
+  "owner": { "name": "4 KLUCI OD KOL s.r.o." },
+  "metadata": { "description": "Firemní skilly Claude pro 4 KLUCI OD KOL" },
+  "plugins": [
+    {
+      "name": "4kluciodkol",
+      "source": "./plugins/4kluciodkol",
+      "description": "E-shop 4kluciodkol.cz (BSADMIN), popisy produktů a Pohoda – společné skilly pro Tomáše a kolegy.",
+      "version": "1.0.36"
+    }
+  ]
+}
