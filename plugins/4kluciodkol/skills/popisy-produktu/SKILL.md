@@ -167,7 +167,8 @@ U wo4k je nadpis boxu otázka („NEVÍTE, JAKÝ PLÁŠŤ VYBRAT?“) bez „4 K
 Barvy jsou na webu samostatné produkty se stejným textem, což Google bere jako duplicitu. Proto:
 - na konec úvodního odstavce HERO přidat větu „Tato varianta je v barvě <Barva>.“ (barva z názvu karty, anglicky jako u výrobce, „ - “ → „/“),
 - fotky, které se u barev liší a mají stejný alt, dostanou „ – barva <Barva>“ na konec altu,
-- zbytek popisu se nemění. Skript: scratchpad audit/color2.py (seskupí stránky stejné značky se shodným textem).
+- zbytek popisu se nemění.
+- Fotka z jízdy nebo detail, na kterém je JINÁ barva/design než karta (společné fotky výrobce), v popisu zůstat smí: na konec altu „ – na fotce barva <Barva>“ (u designů „ – na fotce design <Design>“) a pod řadu fotek šedý popisek, např. `<p style="margin: -16px 0 28px; font-size: 14px; line-height: 1.5; color: #6a6a66;">Na fotkách na kole je ventilek v barvě Emerald.</p>` (Tomáš 30. 11. 2026). Do galerie produktu takové fotky nepatří (viz bsadmin/priprava-znacky.md). Skript: scratchpad audit/color2.py (seskupí stránky stejné značky se shodným textem).
 
 ## Obrázky
 
