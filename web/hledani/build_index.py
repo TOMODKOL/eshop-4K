@@ -158,6 +158,11 @@ def seskupit(MK, vypis=False):   # skupiny barev; MK = kód modelu u každého p
                 while l < min(len(x), len(y)) and x[l].lower() == y[l].lower(): l += 1
                 if l < bpos + 2: continue
                 ra, rb = x[l:], y[l:]
+                # stejný objem/hmotnost na konci názvu („… Mountains Clear 600 ml“ × „… Sunrise Clear 600 ml“) patří k modelu
+                # → porovnat jen barvu/design před ním; jen v kategorii Bidony (u maziv jsou Dry/Wet jiné výrobky) – 30. 11. 2026
+                if 'Bidony' in cats[ci][0] and len(ra) > 2 and len(rb) > 2 and [t.lower() for t in ra[-2:]] == [t.lower() for t in rb[-2:]] \
+                        and re.match(r'^\d+([,.]\d+)?$', ra[-2]) and ra[-1].lower() in ('ml', 'l', 'g', 'kg'):
+                    ra, rb = ra[:-2], rb[:-2]
                 mx = 5 if l >= bpos + 3 else 3   # dlouhé barvy („Hydrogen White/Uranium Black Matt“) jen u delšího názvu modelu
                 stejna_slova = slova_modelu(ra) == slova_modelu(rb) and cast_modelu(ra) == cast_modelu(rb)
                 podle_nazvu = 0 < len(ra) <= mx and 0 < len(rb) <= mx and nodig(ra) and nodig(rb) and stejna_slova \
