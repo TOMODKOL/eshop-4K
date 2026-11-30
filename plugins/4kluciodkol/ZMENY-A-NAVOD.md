@@ -26,3 +26,4 @@ Aplikace kontroluje aktualizace sama. Ručně: Customize → Plugins → u marke
 - 1.0.34 (29. 11. 2026): bsadmin – postup přípravy značky z feedu (priprava-znacky.md), jak se dorozumíváme, deník poučení.
 - 1.0.35 (30. 11. 2026): bsadmin – názvy jen z údajů dodavatele, kód u náhradních dílů, barvy nepřejmenovávat, fotky Aspire až po zapnutí Internetu.
 - 1.0.36 (30. 11. 2026): skilly přesunuty do repozitáře TOMODKOL/eshop-4k (marketplace „4k-skilly“ se přidá znovu z TOMODKOL/eshop-4k).
+- 1.0.40 (30. 11. 2026): bsadmin – SRAM z Aspire (kód dílu v názvu, značka „Sram“), staré duplicitní karty do koše jen bez skladu a bez letošního pohybu.

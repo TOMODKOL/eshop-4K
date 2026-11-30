@@ -131,6 +131,8 @@ SELECT ID FROM SKz WHERE IDS IN ('kód1','kód2')
 
 Používá se jen pro duplicitní karty z Importu Aspire a karty, které Tomáš výslovně určí – **ne pro vyprodané karty** (viz Obecná pravidla → Vyprodané karty).
 
+Staré duplicitní karty (např. mrtvé karty Fizik z Progressu) jdou do koše jen tehdy, když nemají sklad a letos na nich nebyl žádný skladový pohyb (Tomáš 30. 11. 2026).
+
 1. Vyfiltrovat karty, které jsou na e-shopu a nemají skladem žádnou velikost. Vynechat karty s rezervací a karty z předobjednávky. Ověřit, že kód není skladem v jiném skladě.
 2. Označit první řádek, pak Ctrl+Shift+End → modrý koš „Přesunout do koše“ → Ano.
 3. **Uložit disketou** úplně nahoře. Bez uložení se nic nepřesune.
@@ -154,6 +156,7 @@ Na co dát pozor:
 - **Nejdřív se podívat na historické karty.** Než navrhneš nebo změníš název, podívej se na už vytvořené karty stejného typu a značky (na webu nebo v exportu BSADMIN) a drž se zavedené zvyklosti. Zavedené názvy nepřejmenovávat.
 - **Jen údaje od dodavatele** (28. 11. 2026). Název obsahuje jen to, co uvádí dodavatel; nic dopočítaného ani převedeného (např. žádné palce přepočtené na mm, když je dodavatel neuvádí).
 - **Náhradní díly** mají v názvu vždy kód dílu.
+- **SRAM z Aspire** (30. 11. 2026): kód dílu SRAM (např. 00.6118.738.015) v názvu karty vždy zůstává, hlavně u náhradních dílů. Značka se píše **„Sram“** jako na webu (ne SRAM). Zatím se SRAM jen opravuje (názvy); co ze SRAM půjde na web, rozhodne Tomáš později.
 - **Barva v názvu podle typu zboží:**
   - **kola:** kód barvy výrobce, jak přijde z feedu (např. „kolo Cannondale Mavaro 1 DTE“, „kolo Cannondale FlyingV 1 SLV“). Nikdy ho nepřevádět na název barvy, zákazníci hledají kolo podle kódu.
   - **oblečení a ostatní:** anglický název barvy, jak ho používá výrobce nebo dovozce (např. „Uranium Black“).
