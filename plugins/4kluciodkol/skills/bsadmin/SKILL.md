@@ -267,7 +267,8 @@ Jak má popis vypadat (obsah, šablony, terminologie, oslovení, kontakt) je jen
 
 ### Obrázky a videa
 - **Obrázky v popisech** jsou na vlastním FTP ve složce `Obrázky/Eshop/<Značka>`, ne odkazem na web výrobce. Nahrávají se samy: soubor uložený do `Pomocnik\Fotky\<Značka>` dá KANCL na FTP do 5 minut (úloha Fotky-FTP, viz skill pohoda). Ručně jen výjimečně přes BSADMIN → Internetový obchod → FTP klient.
-- **Další fotky značky**, jejíž složka už byla nahraná na FTP, dávat do nové podsložky, ne do té už nahrané.
+- **Další fotky značky** dávat přímo do `Fotky\<Značka>` (ne do podsložky) – úloha Fotky-FTP podsložky na FTP NEnahrává (ověřeno 30. 11. 2026: `Fotky\Uvex\galerie-20261130` zůstal na CDN 404). Soubory se nepřepisují, takže stačí nové jedinečné názvy.
+- **Fotky galerie (galerie-…csv) jako JPG** s příponou `-g.jpg` (např. `helma-uvex-quatro-all-black-1-g.jpg`), ne WebP – WebP je jen pro obrázky v popisu. Galerii importovat až po ověření, že soubory jsou na CDN (HTTP 200).
 - **Formát:** vždy **WebP**, každý obrázek s vlastním českým **alt** textem a s **width/height** v kódu.
 - **Videa** výrobce zkomprimovat a dát na FTP. Produktové video výrobce dát na začátek popisu místo první (hlavní) fotky, aby nebylo schované níž.
 - **Fotky v popisu** vždy (ne jen text): dohledat na webu výrobce detailní záběry, fotky na lidech a v akci. Popis nesmí vypadat jako druhá galerie (velká fotka + náhledy). Cíl: hezčí než konkurence a chuť koupit.
