@@ -365,6 +365,7 @@ U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory
 - **SEO a text kategorie v BSADMIN:** Editor kategorií → kategorie (filtr nahoře vlevo, Enter) →
   - záložka **SEO**: Titulek a Popis (meta description, do ~158 znaků);
   - záložka **Obsah na stránce**: zaškrtnout „Povolit vlastní obsah“ → Upravit obsah → Zobrazit → Zdrojový kód → vložit HTML (formát kat-obsah) → OK.
+  - **A zaškrtnout „Zobrazit na výpise produktů“** (vedle pole Název obsahu). Bez toho se text uloží, ale na webu se nezobrazí – titulek a meta popis přitom projdou (Fizik 30. 11. 2026, návod BSSHOP-KB-14). Kontrola na webu: stránka kategorie musí obsahovat `CategoryUserContent`.
   - Ukládá se samo při přepnutí. Hláška „Ověření přepsání novějšího záznamu“ → Ne, pak Aktualizovat a zadat znovu.
 - **Kategorie se zboží i podkategoriemi:** když jsou karty přímo v nadřazené kategorii (např. Středy, Ložiska, Hlavové složení), musí mít v Obsahu na stránce zaškrtnuté „Zobrazit produkty“, jinak web ukáže jen podkategorie a 0 produktů.
 
