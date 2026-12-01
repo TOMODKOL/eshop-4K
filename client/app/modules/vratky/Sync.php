@@ -34,6 +34,7 @@ final class Sync
                 $row = [
                     'order_no' => isset($o['order_no']) && $o['order_no'] !== '' ? Service::normalizeNumber((string) $o['order_no']) : null,
                     'invoice_date' => substr((string) $o['invoice_date'], 0, 10),
+                    'order_date' => preg_match('/^\d{4}-\d{2}-\d{2}/', (string) ($o['order_date'] ?? '')) ? substr((string) $o['order_date'], 0, 10) : null,
                     'email' => filter_var($email, FILTER_VALIDATE_EMAIL) ? $email : '',
                     'customer_name' => mb_substr(trim((string) ($o['customer_name'] ?? '')), 0, 190),
                     'phone' => mb_substr(trim((string) ($o['phone'] ?? '')), 0, 40),

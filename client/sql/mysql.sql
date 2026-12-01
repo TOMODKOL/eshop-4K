@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS orders (
   order_no VARCHAR(30) NULL,
   invoice_no VARCHAR(30) NOT NULL UNIQUE,
   invoice_date DATE NOT NULL,
+  order_date DATE NULL,
   email VARCHAR(190) NOT NULL,
   customer_name VARCHAR(190) NOT NULL DEFAULT '',
   phone VARCHAR(40) NOT NULL DEFAULT '',

@@ -305,6 +305,15 @@ $dd = Service::deadlines(['invoice_date' => '2026-11-10', 'delivered_date' => '2
 t($dd['basis'] === 'delivered' && $dd['return_until'] === '2026-12-04' && $dd['claim_until'] === '2028-11-20', 'lhůta 14 dní a reklamace 24 měsíců od převzetí');
 $di = Service::deadlines(['invoice_date' => '2026-11-18']);
 t($di['basis'] === 'invoice' && $di['return_until'] === '2026-12-09', 'bez data převzetí odhad podle faktury');
+$x1 = Service::deadlines(['invoice_date' => '2026-12-10', 'order_date' => '2026-12-09']);
+$x2 = Service::deadlines(['invoice_date' => '2026-12-02', 'order_date' => '2026-11-30']);
+$x3 = Service::deadlines(['invoice_date' => '2026-12-20']);
+$x4 = Service::deadlines(['invoice_date' => '2026-12-10', 'source' => 'prodejna']);
+$x5 = Service::deadlines(['invoice_date' => '2026-11-30', 'order_date' => '2026-11-30']);
+t($x1['xmas'] && $x1['return_until'] === '2027-01-15' && !$x2['xmas'] && $x3['xmas'] && !$x4['xmas'] && !$x5['xmas'], 'Vánoce 2026: podle data objednávky 1.–24. 12., bez něj faktura do 31. 12., prodejna ne');
+$r = Sync::import(['orders' => [['invoice_no' => '260109991', 'order_no' => '8810099991', 'invoice_date' => '2026-12-27', 'order_date' => '2026-12-24', 'email' => 'p@b.cz',
+    'items' => [['name' => 'dres', 'qty' => 1, 'unit_price' => 100]]]]]);
+t(\App\Core\Db::value("SELECT order_date FROM orders WHERE invoice_no = '260109991'") === '2026-12-24', 'sync uloží datum objednávky');
 $r = Sync::import(['orders' => [['invoice_no' => '260109990', 'order_no' => '8810099990', 'invoice_date' => date('Y-m-d'), 'email' => 'p@b.cz', 'note' => 'ZAS: Z4868453580',
     'items' => [['name' => 'dres', 'qty' => 1, 'unit_price' => 100]]]]]);
 t(\App\Core\Db::value("SELECT parcel_no FROM orders WHERE invoice_no = '260109990'") === 'Z4868453580', 'sync uloží číslo balíku');

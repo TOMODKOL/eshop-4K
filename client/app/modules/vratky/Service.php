@@ -134,13 +134,19 @@ final class Service
             $basis = 'invoice';
         }
         $isXmas = false;
-        // Vánoční akce: nákup v období from–to (podle data faktury) lze vrátit až do until (pokud je to později než běžná lhůta).
-        $xmas = (array) Config::get('vratky.vanoce', ['from' => '2026-12-01', 'to' => '2026-12-31', 'until' => '2027-01-15']);
-        if (!empty($xmas['from']) && !empty($xmas['to']) && !empty($xmas['until']) && !empty($order['invoice_date'])) {
-            $inv = (string) $order['invoice_date'];
-            $until = new \DateTimeImmutable($xmas['until']);
+        // Vánoční akce: objednávky odeslané from–to lze vrátit až do until (pokud je to později než běžná lhůta).
+        // Rozhoduje datum objednávky (order_date z Pohody). Když ho neznáme, bereme datum faktury do invoice_to
+        // (objednávka z 24. 12. bývá fakturovaná až po svátcích) – v pochybnosti ve prospěch zákazníka.
+        $xmas = (array) Config::get('vratky.vanoce', ['from' => '2026-12-01', 'to' => '2026-12-24', 'invoice_to' => '2026-12-31', 'until' => '2027-01-15']);
+        if (!empty($xmas['from']) && !empty($xmas['to']) && !empty($xmas['until']) && ($order['source'] ?? 'eshop') !== 'prodejna') {
             // jen e-shop – nákupy na prodejně se vrací přímo na prodejně, portál je neřeší
-            if (($order['source'] ?? 'eshop') !== 'prodejna' && $inv >= $xmas['from'] && $inv <= $xmas['to'] && $until > $ret) { $ret = $until; $isXmas = true; }
+            $od = (string) ($order['order_date'] ?? '');
+            $inv = (string) ($order['invoice_date'] ?? '');
+            $in = $od !== ''
+                ? ($od >= $xmas['from'] && $od <= $xmas['to'])
+                : ($inv !== '' && $inv >= $xmas['from'] && $inv <= (string) ($xmas['invoice_to'] ?? $xmas['to']));
+            $until = new \DateTimeImmutable($xmas['until']);
+            if ($in && $until > $ret) { $ret = $until; $isXmas = true; }
         }
         $claim = $d->modify('+' . $claimM . ' months');
         return [

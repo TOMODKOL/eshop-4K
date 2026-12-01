@@ -107,6 +107,7 @@ function Z-Faktury($f) {
         order_no      = $(if ($obj -match '^8810\d+$') { $obj } else { '' })
         source        = $(if ($eshop) { 'eshop' } else { 'faktura' })
         invoice_date  = (Text $h 'date')
+        order_date    = (Text $h 'dateOrder')     # datum objednávky (Vánoce 2026: vrácení do 15. 1. podle data objednávky)
         email         = $email
         customer_name = $jmeno
         phone         = (Text $adr 'phone')
