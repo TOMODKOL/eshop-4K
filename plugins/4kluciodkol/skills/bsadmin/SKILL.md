@@ -168,6 +168,7 @@ Na co dát pozor:
   - master bez velikosti
 - **AMFLOW.** „AM…“ u KROSS je značka **AMFLOW**, nikdy ne KROSS. Název `kolo AMFLOW <model> <kolo> <barva> <velikost>`, např. „kolo AMFLOW TL Carbon 27,5 béžová S/M“. Kategorie: Elektrokola/Horská celoodpružená/Amflow/PX, PR, TL; Elektrokola/Městská/Amflow/UE (od 17. 11. 2026).
 - **POC VPD Air Vest** je „chránič páteře“.
+- **Díly tretr Sidi:** `náhradní díl SIDI <číslo dílu> <název dílu od dodavatele>`, např. „náhradní díl SIDI 72 SOFT INSTEP 3 (nártový zapínací systém) white-white“ (1. 12. 2026). Helmy Giro vždy se značkou („helma Giro Cielo MIPS…“).
 - **Ložiska a díly (Enduro):** typ výrobku česky, zbytek názvu stejnými hodnotami jako ve filtrech (anglicky). Název technologie výrobce (Maxhit, TorqTite, XD15, Directline…) do názvu patří, lidé podle ní hledají. Technologie se musí vysvětlit i v popisu (vlastní odstavec s obrázkem). Ložiska se jmenují jen „ložisko ENDURO 6903 LLB 17x30x7 mm“, ne „ložisko do náboje“. Jedinou výjimkou je „ložisko do hlavového složení“.
 - **Členění ložisek** (od 16. 11. 2026) je podle typu jako u Enduro:
   - Ložiska/: Ložiska do nábojů, Ložiska do odpružení, Jehlová ložiska do tlumičů, Ložiska do hlavového složení, Ložiska do středového složení, Miniaturní ložiska, Sady ložisek do středů, Kuličky, Díly ložisek
