@@ -192,6 +192,11 @@
   function skupina(i) {   // barvy téhož výrobku ve stejném rozměru
     var g = D.p[i][9]; if (g == null || !GRP[g]) return [];
     var ids = GRP[g].filter(function (j) { return (ROZ[j] || '') === (ROZ[i] || ''); });
+    // dvě karty se stejným popiskem (starší ročník, zdvojená karta) → jen jedna dlaždice: aktuální stránka, jinak ta skladem (1. 12. 2026)
+    var naj = {}, R = { 1: 0, 2: 1, 0: 2 };
+    ids.forEach(function (j) { var l = (LAB[j] || '').toLowerCase(), k = naj[l];
+      if (k == null || j === i || (k !== i && R[D.p[j][4]] < R[D.p[k][4]])) naj[l] = j; });
+    ids = ids.filter(function (j) { return naj[(LAB[j] || '').toLowerCase()] === j; });
     return ids.length > 1 ? ids.sort(function (a, b) { return (LAB[a] || '').localeCompare(LAB[b] || '', 'cs'); }) : [];
   }
   function rozmery(i) {   // [[rozměr, produkt]] – ke každému rozměru stejná barva, když existuje
