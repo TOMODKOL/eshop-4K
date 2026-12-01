@@ -367,6 +367,21 @@ $noDel = $x3['no'];
 $d = Service::deleteTest(Service::get((int) $x3['id']), null);
 t($d['error'] === null && Service::byNo($noDel) === null && !\App\Core\Db::value('SELECT COUNT(*) FROM return_lines WHERE return_id = ?', [$x3['id']]), 'zkušební vratka smazána i s řádky');
 t(Service::nextNumber() <= $noDel, 'číslo smazané vratky se znovu použije');
+
+// vrácení dopravy je vidět už ve formuláři (1. 12. 2026, případ sedla San Marco: 1 799 + 69 − 79 = 1 789 Kč)
+Sync::import(['orders' => [['invoice_no' => '260102302', 'order_no' => '8810009102', 'invoice_date' => '2026-11-23', 'email' => 's@m.cz',
+    'items' => [['code' => 'S1', 'name' => 'sedlo San Marco Allroad', 'qty' => 1, 'unit_price' => 1799], ['name' => 'GLS ČR - výdejní místo', 'qty' => 1, 'unit_price' => 69]]]]]);
+$o5 = Service::findOrder('s@m.cz', '8810009102');
+$i5 = Service::items((int) $o5['id']);
+$c6 = Service::calc([$mk($i5[0], 'vratit')], 'zbox', $o5);
+t($c6['ship_refund'] == 69.0 && $c6['balance'] == 1789.0, 'vrací celou objednávku → ve formuláři + 69 Kč doprava, celkem 1 789 Kč');
+[$srA, $srName] = Service::shipRefundInfo($o5);
+t($srA == 69.0 && $srName === 'GLS ČR - výdejní místo', 'formulář zná název dopravy k zákazníkovi');
+$x5 = Service::create($o5, ['lines' => [$mk($i5[0], 'vratit')], 'ship' => 'zbox', 'account' => '123456789/0800', 'note' => '', 'phone' => '', 'calc' => $c6]);
+t(Service::payout(Service::get((int) $x5['id'])) == 1789.0, 'uložená vratka vrací 1 789 Kč');
+t(Service::shippingRefund(Service::get((int) $x5['id'])) == 69.0, 'při vystavení dokladu vyjde stejná doprava 69 Kč');
+t($c1['ship_refund'] == 0.0, 'částečné vrácení → doprava se nevrací');
+
 \App\Core\Db::exec('UPDATE returns SET zf_paid = 1 WHERE id = ?', [$ret['id']]);
 t(Service::deleteTest(Service::get((int) $ret['id']), null)['error'] !== null && Service::byNo($ret['no']) !== null, 'zaplacenou vratku smazat nejde');
 

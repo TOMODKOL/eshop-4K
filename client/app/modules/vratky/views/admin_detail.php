@@ -191,10 +191,10 @@ $form = fn() => '<form data-once method="post" action="' . e(url('/admin/vratky/
           <?php if ((float) $ret['refund_total'] > 0): ?>Vrácené zboží: <?= e(money($ret['refund_total'])) ?><br><?php endif; ?>
           <?php if ((float) ($ret['swap_diff'] ?? 0) != 0): ?><?= (float) $ret['swap_diff'] > 0 ? 'Jiné zboží levnější – rozdíl' : 'Jiné zboží dražší – doplatek' ?>: <?= e(money(abs((float) $ret['swap_diff']))) ?><br><?php endif; ?>
           <?php if ((float) ($ret['cod_fee'] ?? 0) > 0): ?>Dobírka (platí zákazník): <?= e(money($ret['cod_fee'])) ?><br><?php endif; ?>
-          <?php if ($ret['postage_applies'] && $ret['postage'] !== null): ?>Poštovné za vrácení: −<?= e(money($ret['postage'])) ?><br><?php endif; ?>
+          <?php if ($ret['postage_applies'] && $ret['postage'] !== null): ?>Zpáteční poštovné k nám (<?= e(Service::SHIP[$ret['ship_method']] ?? '') ?>): −<?= e(money($ret['postage'])) ?><br><?php endif; ?>
           <?php if ($onlyRet && $byPacketa && $order): [$kLeft, $kLimit] = Service::keptInfo($order, (int) $ret['id']); ?><span class="hint">Z objednávky si nechává zboží za <?= e(money(max(0, $kLeft - (float) $ret['refund_total']))) ?> (doprava zdarma od <?= e(money($kLimit)) ?>)<?= $ret['postage_applies'] ? '' : ' – poštovné se neodečítá' ?>.</span><br><?php endif; ?>
           <?php if ((float) ($ret['ship_charge'] ?? 0) > 0): ?>Doprava (zbytek pod hranicí dopravy zdarma): −<?= e(money($ret['ship_charge'])) ?><br><?php endif; ?>
-          <?php if ((float) $ret['ship_refund'] > 0): ?>Vrácení dopravy: +<?= e(money($ret['ship_refund'])) ?><br><?php endif; ?>
+          <?php if ((float) $ret['ship_refund'] > 0): ?>Vrácení dopravy k zákazníkovi (<?= e($ret['order_id'] ? Service::orderShipping((int) $ret['order_id'])[1] : '') ?>): +<?= e(money($ret['ship_refund'])) ?><br><?php endif; ?>
         </div></details>
       <?php else: ?><span class="hint">Nic se nevrací ani nedoplácí.</span><?php endif; ?>
     </div>

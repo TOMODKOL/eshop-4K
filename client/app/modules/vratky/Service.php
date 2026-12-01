@@ -285,8 +285,20 @@ final class Service
             'postage_applies' => $postageApplies,
             'postage' => $postageApplies && $postage !== null ? (float) $postage : null,
             'ship_charge' => $order ? self::freeShippingCharge($order, $refund) : 0.0,
+            'ship_refund' => 0.0,
         ];
-        $c['balance'] = round($c['refund'] + $c['swap_diff'] - (float) ($c['postage'] ?? 0) - $c['ship_charge'], 2);
+        // vrací se celé zbývající zboží objednávky → vrátíme i dopravu k zákazníkovi (nejvýš nejlevnější doručení)
+        if ($order) {
+            [$sr, , $rest] = self::shipRefundInfo($order);
+            if ($sr > 0) {
+                $got = [];
+                foreach ($lines as $l) if ($l['action'] === 'vratit') $got[(int) $l['item']['id']] = ($got[(int) $l['item']['id']] ?? 0) + (int) $l['qty'];
+                $all = true;
+                foreach ($rest as $id => $q) if (($got[$id] ?? 0) < $q) { $all = false; break; }
+                if ($all) $c['ship_refund'] = $sr;
+            }
+        }
+        $c['balance'] = round($c['refund'] + $c['swap_diff'] - (float) ($c['postage'] ?? 0) - $c['ship_charge'] + $c['ship_refund'], 2);
         $c['pay_method'] = $c['balance'] < 0 && in_array($pay, self::payMethods(), true) ? $pay : '';
         $c['cod_fee'] = $c['pay_method'] === 'dobirka' ? (float) Config::get('vratky.cod_fee', 69) : 0.0;
         return $c;
@@ -310,6 +322,30 @@ final class Service
             $paid += max(0, (float) $i['unit_price']) * (float) $i['qty'];
         }
         return [$paid, $name];
+    }
+
+    /**
+     * Náhled vrácení dopravy pro formulář (zákazník vidí částku dopředu, 1. 12. 2026):
+     * [kolik vrátíme, název dopravy z faktury, zbývající kusy zboží podle id položky].
+     * Doprava se vrací, jen když se touto vratkou vrátí všechno zbývající zboží (stejné pravidlo jako shippingRefund).
+     */
+    public static function shipRefundInfo(array $order): array
+    {
+        [$paid, $name] = self::orderShipping((int) $order['id']);
+        if ($paid <= 0) return [0.0, '', []];
+        if ((float) Db::value("SELECT COALESCE(SUM(ship_refund),0) FROM returns WHERE order_id = ? AND status <> 'zamitnuto'", [$order['id']]) > 0) return [0.0, '', []];
+        $rest = [];
+        foreach (Db::all('SELECT * FROM order_items WHERE order_id = ? AND qty > 0 ORDER BY line_no, id', [$order['id']]) as $i) {
+            if (self::isServiceLine($i)) continue;
+            $back = (int) Db::value("SELECT COALESCE(SUM(l.qty),0) FROM return_lines l JOIN returns r ON r.id = l.return_id
+                WHERE l.item_id = ? AND l.action = 'vratit' AND r.status <> 'zamitnuto'", [$i['id']]);
+            $left = (int) floor((float) $i['qty']) - $back;
+            if ($left > 0) $rest[(int) $i['id']] = $left;
+        }
+        if (!$rest) return [0.0, '', []];
+        $rule = self::shippingRule((string) $order['invoice_date']);
+        $max = $rule['refund_max'] ?? Config::get('vratky.refund_shipping_max');
+        return [round($max === null ? $paid : min($paid, (float) $max), 2), $name, $rest];
     }
 
     /** Údaje pro formulář a výpočet: [cena dopravy navíc, zboží zbývající před touto vratkou, hranice]. */
@@ -470,6 +506,7 @@ final class Service
                 'postage' => $data['calc']['postage'],
                 'postage_applies' => $data['calc']['postage_applies'] ? 1 : 0,
                 'ship_charge' => (float) ($data['calc']['ship_charge'] ?? 0),
+                'ship_refund' => (float) ($data['calc']['ship_refund'] ?? 0),
                 'swap_diff' => (float) ($data['calc']['swap_diff'] ?? 0),
                 'pay_method' => (string) ($data['calc']['pay_method'] ?? ''),
                 'cod_fee' => (float) ($data['calc']['cod_fee'] ?? 0),

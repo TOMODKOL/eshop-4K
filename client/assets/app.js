@@ -17,6 +17,9 @@
   var keptLeft = parseFloat(form.getAttribute('data-kept-left')) || 0;
   var keptLimit = parseFloat(form.getAttribute('data-kept-limit')) || 0;
   var codFee = parseFloat(form.getAttribute('data-cod-fee')) || 0;
+  var shipRefundCfg = parseFloat(form.getAttribute('data-ship-refund')) || 0;
+  var shipRefundName = form.getAttribute('data-ship-refund-name') || '';
+  var shipRest = {}; try { shipRest = JSON.parse(form.getAttribute('data-ship-rest') || '{}'); } catch (e) { shipRest = {}; }
   var current = 1;
   var LABEL = { vratit: 'Vrácení', vymenit: 'Výměna velikosti', reklamovat: 'Reklamace' };
   var nf = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 2 });
@@ -73,10 +76,19 @@
     var shipCharge = (shipChargeCfg > 0 && refund > 0 && after > 0.005 && after < freeFrom) ? shipChargeCfg : 0;
     var postageApplies = onlyReturn && (ship() === 'zbox' || ship() === 'vm');
     if (postageApplies && keptLimit > 0 && keptLeft - refund >= keptLimit - 0.005) postageApplies = false; // nechá si zboží za dopravu zdarma
-    var balance = refund + diff - (postageApplies && postage !== null ? postage : 0) - shipCharge;
+    // vrací se všechno zbývající zboží objednávky → vrátíme i dopravu k zákazníkovi
+    var shipRefund = 0;
+    if (shipRefundCfg > 0) {
+      var got = {};
+      ch.forEach(function (i) { if (i.act === 'vratit') got[i.id] = (got[i.id] || 0) + i.qty; });
+      var all = Object.keys(shipRest).length > 0;
+      Object.keys(shipRest).forEach(function (id) { if ((got[id] || 0) < shipRest[id]) all = false; });
+      if (all) shipRefund = shipRefundCfg;
+    }
+    var balance = refund + diff - (postageApplies && postage !== null ? postage : 0) - shipCharge + shipRefund;
     var payEl = $('input[name="pay_method"]:checked');
     var cod = balance < -0.005 && payEl && payEl.value === 'dobirka' ? codFee : 0;
-    return { ch: ch, refund: refund, diff: diff, onlyReturn: onlyReturn, postageApplies: postageApplies, shipCharge: shipCharge, balance: balance - cod, cod: cod, owes: balance < -0.005 };
+    return { ch: ch, refund: refund, diff: diff, onlyReturn: onlyReturn, postageApplies: postageApplies, shipCharge: shipCharge, shipRefund: shipRefund, balance: balance - cod, cod: cod, owes: balance < -0.005 };
   }
   function detailText(i) {
     if (i.act === 'vratit') { var r = $('input[name="reason[' + i.id + ']"]:checked'); return r ? r.value : ''; }
@@ -176,8 +188,9 @@
       var mrows = '';
       if (c.refund > 0.005) mrows += '<div class="row"><span>Vrátíme za zboží</span><strong>' + money(c.refund) + '</strong></div>';
       if (Math.abs(c.diff) > 0.005) mrows += '<div class="row"><span>' + (c.diff < 0 ? 'Doplatek – nové zboží je dražší' : 'Vrátíme rozdíl – nové zboží je levnější') + '</span><strong>' + money(Math.abs(c.diff)) + '</strong></div>';
-      mrows += c.postageApplies && postage !== null ? '<div class="row"><span>Odečteme poštovné</span><strong>' + money(postage) + '</strong></div>'
-        : '<div class="row"><span>Doprava</span><strong class="' + (c.postageApplies || ship() === 'vlastni' ? '' : 'free') + '">' + postTxt + '</strong></div>';
+      if (c.shipRefund) mrows += '<div class="row"><span>Vrátíme dopravu k vám' + (shipRefundName ? ' (' + esc(shipRefundName) + ')' : '') + '</span><strong>+ ' + money(c.shipRefund) + '</strong></div>';
+      mrows += c.postageApplies && postage !== null ? '<div class="row"><span>Odečteme zpáteční poštovné k nám' + (shipName ? ' (' + esc(shipName) + ')' : '') + '</span><strong>− ' + money(postage) + '</strong></div>'
+        : '<div class="row"><span>Zpáteční doprava k nám' + (shipName ? ' (' + esc(shipName) + ')' : '') + '</span><strong class="' + (c.postageApplies || ship() === 'vlastni' ? '' : 'free') + '">' + postTxt + '</strong></div>';
       if (c.shipCharge) mrows += '<div class="row"><span>Odečteme dopravu objednávky – zbytek je pod ' + money(freeFrom) + '</span><strong>' + money(c.shipCharge) + '</strong></div>';
       if (c.cod) mrows += '<div class="row"><span>Poplatek za dobírku</span><strong>' + money(c.cod) + '</strong></div>';
       aside.innerHTML = c.ch.length ? '<div class="ai-list">' + blocks.join('') + '</div><div class="ai-sum">' + mrows + '</div>' +
@@ -189,7 +202,7 @@
       sum.innerHTML = rows.map(function (r) {
         var th = function (u) { return u ? '<img class="ai-img" src="' + esc(u) + '" alt="">' : '<span class="ai-img"></span>'; };
         return '<div class="sumrow"><span class="sum-l"><span class="sum-th">' + th(r.img) + (r.newImg ? '<span class="parr" aria-hidden="true">→</span>' + th(r.newImg) : '') + '</span><span><span class="kicker" style="font-size:11px">' + esc(r.label) + '</span><br><strong>' + esc(r.name) + '</strong>' + (r.detail ? '<br><span style="color:var(--muted)">' + esc(r.detail) + '</span>' : '') + '</span></span><strong style="white-space:nowrap">' + r.amount + '</strong></div>';
-      }).join('') + (shipName ? '<div class="sumrow"><span>Doprava: ' + esc(shipName) + '</span><strong class="' + (c.postageApplies || ship() === 'vlastni' ? '' : 'free') + '" style="white-space:nowrap">' + postTxt + '</strong></div>' : '') +
+      }).join('') + (c.shipRefund ? '<div class="sumrow"><span>Vrátíme dopravu k vám z objednávky' + (shipRefundName ? ': ' + esc(shipRefundName) : '') + '</span><strong style="white-space:nowrap">+ ' + money(c.shipRefund) + '</strong></div>' : '') + (shipName ? '<div class="sumrow"><span>Zpáteční doprava k nám: ' + esc(shipName) + '</span><strong class="' + (c.postageApplies || ship() === 'vlastni' ? '' : 'free') + '" style="white-space:nowrap">' + postTxt + '</strong></div>' : '') +
         (c.shipCharge ? '<div class="sumrow"><span>Doprava objednávky – zbytek objednávky je pod ' + esc(money(freeFrom)) + ', doprava už není zdarma</span><strong style="white-space:nowrap">− ' + money(c.shipCharge) + '</strong></div>' : '') +
         (c.cod ? '<div class="sumrow"><span>Dobírka za doplatek</span><strong style="white-space:nowrap">+ ' + money(c.cod) + '</strong></div>' : '');
     }

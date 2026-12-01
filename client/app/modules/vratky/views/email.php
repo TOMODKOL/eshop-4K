@@ -63,9 +63,9 @@ require __DIR__ . '/email_head.php'; ?>
   <?php
     $bal = Service::balance($ret); $rows = [];
     if (!$rej) {
-      if ((float) ($ret['postage_applies'] ?? 0) && $ret['postage'] !== null) $rows[] = ['Odečteme poštovné', '− ' . money((float) $ret['postage'])];
+      if ((float) ($ret['postage_applies'] ?? 0) && $ret['postage'] !== null) $rows[] = ['Odečteme zpáteční poštovné k nám (' . (Service::SHIP[$ret['ship_method']] ?? '') . ')', '− ' . money((float) $ret['postage'])];
       if ((float) ($ret['ship_charge'] ?? 0) > 0) $rows[] = ['Odečteme dopravu objednávky', '− ' . money((float) $ret['ship_charge'])];
-      if ((float) ($ret['ship_refund'] ?? 0) > 0) $rows[] = ['Vrátíme i dopravu', money((float) $ret['ship_refund'])];
+      if ((float) ($ret['ship_refund'] ?? 0) > 0) $rows[] = ['Vrátíme dopravu k vám (' . ($ret['order_id'] ? Service::orderShipping((int) $ret['order_id'])[1] : '') . ')', '+ ' . money((float) $ret['ship_refund'])];
       if ((float) ($ret['cod_fee'] ?? 0) > 0) $rows[] = ['Poplatek za dobírku', money((float) $ret['cod_fee'])];
     }
     if (!$rej && (count($lines) > 1 || $rows || abs($bal) > 0.005)): ?>
