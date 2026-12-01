@@ -1,6 +1,6 @@
-<!-- 4K VANOCE - PRUH NA DETAILU PRODUKTU (start) | pod tlacitkem Do kosiku, ukazuje se do 24. 12. 2026 vcetne; po akci smazat -->
+<!-- 4K VANOCE - PRUH NA DETAILU PRODUKTU (start) | pod vyberem velikosti / u ceny, ukazuje se do 24. 12. 2026 vcetne; po akci smazat -->
 <style>
-.am4k-xp{margin:10px 0 0;padding:10px 12px;background:#fff6d6;border:2px solid #ffc524;border-radius:8px;font-size:13px;line-height:1.5;color:#231F20;grid-column:1/-1}
+.am4k-xp{margin:10px 0 0;padding:10px 12px;background:#fff6d6;border:2px solid #ffc524;border-radius:8px;font-size:13px;line-height:1.5;color:#231F20;}
 .am4k-xp b{font-weight:700}
 .am4k-xp a{color:#231F20;text-decoration:underline;white-space:nowrap}
 </style>
@@ -11,14 +11,15 @@
   var box = null;
   function umistit(){
     if (document.getElementById('vx-box')) { if (box) box.remove(); return; }  /* rezim vymeny z portalu vratek - bez pruhu */
-    var cil = document.querySelector('.PDAddToCart') || document.getElementById('PDVariantSelector');
-    if (!cil || !cil.parentNode) return;                                          /* neni detail produktu / nejde objednat */
+    /* detail je mrizka s pevnymi pozicemi bloku - pruh patri DOVNITR bloku: konec vyberu velikosti, u produktu bez velikosti konec bloku s cenou */
+    var cil = document.getElementById('PDVariantSelector') || document.getElementById('PDTable');
+    if (!cil) return;
     if (!box) {
       box = document.createElement('div');
       box.id = 'am4k-xp'; box.className = 'am4k-xp';
       box.innerHTML = '<b>V\u00e1noce bez starost\u00ed:</b> n\u00e1kup do 24.\u00a012. m\u016f\u017eete vr\u00e1tit nebo vym\u011bnit a\u017e do 15.\u00a01.\u00a02027. <a href="/obchodni-podminky/#vanoce" target="_blank" rel="noopener">Podm\u00ednky akce</a>';
     }
-    if (cil.nextSibling !== box) cil.parentNode.insertBefore(box, cil.nextSibling);
+    if (box.parentNode !== cil || cil.lastElementChild !== box) cil.appendChild(box);
   }
   function start(){
     var m = document.getElementById('PDMaster');
