@@ -1,0 +1,25 @@
+<!-- 4K VANOCE - PRUH NA DETAILU PRODUKTU (start) | pod tlacitkem Do kosiku, ukazuje se do 24. 12. 2026 vcetne; po akci smazat -->
+<style>
+.am4k-xp{margin:10px 0 0;padding:10px 12px;background:#fff6d6;border:2px solid #ffc524;border-radius:8px;font-size:13px;line-height:1.5;color:#231F20;grid-column:1/-1}
+.am4k-xp b{font-weight:700}
+.am4k-xp a{color:#231F20;text-decoration:underline;white-space:nowrap}
+</style>
+<script>
+(function(){
+  var KONEC = new Date('2026-12-25T00:00:00');  /* od pulnoci 25. 12. se pruh neukazuje */
+  if (new Date() >= KONEC) return;
+  function vlozit(){
+    var atc = document.querySelector('.PDAddToCart');
+    if (!atc) return false;                                   /* zbozi nejde objednat - bez pruhu */
+    if (document.getElementById('vx-box')) return true;       /* rezim vymeny z portalu vratek - bez pruhu */
+    if (document.getElementById('am4k-xp')) return true;
+    var d = document.createElement('div');
+    d.id = 'am4k-xp'; d.className = 'am4k-xp';
+    d.innerHTML = '<b>Vánoce bez starostí:</b> nákup do 24. 12. můžete vrátit nebo vyměnit až do 15. 1. 2027. <a href="/obchodni-podminky/#vanoce">Podmínky akce</a>';
+    atc.parentNode.insertBefore(d, atc.nextSibling);
+    return true;
+  }
+  var t = 0, iv = setInterval(function(){ if (vlozit() || ++t > 40) clearInterval(iv); }, 250);
+})();
+</script>
+<!-- 4K VANOCE - PRUH NA DETAILU PRODUKTU (konec) -->
