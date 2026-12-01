@@ -135,7 +135,7 @@ final class Service
         }
         $isXmas = false;
         // Vánoční akce: nákup v období from–to (podle data faktury) lze vrátit až do until (pokud je to později než běžná lhůta).
-        $xmas = (array) Config::get('vratky.vanoce', ['from' => '2026-12-01', 'to' => '2026-12-31', 'until' => '2027-01-31']);
+        $xmas = (array) Config::get('vratky.vanoce', ['from' => '2026-12-01', 'to' => '2026-12-31', 'until' => '2027-01-15']);
         if (!empty($xmas['from']) && !empty($xmas['to']) && !empty($xmas['until']) && !empty($order['invoice_date'])) {
             $inv = (string) $order['invoice_date'];
             $until = new \DateTimeImmutable($xmas['until']);
