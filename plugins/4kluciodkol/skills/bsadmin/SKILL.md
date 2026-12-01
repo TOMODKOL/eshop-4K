@@ -7,7 +7,7 @@ description: "E-shop 4kluciodkol.cz (BSSHOP/BSADMIN): karty a mastery, CSV impor
 
 > **Aktuální verze skillu:** tento text mohl být načtený na začátku chatu a mezitím se změnit. Když uživatel napíše „aktualizuj skilly“ (nebo před větší prací v dlouhém chatu), přečti si aktuální soubory z GitHubu, repozitář **TOMODKOL/eshop-4k**: `plugins/4kluciodkol/skills/bsadmin/SKILL.md`, `…/pohoda/SKILL.md`, `…/popisy-produktu/SKILL.md` (verze je v `plugins/4kluciodkol/.claude-plugin/plugin.json`). Když se liší od toho, co máš načtené, řiď se verzí z GitHubu a krátce napiš, co se změnilo. Nový chat kvůli tomu zakládat není potřeba.
 
-E-shop běží na BSSHOP; BSADMIN je program na vzdáleném serveru iPodnik (ne webová administrace). Data karet pocházejí z Pohody (viz skill **pohoda**). Je jeden e-shop s jednou jazykovou mutací. Podpora BSSHOP je pomalá, takže co jde, řešíme sami.
+E-shop běží na BSSHOP; BSADMIN je program na vzdáleném serveru iPodnik (ne webová administrace). Data karet pocházejí z Pohody (viz skill **pohoda**). Je jeden e-shop s jednou jazykovou mutací. Podpora BSSHOP je pomalá, takže co jde, řešíme sami. Práce na webu u BSSHOP neobjednávat (trvá dlouho a stojí peníze) – udělat to s Claudem sami (1. 12. 2026).
 
 ### Co patří sem a co do skillu pohoda
 - **Sem (bsadmin):** vše, co vidí zákazník na 4kluciodkol.cz a jak se tam dostane – názvy karet, kategorie (členění SKLAD/Eshop/… z pohledu webu), hodnoty parametrů a filtry, mastery, popisy, fotky a videa, CSV importy, ovládání BSADMIN, CSS a design, SEO, e-maily, vyhledávání, koš, cenovky (vycházejí z designu webu).
@@ -280,7 +280,7 @@ Jak má popis vypadat (obsah, šablony, terminologie, oslovení, kontakt) je jen
 - **Galerie produktu:** fotky leží na serveru v `C:\IPODNIK\BSSHOP\BSADMIN\Obrazky\<Značka>\<Sezóna>`. První fotka je pohled zepředu. Šedé pozadí z fotek výrobce opravit.
 - **Velikosti obrázků na CDN:**
   - `/3/` = 50 px
-  - `/0/` = 220 px (výpis)
+  - `/0/` = 800 px (výpis, od 1. 12. 2026; dřív 220 px)
   - `/1/` = 500 px (detail)
   - `/2/` ≈ 1 200 px
 
@@ -412,7 +412,7 @@ U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory
 
 ## Vyhledávání
 
-- **Vlastní vyhledávání:** objednávka Elasticsearch u BSSHOP je zrušená (24. 11. 2026). Vyhledávání (našeptávač + stránka výsledků) dělá Claude vlastním skriptem. Placené AI vyhledávání (Luigi's Box apod.) nechceme.
+- **Vlastní vyhledávání:** objednávka Elasticsearch u BSSHOP je zrušená (24. 11. 2026). BSSHOP přesto 1. 12. 2026 zapnul test Elasticsearch (testovací režim jen v prohlížeči, který otevře jejich aktivační odkaz; cena 1 500 Kč/měsíc) – Tomáš zvažuje, jestli se vyplatí proti vlastnímu vyhledávání. Vyhledávání (našeptávač + stránka výsledků) dělá Claude vlastním skriptem. Placené AI vyhledávání (Luigi's Box apod.) nechceme.
 - **Seskupování variant ve výsledcích jen podle barvy** v celém sortimentu. Jiný model, velikost nebo verze (iPhone Pro × Pro Max, Cytal × Cytal Lite, SuperSix EVO 1 × EVO 1 SL) je samostatný produkt.
 - **Ladění:** na skutečných dotazech ze Statistik vyhledávání.
 - **Synonyma:** navrhnout, nasadit až po OK.
@@ -430,6 +430,7 @@ U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory
 - **Storno** přes Vyřízeno.
 - **Zpracování:** jen při vyplněné Poznámce pro zákazníka.
 - **Kopie na eshop@** stejná jako zákazníkovi. Pohoda posílá z info@.
+- **PDF faktury zákazníkům** (30. 11. 2026, mění dřívější „neposílat“): jednou denně ve 20:00, jen objednávky e-shopu odeslané dopravcem (ne osobní odběr), odesílatel eshop@4kluciodkol.cz, bez skryté kopie Tomášovi. Kontrolovat, že faktury opravdu odešly. Faktura = skutečné PDF z Pohody (stejné jako tištěné), i ke stažení v účtu zákazníka.
 - **Číslo zásilky** patří do Poznámky vydané faktury, a to co nejdřív. Jinak robot pošle „Odesláno“ bez čísla.
 - **Plán:** Zásilkovna/GLS přes API.
 - **Doprava podle příznaků karty** (BSADMIN, Příznaky produktu): kola mají „Jízdní kola (A)“ (jen PPL, platí i pro rámy). Nadrozměrné zboží – zapletená kola, ráfky (Zapletená kola → Ráfky), velké pumpy, trenažéry – má „Pouze GLS na adresu (D)“: nejde přes Zásilkovnu a vratky jen vlastní dopravou zákazníka. Příznak se zatím nastavuje ručně u celých kategorií, u nových karet těchto kategorií ho zkontrolovat (24. 11. 2026).

@@ -123,6 +123,7 @@ Ověřené tabulky a sloupce (15. 11. 2026):
   - Duplicity banky hlídat podle data a částky z listBankRequest s ftr:dateFrom.
   - Fio ID pohybu je uložené v extId a intNote.
 - mServer vrací jen aktuální účetní rok: listBankRequest s ftr:dateFrom 2025-01-01 vrátil data až od 1. 1. 2026 (ověřeno 17. 11. 2026).
+- **Data starších let (2025, 2020–2023) = nástroj „4K EXPORT DAT Z POHODY“** na serveru iPodnik: SPUSTIT.bat spustí dotazy `.sql` ze složky `dotazy` jen pro čtení proti databázi Pohody (uživatel pbi_reader, heslo šifrovaně pod Tomášovým účtem) a CSV uloží do `vystup`; řádek `-- DB: …` v dotazu určuje roky. Postup (1. 12. 2026): Claude napíše dotaz, Tomáš ho nahraje na server, spustí export a výstup dá do sdílené složky „Analytika“ (Mac: …/Dokumenty/AI/Analytika, podsložky dotazy a vystup). Výjimka z pravidla, že uživatel exporty nedělá – jen když mServer nestačí.
 - Zkratky bankovních účtů v Pohodě (bnk:account/typ:ids): OBCZ (Oberbank CZK), OBEU (Oberbank EUR), OBC2 a OBC3 (úvěrové účty Oberbank), F-CZ, F-EU (Fio), R-CZ, R-EU (Revolut), GP, ZAS (Zásilkovna), ČS, ČSOB.
 - Texty bankovních pohybů v odpovědi mServeru mohou mít dvojitě zakódovanou diakritiku („Poplatek za vedenĂ Ăşctu“). Oprava: `s.encode('cp1250').decode('utf-8')`.
 - Účet protistrany je v bnk:paymentAccount/typ:accountNo a typ:bankCode. Zahraniční účet má celý IBAN a bankCode 0000.
@@ -356,6 +357,8 @@ Podrobnosti dohledat přes WebFetch v příslušné kapitole: Finance/Banka, Fin
 - E-shop = středisko „4kluciodko“, ostatní = kamenná prodejna. Doklady e-shopu (faktury, objednávky, zálohy, prodejky) se poznají podle tohoto střediska – doklady k vratkám (opravné doklady, výměny) musí mít středisko „4kluciodko“ VŽDY vyplněné (23. 11. 2026).
 - Činnost na objednávkách e-shopu = zdroj zákazníka; způsob doručení je volitelný parametr vydané faktury.
 - Výdejky označovat Činností: _VYD-PROD (prodej), _VYD-VRATK (vratka/reklamace/komis), _VYD-INTER (odpis).
-- Komis (sklad KOMIS) se nepočítá do tržeb a zisku (výjimka 2026). Pojmy: Zisk, Markup (ne „marže“).
+- Komis (sklad KOMIS) se nepočítá do tržeb a zisku (výjimka 2026). Pojmy: Zisk, Markup (ne „marže“). Když Tomáš nebo kolegové řeknou „marže“, myslí přirážku na nákupní cenu, ne podíl z prodejní: „20% marže“ = nákup × 1,2 (+ DPH) (1. 12. 2026).
+- **Textově prodané položky** (zboží bez faktury dodavatele, kolo složené z dílů): prodejka/FV s textovou položkou a k ní výdejka s textem „výdejka k faktuře č. …“. Výdejka se někdy zapomene – před inventurou dohledat textové položky v prodejkách a vydaných fakturách (i 2025) bez výdejky.
+- **Ceny servisu** jsou v Pohodě v členění „Práce“ (zdroj pro ceník servisu na webu).
 - Mzdy a odvody se platí příkazem .cfd z Oberbank (VS mzdy = IČO 08576726).
 - Mzdy jsou výhradně v rukou účetní: mzdové a odvodové pohyby v bance (VS 8576726) Claude nepáruje, nelikviduje ani jinak neupravuje (17. 11. 2026).
