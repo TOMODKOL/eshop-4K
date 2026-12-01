@@ -457,8 +457,9 @@
   /* ---------- detail produktu: ostatní varianty téhož modelu (samostatné karty) ---------- */
   if (/-p\d+\/?$/.test(location.pathname)) {
     load().then(function () {
-      var path = location.pathname.replace(/\/?$/, '/'), me = -1;
-      for (var i = 0; i < D.p.length; i++) if (D.p[i][0] === path) { me = i; break; }
+      // podle ID produktu (-p123/), ne celé adresy: po přejmenování karty se adresa změní, ID zůstane (audit 1. 12. 2026)
+      var m = /-p(\d+)\/?$/.exec(location.pathname), id = m ? +m[1] : 0, me = -1;
+      for (var i = 0; i < D.p.length; i++) if (pid(i) === id) { me = i; break; }
       var ids = me >= 0 ? skupina(me) : [];
       var h1 = document.querySelector('h1');
       if (ids.length < 2 || !h1 || document.querySelector('.k4h-detail')) return;

@@ -2,7 +2,8 @@
 name: Index vyhledávání
 on:
   schedule:
-    - cron: '17 2 * * *'   # 3:17 / 4:17 českého času
+    - cron: '17 2 * * *'    # 3:17 / 4:17 českého času
+    - cron: '17 9,12,15 * * *'   # přes den 10:17, 13:17, 16:17 – změny karet (seskupení, přejmenování) se projeví do 3 hodin (audit 1. 12. 2026)
   workflow_dispatch: {}
 permissions:
   contents: write

@@ -76,7 +76,9 @@ MODEL = {'sl', 'lite', 'race', 'aero', 'ultra', 'mips', 'team', 'comp', 'hi-mod'
          # „Flanders Warm“ × „… Neck“, „Core Jersey“ × „Core Lightweight Jersey“, „Winter Socks“ × „… EVO“, „Blinder Mini“ přední × zadní × Twinpack
          'adj', 'adjustable', 'wf', 'evo', 'neck', 'lightweight', 'unisea', 'twinpack', 'přední', 'zadní',
          # Peaty's (30. 11.): gripy Monarch „Knurl Thick“ × „Mushroom Thin“, ventilky „Fast Flow MX“ = jiné výrobky
-         'thin', 'thick', 'knurl', 'mushroom', 'mx'}
+         'thin', 'thick', 'knurl', 'mushroom', 'mx',
+         # audit 1. 12.: sedla San Marco Sport × Dynamic × Racing × Supercomfort, pláště Michelin Magi-X × Gum-X × Racing/Performance Line = jiné výrobky
+         'sport', 'dynamic', 'racing', 'supercomfort', 'magi-x', 'gum-x', 'performance'}
 BARVA_I_MODEL = {'light', 'air', 'carbon'}   # „Light Black“, „Air Blue“: když za nimi jde další slovo, může to být barva
 def slova_modelu(r):   # slova modelu/velikosti ve zbytku názvu (kromě „Light Black“ apod., kde jde o barvu)
     out = []
