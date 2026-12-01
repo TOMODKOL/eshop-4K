@@ -139,7 +139,8 @@ final class Service
         if (!empty($xmas['from']) && !empty($xmas['to']) && !empty($xmas['until']) && !empty($order['invoice_date'])) {
             $inv = (string) $order['invoice_date'];
             $until = new \DateTimeImmutable($xmas['until']);
-            if ($inv >= $xmas['from'] && $inv <= $xmas['to'] && $until > $ret) { $ret = $until; $isXmas = true; }
+            $to = (($order['source'] ?? '') === 'prodejna') ? ($xmas['to_prodejna'] ?? '2026-12-24') : $xmas['to'];
+            if ($inv >= $xmas['from'] && $inv <= $to && $until > $ret) { $ret = $until; $isXmas = true; }
         }
         $claim = $d->modify('+' . $claimM . ' months');
         return [
