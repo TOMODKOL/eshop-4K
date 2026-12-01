@@ -48,7 +48,7 @@
   K4H.stranky = stranky;
 
   /* ---------- index ---------- */
-  var D = null, VOC = null, VKEYS = null, KOLA = {}, GRP = {}, LAB = {};
+  var D = null, VOC = null, VKEYS = null, KOLA = {}, EKOLA = {}, GRP = {}, LAB = {};
   function load() {
     if (K4H.ready) return K4H.ready;
     return (K4H.ready = fetch(INDEX, { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) {
@@ -66,8 +66,9 @@
         });
         br.split(' ').forEach(function (t) { add(stem(t), i, 3); });
         if (br) add(br.replace(/ /g, ''), i, 3);
-        var segs = cat[0].split(' > ').slice(1);
-        segs.forEach(function (s, k) { norm(s).split(' ').forEach(function (t) { add(stem(t), i, k === segs.length - 1 ? 3 : 1.5); }); });
+        var segs = cat[0].split(' > ').slice(1), kolo = /^Eshop > Jízdní kola/.test(cat[0]);
+        // u kol plná váha i pro nadřazené kategorie („gravel“ → Jízdní kola > Gravel > …, 1. 12. 2026)
+        segs.forEach(function (s, k) { norm(s).split(' ').forEach(function (t) { add(stem(t), i, k === segs.length - 1 || kolo ? 3 : 1.5); }); });
         if (p[7]) add(norm(p[7]).replace(/ /g, ''), i, 4);
         if (p[8]) add(String(p[8]), i, 4);
       });
@@ -84,7 +85,7 @@
         if (n > 0 && dash.some(Boolean) && !dash.every(Boolean)) n--;
         ids.forEach(function (i, k) { LAB[i] = t[k].slice(n).join(' ').replace(/^[-–\s]+/, '').replace(/\s+[-–]\s+/g, ' · ') || d.p[i][1]; });
       });
-      d.c.forEach(function (c, ci) { if (/^Eshop > (Jízdní kola|Elektrokola)/.test(c[0])) KOLA[ci] = 1; });
+      d.c.forEach(function (c, ci) { if (/^Eshop > (Jízdní kola|Elektrokola)/.test(c[0])) KOLA[ci] = 1; if (/Elektrokola/.test(c[0])) EKOLA[ci] = 1; });
       return d;
     })['catch'](function (e) { K4H.off = true; throw e; }));   // data nejdou načíst → vrátí se původní hledání BSSHOP
   }
@@ -149,6 +150,9 @@
       if (Object.keys(m).length) sets.push(m); else ignored.push(t);
     });
     if (!sets.length) return { items: [], ignored: ignored };
+    // dotaz na druh kola bez „elektro“ (horská kola, gravel…) → klasická kola před elektrokoly (1. 12. 2026)
+    var bezEl = raw.some(function (t) { return /^(kol|horsk|silnic|gravel|mtb|celoodpr|pevn|krosov|trek|mestsk|cyklokros)/.test(t); }) &&
+      !raw.some(function (t) { return /^(elektr|ebike|ekol|bosch|motor|baterie)/.test(t); });
     var res = [], all = {}, relaxed = false;
     sets.forEach(function (m) { for (var x in m) all[x] = 1; });
     // všechna slova musí sedět; když nesedí nic, stačí všechna kromě jednoho („dámský dres krátký rukáv“)
@@ -161,6 +165,7 @@
       var p = D.p[id];
       sc *= p[4] === 1 ? 1.15 : p[4] === 2 ? 1.05 : 0.8;
       if (KOLA[p[6]]) sc *= 1.25;   // kola jsou hlavní sortiment – při shodě dopředu
+      if (bezEl && EKOLA[p[6]]) sc *= 0.6;
       res.push([+id, sc]);
     }
     }
