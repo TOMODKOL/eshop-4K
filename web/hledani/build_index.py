@@ -78,7 +78,8 @@ MODEL = {'sl', 'lite', 'race', 'aero', 'ultra', 'mips', 'team', 'comp', 'hi-mod'
          # Peaty's (30. 11.): gripy Monarch „Knurl Thick“ × „Mushroom Thin“, ventilky „Fast Flow MX“ = jiné výrobky
          'thin', 'thick', 'knurl', 'mushroom', 'mx',
          # audit 1. 12.: sedla San Marco Sport × Dynamic × Racing × Supercomfort, pláště Michelin Magi-X × Gum-X × Racing/Performance Line = jiné výrobky
-         'sport', 'dynamic', 'racing', 'supercomfort', 'magi-x', 'gum-x', 'performance'}
+         'sport', 'dynamic', 'racing', 'supercomfort', 'magi-x', 'gum-x', 'performance',
+         'corsa', 'maxhit', 'xd15', 'torqtite', 'threadfit'}   # technologie Enduro = jiné výrobky
 BARVA_I_MODEL = {'light', 'air', 'carbon'}   # „Light Black“, „Air Blue“: když za nimi jde další slovo, může to být barva
 def slova_modelu(r):   # slova modelu/velikosti ve zbytku názvu (kromě „Light Black“ apod., kde jde o barvu)
     out = []
@@ -221,6 +222,24 @@ for bi, n in sorted(ZPUSOB.items(), key=lambda x: brands[x[0]]):
 # 3) výsledné skupiny: u značek s funkčním kódem rozhoduje kód, jinak název
 MK = [klic(ZK[i], ZPUSOB[p[5]][1]) if p[5] in ZPUSOB else None for i, p in enumerate(prods)]
 seskupit(MK)
+# 4) délky (1. 12. 2026): stejný výrobek v délkách („… MK2 42 mm Black“ × „… MK2 60 mm Black“) → jedna skupina,
+#    web pak ukáže volbu délky a pod ní barvy. Spojí se jen skupiny téže kategorie a značky, které mají stejný název
+#    bez délky aspoň u poloviny barev – tedy jasně stejný výrobek. Mastery v BSADMIN k tomu nejsou potřeba (robot Aspire je ruší).
+DELKA = re.compile(r'\s\d+(?:[,.]\d+)?\s?mm\b', re.I)
+sk = {}
+for i in range(len(prods)): sk.setdefault(find(i), []).append(i)
+po_klici = {}
+for r, ids in sk.items():
+    dl = {m.group(0).strip().lower() for i in ids for m in [DELKA.search(prods[i][1])] if m}
+    if len(dl) != 1 or any(len(DELKA.findall(prods[i][1])) != 1 for i in ids): continue   # jen jeden rozměr v názvu (kotouč „180mm x 2.0 mm“ ne)
+    p0 = prods[ids[0]]
+    jm = {DELKA.sub('', prods[i][1]).lower() for i in ids}
+    po_klici.setdefault((p0[6], p0[5]), []).append((r, jm, dl.pop()))
+for k, sk2 in po_klici.items():
+    for a in range(len(sk2)):
+        for b in range(a + 1, len(sk2)):
+            (ra, ja, da), (rb, jb, db) = sk2[a], sk2[b]
+            if da != db and len(ja & jb) >= max(1, min(len(ja), len(jb)) / 2): spoj(ra, rb)
 for i, p in enumerate(prods): p.append(find(i))
 print('skupin s více barvami', sum(1 for i in range(len(prods)) if sum(1 for q in prods if q[9] == i) > 1))
 json.dump({'v': datetime.date.today().isoformat(), 'c': cats, 'b': brands, 'p': prods}, open(out, 'w', encoding='utf-8'),

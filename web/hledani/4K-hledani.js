@@ -11,6 +11,7 @@
   var INDEX = /cdn\.jsdelivr\.net\/gh\/TOMODKOL\/eshop-4K@main\//.test(BASE) ? 'https://raw.githubusercontent.com/TOMODKOL/eshop-4K/main/web/hledani/index.json' : BASE + 'index.json';
   var CDN = 'https://cdn.4kluciodkol.cz/images/0/';
   var K4H = window.K4H = { ready: null };
+  var ROZ = {}, DELKA = /\s(\d+(?:[,.]\d+)?)\s?mm\b/i;
 
   /* ---------- text ---------- */
   function norm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
@@ -76,8 +77,13 @@
       if (!d.p || d.p.length < 1000) throw new Error('málo produktů');
       // barevné varianty téhož modelu (p[9] = skupina) a jejich popisek = to, čím se názvy liší
       d.p.forEach(function (p, i) { if (p[9] != null) (GRP[p[9]] || (GRP[p[9]] = [])).push(i); });
-      Object.keys(GRP).forEach(function (g) {
-        var ids = GRP[g]; if (ids.length < 2) return;
+      // rozměr v názvu („42 mm“): skupina může mít víc rozměrů (délky ventilků, šířky sedel) → popisky a dlaždice barev
+      // se počítají zvlášť pro každý rozměr, rozměr se vybírá tlačítky (1. 12. 2026)
+      d.p.forEach(function (p, i) { var m = DELKA.exec(p[1]); if (m) ROZ[i] = m[1].replace('.', ',') + ' mm'; });
+      var POD = {};
+      Object.keys(GRP).forEach(function (g) { GRP[g].forEach(function (i) { var k = g + '|' + (ROZ[i] || ''); (POD[k] || (POD[k] = [])).push(i); }); });
+      Object.keys(POD).forEach(function (g) {
+        var ids = POD[g]; if (ids.length < 2) { LAB[ids[0]] = (ROZ[ids[0]] ? d.p[ids[0]][1].replace(DELKA, '') : d.p[ids[0]][1]).split(' ').pop(); return; }
         var t = ids.map(function (i) { return d.p[i][1].split(' '); }), n = 0;
         while (t.every(function (x) { return x[n] !== undefined && x[n].toLowerCase() === t[0][n].toLowerCase(); })) n++;
         // „iPhone 18 Pro - Ocean“ × „iPhone 18 Pro Max - Ocean“: když se některé liší modelem a jiné jen barvou, ukázat i model
@@ -183,7 +189,17 @@
   function img(p, size) { return p[2] ? CDN + p[2].replace('|', '/' + size + '/') : ''; }
   var DOST = ['', 'Skladem', 'Skladem u dodavatele'];   // 0 = není skladem: nic nepsat („Na objednávku“ neuvádíme, 26. 11. 2026); web v datech nerozliší „u dodavatele“ od „není“
   function dost(p) { return DOST[p[4]] ? '<span class="k4h-s k4h-s' + p[4] + '">' + DOST[p[4]] + '</span>' : ''; }
-  function skupina(i) { var g = D.p[i][9]; return g != null && GRP[g] && GRP[g].length > 1 ? GRP[g].slice().sort(function (a, b) { return (LAB[a] || '').localeCompare(LAB[b] || '', 'cs'); }) : []; }
+  function skupina(i) {   // barvy téhož výrobku ve stejném rozměru
+    var g = D.p[i][9]; if (g == null || !GRP[g]) return [];
+    var ids = GRP[g].filter(function (j) { return (ROZ[j] || '') === (ROZ[i] || ''); });
+    return ids.length > 1 ? ids.sort(function (a, b) { return (LAB[a] || '').localeCompare(LAB[b] || '', 'cs'); }) : [];
+  }
+  function rozmery(i) {   // [[rozměr, produkt]] – ke každému rozměru stejná barva, když existuje
+    var g = D.p[i][9], by = {}; if (g == null || !GRP[g] || !ROZ[i]) return [];
+    GRP[g].forEach(function (j) { var r = ROZ[j]; if (!r) return; if (!by[r] || LAB[j] === LAB[i]) by[r] = j; });
+    var r = Object.keys(by); if (r.length < 2) return [];
+    return r.sort(function (a, b) { return parseFloat(a.replace(',', '.')) - parseFloat(b.replace(',', '.')); }).map(function (x) { return [x, x === ROZ[i] ? i : by[x]]; });
+  }
   function varianty(i) { return skupina(i).filter(function (j) { return j !== i; }); }
   function nVar(n) { return n + ' ' + (n === 1 ? 'další varianta' : n < 5 ? 'další varianty' : 'dalších variant'); }
   // dlaždice variant: malá fotka + to, čím se varianta liší (barva, model); aktuální zvýrazněná
@@ -279,6 +295,7 @@
     '.k4h-card .k4h-vt{margin-top:8px;grid-template-columns:repeat(auto-fill,minmax(80px,1fr))}',
     '.k4h-detail{margin:10px 0 18px}',
     '.k4h-detail .k4h-vt{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}',
+    '.k4h-roz{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.k4h-roz a{min-width:64px;padding:9px 12px;border:1px solid #d6d6d2;text-align:center;color:#111;text-decoration:none;font-size:14px}.k4h-roz a:hover{border-color:#111}.k4h-roz a.k4h-cur{border-color:#111;box-shadow:inset 0 0 0 1px #111;font-weight:700}',
     '.k4h-tip{background:#f4f4f2;padding:14px 18px;margin:0 0 20px;font-size:14px}',
     '#SearchMaster.k4h-vlastni>:not(h1):not(.k4h-page){display:none!important}'
   ].join('\n');
@@ -460,11 +477,14 @@
       // podle ID produktu (-p123/), ne celé adresy: po přejmenování karty se adresa změní, ID zůstane (audit 1. 12. 2026)
       var m = /-p(\d+)\/?$/.exec(location.pathname), id = m ? +m[1] : 0, me = -1;
       for (var i = 0; i < D.p.length; i++) if (pid(i) === id) { me = i; break; }
-      var ids = me >= 0 ? skupina(me) : [];
+      var ids = me >= 0 ? skupina(me) : [], roz = me >= 0 ? rozmery(me) : [];
       var h1 = document.querySelector('h1');
-      if (ids.length < 2 || !h1 || document.querySelector('.k4h-detail')) return;
+      if ((ids.length < 2 && !roz.length) || !h1 || document.querySelector('.k4h-detail')) return;
       var box = document.createElement('div'); box.className = 'k4h-detail';
-      box.innerHTML = '<div class="k4h-h">Varianty (' + ids.length + ')</div>' + dlazdice(ids, me);
+      var cat = (D.c[D.p[me][6]] || [''])[0], co = /ventil/i.test(cat) ? 'Délka' : /Sedl|pásk|Ráfkov/i.test(cat) ? 'Šířka' : 'Rozměr';
+      box.innerHTML = (roz.length ? '<div class="k4h-h">' + co + '</div><div class="k4h-roz">' + roz.map(function (x) {
+          return '<a href="' + esc(D.p[x[1]][0]) + '"' + (x[1] === me ? ' class="k4h-cur"' : '') + '>' + esc(x[0]) + '</a>'; }).join('') + '</div>' : '') +
+        (ids.length > 1 ? '<div class="k4h-h">Varianty (' + ids.length + ')</div>' + dlazdice(ids, me) : '');
       // detail BSSHOP je mřížka s pevnými řádky → blok dáme do panelu s cenou (pravý sloupec pod názvem)
       var t = [].filter.call(document.querySelectorAll('.ProductDetailTableView'), function (e) { return e.querySelector('.price') && getComputedStyle(e).display === 'flex'; })[0];
       if (t) { box.style.cssText = 'flex:0 0 100%;width:100%;margin:14px 0 4px'; t.style.flexWrap = 'wrap'; t.appendChild(box); }
