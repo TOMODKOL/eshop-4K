@@ -1,0 +1,29 @@
+.k4-op{max-width:780px;margin:0 0 48px;font-size:16px;line-height:1.65;color:#231F20}
+.k4-op p{margin:0 0 12px}
+.k4-op h2{font-size:21px;line-height:1.3;font-weight:700;margin:40px 0 12px;padding-top:18px;border-top:2px solid #231F20;scroll-margin-top:110px}
+.k4-op h2 .k4-n{color:#6a6a66;margin-right:4px}
+.k4-op h3{font-size:17px;font-weight:700;margin:24px 0 8px}
+.k4-op ul,.k4-op ol{margin:0 0 14px;padding-left:22px}
+.k4-op li{margin:0 0 4px}
+.k4-op a{color:#231F20;text-decoration:underline}
+.k4-op .k4-platnost{font-size:15px;color:#4a4a46}
+.k4-op .k4-firma{background:#f4f4f2;border-radius:8px;padding:16px 20px;margin:0 0 20px}
+.k4-op .k4-firma dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;margin:0}
+.k4-op .k4-firma dt{color:#6a6a66;margin:0}.k4-op .k4-firma dd{margin:0}
+.k4-op .k4-obsah{border:1px solid #d9d9d5;border-radius:8px;padding:16px 20px;margin:0 0 8px}
+.k4-op .k4-obsah-t{font-weight:700;margin:0 0 8px}
+.k4-op .k4-obsah ol{columns:2;column-gap:32px;margin:0;padding-left:22px}
+.k4-op .k4-obsah li{break-inside:avoid}
+.k4-op .k4-obsah a{text-decoration:none}.k4-op .k4-obsah a:hover{text-decoration:underline}
+.k4-op .k4-tab{width:100%;max-width:520px;border-collapse:collapse;margin:0 0 16px;font-size:15px}
+.k4-op .k4-tab th{text-align:left;font-weight:700;border-bottom:2px solid #231F20;padding:6px 8px}
+.k4-op .k4-tab td{border-bottom:1px solid #e3e3df;padding:7px 8px}
+.k4-op .k4-tab th:last-child,.k4-op .k4-tab td:last-child{text-align:right;white-space:nowrap}
+.k4-op .k4-adresa{background:#f4f4f2;border-radius:8px;padding:12px 16px;display:inline-block;min-width:240px}
+.k4-op .k4-akce{background:#fff6d6;border:2px solid #ffc524;border-radius:10px;padding:16px 20px;margin:24px 0;scroll-margin-top:110px}
+.k4-op .k4-akce h3{margin-top:0}
+.k4-op .k4-formular{border:1px dashed #a9a9a4;border-radius:10px;padding:18px 20px;margin:24px 0}
+.k4-op .k4-formular h3{margin-top:0}
+.k4-op .k4-pole{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 8px}
+.k4-op .k4-linka{flex:1 1 160px;border-bottom:1px solid #a9a9a4;min-height:1.4em}
+@media (max-width:600px){.k4-op{font-size:15px}.k4-op h2{font-size:19px;margin-top:32px}.k4-op .k4-obsah ol{columns:1}.k4-op .k4-firma dl{grid-template-columns:1fr;gap:0}.k4-op .k4-firma dt{margin-top:6px}}
