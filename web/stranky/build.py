@@ -130,8 +130,8 @@ for kind, el in blocks:
 flush_addr()
 if in_form or in_xmas: O.append('</div>')
 
-tochtml = '<nav class="k4-obsah" aria-label="Obsah"><p class="k4-obsah-t">Obsah</p><ol>' + ''.join(
-    f'<li><a href="#{a}">{html.escape(ti)}</a></li>' for n, ti, a in toc) + '</ol></nav>'
+tochtml = '<nav class="k4-obsah" aria-label="Obsah"><div class="k4-obsah-in"><p class="k4-obsah-t">Obsah</p><ol>' + ''.join(
+    f'<li><a href="#{a}">{html.escape(ti)}</a></li>' for n, ti, a in toc) + '</ol></div></nav>'
 body = '\n'.join(O).replace('@@TOC@@', tochtml)
 
 css = open('/home/claude/opnew/op.css', encoding='utf-8').read()

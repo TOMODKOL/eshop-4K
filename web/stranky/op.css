@@ -27,3 +27,11 @@
 .k4-op .k4-pole{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 8px}
 .k4-op .k4-linka{flex:1 1 160px;border-bottom:1px solid #a9a9a4;min-height:1.4em}
 @media (max-width:600px){.k4-op{font-size:15px}.k4-op h2{font-size:19px;margin-top:32px}.k4-op .k4-obsah ol{columns:1}.k4-op .k4-firma dl{grid-template-columns:1fr;gap:0}.k4-op .k4-firma dt{margin-top:6px}}
+.k4-op .k4-obsah ol{column-gap:48px}
+@media (min-width:1200px){
+.k4-op{position:relative;padding-right:316px;max-width:1096px;box-sizing:border-box}
+.k4-op>.k4-obsah{position:absolute;top:0;right:0;bottom:0;width:260px;border:0;padding:0;margin:0}
+.k4-op .k4-obsah-in{position:sticky;top:130px;border:1px solid #d9d9d5;border-radius:8px;padding:16px 20px;max-height:calc(100vh - 150px);overflow:auto}
+.k4-op .k4-obsah ol{columns:1}
+.k4-op .k4-obsah li{margin:0 0 6px}
+}
