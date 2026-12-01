@@ -1,0 +1,26 @@
+<!-- 4K - pruh kategorii na mobilu (1. 12. 2026): kopie odkazu z menu do hlavicky; vzhled ve stylesheetu 4K - mobilni hlavicka -->
+<script>
+(function(){
+function k4Vyska(){var p=document.querySelector('dc-gi.headerFixPivot'),h=document.querySelector('dc-con.dcHeader');
+ if(!p||!h||!document.querySelector('.k4-katpruh'))return;
+ if(window.innerWidth<768){if(p.style.height!==h.offsetHeight+'px'||!p.style.getPropertyPriority('height'))p.style.setProperty('height',h.offsetHeight+'px','important');p.k4=1}else if(p.k4){p.style.removeProperty('height');p.k4=0}}
+function k4Pruh(){
+ if(document.querySelector('.k4-katpruh'))return true;
+ var src=document.querySelectorAll('#MenuCategories ul.root>li>a.name');
+ var c=document.querySelector('dc-con.dcHeader');
+ if(!src.length||!c)return false;
+ var n=document.createElement('nav');n.className='k4-katpruh';n.setAttribute('aria-label','Kategorie');
+ for(var i=0;i<src.length;i++){var a=src[i],li=a.parentNode,l=document.createElement('a');
+  l.href=a.getAttribute('href');l.textContent=a.textContent.replace(/\s+/g,' ').trim();
+  if(li.className.indexOf('cs_blackfriday')>-1)l.className='k4-bf';
+  else if(li.className.indexOf('selected')>-1)l.className='k4-sel';
+  n.appendChild(l);}
+ c.appendChild(n);
+ var s=n.querySelector('.k4-sel');if(s&&s.offsetLeft+s.offsetWidth>n.clientWidth-16)n.scrollLeft=s.offsetLeft-16;
+ k4Vyska();window.addEventListener('resize',k4Vyska);
+ if(window.ResizeObserver)new ResizeObserver(k4Vyska).observe(c);
+ setInterval(k4Vyska,700);window.addEventListener('scroll',k4Vyska,{passive:true});
+ return true;}
+var t=0,iv=setInterval(function(){if(k4Pruh()||++t>40)clearInterval(iv)},250);
+})();
+</script>

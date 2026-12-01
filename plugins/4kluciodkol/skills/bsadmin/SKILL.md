@@ -288,10 +288,10 @@ Jak má popis vypadat (obsah, šablony, terminologie, oslovení, kontakt) je jen
 
 Kde se co mění:
 - **Hlavní CSS:** Nastavení → Nastavení aplikace → expertní nastavení → Vlastní HTML → Všechny stránky → Vlastní CSS styly. Nic nemazat. Naše bloky označovat `/* 4K – … */`.
-- **Stylesheety:** Internetový obchod → Stylesheety. Sedm našich: „4K – detail produktu“ (0, Specifikace), „4K – Nový detail produktu“ (10), „4K - popisy na mobilu“ (20), „4K - Black Friday menu“ (30), „4K – účet zákazníka“ (40), „4K – výpis produktů“ (50), „4K – šířka webu“ (60). Vypínají se odškrtnutím Aktivní. V editoru stylesheetu jsou dole tři tlačítka: vlevo „Uložit a zavřít“, uprostřed „Uložit“, vpravo „Zavřít a zahodit změny“ – pozor, ne kliknout vpravo. Po uložení zkontrolovat, že se ve sloupci Délka změnilo číslo.
+- **Stylesheety:** Internetový obchod → Stylesheety. Osm našich: „4K – detail produktu“ (0, Specifikace), „4K – Nový detail produktu“ (10), „4K - popisy na mobilu“ (20), „4K - Black Friday menu“ (30), „4K – účet zákazníka“ (40), „4K – výpis produktů“ (50), „4K – šířka webu“ (60), „4K – mobilní hlavička“ (70). Vypínají se odškrtnutím Aktivní. V editoru stylesheetu jsou dole tři tlačítka: vlevo „Uložit a zavřít“, uprostřed „Uložit“, vpravo „Zavřít a zahodit změny“ – pozor, ne kliknout vpravo. Po uložení zkontrolovat, že se ve sloupci Délka změnilo číslo.
 - **Minifikátor BSSHOP:** vlastní proměnná nesmí začínat číslicí (`--4k-…` rozbije, používat `--k4-…`); znaky mimo Latin-2 (✕, „ “ apod.) v CSS mění na „?“ – ikonky kreslit CSS, v komentářích se jim vyhnout.
 - **„4K - popisy na mobilu“** (19. 11. 2026): do šířky 600 px dá v rozbalovacích sadách popisů (.am4k/.wo4k details) samotné fotky (`div > img:only-child`, aspoň 2 vedle sebe) do 2 sloupců, lichou doprostřed. Kód: `web/css/4K-popisy-na-mobilu.css` v repozitáři eshop-4K.
-- **Mobil** dělá přes 70 % přístupů. Boční okraj stránky na telefonu (10 px) zatím zůstává, mobilní zobrazení se bude řešit při redesignu webu (rozhodnuto 19. 11. 2026).
+- **Mobil** dělá přes 70 % přístupů. Od 1. 12. 2026 (stylesheet „4K – mobilní hlavička“ + skript `4K-pruh-kategorii-skript.txt` na konci Zápatí → 2. obsah): do 767 px okraje stránky 16 px, v hlavičce tmavá tlačítka 44 × 44 px (ikony hledání a ☰ jsou SVG v CSS) a pod hlavičkou připnutý posuvný pruh hlavních kategorií poskládaný z menu ☰. Pozor: BSSHOP drží pod pevnou hlavičkou mezeru `dc-gi.headerFixPivot` s vlastní výškou a na detailu ji po načtení přepisuje – skript ji každých 700 ms dorovná na výšku hlavičky. Do `dc-con.dcContent` nic nevkládat jako první prvek – mřížka obsahu se skládá podle pořadí a rozhodí se (úvodní stránka).
 - **Akční ikony:** Nastavení → Akční ikony.
 - **Typy plateb:** Nastavení typů plateb.
 - **Dostupnost:** Nastavení dostupnosti.
@@ -346,7 +346,7 @@ U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory
 - **Dostupnost „Na objednávku“** se na webu nezobrazuje (ani u variant ve vyhledávání).
 - **Detail v8.3** (větší fotka): nasadit až s velkými obrázky od BSSHOP.
 - **Manuál 2019:** když z něj něco přenáším na web, v přehledu napsat co a proč.
-- **Úvodní stránka:** návrh schválený týmem 1. 12. 2026 (https://claude.ai/artifact/6HUejKVezNGV96MHx7hF5N). Pořadí: šířka webu (hotovo) → mobilní hlavička (Záhlaví) → obsah úvodní stránky (fotky a jména dodá Tomáš).
+- **Úvodní stránka:** návrh schválený týmem 1. 12. 2026 (https://claude.ai/artifact/6HUejKVezNGV96MHx7hF5N). Pořadí: šířka webu (hotovo) → mobilní hlavička (hotovo 1. 12.) → obsah úvodní stránky (fotky a jména dodá Tomáš).
 - **Návrhy pro tým:** sdílet tlačítkem Share. Připomínky psát jako komentáře, zapracuje je Claude.
 
 ## SEO

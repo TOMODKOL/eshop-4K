@@ -1,0 +1,17 @@
+/* 4K - mobilni hlavicka (1. 12. 2026): okraje 16 px, tmava tlacitka 44 px, pruh kategorii pod hlavickou. Jen do 767 px. */
+.k4-katpruh{display:none!important}
+@media (max-width:767px){
+dc-con.dcHeader{padding-left:16px!important;padding-right:16px!important;padding-bottom:0!important;box-sizing:border-box}
+dc-con.dcContent{padding-left:16px!important;padding-right:16px!important}
+#Logo img{height:28px!important;width:auto!important}
+#LoginUser a.login.button,#SimpleBasket,#SimpleSearch>a.button.toggle,#MenuCategories>a.button.toggle{width:44px!important;height:44px!important;min-width:44px!important;background-color:#1f1f1f!important;background-position:center!important;background-repeat:no-repeat!important;border:0!important;border-radius:8px!important;box-shadow:none!important}
+#LoginUser a.login.button,#SimpleBasket{background-size:24px auto!important}
+#SimpleBasket a.goToBasketOverlay{background:transparent!important;width:44px!important;height:44px!important}
+#SimpleSearch>a.button.toggle{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")!important;background-size:22px 22px!important}
+#MenuCategories>a.button.toggle{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E")!important;background-size:22px 22px!important}
+.k4-katpruh{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;align-self:start!important;height:auto!important;gap:8px;margin:0 -16px!important;grid-column:1/-1!important;grid-row:auto!important;padding:6px 16px 8px;overflow-x:auto;white-space:nowrap;border-bottom:1px solid #e6e6e3;background:#fff;order:99;scrollbar-width:none;-webkit-overflow-scrolling:touch;box-sizing:border-box;width:calc(100% + 32px)!important;max-width:none!important}
+.k4-katpruh::-webkit-scrollbar{display:none}
+.k4-katpruh a{flex:0 0 auto;display:block;background:#f4f4f2;color:#231F20;text-decoration:none;font-size:14px;font-weight:500;line-height:1;padding:10px 14px;border-radius:20px}
+.k4-katpruh a.k4-sel{background:#231F20;color:#fff}
+.k4-katpruh a.k4-bf{background:#231F20;color:#ffc524;font-weight:700}
+}
