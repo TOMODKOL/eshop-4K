@@ -66,7 +66,7 @@ Podklady jsou ve firemním OneDrive `Pomocnik\Podklady pro Claude`, na počíta�
 
 ## Příprava značky z feedu Aspire (výběr kategorií klikáním)
 
-**Před každou značkou přečíst `priprava-znacky.md` (ve složce tohoto skillu)** – celý postup krok za krokem, jak se s Tomášem dorozumíváme, osvědčené kroky v BSADMIN a mServeru a **Deník poučení**. Po každé značce nebo opravě od Tomáše do deníku dopsat nové poučení (datum, co se stalo, jak to dělat příště) a obecné pravidlo propsat do postupu; pak commit a push skillu. Barevné „Varianty (N)“ na webu nedělá BSADMIN, ale náš noční index vyhledávání (repo eshop-4K, `web/hledani/build_index.py`, `SKUPINY_NE` = Výživa, Dárkové).
+**Před každou značkou přečíst `priprava-znacky.md` (ve složce tohoto skillu)** – celý postup krok za krokem, jak se s Tomášem dorozumíváme, osvědčené kroky v BSADMIN a mServeru a **Deník poučení**. Po každé značce nebo opravě od Tomáše do deníku dopsat nové poučení (datum, co se stalo, jak to dělat příště) a obecné pravidlo propsat do postupu; pak commit a push skillu. Barevné „Varianty (N)“ na webu nedělá BSADMIN, ale náš noční index vyhledávání (repo eshop-4K, `web/hledani/build_index.py`, `SKUPINY_NE` = Výživa, Dárkové). Varianty umí i rozměr v názvu („42 mm“ – délky ventilků, šířky sedel, pásek): na detailu tlačítka rozměru a pod nimi barvy. **U karet z feedu Aspire nezakládat mastery pro délky/rozměry** – robot importu Aspire je ruší (Peaty's: mastery 0191229–53 z 30. 11. zmizely 1. 12., Fast Flow už dřív); délky řeší Varianty. Index se obnovuje v noci a v 10:17, 13:17, 16:17 (audit 1. 12. 2026).
 
 Když Tomáš řekne „připrav značku X“ (Zipp, Cannondale…), nevypisuje kategorie ručně:
 1. **Strom kategorií značky** z `SKLAD/!Importy/Import Aspire/<ZNAČKA …>` přes mServer (listStock podle storage): u každé kategorie počet karet, skladem u nás, s cenou a 3 ukázkové názvy.
@@ -101,7 +101,7 @@ Platí pro každé větší zavedení (nová značka, přestavba kategorií, sto
 
 ## Karty, mastery, seskupení
 
-- **Kdy master.** Jen u produktů s více variantami – zpravidla velikosti. Barevné verze (např. kryty Peak Design) jsou samostatné produkty bez masteru (26. 11. 2026).
+- **Kdy master.** Jen u produktů s více variantami – zpravidla velikosti. Ne u karet z feedu Aspire (robot master zruší) – tam velikost/délku ukážou naše Varianty. Barevné verze (např. kryty Peak Design) jsou samostatné produkty bez masteru (26. 11. 2026).
 - **Tvorba masteru.** Označit karty → **Seskupit položky** → uložit. Tomášův Claude to dělá sám (povolení z 28. 11. 2026); u Ondry připravit filtr a nechat seskupení na něm.
 - **Přidání karet k existujícímu masteru.** Označit existující master (i se skupinou) a nové karty → Seskupit. Jinak vznikne nový master.
 - **Checkbox Internet** je v detailu karty (záložka Hlavní, dole), ne v gridu.
