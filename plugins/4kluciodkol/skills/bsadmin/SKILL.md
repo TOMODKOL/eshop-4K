@@ -288,7 +288,7 @@ Jak má popis vypadat (obsah, šablony, terminologie, oslovení, kontakt) je jen
 
 Kde se co mění:
 - **Hlavní CSS:** Nastavení → Nastavení aplikace → expertní nastavení → Vlastní HTML → Všechny stránky → Vlastní CSS styly. Nic nemazat. Naše bloky označovat `/* 4K – … */`.
-- **Stylesheety:** Internetový obchod → Stylesheety. Šest našich: „4K – detail produktu“ (0, Specifikace), „4K – Nový detail produktu“ (10), „4K - popisy na mobilu“ (20), „4K - Black Friday menu“ (30), „4K – účet zákazníka“ (40), „4K – výpis produktů“ (50). Vypínají se odškrtnutím Aktivní. V editoru stylesheetu jsou dole tři tlačítka: vlevo „Uložit a zavřít“, uprostřed „Uložit“, vpravo „Zavřít a zahodit změny“ – pozor, ne kliknout vpravo. Po uložení zkontrolovat, že se ve sloupci Délka změnilo číslo.
+- **Stylesheety:** Internetový obchod → Stylesheety. Sedm našich: „4K – detail produktu“ (0, Specifikace), „4K – Nový detail produktu“ (10), „4K - popisy na mobilu“ (20), „4K - Black Friday menu“ (30), „4K – účet zákazníka“ (40), „4K – výpis produktů“ (50), „4K – šířka webu“ (60). Vypínají se odškrtnutím Aktivní. V editoru stylesheetu jsou dole tři tlačítka: vlevo „Uložit a zavřít“, uprostřed „Uložit“, vpravo „Zavřít a zahodit změny“ – pozor, ne kliknout vpravo. Po uložení zkontrolovat, že se ve sloupci Délka změnilo číslo.
 - **Minifikátor BSSHOP:** vlastní proměnná nesmí začínat číslicí (`--4k-…` rozbije, používat `--k4-…`); znaky mimo Latin-2 (✕, „ “ apod.) v CSS mění na „?“ – ikonky kreslit CSS, v komentářích se jim vyhnout.
 - **„4K - popisy na mobilu“** (19. 11. 2026): do šířky 600 px dá v rozbalovacích sadách popisů (.am4k/.wo4k details) samotné fotky (`div > img:only-child`, aspoň 2 vedle sebe) do 2 sloupců, lichou doprostřed. Kód: `web/css/4K-popisy-na-mobilu.css` v repozitáři eshop-4K.
 - **Mobil** dělá přes 70 % přístupů. Boční okraj stránky na telefonu (10 px) zatím zůstává, mobilní zobrazení se bude řešit při redesignu webu (rozhodnuto 19. 11. 2026).
@@ -341,12 +341,12 @@ U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory
   - bez štítků vlastností
   - Essox jen jako odkaz „Nákup na splátky“
   - „Doporučit známému“ pryč
-- **Širší layout** jen spolu s většími náhledy. Než BSSHOP náhledy zvětší, výpisy kategorií dočasně načítají větší obrázky (1 300 px) – obcházení schválené 26. 11. 2026, po opravě BSSHOP zrušit.
+- **Šířka webu** (1. 12. 2026): stylesheet „4K – šířka webu“ – od okna 1340 px web nejvýš 1600 px s okrajem min. 40 px (proměnná BSSHOP `--eshop-max-width`, výchozí 1260px), výpis 4 sloupce od 1400 px (`--k4-sloupce`); mobil a tablet beze změny. BSSHOP od 1. 12. 2026 posílá náhledy výpisu v 800 px.
 - **Parametrický filtr:** Výrobce vždy hned za Cenou, v každé kategorii.
 - **Dostupnost „Na objednávku“** se na webu nezobrazuje (ani u variant ve vyhledávání).
 - **Detail v8.3** (větší fotka): nasadit až s velkými obrázky od BSSHOP.
 - **Manuál 2019:** když z něj něco přenáším na web, v přehledu napsat co a proč.
-- **Úvodní stránka:** návrh existuje, čeká se na tým.
+- **Úvodní stránka:** návrh schválený týmem 1. 12. 2026 (https://claude.ai/artifact/6HUejKVezNGV96MHx7hF5N). Pořadí: šířka webu (hotovo) → mobilní hlavička (Záhlaví) → obsah úvodní stránky (fotky a jména dodá Tomáš).
 - **Návrhy pro tým:** sdílet tlačítkem Share. Připomínky psát jako komentáře, zapracuje je Claude.
 
 ## SEO
