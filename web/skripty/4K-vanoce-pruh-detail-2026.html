@@ -8,18 +8,25 @@
 (function(){
   var KONEC = new Date('2026-12-25T00:00:00');  /* od pulnoci 25. 12. se pruh neukazuje */
   if (new Date() >= KONEC) return;
-  function vlozit(){
-    var atc = document.querySelector('.PDAddToCart');
-    if (!atc) return false;                                   /* zbozi nejde objednat - bez pruhu */
-    if (document.getElementById('vx-box')) return true;       /* rezim vymeny z portalu vratek - bez pruhu */
-    if (document.getElementById('am4k-xp')) return true;
-    var d = document.createElement('div');
-    d.id = 'am4k-xp'; d.className = 'am4k-xp';
-    d.innerHTML = '<b>Vánoce bez starostí:</b> nákup do 24. 12. můžete vrátit nebo vyměnit až do 15. 1. 2027. <a href="/obchodni-podminky/#vanoce" target="_blank" rel="noopener">Podmínky akce</a>';
-    atc.parentNode.insertBefore(d, atc.nextSibling);
-    return true;
+  var box = null;
+  function umistit(){
+    if (document.getElementById('vx-box')) { if (box) box.remove(); return; }  /* rezim vymeny z portalu vratek - bez pruhu */
+    var cil = document.querySelector('.PDAddToCart') || document.getElementById('PDVariantSelector');
+    if (!cil || !cil.parentNode) return;                                          /* neni detail produktu / nejde objednat */
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'am4k-xp'; box.className = 'am4k-xp';
+      box.innerHTML = '<b>V\u00e1noce bez starost\u00ed:</b> n\u00e1kup do 24.\u00a012. m\u016f\u017eete vr\u00e1tit nebo vym\u011bnit a\u017e do 15.\u00a01.\u00a02027. <a href="/obchodni-podminky/#vanoce" target="_blank" rel="noopener">Podm\u00ednky akce</a>';
+    }
+    if (cil.nextSibling !== box) cil.parentNode.insertBefore(box, cil.nextSibling);
   }
-  var t = 0, iv = setInterval(function(){ if (vlozit() || ++t > 40) clearInterval(iv); }, 250);
+  function start(){
+    var m = document.getElementById('PDMaster');
+    if (!m) return;
+    umistit();
+    new MutationObserver(function(){ umistit(); }).observe(m, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 <!-- 4K VANOCE - PRUH NA DETAILU PRODUKTU (konec) -->
