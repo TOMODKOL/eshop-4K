@@ -297,6 +297,8 @@ Kde se co mění:
 - **Dostupnost:** Nastavení dostupnosti.
 - **Kategorie v liště:** v Zásobách zaškrtnout Nahrávat na eshop.
 - **Skript filtru:** na konec Uživatelského obsahu Zápatí (HTML režim). Ověřit, že ho BSSHOP při uložení nesmazal.
+- **Editor Zápatí (1. 12. 2026):** záložka Uživatelský obsah → mřížka Vlastní obsah → rozbalit Zápatí → řádek „2.“ → mřížku posunout doprava (přetáhnout posuvník pod ní) → sloupec „Upravit obsah“ → Responzivní… → záložka Html editor (starý). Změny potvrdit OK (uloží se hned, na webu do minuty). Nové skripty vkládat na konec (Ctrl+End) a soubor zapsat do `web/skripty` + pořadí do `web/README.md`.
+- **Schránka Mac → server ve Windows App Beta nefunguje** (1. 12. 2026): Cmd+V i Ctrl+V vloží starý obsah schránky serveru a computer_type u delšího textu jde přes schránku. Postup: kód nejdřív pushnout do repozitáře eshop-4K, na serveru v Edge otevřít `raw.githubusercontent.com/TOMODKOL/eshop-4K/main/…` (adresu psát po kouscích do 15 znaků, to jde jako klávesy), Ctrl+A, Ctrl+C, zavřít Edge a v editoru Ctrl+V. Po vložení zkontrolovat počet řádků. Když se vloží něco jiného: Storno.
 - **Text BLACK FRIDAY** je v hlavním CSS. Po akci vrátit Výprodej.
 
 Postup a testování:
