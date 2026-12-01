@@ -139,8 +139,8 @@ final class Service
         if (!empty($xmas['from']) && !empty($xmas['to']) && !empty($xmas['until']) && !empty($order['invoice_date'])) {
             $inv = (string) $order['invoice_date'];
             $until = new \DateTimeImmutable($xmas['until']);
-            $to = (($order['source'] ?? '') === 'prodejna') ? ($xmas['to_prodejna'] ?? '2026-12-24') : $xmas['to'];
-            if ($inv >= $xmas['from'] && $inv <= $to && $until > $ret) { $ret = $until; $isXmas = true; }
+            // jen e-shop – nákupy na prodejně se vrací přímo na prodejně, portál je neřeší
+            if (($order['source'] ?? 'eshop') !== 'prodejna' && $inv >= $xmas['from'] && $inv <= $xmas['to'] && $until > $ret) { $ret = $until; $isXmas = true; }
         }
         $claim = $d->modify('+' . $claimM . ' months');
         return [
