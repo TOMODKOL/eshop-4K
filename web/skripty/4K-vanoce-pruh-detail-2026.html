@@ -3,11 +3,14 @@
 .am4k-xp{margin:10px 0 0;padding:10px 12px;background:#fff6d6;border:2px solid #ffc524;border-radius:8px;font-size:13px;line-height:1.5;color:#231F20;}
 .am4k-xp b{font-weight:700}
 .am4k-xp a{color:#231F20;text-decoration:underline;white-space:nowrap}
+html.k4-xmas body #PDAvailabilityPanel::after{content:"Vr\E1 cen\ED  a\17E  do 15. 1. 2027"}
+html.k4-xmas body:has(.BreadcrumbNavigation a[href*="tretry"]) #PDAvailabilityPanel::after{content:"Vr\E1 cen\ED  a\17E  do 15. 1. 2027 \2013  i v\FD m\11B na velikosti"}
 </style>
 <script>
 (function(){
   var KONEC = new Date('2026-12-25T00:00:00');  /* od pulnoci 25. 12. se pruh neukazuje */
   if (new Date() >= KONEC) return;
+  document.documentElement.classList.add('k4-xmas');  /* radek „Vraceni do 14 dnu“ v ramecku dostupnosti -> do 15. 1. 2027 (CSS vyse) */
   var box = null;
   function umistit(){
     if (document.getElementById('vx-box')) { if (box) box.remove(); return; }  /* rezim vymeny z portalu vratek - bez pruhu */
