@@ -177,6 +177,7 @@
   K4H.search = function (q) { return load().then(function () { return search(q); }); };
 
   /* ---------- pomocné pro zobrazení ---------- */
+  function pid(i) { var m = /-p(\d+)\/?$/.exec(D.p[i][0]); return m ? +m[1] : 0; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function cena(n) { return n ? String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Kč' : ''; }
   function img(p, size) { return p[2] ? CDN + p[2].replace('|', '/' + size + '/') : ''; }
@@ -387,11 +388,10 @@
     if (inp && Q) inp.value = Q;
     if (Q) {
       var page = document.createElement('div'); page.className = 'k4h-page';
-      page.innerHTML = '<div class="k4h-tip">Zkušební verze nového vyhledávání. Původní výsledky: <a href="#" id="k4h-puvodni">zobrazit</a>.</div><div class="k4h-bar"><span class="k4h-count">Hledám…</span></div>';
+      page.innerHTML = '<div class="k4h-bar"><span class="k4h-count">Hledám…</span></div>';
       var h1 = SM.querySelector('h1'); h1.textContent = 'Hledáte „' + Q + '“';
       h1.parentNode.insertBefore(page, h1.nextSibling);
       SM.classList.add('k4h-vlastni');
-      page.querySelector('#k4h-puvodni').addEventListener('click', function (e) { e.preventDefault(); SM.classList.remove('k4h-vlastni'); page.remove(); h1.textContent = 'Hledat'; });
       var KAT = null, kurl = P.get('kat') || '';
       var state = { kat: kurl, cat: P.get('kategorie') || '', brand: P.get('znacka') || '', stock: P.get('skladem') === '1', sort: 'rel', shown: 48 };
       K4H.search(Q).then(function (r) {
@@ -404,13 +404,15 @@
           var base = all.filter(function (i) { var p = D.p[i]; return (!state.brand || D.b[p[5]] === state.brand) && (!state.stock || p[4] === 1); });
           var list = base.filter(function (i) { return !state.cat || top(D.p[i][6]) === state.cat; });
           if (state.sort === 'asc') list = list.slice().sort(function (a, b) { return D.p[a][3] - D.p[b][3]; });
+          // nejnovější = nejvyšší ID karty z adresy (-p123456/), 1. 12. 2026
+          if (state.sort === 'new') list = list.slice().sort(function (a, b) { return pid(b) - pid(a); });
           if (state.sort === 'desc') list = list.slice().sort(function (a, b) { return D.p[b][3] - D.p[a][3]; });
           var cc = {}; base.forEach(function (i) { var t = top(D.p[i][6]); if (t) cc[t] = (cc[t] || 0) + 1; });
           var bc = {}; all.forEach(function (i) { var b = D.b[D.p[i][5]]; if (b) bc[b] = (bc[b] || 0) + 1; });
           var h = '<div class="k4h-bar"><span class="k4h-count"><b>' + list.length + '</b> ' + (list.length === 1 ? 'produkt' : list.length >= 2 && list.length <= 4 ? 'produkty' : 'produktů') +
             (r.ignored.length ? ' · slovo „' + esc(r.ignored.join(', ')) + '“ jsme v názvech nenašli, hledáme bez něj' : '') + '</span>' +
             '<label><input type="checkbox" id="k4h-sk"' + (state.stock ? ' checked' : '') + '> Jen skladem</label>' +
-            '<select id="k4h-sort" aria-label="Řazení"><option value="rel">Nejvíc odpovídá</option><option value="asc">Od nejlevnějšího</option><option value="desc">Od nejdražšího</option></select></div>';
+            '<select id="k4h-sort" aria-label="Řazení"><option value="rel">Nejvíc odpovídá</option><option value="asc">Od nejlevnějšího</option><option value="desc">Od nejdražšího</option><option value="new">Nejnovější</option></select></div>';
           var stp = stranky(Q);
           if (stp.length) h += '<div class="k4h-kat">Hledáte stránku? ' + stp.map(function (x) { return '<a href="' + esc(x.u) + '">' + esc(x.t) + ' →</a>'; }).join(' ') + '</div>';
           if (r.relaxed && list.length) h += '<div class="k4h-kat">Přesnou shodu se všemi slovy jsme nenašli, ukazujeme nejbližší.</div>';
@@ -431,9 +433,7 @@
           }).join('') + '</div>';
           if (list.length > state.shown) h += '<button class="k4h-more" id="k4h-more">Zobrazit další (' + (list.length - state.shown) + ')</button>';
           if (state.kat) h += '<div class="k4h-dalsi"><a class="k4h-all" href="' + esc(KAT[1]) + '">Další zboží z kategorie ' + esc(KAT[0].split(' > ').pop()) + ' →</a></div>';
-          var keep = page.querySelector('.k4h-tip').outerHTML;
-          page.innerHTML = keep + h;
-          page.querySelector('#k4h-puvodni').addEventListener('click', function (e) { e.preventDefault(); SM.classList.remove('k4h-vlastni'); page.remove(); h1.textContent = 'Hledat'; });
+          page.innerHTML = h;
           page.querySelector('#k4h-sort').value = state.sort;
           page.querySelector('#k4h-sort').onchange = function () { state.sort = this.value; draw(); };
           page.querySelector('#k4h-sk').onchange = function () { state.stock = this.checked; draw(); };
