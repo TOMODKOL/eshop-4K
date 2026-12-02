@@ -291,8 +291,8 @@
     '.k4h-vt{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}',
     '.k4h-vt a{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:6px 4px;border:1px solid #e6e6e3;border-radius:3px;color:#231F20;text-decoration:none;background:#fff;font-size:12px;line-height:1.25}',
     '.k4h-vt a:hover{border-color:#231F20}',
-    // dlouhé barvy (POC „Grey Translucent/Clarity Road/Sunny Silver“): zalomit za lomítkem, nejvýš 4 řádky, celý název v title (2. 12. 2026)
-    '.k4h-vt a{min-width:0}.k4h-vl{max-width:100%;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}',
+    // dlouhé barvy (POC „Grey Translucent/Clarity Road/Sunny Silver“): zalomit za lomítkem, celý název (2. 12. 2026)
+    '.k4h-vt a{min-width:0}.k4h-vl{max-width:100%;overflow-wrap:anywhere}',
     '.k4h-vt a.k4h-cur{border:2px solid #231F20;padding:5px 3px}',
     '.k4h-vi{width:64px;height:64px;background:#fff center/contain no-repeat}',
     '.k4h-vn{color:#6a6a66;font-size:11px}',
