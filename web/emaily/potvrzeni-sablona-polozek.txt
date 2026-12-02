@@ -1,0 +1,32 @@
+<div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #444444;">
+#foreach($entry in $items)
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width: 100%; border-bottom: 1px solid #eeeeee;">
+<tbody>
+<tr>
+<td width="68" valign="top" style="width: 68px; padding: 14px 12px 14px 0;">#if($this.IsHidden($entry)==false)<img src="$PRODUCT-IMAGE($entry.itemId)&amp;fid=mail" width="56" alt="" style="display: block; width: 56px; max-width: 56px; height: auto; border: 0;">#else&nbsp;#end</td>
+<td valign="top" style="padding: 14px 0; font-size: 14px; line-height: 1.45; color: #111111;">#if($this.IsHidden($entry)==false)<a href="$this.GetProductUrl($entry)" style="color: #111111; font-weight: bold; text-decoration: none;">$this.GetProductName($entry)</a><br><span style="font-size: 12px; font-weight: bold; color: #if($entry.Availability=="Skladem")rgb(46,157,79)#elseif($entry.Availability=="Není skladem")rgb(192,57,43)#else rgb(217,119,6)#end;">&#9679; $entry.Availability</span>#else<span style="color: #444444;">$this.GetProductName($entry)</span>#end</td>
+<td valign="top" align="right" style="padding: 14px 0 14px 12px; font-size: 14px; line-height: 1.45; color: #111111; white-space: nowrap;">#if($this.CanShowPrice($entry)==true)
+<strong>
+#if($this.CurrencyCode=="EUR")
+$this.Round($this.GetEntryTotalPriceValue($entry,true),2)
+#else
+$this.Round($this.GetEntryTotalPriceValue($entry,true),0),00
+#end
+$this.CurrencyCode</strong><br>
+<span style="font-size: 12px; color: #999999;">$entry.Quantity $this.GetUnit($entry) &times;
+#if($this.CurrencyCode=="EUR")
+$this.Round($this.GetEntrySinglePriceValue($entry,true),2)
+#else
+#if($this.round($this.GetEntrySinglePriceValue($entry,true),2)<$this.round(10,0))
+$this.round($this.GetEntrySinglePriceValue($entry,true),2)
+#else
+$this.round($this.GetEntrySinglePriceValue($entry,true),0),00
+#end
+#end
+</span>
+#end</td>
+</tr>
+</tbody>
+</table>
+#end
+</div>
