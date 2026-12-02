@@ -17,6 +17,7 @@ Stav k 19. 11. 2026: na webu je 2 962 stránek s naším popisem (audit 18. 11.:
 - **Co prodává.** Detailní fotky, fotky na postavě, akční fotky z jízdy a video výrobce.
 - **Galerie produktu.** Popis nesmí vypadat jako druhá kopie galerie (velká fotka + náhledy).
 - **Zdroj faktů.** Web výrobce (u Whyte katalog 2026 Retail Manual). Nic si nevymýšlet. Fakta „O značce“ ze stránek značky nebo tiskové zprávy.
+- **Lake: vždy evropský web nl.lakecycling.com** (Tomáš 2. 12. 2026), ne americký lakecycling.com. Evropský web má barvy a šířky prodávané v Evropě (např. CX400 White/White, Narrow), americký je nemá. Data produktu jako JSON: `nl.lakecycling.com/products/<handle>.json`, seznam stránek v `nl.lakecycling.com/sitemap.xml`. Barva má často vlastní stránku (např. `cx400-white-white`, `cx400-wide-white-white`). Pozor: soubory fotek Lake mají barvu v názvu obráceně (CX400-BLACK-WHITE = bílá tretra White/Black) – barvu ověřit očima.
 - **Oslovení.** Zákazníkovi se vždy vyká. Tykají jen slogan „Nasedni a jeď“ a krátké výzvy.
 - **Názvy produktů v textu** jsou stejné jako na kartách e-shopu.
 - **Rozbalovací sady místo krácení.** Raději uvést vše důležité a schovat to do sad.
