@@ -31,3 +31,4 @@ Aplikace kontroluje aktualizace sama. Ručně: Customize → Plugins → u marke
 - 1.0.47 (2. 12. 2026): pohoda – faktury Aspire s mřížkou velikostí, Merrell přes Aspire nenavádět, Wahoo B2B jen při faktuře a přístup přes nastav-udaj.ps1; bsadmin – délky/velikosti bez masteru řeší „Varianty“, ne mastery.
 - 1.0.48 (2. 12. 2026): pohoda – Wahoo: prodejní cena nové karty ne pod MOC EUR × kurz, ceny na českém trhu, konečnou cenu určuje Tomáš; přecenění jen u položek z faktury.
 - 1.0.49 (2. 12. 2026): pohoda – Wahoo: stahování dat z B2B skriptem wahoo.ps1 a pravidlo pro ceny.
+- 1.0.50 (2. 12. 2026): bsadmin – práce na webu neobjednávat u BSSHOP, když to jde udělat sami.
