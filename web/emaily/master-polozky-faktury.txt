@@ -1,0 +1,23 @@
+#if($_prazdne)
+ #stop
+#end
+#if($_prvni)
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width: 100%; font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #444444;">
+<tbody>
+#end
+<tr>
+<td width="68" valign="top" style="width: 68px; padding: 14px 12px 14px 0; border-bottom: 1px solid #eeeeee;"><img src="$PRODUCT-IMAGE($FAPol_RefSKz)&amp;fid=mail" width="56" alt="" style="display: block; width: 56px; max-width: 56px; height: auto; border: 0;"></td>
+<td valign="top" style="padding: 14px 0; border-bottom: 1px solid #eeeeee; font-size: 14px; line-height: 1.45; color: #111111;"><a href="$.GetProductUrl($FAPol_BO)" style="color: #111111; font-weight: bold; text-decoration: none;">$FAPol_SText</a><br><span style="font-size: 12px; color: #999999;">Kód: $FAPol_Kod</span></td>
+<td valign="top" align="right" style="padding: 14px 0 14px 12px; border-bottom: 1px solid #eeeeee; font-size: 14px; line-height: 1.45; color: #111111; white-space: nowrap;"><strong>$.PriceTotalFormat($FAPol_BO, true, "n2") $MENA_FA</strong><br><span style="font-size: 12px; color: #999999;">$FAPol_Mnozstvi $FAPol_MJ &times; $.div($.PriceTotalFormat($FAPol_BO, true, "n2"),$FAPol_Mnozstvi)</span></td>
+</tr>
+#if($_posledni)
+<tr>
+<td colspan="2" style="padding: 14px 0 0 0; font-size: 16px; font-weight: bold; color: #111111;">Celkem</td>
+<td align="right" style="padding: 14px 0 0 0; font-size: 18px; font-weight: bold; color: #111111; white-space: nowrap;">$.PriceTotalFormat($FA_BO, true, "n2") $MENA_FA</td>
+</tr>
+<tr>
+<td colspan="3" align="right" style="font-size: 12px; color: #999999;">včetně DPH</td>
+</tr>
+</tbody>
+</table>
+#end

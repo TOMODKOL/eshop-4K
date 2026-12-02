@@ -1,0 +1,26 @@
+#if($_prazdne)
+ #stop
+#end
+#set($pz = "$!OBJPol_PoznamkaProZakaznika")
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width: 100%; border-bottom: 1px solid #eeeeee; font-family: Arial, Helvetica, sans-serif;">
+<tbody>
+<tr>
+<td width="68" valign="top" style="width: 68px; padding: 14px 12px 14px 0;">#if($.Skryta($OBJPol_BO))&nbsp;#else<img src="$PRODUCT-IMAGE($OBJPol_RefSKz)&amp;fid=mail" width="56" alt="" style="display: block; width: 56px; max-width: 56px; height: auto; border: 0;">#end</td>
+<td valign="top" style="padding: 14px 0; font-size: 14px; line-height: 1.45; color: #111111;">#if($.Skryta($OBJPol_BO))<span style="color: #444444;">$OBJPol_SText</span>#else<a href="$.GetProductUrl($OBJPol_BO)" style="color: #111111; font-weight: bold; text-decoration: none;">$OBJPol_Kod - $OBJPol_SText</a>#end#if($pz.Trim() != "")<br><span style="display: inline-block; margin-top: 6px; padding: 3px 8px; background-color: #fff3e0; border-radius: 4px; font-size: 12px; font-weight: bold; color: rgb(217,119,6);">$pz.Trim()</span><!--PLUSPOZN-->#end</td>
+<td valign="top" align="right" style="padding: 14px 0 14px 12px; font-size: 14px; line-height: 1.45; color: #111111; white-space: nowrap;"><strong>$.PriceTotalFormat($OBJPol_BO, true, "n2") $MENA</strong><br><span style="font-size: 12px; color: #999999;">$OBJPol_Mnozstvi $OBJPol_MJ &times; $this.Round($.div($.sum($OBJPol_Kc,$OBJPol_KcDPH),$OBJPol_Mnozstvi),2)</span></td>
+</tr>
+</tbody>
+</table>
+#if($_posledni)
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width: 100%; font-family: Arial, Helvetica, sans-serif;">
+<tbody>
+<tr>
+<td style="padding: 14px 0 0 0; font-size: 16px; font-weight: bold; color: #111111;">Celkem</td>
+<td align="right" style="padding: 14px 0 0 0; font-size: 20px; font-weight: bold; color: #111111; white-space: nowrap;">$.PriceTotalFormat($OBJ_BO, true, "n2") $MENA</td>
+</tr>
+<tr>
+<td colspan="2" align="right" style="font-size: 12px; color: #999999;">včetně DPH</td>
+</tr>
+</tbody>
+</table>
+#end
