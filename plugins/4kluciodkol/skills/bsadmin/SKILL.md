@@ -366,9 +366,9 @@ U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory
 - **Texty kategorií:** bez značek Maloja, 7Mesh, Alé, Sportful, Rapha, GT, Sidi a Veloforte.
 - **SEO úvodní stránky** (title, meta description, keywords): Internetový obchod → Uživatelský obsah. Popis a Klíčová slova jsou vlevo nahoře v sekci SEO, Titulek a Nadpis (H1) hlavní strany vpravo v sekci Titulek stránky. Ukládá se samo po opuštění pole (ověřeno 23. 11. 2026, návod BSSHOP-KB-5). Popis obsahuje hranici dopravy zdarma – při její změně ho upravit.
 - **SEO a text kategorie v BSADMIN:** Editor kategorií → kategorie (filtr nahoře vlevo, Enter) →
-  - záložka **SEO**: Titulek a Popis (meta description, do ~158 znaků);
+  - záložka **SEO**: Titulek a Popis (meta description, do ~158 znaků). Titulek piš **bez „| 4 KLUCI OD KOL“** – web ho za titulek kategorie přidává sám, jinak je tam dvakrát (Lake 2. 12. 2026);
   - záložka **Obsah na stránce**: zaškrtnout „Povolit vlastní obsah“ → Upravit obsah → Zobrazit → Zdrojový kód → vložit HTML (formát kat-obsah) → OK.
-  - **A zaškrtnout „Zobrazit na výpise produktů“** (vedle pole Název obsahu). Bez toho se text uloží, ale na webu se nezobrazí – titulek a meta popis přitom projdou (Fizik 30. 11. 2026, návod BSSHOP-KB-14). Kontrola na webu: stránka kategorie musí obsahovat `CategoryUserContent`.
+  - **A zaškrtnout „Zobrazit na výpise produktů“** (vedle pole Název obsahu). Bez toho se text uloží, ale na webu se nezobrazí – titulek a meta popis přitom projdou (Fizik 30. 11. 2026, návod BSSHOP-KB-14). Kontrola na webu: stránka kategorie musí obsahovat `CategoryUserContent`. „Zobrazit v záložce detailu produktu“ nechat vypnuté (jinak se text kategorie ukáže jako záložka u každého produktu).
   - Ukládá se samo při přepnutí. Hláška „Ověření přepsání novějšího záznamu“ → Ne, pak Aktualizovat a zadat znovu.
 - **Kategorie se zboží i podkategoriemi:** když jsou karty přímo v nadřazené kategorii (např. Středy, Ložiska, Hlavové složení), musí mít v Obsahu na stránce zaškrtnuté „Zobrazit produkty“, jinak web ukáže jen podkategorie a 0 produktů.
 
