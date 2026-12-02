@@ -79,7 +79,8 @@ MODEL = {'sl', 'lite', 'race', 'aero', 'ultra', 'mips', 'team', 'comp', 'hi-mod'
          'thin', 'thick', 'knurl', 'mushroom', 'mx',
          # audit 1. 12.: sedla San Marco Sport × Dynamic × Racing × Supercomfort, pláště Michelin Magi-X × Gum-X × Racing/Performance Line = jiné výrobky
          'sport', 'dynamic', 'racing', 'supercomfort', 'magi-x', 'gum-x', 'performance',
-         'corsa', 'maxhit', 'xd15', 'torqtite', 'threadfit'}   # technologie Enduro = jiné výrobky
+         'corsa', 'maxhit', 'xd15', 'torqtite', 'threadfit',
+         'cc', 'flat', 'hp', 'hv'}   # 2. 12.: Uvex Rise × Rise CC, Fizik Nanuq × Nanuq Flat, Lezyne Drive HP × HV   # technologie Enduro = jiné výrobky
 BARVA_I_MODEL = {'light', 'air', 'carbon'}   # „Light Black“, „Air Blue“: když za nimi jde další slovo, může to být barva
 def slova_modelu(r):   # slova modelu/velikosti ve zbytku názvu (kromě „Light Black“ apod., kde jde o barvu)
     out = []
@@ -169,7 +170,8 @@ def seskupit(MK, vypis=False):   # skupiny barev; MK = kód modelu u každého p
                 mx = 5 if l >= bpos + 3 else 3   # dlouhé barvy („Hydrogen White/Uranium Black Matt“) jen u delšího názvu modelu
                 stejna_slova = slova_modelu(ra) == slova_modelu(rb) and cast_modelu(ra) == cast_modelu(rb)
                 podle_nazvu = 0 < len(ra) <= mx and 0 < len(rb) <= mx and nodig(ra) and nodig(rb) and stejna_slova \
-                    and zaklad(prods[ids[a]][1]) == zaklad(prods[ids[b]][1])
+                    and (zaklad(prods[ids[a]][1]) == zaklad(prods[ids[b]][1])
+                         or not any(t in ('-', '–') for t in x[:l]))   # „ - “ jen v barvě („Forest Green - Caramel“, Fizik) → nevadí (2. 12. 2026)
                 pary.append((ids[a], ids[b], podle_nazvu))
                 if not lze_spojit(ids[a], ids[b]): continue
                 ka, kb = MK[ids[a]], MK[ids[b]]
