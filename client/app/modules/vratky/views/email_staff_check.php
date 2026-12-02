@@ -11,7 +11,7 @@ require __DIR__ . '/email_head.php'; ?>
 </td></tr>
 <tr><td style="padding:16px 28px 0">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.45">
-  <?php $imgs = Service::lineImages($lines); $th = fn(string $u) => $u !== '' ? '<img src="' . e($u) . '" width="56" height="56" alt="" style="display:block;width:56px;height:56px;object-fit:contain;border:1px solid #ececea;border-radius:8px;background:#ffffff">' : '<div style="width:56px;height:56px;border-radius:8px;background:#f2f2f0"></div>'; ?>
+  <?php $imgs = Service::lineImages($lines); $th = fn(string $u) => $u !== '' ? '<img src="' . e(\App\Modules\Vratky\Eshop::mailImage($u)) . '" width="56" height="56" alt="" style="display:block;width:56px;height:56px;object-fit:contain;border:1px solid #ececea;border-radius:8px;background:#ffffff">' : '<div style="width:56px;height:56px;border-radius:8px;background:#f2f2f0"></div>'; ?>
   <?php foreach ($lines as $l): if ($l['action'] === 'reklamovat') continue; $im = $imgs[$l['id']] ?? ['old' => '', 'new' => '']; ?>
     <tr><td style="padding:10px 0;border-bottom:1px solid #ececea"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
       <td width="68" valign="top" style="width:68px"><?= $th($im['old']) ?></td>

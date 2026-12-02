@@ -25,7 +25,7 @@ require __DIR__ . '/email_head.php'; ?>
   <?php $imgs = Service::lineImages($lines); ?>
   <?php foreach ($lines as $l): $im = $imgs[$l['id']] ?? ['old' => '', 'new' => '']; ?>
     <tr><td style="padding:12px 0;border-bottom:1px solid #ececea">
-      <?php $th = fn(string $u) => $u !== '' ? '<img src="' . e($u) . '" width="56" height="56" alt="" style="display:block;width:56px;height:56px;object-fit:contain;border:1px solid #ececea;border-radius:8px;background:#ffffff">' : '<div style="width:56px;height:56px;border-radius:8px;background:#f2f2f0"></div>'; ?>
+      <?php $th = fn(string $u) => $u !== '' ? '<img src="' . e(\App\Modules\Vratky\Eshop::mailImage($u)) . '" width="56" height="56" alt="" style="display:block;width:56px;height:56px;object-fit:contain;border:1px solid #ececea;border-radius:8px;background:#ffffff">' : '<div style="width:56px;height:56px;border-radius:8px;background:#f2f2f0"></div>'; ?>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td width="68" valign="top" style="width:68px"><?= $th($im['old']) ?></td><td valign="top">
       <span style="<?= $label ?>"><?= e(Service::actionLabel($l)) ?></span><br>
       <strong><?= e($l['item_name']) ?><?= $l['qty'] > 1 ? ' × ' . (int) $l['qty'] : '' ?></strong><span style="color:#777"><?= $l['item_code'] ? ' · ' . e($l['item_code']) : '' ?> · <?= e(money($l['unit_price'])) ?></span><br>

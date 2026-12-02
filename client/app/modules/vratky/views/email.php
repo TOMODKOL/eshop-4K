@@ -40,7 +40,7 @@ require __DIR__ . '/email_head.php'; ?>
 <tr><td style="padding:28px 28px 0 28px">
   <div style="font-size:16px;font-weight:bold;color:#111111;padding-bottom:10px;border-bottom:2px solid #111111">Zboží</div>
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;line-height:1.45;color:#444444">
-  <?php $imgs = Service::lineImages($lines); $thumb = fn(string $u) => $u !== '' ? '<img src="' . e($u) . '" width="56" height="56" alt="" style="display:block;width:56px;height:56px;object-fit:contain;border:0;background:#ffffff">' : '<div style="width:56px;height:56px;border-radius:8px;background:#f2f2f0"></div>'; ?>
+  <?php $imgs = Service::lineImages($lines); $thumb = fn(string $u) => $u !== '' ? '<img src="' . e(\App\Modules\Vratky\Eshop::mailImage($u)) . '" width="56" height="56" alt="" style="display:block;width:56px;height:56px;object-fit:contain;border:0;background:#ffffff">' : '<div style="width:56px;height:56px;border-radius:8px;background:#f2f2f0"></div>'; ?>
   <?php $rej = ($ret['status'] ?? '') === 'zamitnuto'; foreach ($lines as $l): $im = $imgs[$l['id']] ?? ['old' => '', 'new' => '']; ?>
     <tr><td style="padding:14px 0;border-bottom:1px solid #eeeeee">
       <span style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#777"><?= e(Service::actionLabel($l)) ?></span>

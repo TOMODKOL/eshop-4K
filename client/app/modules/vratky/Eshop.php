@@ -28,6 +28,16 @@ final class Eshop
         return $p !== null && !empty($p['product']) && empty($p['sizes']);
     }
 
+    /**
+     * Adresa náhledu pro e-mail: CDN e-shopu posílá obrázky jako WebP (i s příponou .jpg) a klasický Outlook WebP neumí.
+     * Parametr fid=mail vrátí skutečný JPEG (stejně to dělá BSSHOP ve svých e-mailech).
+     */
+    public static function mailImage(string $u): string
+    {
+        if ($u === '' || !str_contains($u, '4kluciodkol.cz') || str_contains($u, 'fid=mail')) return $u;
+        return $u . (str_contains($u, '?') ? '&' : '?') . 'fid=mail';
+    }
+
     /** Náhled zboží (malý obrázek z CDN e-shopu), '' = není. */
     /** Kolik stránek e-shopu smí jeden požadavek nově stáhnout (null = bez omezení) – výpis v administraci. */
     public static ?int $budget = null;
