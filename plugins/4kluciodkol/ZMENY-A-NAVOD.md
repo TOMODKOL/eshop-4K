@@ -33,3 +33,4 @@ Aplikace kontroluje aktualizace sama. Ručně: Customize → Plugins → u marke
 - 1.0.49 (2. 12. 2026): pohoda – Wahoo: stahování dat z B2B skriptem wahoo.ps1 a pravidlo pro ceny.
 - 1.0.50 (2. 12. 2026): bsadmin – práce na webu neobjednávat u BSSHOP, když to jde udělat sami.
 - 1.0.51 (2. 12. 2026): pohoda – N Distribution: data pro karty z n1shop.cz, platba GoPay kartou.
+- 1.0.53 (3. 12. 2026): pohoda – sklad KOMIS je konsignace (ne vlastní zásoba, ne do inventury; Cannondale od ASPIRE), Cyklospeci vlastní sklad; GLS zásilku skript jen připraví, štítek z MyGLS, FV až po tisku; splátky půjčky společníka = financování; export dat i pod účtem Oty do Pomocnik\Analytika.
