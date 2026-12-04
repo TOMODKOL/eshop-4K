@@ -442,8 +442,8 @@
           // nejnovější = nejvyšší ID karty z adresy (-p123456/), 1. 12. 2026
           if (state.sort === 'new') list = list.slice().sort(function (a, b) { return pid(b) - pid(a); });
           if (state.sort === 'desc') list = list.slice().sort(function (a, b) { return D.p[b][3] - D.p[a][3]; });
-          var cc = {}; base.forEach(function (i) { var t = top(D.p[i][6]); if (t) cc[t] = (cc[t] || 0) + 1; });
-          var bc = {}; all.forEach(function (i) { var b = D.b[D.p[i][5]]; if (b) bc[b] = (bc[b] || 0) + 1; });
+          var cc = {}; base.forEach(function (i) { var t = top(D.p[i][6]); if (t) cc[t] = (cc[t] || 0) + clen(i).length; });
+          var bc = {}; all.forEach(function (i) { var b = D.b[D.p[i][5]]; if (b) bc[b] = (bc[b] || 0) + clen(i).length; });
           var rz = rozbal(list, 12, function (j) { var p = D.p[j]; return (!state.brand || D.b[p[5]] === state.brand) && (!state.stock || p[4] === 1); });
           var nL = rz ? rz.length : pocet(list);
           var h = '<div class="k4h-bar"><span class="k4h-count"><b>' + nL + '</b> ' + nProd(nL).replace(/^\d+ /, '') +
@@ -458,7 +458,7 @@
             h += '<div class="k4h-kat">Jen v kategorii <b>' + esc(kn) + '</b> <a href="#" id="k4h-kat-x">hledat všude (' + pocet(r.items) + ')</a> <a href="' + esc(KAT[1]) + '">celá kategorie ' + esc(kn) + ' →</a></div>';
           }
           var ck = Object.keys(cc).sort(function (a, b) { return cc[b] - cc[a]; });
-          if (!state.kat && (ck.length > 1 || state.cat)) h += '<div class="k4h-facets"><button class="k4h-chip' + (state.cat ? '' : ' k4h-on') + '" data-cat="">Vše<small>' + base.length + '</small></button>' +
+          if (!state.kat && (ck.length > 1 || state.cat)) h += '<div class="k4h-facets"><button class="k4h-chip' + (state.cat ? '' : ' k4h-on') + '" data-cat="">Vše<small>' + pocet(base) + '</small></button>' +
             ck.map(function (c) { return '<button class="k4h-chip' + (state.cat === c ? ' k4h-on' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '<small>' + cc[c] + '</small></button>'; }).join('') + '</div>';
           var bk = Object.keys(bc).sort(function (a, b) { return bc[b] - bc[a]; });
           if (bk.length > 1 || state.brand) h += '<div class="k4h-facets">' + bk.slice(0, 14).map(function (b) { return '<button class="k4h-chip' + (state.brand === b ? ' k4h-on' : '') + '" data-brand="' + esc(b) + '">' + esc(b) + '<small>' + bc[b] + '</small></button>'; }).join('') + '</div>';
