@@ -129,6 +129,10 @@
         if (t.length > s.length && t.lastIndexOf(s, 0) === 0) take(t, s.length >= 3 ? 0.9 : 0.6);
       }
     }
+    // část slova uvnitř jiného slova („duše“ → bezdušové ventilky, Bezduše; „sada“ → „opravnasada“), jen když od začátku slova skoro nic nenajdeme (4. 12. 2026)
+    if (s.length >= 4 && Object.keys(out).length < 3) {
+      for (var z = 0; z < VKEYS.length; z++) { var w = VKEYS[z]; if (w.length > s.length && w.indexOf(s, 1) > 0) take(w, 0.75); }
+    }
     if (s.length >= 5 && Object.keys(out).length < 3) {
       var max = s.length >= 7 ? 2 : 1;
       for (var m = 0; m < VKEYS.length; m++) {
