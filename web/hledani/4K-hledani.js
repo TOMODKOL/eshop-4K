@@ -19,7 +19,7 @@
     if (t.length < 5 || /\d/.test(t)) return t;
     return t.replace(/(ami|ach|ech|ich|ych|emi|ovy|ove|ovi|ou|em|y|a|e|i|o|u)$/, '');
   }
-  var PREDP = { bez: 1, pod: 1, nad: 1, pre: 1, pri: 1, roz: 1, pro: 1, vy: 1, za: 1, do: 1, od: 1, ne: 1, sou: 1, mezi: 1, proti: 1, celo: 1, dvou: 1, jedno: 1, polo: 1 };
+  var BIG = Object.create(null), PREDP = { bez: 1, pod: 1, nad: 1, pre: 1, pri: 1, roz: 1, pro: 1, vy: 1, za: 1, do: 1, od: 1, ne: 1, sou: 1, mezi: 1, proti: 1, celo: 1, dvou: 1, jedno: 1, polo: 1 };
   var STOP = { a: 1, na: 1, do: 1, pro: 1, s: 1, se: 1, v: 1, ve: 1, z: 1, k: 1, i: 1, the: 1, and: 1 };
   // slova, která lidé píšou jinak než my (klíč i hodnota už normalizované, hodnoty se hledají místo klíče)
   var SYN = {
@@ -64,7 +64,7 @@
         var nm = norm(p[1]).split(' '), cat = d.c[p[6]] || ['', ''], br = norm(d.b[p[5]] || '');
         nm.forEach(function (t, k) {
           add(stem(t), i, k === 0 ? 3.4 : 3);   // první slovo = druh zboží (helma, dres, kolo…)
-          if (k && nm[k - 1]) add(nm[k - 1] + t, i, 3);   // „super six“ i „supersix“
+          if (k && nm[k - 1]) { add(nm[k - 1] + t, i, 3); BIG[nm[k - 1] + t] = 1; }   // „super six“ i „supersix“
         });
         br.split(' ').forEach(function (t) { add(stem(t), i, 3); });
         if (br) add(br.replace(/ /g, ''), i, 3);
@@ -136,7 +136,7 @@
       // jen za českou předponou („bez|duš“, „celo|odpruž“), jinak by „duše“ našlo „Dusk“ nebo „Industrial“
       for (var z = 0; z < VKEYS.length; z++) {
         var w = VKEYS[z], at = w.indexOf(sz, 2);
-        if (at > 0 && w.length > sz.length && PREDP[w.slice(0, at)]) take(w, 0.75);
+        if (at > 0 && w.length > sz.length && PREDP[w.slice(0, at)] && !BIG[w]) take(w, 0.75);   // ne spojená dvě slova („Pro Dusk“)
       }
     }
     if (s.length >= 5 && Object.keys(out).length < 3) {
