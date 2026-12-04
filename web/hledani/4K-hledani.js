@@ -19,6 +19,7 @@
     if (t.length < 5 || /\d/.test(t)) return t;
     return t.replace(/(ami|ach|ech|ich|ych|emi|ovy|ove|ovi|ou|em|y|a|e|i|o|u)$/, '');
   }
+  var PREDP = { bez: 1, pod: 1, nad: 1, pre: 1, pri: 1, roz: 1, pro: 1, vy: 1, za: 1, do: 1, od: 1, ne: 1, sou: 1, mezi: 1, proti: 1, celo: 1, dvou: 1, jedno: 1, polo: 1 };
   var STOP = { a: 1, na: 1, do: 1, pro: 1, s: 1, se: 1, v: 1, ve: 1, z: 1, k: 1, i: 1, the: 1, and: 1 };
   // slova, která lidé píšou jinak než my (klíč i hodnota už normalizované, hodnoty se hledají místo klíče)
   var SYN = {
@@ -132,7 +133,11 @@
     // část slova uvnitř jiného slova („duše“ → bezdušové ventilky, Bezduše; „sada“ → „opravnasada“), jen když od začátku slova skoro nic nenajdeme (4. 12. 2026)
     if (s.length >= 4 && Object.keys(out).length < 3) {
       var sz = s.replace(/[aeiouy]$/, '');   // slova v indexu jsou zkrácená („bezdušové“ → „bezdusov“), proto bez koncové samohlásky
-      for (var z = 0; z < VKEYS.length; z++) { var w = VKEYS[z]; if (w.length > sz.length && w.indexOf(sz, 1) > 0) take(w, 0.75); }
+      // jen za českou předponou („bez|duš“, „celo|odpruž“), jinak by „duše“ našlo „Dusk“ nebo „Industrial“
+      for (var z = 0; z < VKEYS.length; z++) {
+        var w = VKEYS[z], at = w.indexOf(sz, 2);
+        if (at > 0 && w.length > sz.length && PREDP[w.slice(0, at)]) take(w, 0.75);
+      }
     }
     if (s.length >= 5 && Object.keys(out).length < 3) {
       var max = s.length >= 7 ? 2 : 1;
