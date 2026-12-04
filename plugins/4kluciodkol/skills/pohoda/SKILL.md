@@ -223,6 +223,7 @@ Podrobnosti dohledat přes WebFetch v příslušné kapitole: Finance/Banka, Fin
   - Faktura v cizí měně placená z CZK účtu (částky nesedí, automatická likvidace „nenalezen doklad“): v Bance vybrat pohyb → spodní záložka **Likvidace** → pravý klik → **Přidat likvidaci výběrem dle VS** → vybrat fakturu → menu **Zlikvidovat** → v okně „Likvidace v cizí měně“ zaškrtnout „Ruční úprava bez přepočtu“, Částka = EUR z faktury, „po přepočtu“ = Kč z banky (kurzový rozdíl dopočte Pohoda) → Zlikvidovat → uložit záznam Ctrl+Enter.
   - Uložení záznamu v Pohodě = Ctrl+Enter (Ctrl+S nefunguje).
   - Okno „Správce importů“ (BSSHOP) bývá maximalizované přes Pohodu – minimalizovat ho a přepnout se na Pohodu v liště vzdálené plochy. Okno PowerShellu pomocníka na firemním PC může zakrývat levou půlku obrazovky – minimalizovat ho.
+  - **Před prací na obrazovce vždy spustit přes pomocníka `& 'D:\\Pomocnik\\okna.ps1' -Akce Relace`** – dá relaci dopředu a uklidí ostatní okna; mstsc nikdy znovu neotevírat (podrobně skill bsadmin, „Okna na KANCL“).
   - Okno vzdálené plochy musí být viditelné a nezakryté; když snímky ukazují tmavý obdélník, požádat uživatele o uvolnění obrazovky.
 - Schémata/vzory: www.stormware.cz/xml/schema/version_2/*.xsd (číst přes vestavěný prohlížeč).
 
