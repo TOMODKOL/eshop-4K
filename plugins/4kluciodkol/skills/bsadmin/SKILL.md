@@ -214,6 +214,8 @@ Zápis a změna parametrů přes XML a fixace cen: viz skill pohoda. Tady jsou j
 | Popis | 1. Eshop popis CZ |
 | Geometrie | 2. Eshop popis CZ |
 | Velikosti | 3. Eshop popis CZ (záložka Tabulka velikostí) |
+| Popis4 | 4. Eshop popis CZ (záložka Specifikace) |
+| Popis5 | 5. Eshop popis CZ (záložka „Návod k použití“, od 4. 12. 2026) |
 | KlicovaSlova | Klíčová slova pro hledání CZ |
 | Obrazky | Obrázky |
 
@@ -276,6 +278,8 @@ Jak má popis vypadat (obsah, šablony, terminologie, oslovení, kontakt) je jen
 - Hromadně se popisy dostávají na web jen přes složku Importy (`import-…csv`).
 
 ### Obrázky a videa
+- **Názvy záložek popisů** (1.–5. popis) se nastavují jen u kořene „Všechny sklady“: Editor kategorií → Všechny sklady → záložka „Další seznamy produktů, titulky popisů produktů a bannery“ → Nadpisy záložek popisů produktů. Teď: 4. = Specifikace, 5. = Návod k použití (4. 12. 2026); záložka se na webu ukáže jen u produktu s vyplněným polem.
+- **Návody PDF** výrobce/dovozce dávat do `Fotky\<Značka>` (úloha Fotky-FTP od 4. 12. 2026 nahrává i .pdf, `$Pripony` v nahraj-fotky.ps1) a odkazovat z 5. popisu (sloupec `Popis5`), ne z cizího disku.
 - **Obrázky v popisech** jsou na vlastním FTP ve složce `Obrázky/Eshop/<Značka>`, ne odkazem na web výrobce. Nahrávají se samy: soubor uložený do `Pomocnik\Fotky\<Značka>` dá KANCL na FTP do 5 minut (úloha Fotky-FTP, viz skill pohoda). Ručně jen výjimečně přes BSADMIN → Internetový obchod → FTP klient.
 - **Další fotky značky** dávat přímo do `Fotky\<Značka>` (ne do podsložky) – úloha Fotky-FTP podsložky na FTP NEnahrává (ověřeno 30. 11. 2026: `Fotky\Uvex\galerie-20261130` zůstal na CDN 404). Soubory se nepřepisují, takže stačí nové jedinečné názvy.
 - **Fotky galerie (galerie-…csv) jako JPG** s příponou `-g.jpg` (např. `helma-uvex-quatro-all-black-1-g.jpg`), ne WebP – WebP je jen pro obrázky v popisu. Galerii importovat až po ověření, že soubory jsou na CDN (HTTP 200).
