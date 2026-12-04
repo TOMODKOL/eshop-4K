@@ -10,6 +10,7 @@ use App\Core\Db;
  *
  * {"orders":[{"invoice_no":"260101933","order_no":"8810007130","invoice_date":"2026-11-02",
  *   "email":"jana@email.cz","customer_name":"Jana Nováková","phone":"+420…","total":4749.23,
+ *   "shipping":{"name":"Zásilkovna Z-BOX","paid":89},
  *   "items":[{"code":"…","name":"…","qty":1,"unit_price":1990}]}]}
  * unit_price = cena za kus včetně DPH po slevě. Stejná faktura poslaná znovu se přepíše.
  * source: eshop (faktura s objednávkou 8810…, výchozí), prodejna (prodejka 26PH…), faktura (ostatní vydané faktury).
@@ -43,6 +44,11 @@ final class Sync
                     'updated_at' => $now,
                 ];
                 // číslo balíku z poznámky faktury (ZAS: Z…, GLSParcel: …) – jen když přišlo, ať ho prázdná hodnota nesmaže
+                // doprava k zákazníkovi z faktury (vrácení dopravy při odstoupení od celé objednávky) – jen když přišla
+                if (isset($o['shipping']) && is_array($o['shipping'])) {
+                    $row['shipping_name'] = mb_substr(trim((string) ($o['shipping']['name'] ?? '')), 0, 190);
+                    $row['shipping_paid'] = max(0, round((float) ($o['shipping']['paid'] ?? 0), 2));
+                }
                 [$carrier, $parcel] = self::parcel((string) ($o['note'] ?? ''));
                 if ($parcel !== '') { $row['parcel_carrier'] = $carrier; $row['parcel_no'] = $parcel; }
                 $id = Db::value('SELECT id FROM orders WHERE invoice_no = ?', [$inv]);
@@ -56,6 +62,8 @@ final class Sync
                         foreach (array_values($o['items']) as $n => $it) {
                             if (ctype_digit((string) ($it['stock_id'] ?? ''))) Db::exec('UPDATE order_items SET stock_id = ? WHERE order_id = ? AND line_no = ? AND stock_id IS NULL', [(int) $it['stock_id'], $id, $n]);
                         }
+                        // dorazila doprava → přepočítat vrácení dopravy u otevřených vratek bez dokladu
+                        if (isset($row['shipping_paid'])) Service::recheckShipRefund((int) $id);
                         return;
                     }
                     Db::exec('DELETE FROM order_items WHERE order_id = ?', [$id]);

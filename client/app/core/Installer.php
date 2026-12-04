@@ -30,7 +30,7 @@ final class Installer
     }
 
     /** Doplnění sloupců do už nainstalované databáze (na Forpsi). Značka v storage/ zajistí, že se to spustí jen jednou. */
-    public const SCHEMA = 16;
+    public const SCHEMA = 17;
 
     /** Tabulka plateb kartou (GP webpay) z sql/mysql.sql – pro doplnění do už nainstalované databáze. */
     public static function cardPaymentsSql(): string
@@ -98,6 +98,9 @@ final class Installer
             'ALTER TABLE returns ADD COLUMN doc_mailed_at DATETIME NULL',
             // v16: datum přijaté objednávky z Pohody (Vánoce 2026: vrácení do 15. 1. podle data objednávky)
             'ALTER TABLE orders ADD COLUMN order_date DATE NULL',
+            // v17: doprava k zákazníkovi z faktury (vrácení dopravy při odstoupení od celé objednávky)
+            "ALTER TABLE orders ADD COLUMN shipping_name VARCHAR(190) NOT NULL DEFAULT ''",
+            'ALTER TABLE orders ADD COLUMN shipping_paid DECIMAL(12,2) NOT NULL DEFAULT 0',
         ];
         foreach ($cols as $sql) {
             try { Db::exec($sql); } catch (\Throwable $e) {

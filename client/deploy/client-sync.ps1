@@ -83,6 +83,21 @@ function Polozky($doklad, [string]$detail, [string]$polozka) {
     }
     return ,$polozky
 }
+# Doprava k zákazníkovi z položek dokladu (do portálu se dřív neposílala → vrácení dopravy při odstoupení bylo vždy 0, oprava 4. 12. 2026)
+$Doprava = '(?i)doprav|po[sš]tovn|výdejní místo|vydejni misto|z-box|zásilkovn|zasilkovn|balíkovn|balikovn|\bgls\b|\bppl\b|\bdpd\b|česká pošta|ceska posta'
+$NeniDoprava = '(?i)dob[ií]rk|platba|poplatek za platbu|zaokrouhl'
+function Doprava($doklad, [string]$detail, [string]$polozka) {
+    $zaplaceno = 0.0; $nazev = ''
+    foreach ($p in $doklad.SelectNodes("./*[local-name()='$detail']/*[local-name()='$polozka']")) {
+        $t = Text $p 'text'
+        if ($t -notmatch $Doprava -or $t -match $NeniDoprava) { continue }
+        $celkem = Cislo (Text $p 'homeCurrency/priceSum')
+        if ($celkem -le 0) { continue }
+        if (-not $nazev) { $nazev = $t }
+        $zaplaceno += $celkem
+    }
+    return [ordered]@{ name = $nazev; paid = [math]::Round($zaplaceno, 2) }
+}
 function Soucet($s) {
     return [math]::Round((Cislo (Text $s 'priceNone')) + (Cislo (Text $s 'priceLowSum')) + (Cislo (Text $s 'priceHighSum')) + (Cislo (Text $s 'round/priceRound')), 2)
 }
@@ -112,6 +127,7 @@ function Z-Faktury($f) {
         customer_name = $jmeno
         phone         = (Text $adr 'phone')
         total         = (Soucet (Uzel $f 'invoiceSummary/homeCurrency'))
+        shipping      = (Doprava $f 'invoiceDetail' 'invoiceItem')
         note          = $(if ((Text $h 'note') -match '(ZAS|GLSParcel|GLCZ|GLS|PPL\w*)\s*:\s*Z?\d{6,}') { $Matches[0] } else { '' })   # jen číslo balíku – datum převzetí si zjistí portál
         items         = $polozky
     }
@@ -140,6 +156,7 @@ function Z-Prodejky($p) {
         customer_name = $jmeno
         phone         = (Text $adr 'phone')
         total         = (Soucet (Uzel $p 'prodejkaSummary/homeCurrency'))
+        shipping      = (Doprava $p 'prodejkaDetail' 'prodejkaItem')
         items         = $polozky
     }
 }
