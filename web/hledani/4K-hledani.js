@@ -206,6 +206,16 @@
     return r.sort(function (a, b) { return parseFloat(a.replace(',', '.')) - parseFloat(b.replace(',', '.')); }).map(function (x) { return [x, x === ROZ[i] ? i : by[x]]; });
   }
   function varianty(i) { return skupina(i).filter(function (j) { return j !== i; }); }
+  // všechny karty skupiny (barvy i rozměry) – pro počty a pro rozbalení malých výsledků (4. 12. 2026)
+  function clen(i) { var g = D.p[i][9], m = g != null && GRP[g] && GRP[g].length > 1 ? GRP[g] : null; return m ? [i].concat(m.filter(function (j) { return j !== i; })) : [i]; }
+  function pocet(items) { return items.reduce(function (s, i) { return s + clen(i).length; }, 0); }
+  function nProd(n) { return n + ' ' + (n === 1 ? 'produkt' : n >= 2 && n <= 4 ? 'produkty' : 'produktů'); }
+  // málo výsledků → každá barva jako samostatná karta (jako ve výpisu kategorie), jinak jedna karta za model + „další varianty“
+  function rozbal(items, max, ok) {
+    if (pocet(items) > max) return null;
+    var out = []; items.forEach(function (i) { clen(i).forEach(function (j) { if (j === i || !ok || ok(j)) out.push(j); }); });
+    return out;
+  }
   function nVar(n) { return n + ' ' + (n === 1 ? 'další varianta' : n < 5 ? 'další varianty' : 'dalších variant'); }
   // dlaždice variant: malá fotka + to, čím se varianta liší (barva, model); aktuální zvýrazněná
   function dlazdice(ids, cur) {
@@ -343,14 +353,15 @@
       return '<a href="/hledat/?q=' + encodeURIComponent(q) + '#znacka=' + encodeURIComponent(D.b[b]) + '">' + esc(D.b[b]) + '</a>';
     }).join('') + '</div>';
     if (!cs.length && !bs.length && !st.length) html += '<div class="k4h-none">Nic dalšího k dotazu.</div>';
-    html += '</div><div class="k4h-main"><div class="k4h-h">Produkty' + (it.length ? ' (' + it.length + ')' : '') + '</div>';
+    var nAll = pocet(it), rz = rozbal(it, 8);
+    html += '</div><div class="k4h-main"><div class="k4h-h">Produkty' + (it.length ? ' (' + nAll + ')' : '') + '</div>';
     if (it.length) {
-      html += '<div class="k4h-list">' + it.slice(0, 8).map(function (i) {
-        var p = D.p[i], v = varianty(i);
+      html += '<div class="k4h-list">' + (rz || it.slice(0, 8)).map(function (i) {
+        var p = D.p[i], v = rz ? [] : varianty(i);
         return '<div class="k4h-itw"><a class="k4h-it" href="' + esc(p[0]) + '"><span class="k4h-img" style="background-image:url(\'' + esc(img(p, 0)) + '\')"></span><span><span class="k4h-n">' + esc(p[1]) + '</span><span class="k4h-p">' + cena(p[3]) +
           dost(p) + '</span></span></a>' +
           (v.length ? '<button type="button" class="k4h-vbtn" data-i="' + i + '">+ ' + nVar(v.length) + '</button>' : '') + '</div>';
-      }).join('') + '</div><a class="k4h-all" href="/hledat/?q=' + encodeURIComponent(q) + '">Zobrazit všech ' + it.length + ' výsledků</a>';
+      }).join('') + '</div><a class="k4h-all" href="/hledat/?q=' + encodeURIComponent(q) + '">Zobrazit všechny výsledky (' + nAll + ')</a>';
     } else html += '<div class="k4h-none">K „' + esc(q) + '“ jsme nic nenašli. Zkuste jiné slovo, nebo nám zavolejte na 604 998 800.</div>';
     html += '</div>';
     drop.innerHTML = html; sel = -1; place(); drop.hidden = false;
@@ -433,7 +444,9 @@
           if (state.sort === 'desc') list = list.slice().sort(function (a, b) { return D.p[b][3] - D.p[a][3]; });
           var cc = {}; base.forEach(function (i) { var t = top(D.p[i][6]); if (t) cc[t] = (cc[t] || 0) + 1; });
           var bc = {}; all.forEach(function (i) { var b = D.b[D.p[i][5]]; if (b) bc[b] = (bc[b] || 0) + 1; });
-          var h = '<div class="k4h-bar"><span class="k4h-count"><b>' + list.length + '</b> ' + (list.length === 1 ? 'produkt' : list.length >= 2 && list.length <= 4 ? 'produkty' : 'produktů') +
+          var rz = rozbal(list, 12, function (j) { var p = D.p[j]; return (!state.brand || D.b[p[5]] === state.brand) && (!state.stock || p[4] === 1); });
+          var nL = rz ? rz.length : pocet(list);
+          var h = '<div class="k4h-bar"><span class="k4h-count"><b>' + nL + '</b> ' + nProd(nL).replace(/^\d+ /, '') +
             (r.ignored.length ? ' · slovo „' + esc(r.ignored.join(', ')) + '“ jsme v názvech nenašli, hledáme bez něj' : '') + '</span>' +
             '<label><input type="checkbox" id="k4h-sk"' + (state.stock ? ' checked' : '') + '> Jen skladem</label>' +
             '<select id="k4h-sort" aria-label="Řazení"><option value="rel">Nejvíc odpovídá</option><option value="asc">Od nejlevnějšího</option><option value="desc">Od nejdražšího</option><option value="new">Nejnovější</option></select></div>';
@@ -442,7 +455,7 @@
           if (r.relaxed && list.length) h += '<div class="k4h-kat">Přesnou shodu se všemi slovy jsme nenašli, ukazujeme nejbližší.</div>';
           if (state.kat) {
             var kn = KAT[0].split(' > ').pop();
-            h += '<div class="k4h-kat">Jen v kategorii <b>' + esc(kn) + '</b> <a href="#" id="k4h-kat-x">hledat všude (' + r.items.length + ')</a> <a href="' + esc(KAT[1]) + '">celá kategorie ' + esc(kn) + ' →</a></div>';
+            h += '<div class="k4h-kat">Jen v kategorii <b>' + esc(kn) + '</b> <a href="#" id="k4h-kat-x">hledat všude (' + pocet(r.items) + ')</a> <a href="' + esc(KAT[1]) + '">celá kategorie ' + esc(kn) + ' →</a></div>';
           }
           var ck = Object.keys(cc).sort(function (a, b) { return cc[b] - cc[a]; });
           if (!state.kat && (ck.length > 1 || state.cat)) h += '<div class="k4h-facets"><button class="k4h-chip' + (state.cat ? '' : ' k4h-on') + '" data-cat="">Vše<small>' + base.length + '</small></button>' +
@@ -450,12 +463,12 @@
           var bk = Object.keys(bc).sort(function (a, b) { return bc[b] - bc[a]; });
           if (bk.length > 1 || state.brand) h += '<div class="k4h-facets">' + bk.slice(0, 14).map(function (b) { return '<button class="k4h-chip' + (state.brand === b ? ' k4h-on' : '') + '" data-brand="' + esc(b) + '">' + esc(b) + '<small>' + bc[b] + '</small></button>'; }).join('') + '</div>';
           if (!list.length) h += '<p class="k4h-none">Nic jsme nenašli. Zkuste jiné slovo, nebo nám zavolejte na 604 998 800 – poradíme.</p>';
-          h += '<div class="k4h-grid">' + list.slice(0, state.shown).map(function (i) {
-            var p = D.p[i], v = varianty(i);
+          h += '<div class="k4h-grid">' + (rz || list.slice(0, state.shown)).map(function (i) {
+            var p = D.p[i], v = rz ? [] : varianty(i);
             return '<div class="k4h-card"><a href="' + esc(p[0]) + '"><span class="k4h-img" style="background-image:url(\'' + esc(img(p, 1)) + '\')"></span><span class="k4h-n">' + esc(p[1]) + '</span><span class="k4h-p">' + cena(p[3]) + '</span>' + dost(p) + '</a>' +
               (v.length ? '<button type="button" class="k4h-vbtn" data-i="' + i + '">+ ' + nVar(v.length) + '</button>' : '') + '</div>';
           }).join('') + '</div>';
-          if (list.length > state.shown) h += '<button class="k4h-more" id="k4h-more">Zobrazit další (' + (list.length - state.shown) + ')</button>';
+          if (!rz && list.length > state.shown) h += '<button class="k4h-more" id="k4h-more">Zobrazit další (' + (list.length - state.shown) + ')</button>';
           if (state.kat) h += '<div class="k4h-dalsi"><a class="k4h-all" href="' + esc(KAT[1]) + '">Další zboží z kategorie ' + esc(KAT[0].split(' > ').pop()) + ' →</a></div>';
           page.innerHTML = h;
           page.querySelector('#k4h-sort').value = state.sort;
