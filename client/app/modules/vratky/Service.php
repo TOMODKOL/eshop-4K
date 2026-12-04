@@ -328,9 +328,11 @@ final class Service
         return $pick;
     }
 
-    /** Doprava na faktuře: [zaplaceno, název]. */
+    /** Doprava na faktuře: [zaplaceno, název]. Bere se z objednávky (pomocník ji posílá od 4. 12. 2026), u starších dat z položek. */
     public static function orderShipping(int $orderId): array
     {
+        $o = Db::one('SELECT * FROM orders WHERE id = ?', [$orderId]);
+        if ($o && (float) ($o['shipping_paid'] ?? 0) > 0) return [round((float) $o['shipping_paid'], 2), (string) ($o['shipping_name'] ?? '')];
         $paid = 0.0; $name = '';
         foreach (Db::all('SELECT * FROM order_items WHERE order_id = ? ORDER BY line_no, id', [$orderId]) as $i) {
             if (!self::isShippingLine($i)) continue;
@@ -338,6 +340,19 @@ final class Service
             $paid += max(0, (float) $i['unit_price']) * (float) $i['qty'];
         }
         return [$paid, $name];
+    }
+
+    /** Po doplnění dopravy z Pohody: přepočítat vrácení dopravy u otevřených vratek objednávky, ke kterým ještě není doklad. */
+    public static function recheckShipRefund(int $orderId): void
+    {
+        foreach (Db::all("SELECT * FROM returns WHERE order_id = ? AND doc_state = '' AND status NOT IN ('zamitnuto','vyrizeno') ORDER BY id", [$orderId]) as $r) {
+            $sr = self::shippingRefund($r);
+            if (abs($sr - (float) $r['ship_refund']) < 0.005) continue;
+            Db::exec('UPDATE returns SET ship_refund = ?, updated_at = ? WHERE id = ?', [$sr, Db::now(), $r['id']]);
+            Db::insert('return_events', ['return_id' => $r['id'], 'status' => null,
+                'note' => $sr > 0 ? 'Doplněno vrácení dopravy k zákazníkovi: ' . money($sr) . ' (vrací se celá objednávka).' : 'Vrácení dopravy zrušeno.',
+                'public' => 0, 'user_id' => null, 'created_at' => Db::now()]);
+        }
     }
 
     /**
@@ -619,8 +634,7 @@ final class Service
     {
         if (!$ret['order_id']) return 0.0;
         $all = Db::all('SELECT * FROM order_items WHERE order_id = ? AND qty > 0 ORDER BY line_no, id', [$ret['order_id']]);
-        $paid = 0.0;
-        foreach ($all as $i) if (self::isShippingLine($i) && (float) $i['unit_price'] > 0) $paid += (float) $i['unit_price'] * (float) $i['qty'];
+        [$paid] = self::orderShipping((int) $ret['order_id']);
         if ($paid <= 0) return 0.0;
         foreach ($all as $i) {
             if (self::isServiceLine($i)) continue;

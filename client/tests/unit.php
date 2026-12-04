@@ -28,6 +28,17 @@ t(Service::sizeOptions('helma POC Ventral Air MIPS M/L') === ['XS/S', 'S/M', 'L/
 t(!Service::nameHasSize('prací prášek ASSOS Active Wear Cleanser 1000ml') && Service::nameHasSize('dres POC M') && Service::nameHasSize('tretry LAKE 42,5') && Service::nameHasSize('ponožky XS-S'), 'pozná zboží bez velikosti');
 t(Service::sizeOptions('lahev Elite 750 ml') === [], 'bez velikosti → volné pole');
 
+// doprava k zákazníkovi z pomocníka (4. 12. 2026): odstoupení od celé objednávky → vrátíme i dopravu (nejvýš nejlevnější)
+Sync::import(['orders' => [['invoice_no' => '260109999', 'order_no' => '8810099999', 'invoice_date' => '2026-12-01', 'email' => 'test-doprava@example.cz',
+    'customer_name' => 'Test Doprava', 'total' => 1879, 'shipping' => ['name' => 'Zásilkovna Z-BOX', 'paid' => 89],
+    'items' => [['code' => 'X1', 'name' => 'zimní rukavice Test Black M', 'qty' => 1, 'unit_price' => 1790]]]]]);
+$o = \App\Core\Db::one("SELECT * FROM orders WHERE invoice_no = '260109999'");
+t(Service::orderShipping((int) $o['id']) === [89.0, 'Zásilkovna Z-BOX'], 'doprava z faktury se uloží k objednávce');
+$it = \App\Core\Db::one('SELECT * FROM order_items WHERE order_id = ?', [$o['id']]);
+$c = Service::calc([['action' => 'vratit', 'qty' => 1, 'item' => $it]], 'zbox', $o);
+t($c['ship_refund'] == 79.0 && $c['balance'] == 1790.0, 'vrácení celé objednávky: 1790 − 79 poštovné + 79 doprava = 1790 (je ' . $c['balance'] . ')');
+
+
 // účet
 t(Service::validAccount('123456789/0800') && Service::validAccount('19-2000145399/0800') && Service::validAccount('CZ6508000000192000145399'), 'platné účty');
 t(!Service::validAccount('12345') && !Service::validAccount('abc/0800'), 'neplatné účty');
@@ -395,5 +406,6 @@ t($c1['ship_refund'] == 0.0, 'částečné vrácení → doprava se nevrací');
 t(Service::deleteTest(Service::get((int) $ret['id']), null)['error'] !== null && Service::byNo($ret['no']) !== null, 'zaplacenou vratku smazat nejde');
 
 @unlink($db);
+
 echo $fail ? "\n$fail CHYB\n" : "\nVše v pořádku.\n";
 exit($fail ? 1 : 0);
