@@ -275,7 +275,7 @@ Podrobnosti dohledat přes WebFetch v příslušné kapitole: Finance/Banka, Fin
 - Protocycles: adresář id 8647, účet 2400748738/2010, KS 0308, Zboží/PD; faktura chodí jen jako odkaz „ZDE“ v e-mailu (eshop@protocycles.com) – pomocník ji stahuje pravidlem PostaOdkazy do Faktury\Protocycles; ručně jde otevřít ve vestavěném prohlížeči (objednavka/<id>/pdf/?cf=…).
 - Selle Royal (Fizik One-to-One sedla na míru, IT): adresář id 10591, řada 2615, Zboží, PN, 0 %, EUR, účet IT59N0306962471100000007005 (BCITITMMXXX), KS 0308. Karta každého sedla: kód `87149500-<ID>`, název `sedlo Fizik Adaptive ONETOONE R1|R3 - <ID>` (model z faktury, ID z „Your ord <ID>_…“), členění id 1946 (…/Sedla/Fizik/ONE-TO-ONE), výrobce FIZIK, prodej R1 12 500 / R3 11 500 Kč, jméno zákazníka do poznámky doplňuje uživatel. Příjemka i FP v EUR.
 - Levelsport (POC, LEZYNE): ISDOC; adresář id 8564, KS 0308, účet 994404-0004944017/0800, manipulační poplatek 119 Kč = vedlejší náklad. Lyžařské zboží POC: členění Helmy/Lyžařské helmy/Lyžařské helmy POC a Brýle/Lyžařské brýle POC, nejde na internet.
-- Schindler: ISDOC + feed; adresář id 8455, KS 0008, účet 1847082309/0800.
+- Schindler: ISDOC + feed; adresář id 8455, KS 0008, účet 1847082309/0800. Kódy karet BEZ předpony – kód karty = kód Schindleru (5. 12. 2026, na rozdíl od BB/PS).
 - KROSS SA (PL): adresář id 11421, KS 0308, účet 200020380/3060 (IBAN CZ27 3060 0000 0002 0002 0380, BPKOCZPP), platba předplatbou z Oberbank.
   - „AM“ v názvu/kódu (AMRC…, AMXC…, AMTL…) = značka **AMFLOW** – do položek i karet psát AMFLOW, nikdy KROSS (KROSS je jen dodavatel).
   - Proforma 99000xxxx = přijatá zálohová faktura (řada 2618), text „Záloha - proforma KROSS <číslo>, zakázka <zakázka> (předplatba)“, předkontace Nevím, položky „kolo AMFLOW … (kód, EAN)“ + doprava, 0 %. Proformu přiřadit k faktuře podle zakázky/reference a kódu kola.
@@ -301,7 +301,9 @@ Podrobnosti dohledat přes WebFetch v příslušné kapitole: Finance/Banka, Fin
 - ZOOKEE s.r.o.: objednávky přes B2B, dobírka PPL, bez feedu. Data pro nové karty (MOC, VOC, EAN) z B2B zookee.cz po přihlášení (26. 11. 2026).
 - ARIGA (světla Fenix): Tomáš sám do B2B ARIGA přístup nemá, mají ho kolegové (3. 12. 2026).
 - Cyklomax (CYKLOMAX, spol. s r.o., IČO 49704281): adresář id 8766, účet 553050227/0100, KS z faktury (0008), Zboží/PD, převodem. Faktura chodí na tomas@ jen jako odkaz z b2b@cyklomax.cz („ZOBRAZIT FAKTURU“, vyžaduje přihlášení) – stahuje ji cyklomax.ps1 (kap. 2). originalDocument = FO-RRRR-164-xxxxxx, VS = 164 + poslední číslice roku + číslo (např. 1646016842); dopravné DOPR = vedlejší náklad. Kódy Cyklomaxu (např. 24152) se s kódy karet neshodují – kartu hledat podle názvu/modelu (např. ICSM8000146). Komisní LAKE viz pravidla komisu.
-- LAKE: dodavatel v Pohodě vždy Cyklomax. NASSA (SIDI) = komis, faktury za prodaný komis za měsíc. ASSOS EAN 2220… ponechat.
+- LAKE: dodavatel v Pohodě vždy Cyklomax. ASSOS EAN 2220… ponechat.
+- SIDI od 5. 12. 2026 dodává Schindler (už ne NASSA): karty SIDI včetně karet v KOMIS mají dodavatele Schindler a ceny Schindleru. Dřív NASSA = komis, faktury za prodaný komis za měsíc.
+- Dokumenty dodavatelů (ceníky, předobjednávkové tabulky, obchodní podmínky, katalogy) patří do OneDrive „4 KLUCI OD KOL/Ceníky/<rok>/<Dodavatel>“ – rok = rok, pro který ceník platí, ne datum e-mailu (5. 12. 2026).
 
 ### Pomocník – pošta
 - Stahuje od $PostaOd (2026-11-01). Starší období: do OneDrive\Pomocnik\Posta\stahnout_obdobi.txt dát řádky „RRRR-MM-DD RRRR-MM-DD“ – každá schránka je jednou dostáhne (značka .hotovo v adresáři stav).
@@ -325,7 +327,9 @@ Podrobnosti dohledat přes WebFetch v příslušné kapitole: Finance/Banka, Fin
 - Karty mají fixovanou Prodejní i Běžnou cenu (Běžná = referenční pro slevy, záložka Slevy).
 - Stejný kód ve více skladech (SKLAD, KOMIS, SERVIS, TEST, Cyklospeci, Import); „Koš-sklad“ = staré karty, neřešit.
 - Ocenění zásob: vážená nákupní cena (VNC). VNC komisu je nespolehlivá.
-- **Sklad KOMIS = konsignace, NE vlastní zásoba** (3. 12. 2026): zboží jen zapůjčené dodavatelem (např. kola Cannondale od ASPIRE – Aspire fakturuje až prodané kusy; SIDI od NASSA). Nepočítat do stavu a ocenění vlastních zásob ani do inventury (účetní ho do inventury nikdy nezahrnuje). Sklad „Cyklospeci“ je naopak vlastní sklad firmy.
+- **Sklad KOMIS = konsignace, NE vlastní zásoba** (3. 12. 2026): zboží jen zapůjčené dodavatelem (např. kola Cannondale od ASPIRE – Aspire fakturuje až prodané kusy; dříve SIDI od NASSA). Nepočítat do stavu a ocenění vlastních zásob ani do inventury (účetní ho do inventury nikdy nezahrnuje). Sklad „Cyklospeci“ je naopak vlastní sklad firmy.
+- **Faktura za prodaný komis** (např. Cyklomax LAKE „z komise“; 18. 11. 2026): nová příjemka NEVZNIKÁ. Najít příjemku, kterou komisní zboží přišlo, v ní přepsat nákupní cenu na cenu z faktury a pak tuto konkrétní položku příjemky dát do přijaté faktury. Příjemku XML upravit neumí – oprava ručně v Pohodě na vzdálené ploše, vždy PŘED založením FP. Fakturované, ale dosud neprodané komisní kusy → převodka z KOMIS do vlastního skladu.
+  - Od 5. 12. 2026 smí automatický hodinový běh faktur opravu ceny v příjemce na obrazovce udělat sám a komisní fakturu navést (dřív se tyto faktury odkládaly do běžného chatu).
 - Úklid karet do koše a názvy na webu: viz skill bsadmin.
 
 ## 6. Banka

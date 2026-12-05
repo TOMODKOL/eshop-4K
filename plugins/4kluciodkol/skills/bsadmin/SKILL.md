@@ -392,10 +392,11 @@ U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory
   - Aspire: B2B API
   - Levelsport: POC RESULT15_POC, LEZYNE RESULT11_LEZYNE; ceny přes mywac.cloud; lyžařské POC ne na web
   - Cyklomax: LAKE
-  - Schindler: feed na B2B
+  - Schindler: feed na B2B; kódy karet bez předpony (kód karty = kód Schindleru). Robot feedu Schindler stejně jako BikeBrothers/Progress (5. 12. 2026); jako MOC bere „Akční MOC“ Schindleru, když je nižší, jinak běžnou MOC. SIDI od 5. 12. 2026 dodává Schindler (viz skill pohoda).
     - Značky na web (4. 12. 2026): **Knog a ESIgrips** – popisy, fotky atd. pro všechny jejich karty, ale Internet zůstává zapnutý jen u karet, které ho mají dnes (nové karty nezapínat). „Jen opravit“ (opravit stávající karty, na web nedávat): Sidi, Schwalbe, Continental, Tubolito, Impac, Fulcrum, Look, SKS, Kryptonite, Thule, Dynamic Bike Care, RSP, Bikeribbon, Ciclosport, Cyclus Tools. Ostatní značky Schindleru (Santini, Cratoni, FLR, Hamax, Bosch, Lapierre, Ghost…) neřešit.
   - BikeBrothers (od 4. 12. 2026; feed, kódy s předponou BB – viz skill pohoda): na web zatím jen **Silca, Apidura, Exposure Lights** (jen položky skladem u nás nebo u BB a s cenou), značku po značce, ke každé výběrová stránka kategorií. Ostatní značky BB zatím ne; značky, které v Pohodě ještě nemáme (Thomson, Hirzl, Avona, ARC8…), karty nedostanou – karta vznikne až s první fakturou. Po těchto třech značkách Tomáš počítá s robotem feedu BikeBrothers v BSADMIN.
   - Progress Cycle (plán 25. 11. 2026): feed přes robota BSADMIN, jen Giro, Vittoria a Crankbrothers, denně zakládá jen karty, které ještě nemáme. Kódy s předponou PS; stávající karty Progressu překódovat tak, aby se nerozbily feedy Facebook/Google/Heureka.
+  - **Roboti feedů dostupnosti** (4.–5. 12. 2026): BikeBrothers, Progress Cycle a Schindler aktualizují dostupnost u dodavatele a MOC na stávajících kartách každé 2 hodiny v rozšířené pracovní době, nové karty zakládají jen jednou denně. Robot, který bere dostupnost, ji musí vynulovat i u položek, které z feedu vypadly. U Progress Cycle tedy nejen nové karty, ale i dostupnost a MOC stávajících.
   - Peak Design (plán 25. 11. 2026): feed OneFive jen pro data (EAN, kódy, názvy, popisy, ceny), dostupnost z něj nebrat; zakládá jen chybějící karty; párovat podle kódu (ne EAN), kód výrobce bez předpony. Nakupuje se od Agory.
     - Ceny vždy porovnat s feedem OneFive, popisy z peakdesign.com, názvy podle zvyklostí (GNAR velkými). Barevné verze (např. kryty) jsou samostatné produkty bez masteru.
     - Internetový parametr **Model telefonu** (iPhone 18 Pro, iPhone 15, Samsung …) na kartách Peak Design zakládá a plní Claude (přání 27. 11. 2026). Postup zápisu parametru je ve skillu pohoda.
@@ -413,7 +414,13 @@ U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory
 
 ## Úklid a automatizace
 
-- **Úklid Aspire (!Importy):** karta není ve feedu, není skladem a 12 měsíců neměla pohyb → koš. Karta s pohybem má 12 měsíců ochranu.
+- **Úklid karet z feedů do koše** (náhrada úlohy BSSHOP 93110; 4.–5. 12. 2026): pro všechny feedy dodavatelů, ne jen Aspire. Dělá to Claude sám v BSADMIN (neobjednávat u BSSHOP) a má běžet jako automatický robot, ne ruční měsíční klikání.
+  - Do koše jen karta, která není ve feedu dodavatele, není u nás skladem a neměla pohyb letos ani loni (ochrana běžného A předchozího roku). Nepřesouvat hned v lednu – překryv roku v účetnictví a vratky zákazníků. Nic, co by ovlivnilo účetnictví, Statistiky 4K nebo Výsledovku 4K.
+  - Karty přesunuté do koše dostanou příznak Archiv (Internet zůstává zapnutý).
+  - Vynechat Viva, Castelli, Assos a Nitro – nejsou zboží z feedu.
+  - Import Aspire smí jen navíc zapisovat datum importu (E1 parametr „Datum importu“), nic jiného v něm neměnit.
+  - Každý krok před provedením Tomášovi vysvětlit (vedlejší účinky).
+  - Feedy dodavatelů (5. 12. 2026): Aspire, Level Sport, Cyklomax, Progress Cycle, Peak Design, BikeBrothers, Schindler. Feedy Nassa a Level Sport Veloforte jdou smazat. Nové feedy přidat do denního stahování pomocníka.
 - **Úkol „Automatizace“:** pravidelná kontrola, výstupem je přehled ke schválení. Hlídá:
   - texty kategorií proti skladu
   - prázdné kategorie
