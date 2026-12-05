@@ -1,0 +1,54 @@
+<script>
+/* 4K - uklid zalozky Specifikace (5. 12. 2026).
+   Feed Aspire plni 4. Eshop popis (zalozka Specifikace) tabulkou parametru. Nektere nic nerikaji
+   (Kartonove mnozstvi, Rocnik, Platforma, SKU, Typ produktu, kategorie nahradnich dilu, poznamka "*").
+   Skript je na detailu produktu skryje. Udaj GPSR (vyrobce / odpovedna osoba v EU) musi zustat videt:
+   presune se na konec tabulky; kdyz v tabulce nic jineho nezbude, zalozka se skryje
+   a udaj GPSR se zobrazi drobne pod popisem. Kod: github TOMODKOL/eshop-4K web/skripty. */
+(function () {
+  var JUNK = /^(kartonové množství|ročník|platforma|\*|sku|kategorie nd|podkategorie nd|typ produktu)$/i;
+  var GPSR = /^gpsr/i;
+  var GPSR_TXT = 'Výrobce / odpovědná osoba v EU';
+  function txt(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function run() {
+    var page = document.getElementById('PDDescription4');
+    if (!page || page.getAttribute('data-k4uklid')) return;
+    var rows = page.querySelectorAll('tr');
+    if (!rows.length) return;
+    var gpsr = null, left = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var tds = rows[i].querySelectorAll('td');
+      if (tds.length < 2) { left++; continue; }
+      var cap = txt(tds[0]);
+      if (JUNK.test(cap)) { rows[i].parentNode.removeChild(rows[i]); continue; }
+      if (GPSR.test(cap) || rows[i].className === 'k4-gpsr-row') { gpsr = rows[i]; rows[i].className = 'k4-gpsr-row'; tds[0].textContent = GPSR_TXT; continue; }
+      left++;
+    }
+    if (gpsr) gpsr.parentNode.appendChild(gpsr);
+    if (left === 0) {
+      var tab = document.querySelector('#PDTabsMaster .tabs .pDDescription4');
+      if (!tab) return;
+      var vg = gpsr ? txt(gpsr.querySelectorAll('td')[1]) : '';
+      if (tab.classList.contains('selected')) {
+        var first = document.querySelector('#PDTabsMaster .tabs > span:not(.pDDescription4)');
+        if (first) first.click();
+      }
+      tab.style.display = 'none';
+      page.style.display = 'none';
+      var desc = document.getElementById('PDDescription');
+      if (vg && desc && !desc.querySelector('.k4-gpsr')) {
+        var p = document.createElement('p');
+        p.className = 'k4-gpsr';
+        p.style.cssText = 'max-width:1000px;margin:24px auto 0;font-size:13px;line-height:1.5;color:#6a6a66';
+        p.textContent = GPSR_TXT + ': ' + vg;
+        desc.appendChild(p);
+      }
+      if (vg && !desc) { tab.style.display = ''; page.style.display = ''; }
+    }
+    page.setAttribute('data-k4uklid', '1');
+  }
+  var n = 0;
+  function tick() { run(); if (++n < 20 && !document.querySelector('#PDDescription4[data-k4uklid]')) setTimeout(tick, 300); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
+})();
+</script>
