@@ -4,12 +4,51 @@
    (Kartonove mnozstvi, Rocnik, Platforma, SKU, Typ produktu, kategorie nahradnich dilu, poznamka "*").
    Skript je na detailu produktu skryje. Udaj GPSR (vyrobce / odpovedna osoba v EU) musi zustat videt:
    presune se na konec tabulky; kdyz v tabulce nic jineho nezbude, zalozka se skryje
-   a udaj GPSR se zobrazi drobne pod popisem. Kod: github TOMODKOL/eshop-4K web/skripty. */
+   a udaj GPSR se zobrazi drobne pod popisem. Kod: github TOMODKOL/eshop-4K web/skripty.
+   6. 12. 2026: karty bez radku GPSR (vse mimo feed Aspire) dostanou pod popis blok
+   "Vyrobce / odpovedna osoba v EU" podle znacky (JSON-LD brand). Data: tabulka GPSR
+   (Claude Sheets "GPSR - vyrobci a odpovedne osoby"), jen znacky ve stavu OK/overit. */
 (function () {
   var JUNK = /^(kartonové množství|ročník|platforma|\*|sku|kategorie nd|podkategorie nd|typ produktu)$/i;
   var GPSR = /^gpsr/i;
   var GPSR_TXT = 'Výrobce / odpovědná osoba v EU';
   function txt(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
+  var ZNACKY = {"ENDURO":{"v":"Enduro Bearings, 650 Lighthouse Ave. #120, Pacific Grove, CA 93950, USA, info@endurobearings.com","o":"BICYCLECAFE, s.r.o., Žitomírská 693/39, 101 00 Praha 10, Česko, info@bicyclecafe.cz"},"CASTELLI":{"v":"Manifattura Valcismon S.p.A., Via G. Marconi 81/83, 32030 Fonzaso (BL), Itálie, service@castelli-cycling.com","o":""},"MAVIC":{"v":"MAVIC SAS, 14 Chemin des Croiselets, 74370 Épagny Metz-Tessy, Francie, info@mavic.com","o":""},"CANNONDALE":{"v":"Cycling Sports Group Europe B.V., Geeresteinselaan 57, 3931 JB Woudenberg, Nizozemsko, info@cyclingsportsgroup.com","o":""},"PEATYS":{"v":"Peaty's Ltd., The Circle 33, Rockingham Lane, Sheffield S1 4FW, Velká Británie, info@peatys.co.uk","o":"ASPIRE SPORTS, s.r.o., Jinačovice 514, 664 34 Kuřim, Česko, aspire@aspire.eu"},"MAXXIS":{"v":"Maxxis International, 545 Old Peachtree Rd NW, Suwanee, GA 30024, USA, info@maxxis.de","o":"ASPIRE SPORTS, s.r.o., Jinačovice 514, 664 34 Kuřim, Česko, aspire@aspire.eu"},"FIZIK":{"v":"Selle Royal Group S.p.A., Via Vittorio Emanuele 119, 36050 Pozzoleone (VI), Itálie, info@fizik.com","o":""},"UVEX":{"v":"UVEX SPORTS GmbH & Co. KG, Würzburger Str. 154, 90766 Fürth, Německo, sports@uvex.de","o":""},"ASSOS":{"v":"Assos of Switzerland GmbH, Via Bresce 1, 6854 San Pietro di Stabio, Švýcarsko, www.assos.com","o":"Col de Bonte s.r.o., Široká 124/15, 110 00 Praha 1, Česko"},"MALOJA":{"v":"Maloja Clothing GmbH, Bach 1, 83253 Rimsting, Německo, info@maloja.com","o":""},"POC":{"v":"POC Sweden AB, Nackagatan 4, 116 41 Stockholm, Švédsko, info@pocsports.com","o":""},"KNOG":{"v":"Knog Pty Ltd, 453 Church St., Richmond, VIC 3121, Austrálie, info@knog.com.au","o":"Schindler, spol. s r.o., Štěpánkovická 950/23, 747 21 Kravaře, Česko"},"PEAKDESIGN":{"v":"Peak Design, 2325 3rd St Ste 410, San Francisco, CA 94107, USA, www.peakdesign.com","o":"AGORA DMT, a.s., Řípská 1321/11c, 627 00 Brno, Česko"},"SILCA":{"v":"SILCA, 6400 Technology Dr, Suite 100, Indianapolis, IN 46278, USA, sales@silca.cc","o":"BIKE BROTHERS IMPORT, spol. s r.o., Lučany nad Nisou 568, 468 71 Lučany nad Nisou, Česko"},"MICHELIN":{"v":"Michelin SCA, Place des Carmes Déchaux, 63040 Clermont-Ferrand Cedex 9, Francie, www.michelin.com","o":""},"SPORTFUL":{"v":"Manifattura Valcismon S.p.A., Via G. Marconi 81/83, 32030 Fonzaso (BL), Itálie, www.sportful.com","o":""},"APIDURA":{"v":"Apidura Ltd., Collective Auction Rooms, 5-7 Buck Street, London NW1 8NJ, Velká Británie, www.apidura.com","o":"BIKE BROTHERS IMPORT, spol. s r.o., Lučany nad Nisou 568, 468 71 Lučany nad Nisou, Česko"},"MONSROYALE":{"v":"Mons Royale Ltd, 1 Cliff Wilson St, Wanaka 9305, Nový Zéland, www.monsroyale.com","o":"SES Sports s.r.o., Jankovcova 1522/53, 170 00 Praha 7, Česko"},"ZIPP":{"v":"SRAM Europe, Paasbosweg 14–16, 3862 ZS Nijkerk, Nizozemsko, compliance@sram.com","o":""},"LAKE":{"v":"Lake Cycling International B.V., Plesmanlaan 8, 5691 Son en Breugel, Nizozemsko, www.lakecycling.com","o":""},"ALE":{"v":"APG s.r.l., Via Marco Biagi 1, 37060 Bonferraro di Sorgà (VR), Itálie, info@apgcycling.com","o":""},"GALFER":{"v":"Industrias Galfer, S.A., Ctra. Montmeló 50, 08403 Granollers (Barcelona), Španělsko, bike@galfer.es","o":""},"OAKLEY":{"v":"Luxottica Germany GmbH, Werner-von-Siemens-Ring 14, 85630 Grasbrunn, Německo, info@de.luxottica.com","o":""},"ORTOVOX":{"v":"ORTOVOX Sportartikel GmbH, Rotwandweg 3a, 82024 Taufkirchen, Německo, info@ortovox.com","o":""},"LEZYNE":{"v":"Lezyne Europe GmbH, Rolandstrasse 4, 14129 Berlin, Německo, support@lezyne.com","o":""},"GIRO":{"v":"Giro Sport Design, 1120 Westgate Dr, Suite 100, San Leandro, CA 94577, USA, info@giro.com","o":"PROGRESS CYCLE, a.s., Kovářova 39/23, 155 00 Praha 5, Česko"},"HIPLOK":{"v":"Uvex Sports GmbH & Co. KG (Hiplok), Würzburger Strasse 154, 90766 Fürth, Německo, www.hiplok.com","o":""},"ISADORE":{"v":"Realdealcyclephile, s.r.o. (Isadore Apparel), Nábrežie slobody 524/5, 020 01 Púchov, Slovensko, www.isadore.com","o":""},"RAPHA":{"v":"Rapha Racing Ltd, Rapha Works, 4 Elthorne Road, London N19 4AG, Velká Británie, enquiries@rapha.cc","o":"4 KLUCI OD KOL s.r.o., U Vlečky 726/5c, 617 00 Brno, Česko, eshop@4kluciodkol.cz"},"VITTORIA":{"v":"Vittoria S.p.A., Via Liguria 8, 24041 Brembate (BG), Itálie, info@vittoria.com","o":""},"RASCAL":{"v":"RASCAL BIKES s.r.o., Svatopetrská 35/7, 617 00 Brno, Česko, www.rascalbikes.com","o":""},"ELITE":{"v":"Elite s.r.l., Via Fornaci 4, 35014 Fontaniva (PD), Itálie, info@elite-it.com","o":""},"GARMIN":{"v":"Garmin Ltd. / Garmin Czech s.r.o., Evropská 16/176, 160 00 Praha 6, Česko, www.garmin.com","o":""},"SIDI":{"v":"Sidi Sport S.r.l., Via dei Rizzi 2/A, 31010 Maser (TV), Itálie, www.sidisport.com","o":""},"SRAM":{"v":"SRAM Europe, Paasbosweg 14–16, 3862 ZS Nijkerk, Nizozemsko, compliance@sram.com","o":""},"CRANKBROTHERS":{"v":"Crankbrothers, 3100 W Segerstrom Ave, Santa Ana, CA 92704, USA, info@crankbrothers.com","o":"PROGRESS CYCLE, a.s., Kovářova 39/23, 155 00 Praha 5, Česko"},"HOPE":{"v":"Hope Technology Ltd, Hope Mill, Calf Hall Road, Barnoldswick, BB18 5PX, Velká Británie, info@hopetech.com","o":"YARROLINE spol. s r.o., Lednická 512, 691 43 Hlohovec, Česko"},"DAYSAVER":{"v":"Daysaver AG, Haldenstrasse 5, 6340 Baar, Švýcarsko, info@daysaver.cc","o":"CYKLOSPECIALITY s.r.o., Svatopetrská 35/7, 617 00 Brno, Česko"},"ESI":{"v":"ESI Grips, 280 S. Mountain Ave., Springerville, AZ 85938, USA, info@esigrips.com","o":"Schindler, spol. s r.o., Štěpánkovická 950/23, 747 21 Kravaře, Česko"},"GAERNE":{"v":"Gaerne S.p.A., Via Caldiroro 81, 31010 Maser (TV), Itálie, www.gaerne.com","o":""},"WOLFTOOTH":{"v":"Wolf Tooth Components, 6400 W 105th St, Bloomington, MN 55438, USA, info@wolftoothcomponents.com","o":"ZOOKEE s.r.o., Klimentská 2067/34, 110 00 Praha 1, Česko"},"MOTOREX":{"v":"Motorex (D) GmbH, Bismarckstrasse 28, 69198 Schriesheim, Německo, www.motorex.com","o":""},"OSPREY":{"v":"Osprey Europe, Herikerbergweg 238, 1101 CM Amsterdam, Nizozemsko, care@cs-eu.osprey.com","o":""},"TUBOLIGHT":{"v":"ASPIRE SPORTS, s.r.o., Jinačovice 514, 664 34 Kuřim, Česko, aspire@aspire.eu","o":""},"4KLUCIODKOL":{"v":"4 KLUCI OD KOL s.r.o., U Vlečky 726/5c, 617 00 Brno, Česko, eshop@4kluciodkol.cz","o":""},"TUFO":{"v":"TUFO s.r.o., U Letiště 1857, 765 02 Otrokovice, Česko, info@tufo.com","o":""},"FIDLOCK":{"v":"FIDLOCK GmbH, Kirchhorster Straße 39, 30659 Hannover, Německo, info@fidlock.com","o":""},"CLOSETHEGAP":{"v":"CloseTheGap, Stationsstraat 4A, 8161 CR Epe, Nizozemsko, support@closethegap.cc","o":""},"ENVE":{"v":"Enve Composites, 508 North 3050 East, St. George, UT 84790, USA, info@enve.com","o":"BICYCLECAFE, s.r.o., Žitomírská 693/39, 101 00 Praha 10, Česko, info@bicyclecafe.cz"},"FINISHLINE":{"v":"Finish Line Technologies, Inc., 50 Wireless Blvd., Hauppauge, NY 11788, USA, info@finishlineusa.com","o":"PROGRESS CYCLE, a.s., Kovářova 39/23, 155 00 Praha 5, Česko"},"KEDGE":{"v":"K-EDGE, 418 S. 9th St., Boise, ID 83702, USA, info@k-edge.com","o":"PEDALSPORT s.r.o., Beranových 130, 199 00 Praha 9, Česko"},"SRAMTI":{"v":"SRAM Europe, Paasbosweg 14–16, 3862 ZS Nijkerk, Nizozemsko, compliance@sram.com","o":""}};
+  function klic(s) { return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function najdi(o, h) {
+    if (!o || typeof o !== 'object' || h > 6) return '';
+    if (o.brand) return typeof o.brand === 'string' ? o.brand : (o.brand.name || '');
+    for (var k in o) { var r = najdi(o[k], h + 1); if (r) return r; }
+    return '';
+  }
+  function znacka() {
+    var ld = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < ld.length; i++) {
+      try {
+        var o = JSON.parse(ld[i].textContent);
+        var b = najdi(o, 0);
+        if (b) return b;
+      } catch (e) {}
+    }
+    return '';
+  }
+  function blokZnacky() {
+    if (document.querySelector('.k4-gpsr')) return;
+    var desc = document.getElementById('PDDescription'), za = null;
+    if (!desc) { za = document.getElementById('PDTabsMaster') || document.getElementById('PDProductDescription'); if (!za) return; }
+    var p4 = document.getElementById('PDDescription4');
+    if (p4) { var r = p4.querySelectorAll('tr'); for (var i = 0; i < r.length; i++) { var t = r[i].querySelector('td'); if (t && (GPSR.test(txt(t)) || r[i].className === 'k4-gpsr-row')) return; } }
+    var z = ZNACKY[klic(znacka())];
+    if (!z) return;
+    var p = document.createElement('p');
+    p.className = 'k4-gpsr';
+    p.style.cssText = 'max-width:1000px;margin:24px auto 0;font-size:13px;line-height:1.5;color:#6a6a66';
+    p.appendChild(document.createTextNode(GPSR_TXT + ': '));
+    p.appendChild(document.createElement('br'));
+    p.appendChild(document.createTextNode('V\u00fdrobce: ' + z.v));
+    if (z.o) { p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode('Odpov\u011bdn\u00e1 osoba v EU: ' + z.o)); }
+    if (desc) desc.appendChild(p); else za.parentNode.insertBefore(p, za.nextSibling);
+  }
   function run() {
     var page = document.getElementById('PDDescription4');
     if (!page || page.getAttribute('data-k4uklid')) return;
@@ -48,7 +87,11 @@
     page.setAttribute('data-k4uklid', '1');
   }
   var n = 0;
-  function tick() { run(); if (++n < 20 && !document.querySelector('#PDDescription4[data-k4uklid]')) setTimeout(tick, 300); }
+  function tick() {
+    run();
+    if (document.querySelector('#PDDescription4[data-k4uklid]') || n >= 6) blokZnacky();
+    if (++n < 20 && !document.querySelector('#PDDescription4[data-k4uklid]') && !document.querySelector('.k4-gpsr')) setTimeout(tick, 300);
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
 })();
 </script>
