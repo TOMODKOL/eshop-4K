@@ -209,6 +209,15 @@ Barvy jsou na webu samostatné produkty se stejným textem, což Google bere jak
 
 **Jeden popis ručně** (výjimka, jen Tomášův Claude): v BSADMIN otevřít kartu, uložit zálohu původního kódu, 1. popis → Zdrojový kód → vložit nový → uložit, zavřít, znovu otevřít a zkontrolovat konec kódu; totéž u masteru i variant. Zkontrolovat na počítači i v telefonu.
 
+## Návody a dokumenty pro zákazníka (od 6. 12. 2026)
+
+Zákazník dostane v e-mailu s dokladem z Pohody odkaz na návody a prohlášení o shodě ke koupenému zboží (jak to funguje technicky: skill pohoda → Návody a prohlášení o shodě k dokladům). Popisy produktů se tím nemění, ale při přípravě značky je potřeba vědět:
+
+- **Zboží od Aspire:** celá nabídka z feedu Aspire, která je opravená (na webu) nebo skladem, dostává dokumenty automaticky z B2B Aspire (detail výrobku → Dokumenty k produktu): české i anglické návody, záruční listy, bezpečnostní listy a GPSR. Týká se kol, plášťů, Motorexu, Peaty's, doplňků i dílů. Ceníky, logy, techbooky ani PPWR zákazník nedostane.
+- **Aby to fungovalo, karta musí mít** kód = číslo karty Aspire (8 číslic, u variant `-velikost`) nebo EAN shodný s feedem Aspire. Při opravě značky kódy karet Aspire neměnit.
+- **Nově opravené karty** pomocník převezme sám ještě ten večer (úloha `\Pomocnik\Navody-Aspire` ve 22:47). Hned: `D:\Pomocnik\navody\aspire-dokumenty.ps1 -Kar <čísla karet>`. Výsledek je v `D:\Pomocnik\navody\aspire-doc.json`.
+- **Značky s vlastními dokumenty** (Giro, Oakley, Uvex, Mavic helmy, Fizik, POC, Rascal, woom) mají přednost před Aspire. U nové značky mimo Aspire je potřeba dokumenty doplnit do mapy návodů (skill pohoda); seznam, co sehnat, dostane Tomáš.
+
 ## Otevřené body (stav 19. 11. 2026 – může být zastaralé; aktuální stav je v dokumentu „E-shop 4K – stav a rozhodnutí“ a v Todoistu)
 
 - Import čeká: názvy bez roku (Cannondale, Giro, Fizik), blok „O značce“ (Isadore, Lake, Amflow, Whyte Kado), věta o barvě (23 CSV: Castelli, Assos, Fizik, Giro, Mons Royale, Ortovox, Rascal, volitelně Maloja, Sportful, Alé), znovu Giro a Lake, Whyte Karve.

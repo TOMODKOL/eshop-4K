@@ -1,6 +1,7 @@
 ﻿# Návody a prohlášení o shodě k dokladům (Otík, 6. 12. 2026)
 # Každé 2 minuty: nové a změněné prodejky a vydané faktury z Pohody (mServer, jen čtení) →
-# položky porovná s mapou D:\Pomocnik\navody\navody-mapa.json (SQL podmínka na skladovou kartu) →
+# položky porovná s mapou D:\Pomocnik\navody\navody-mapa.json (SQL podmínka na skladovou kartu);
+# karty bez skupiny v mapě dostanou dokumenty z B2B Aspire (aspire-doc.json, plní aspire-dokumenty.ps1) →
 # pro každý doklad zapíše Navody\doklady\<číslo>.json a nahraje na FTP e-shopu.
 # Stránka navody.html?d=<číslo> (odkaz z e-mailu s dokladem z Pohody) JSON zobrazí zákazníkovi.
 # V JSON jsou jen názvy výrobků a odkazy – žádné jméno, adresa ani cena.
@@ -59,10 +60,12 @@ try {
     # --- 2) které karty patří do které skupiny mapy ---
     $mapa = Get-Content -LiteralPath (Join-Path $NavodyDir 'navody-mapa.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     $idcka = @($doklady | ForEach-Object { $_.polozky } | ForEach-Object { $_.id } | Where-Object { $_ } | Sort-Object -Unique)
-    $skupinaKarty = @{}; $eanKarty = @{}
+    $skupinaKarty = @{}; $eanKarty = @{}; $kodKarty = @{}; $eanVse = @{}
     if ($idcka.Count -and $mapa.Count) {
         $in = 'SKz.ID IN (' + ($idcka -join ',') + ')'
-        $dotazy = foreach ($g in $mapa) { "<lStk:listStockRequest version=`"2.0`" stockVersion=`"2.0`"><lStk:requestStock><ftr:queryFilter><ftr:filter>$(XmlText "$in AND ($($g.podminka))")</ftr:filter></ftr:queryFilter></lStk:requestStock></lStk:listStockRequest>" }
+        $dotazy = @(foreach ($g in $mapa) { "<lStk:listStockRequest version=`"2.0`" stockVersion=`"2.0`"><lStk:requestStock><ftr:queryFilter><ftr:filter>$(XmlText "$in AND ($($g.podminka))")</ftr:filter></ftr:queryFilter></lStk:requestStock></lStk:listStockRequest>" })
+        # poslední dotaz: kód a EAN všech karet z dokladů (pro dokumenty Aspire u karet bez skupiny v mapě)
+        $dotazy += "<lStk:listStockRequest version=`"2.0`" stockVersion=`"2.0`"><lStk:requestStock><ftr:queryFilter><ftr:filter>$(XmlText $in)</ftr:filter></ftr:queryFilter></lStk:requestStock></lStk:listStockRequest>"
         $d2 = MServer $dotazy 'navody-karty'
         $n2 = NsMgr $d2
         $vys = @($d2.SelectNodes('//rsp:responsePackItem', $n2))
@@ -75,20 +78,50 @@ try {
                 }
             }
         }
+        if ($vys.Count -gt $mapa.Count) {
+            foreach ($sh in $vys[$mapa.Count].SelectNodes('.//stk:stockHeader', $n2)) {
+                $idt = $sh.SelectSingleNode('stk:id', $n2).InnerText
+                $c = $sh.SelectSingleNode('stk:code', $n2); if ($c) { $kodKarty[$idt] = $c.InnerText.Trim() }
+                $e = $sh.SelectSingleNode('stk:EAN', $n2); if ($e -and $e.InnerText.Trim()) { $eanVse[$idt] = $e.InnerText.Trim() }
+            }
+        }
     }
 
     # --- 3) JSON pro každý doklad ---
     function Url($o) { if ($o.url) { return $o.url }; return "$NavodyWeb/pdf/" + ((($o.soubor -split '/') | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/') }
     # Skupina s "podleEan" (např. Uvex): prohlášení o shodě podle EAN karty z tabulky EAN → zdroj (PDF výrobce);
     # PDF se stáhne k nám až při prvním prodeji (soubor podle vzoru "eanSoubor", {EAN} = EAN karty).
-    $nahrat = @(); $pdfPotreba = @{}; $zdroje = @{}; $eanTab = @{}
+    $nahrat = @(); $pdfPotreba = @{}; $zdroje = @{}; $eanTab = @{}; $asp = $null
     foreach ($dk in $doklady) {
         $bezp = ($dk.cislo -replace '[^0-9A-Za-z]', '')
         if (-not $bezp) { continue }
         $vystup = @(); $videno = @{}
         foreach ($p in $dk.polozky) {
             $g = $skupinaKarty[$p.id]
-            if (-not $g) { continue }
+            if (-not $g) {
+                # karta bez skupiny v mapě: dokumenty z B2B Aspire (tabulka aspire-doc.json, plní aspire-dokumenty.ps1)
+                if ($null -eq $asp) {
+                    $af = Join-Path $NavodyDir 'aspire-doc.json'
+                    $asp = if (Test-Path -LiteralPath $af) { Get-Content -LiteralPath $af -Raw -Encoding UTF8 | ConvertFrom-Json } else { $false }
+                }
+                if (-not $asp) { continue }
+                $kar = $null; $kk = [string]$kodKarty[$p.id]
+                if ($kk -match '^(\d{8})(-|$)' -and $asp.produkty.($Matches[1])) { $kar = $Matches[1] }
+                elseif ($eanVse[$p.id] -and $asp.ean.($eanVse[$p.id])) { $kar = [string]$asp.ean.($eanVse[$p.id]) }
+                if (-not $kar) { continue }
+                $klic = 'Aspire|' + $kar
+                if ($videno.ContainsKey($klic)) { continue }
+                $videno[$klic] = 1
+                $odk = @(foreach ($o in @($asp.produkty.$kar.odk)) {
+                    $dd = $asp.dokumenty.($o.dok)
+                    if (-not $dd) { continue }
+                    if ($dd.odkaz -eq 'aspire') { [ordered]@{ popis = $o.popis; url = $dd.zdroj } }
+                    else { $pdfPotreba[$dd.soubor] = 1; $zdroje[$dd.soubor] = $dd.zdroj; [ordered]@{ popis = $o.popis; url = (Url ([pscustomobject]@{ soubor = $dd.soubor })) } }
+                })
+                if (-not $odk.Count) { continue }
+                $vystup += [ordered]@{ nazev = ($p.text -replace '\s+', ' ').Trim(); odkazy = $odk }
+                continue
+            }
             $klic = if ($g.podleEan) { $g.nazev + '|' + $eanKarty[$p.id] } else { $g.nazev }
             if ($videno.ContainsKey($klic)) { continue }
             $videno[$klic] = 1
