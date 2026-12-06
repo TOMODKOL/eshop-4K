@@ -1,0 +1,40 @@
+<script>
+/* 4K – cookie lišta: tlačítko „Odmítnout vše“ v první vrstvě a text bez „používáním souhlasíte“ (audit ČOI, 6. 12. 2026). Odmítnutí jde přes vlastní volbu BSSHOP „Povolit vybrané“ jen s nezbytnými cookies. */
+(function () {
+  var TEXT = 'Nezbytné cookies potřebujeme, aby e-shop fungoval. Analytické a marketingové cookies použijeme jen s vaším souhlasem. Volbu můžete kdykoli změnit odkazem Cookies v patičce.';
+  function odmitni(c, s) {
+    s.click();
+    var n = 0;
+    (function cekej() {
+      var sel = null, l = document.querySelectorAll('.allowSelectedLink');
+      for (var i = 0; i < l.length; i++) { if (l[i].offsetParent) { sel = l[i]; break; } }
+      if (sel) {
+        var x = document.querySelectorAll('input.categoryCheckBox');
+        for (var j = 0; j < x.length; j++) { if (!x[j].disabled && x[j].checked) x[j].click(); }
+        sel.click();
+      } else if (++n < 50) { setTimeout(cekej, 100); }
+      else { if (window.allowCookies) window.allowCookies(false); c.style.display = 'none'; }
+    })();
+  }
+  function priprav() {
+    var c = document.getElementById('CookiesConfirmation');
+    if (!c || c.getAttribute('data-k4')) return;
+    var a = c.querySelector('.allowLink'), s = c.querySelector('.settingsLink');
+    if (!a || !s) return;
+    c.setAttribute('data-k4', '1');
+    var t = c.querySelector('.userContent'); if (t) t.textContent = TEXT;
+    var b = document.createElement('a');
+    b.className = 'allowLink k4-odmitnout'; b.setAttribute('role', 'button'); b.setAttribute('tabindex', '0');
+    b.innerHTML = '<span>Odmítnout vše</span>';
+    a.parentNode.insertBefore(b, a.nextSibling);
+    var box = a.parentNode;
+    box.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;';
+    a.style.margin = b.style.margin = s.style.margin = '0';
+    s.style.order = '0'; b.style.order = '1'; a.style.order = '2';
+    b.addEventListener('click', function (e) { e.preventDefault(); odmitni(c, s); });
+    b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); odmitni(c, s); } });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', priprav); else priprav();
+  if (window.MutationObserver) new MutationObserver(priprav).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
