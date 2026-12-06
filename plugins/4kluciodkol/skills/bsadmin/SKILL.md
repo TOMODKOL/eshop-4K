@@ -104,6 +104,7 @@ Platí pro každé větší zavedení (nová značka, přestavba kategorií, sto
 11. **Text kategorie a SEO** (titulek, meta popis) – hlavní kategorie, značky a řady, u ostatních aspoň titulek a meta popis.
 12. **Video výrobce**, pokud ho má k většině produktů (jinak vynechat).
 13. **Kontrola na webu po synchronizaci:** drobečková navigace (chyba Archiv), sitemap, filtr, mobil.
+14. **GPSR (výrobce / odpovědná osoba v EU):** blok pod popisem se řídí značkou (skript `4K-specifikace-uklid.txt`, objekt `ZNACKY`), ne kartou. U nové značky doplnit výrobce (název, adresa, e-mail nebo kontaktní stránka) a u výrobce mimo EU odpovědnou osobu = dovozce, od kterého nakupujeme, do tabulky „GPSR – výrobci a odpovědné osoby“ (https://claude.ai/artifact/LrWGd9Zp2MfUMEdpfv6s8V) i do skriptu. Karty z Aspire s řádkem „GPSR kontakt v EU“ se nemění.
 
 ## Karty, mastery, seskupení
 
