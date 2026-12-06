@@ -202,10 +202,11 @@
   function skupina(i) {   // barvy téhož výrobku ve stejném rozměru
     var g = D.p[i][9]; if (g == null || !GRP[g]) return [];
     var ids = GRP[g].filter(function (j) { return (ROZ[j] || '') === (ROZ[i] || ''); });
-    // dvě karty se stejným popiskem (starší ročník, zdvojená karta) → jen jedna dlaždice: aktuální stránka, jinak ta skladem (1. 12. 2026)
+    // dvě karty se stejným popiskem (starší ročník, zdvojená karta) → jen jedna dlaždice: aktuální stránka, jinak ta skladem (1. 12. 2026),
+    // při stejné dostupnosti novější karta (vyšší ID), ať se z jiné barvy nevrací na starou kartu (6. 12. 2026)
     var naj = {}, R = { 1: 0, 2: 1, 0: 2 };
-    ids.forEach(function (j) { var l = (LAB[j] || '').toLowerCase(), k = naj[l];
-      if (k == null || j === i || (k !== i && R[D.p[j][4]] < R[D.p[k][4]])) naj[l] = j; });
+    ids.forEach(function (j) { var l = (LAB[j] || '').toLowerCase(), k = naj[l], rj = R[D.p[j][4]], rk = k == null ? 0 : R[D.p[k][4]];
+      if (k == null || j === i || (k !== i && (rj < rk || (rj === rk && pid(j) > pid(k))))) naj[l] = j; });
     ids = ids.filter(function (j) { return naj[(LAB[j] || '').toLowerCase()] === j; });
     return ids.length > 1 ? ids.sort(function (a, b) { return (LAB[a] || '').localeCompare(LAB[b] || '', 'cs'); }) : [];
   }
@@ -502,23 +503,72 @@
     }
   }
   /* ---------- detail produktu: ostatní varianty téhož modelu (samostatné karty) ---------- */
+  // 6. 12. 2026: výběr velikosti přepíše v BSSHOP pravý panel (bez načtení stránky, adresa ?vid=…) a blok s ním mizel –
+  // teď ho hlídač vrátí zpět. Když je velikost vybraná, dlaždice barvy vede na stejnou velikost té barvy (?vid= z JSON-LD cílové stránky).
   if (/-p\d+\/?$/.test(location.pathname)) {
     load().then(function () {
       // podle ID produktu (-p123/), ne celé adresy: po přejmenování karty se adresa změní, ID zůstane (audit 1. 12. 2026)
       var m = /-p(\d+)\/?$/.exec(location.pathname), id = m ? +m[1] : 0, me = -1;
       for (var i = 0; i < D.p.length; i++) if (pid(i) === id) { me = i; break; }
       var ids = me >= 0 ? skupina(me) : [], roz = me >= 0 ? rozmery(me) : [];
-      var h1 = document.querySelector('h1');
-      if ((ids.length < 2 && !roz.length) || !h1 || document.querySelector('.k4h-detail')) return;
+      if ((ids.length < 2 && !roz.length) || !document.querySelector('h1') || document.querySelector('.k4h-detail')) return;
       var box = document.createElement('div'); box.className = 'k4h-detail';
       var cat = (D.c[D.p[me][6]] || [''])[0], co = /ventil/i.test(cat) ? 'Délka' : /Sedl|pásk|Ráfkov/i.test(cat) ? 'Šířka' : 'Rozměr';
       box.innerHTML = (roz.length ? '<div class="k4h-h">' + co + '</div><div class="k4h-roz">' + roz.map(function (x) {
           return '<a href="' + esc(D.p[x[1]][0]) + '"' + (x[1] === me ? ' class="k4h-cur"' : '') + '>' + esc(x[0]) + '</a>'; }).join('') + '</div>' : '') +
         (ids.length > 1 ? '<div class="k4h-h">Varianty (' + ids.length + ')</div>' + dlazdice(ids, me) : '');
       // detail BSSHOP je mřížka s pevnými řádky → blok dáme do panelu s cenou (pravý sloupec pod názvem)
-      var t = [].filter.call(document.querySelectorAll('.ProductDetailTableView'), function (e) { return e.querySelector('.price') && getComputedStyle(e).display === 'flex'; })[0];
-      if (t) { box.style.cssText = 'flex:0 0 100%;width:100%;margin:14px 0 4px'; t.style.flexWrap = 'wrap'; t.appendChild(box); }
-      else h1.insertAdjacentElement('afterend', box);
+      function umisti() {
+        var r = box.parentNode;
+        if (box.isConnected && r && r.classList && r.classList.contains('ProductDetailTableView')) return;   // je na místě
+        var t = [].filter.call(document.querySelectorAll('.ProductDetailTableView'), function (e) { return e.querySelector('.price') && getComputedStyle(e).display === 'flex'; })[0];
+        if (t) { box.style.cssText = 'flex:0 0 100%;width:100%;margin:14px 0 4px'; t.style.flexWrap = 'wrap'; t.appendChild(box); return; }
+        var h1 = document.querySelector('h1');
+        if (!box.isConnected && h1) { box.style.cssText = ''; h1.insertAdjacentElement('afterend', box); }
+      }
+      umisti();
+      new MutationObserver(umisti).observe(document.body, { childList: true, subtree: true });
+
+      // vybraná velikost (jen když ji adresa obsahuje, tj. zákazník ji zvolil nebo přišel na konkrétní velikost)
+      function vybrane() {
+        if (!/[?&]vid=\d+/.test(location.search)) return [];
+        return [].map.call(document.querySelectorAll('#PDVariantSelector .buttons .value.selected[data-value]'), function (e) { return e.getAttribute('data-value'); });
+      }
+      var CIL = {};
+      function cil(url, vals) {   // → Promise s adresou stejné velikosti na stránce jiné barvy (jinak adresa barvy)
+        var k = url + '|' + vals.join('|');
+        return CIL[k] || (CIL[k] = fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (h) {
+          var re = /<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g, x, vs = [];
+          while ((x = re.exec(h))) { try { var j = JSON.parse(x[1]); if (j && j.hasVariant && j.hasVariant.length) { vs = j.hasVariant; break; } } catch (e) {} }
+          var w = vals.map(function (v) { return ' ' + String(v).toLowerCase() + ' '; }), last = w[w.length - 1];
+          var ok = vs.filter(function (v) { var n = ' ' + String(v.name || '').toLowerCase().replace(/\s+/g, ' ').trim() + ' '; v._n = n; return v.url && w.every(function (s) { return n.indexOf(s) >= 0; }); });
+          var hit = ok.filter(function (v) { return v._n.slice(-last.length) === last; })[0] || ok[0];
+          return hit ? hit.url : url;
+        })['catch'](function () { return url; }));
+      }
+      function dlazdiceBarvy(e) {
+        var a = e.target && e.target.closest ? e.target.closest('.k4h-vt a') : null;
+        if (!a || !box.contains(a) || a.classList.contains('k4h-cur')) return null;
+        if (!a.getAttribute('data-k4u')) a.setAttribute('data-k4u', a.href);
+        return a;
+      }
+      // předem při najetí / dotyku, aby klik nečekal; adresu dlaždice přepíšeme (funguje i otevření v novém panelu)
+      ['mouseover', 'touchstart', 'focusin'].forEach(function (ev) {
+        box.addEventListener(ev, function (e) {
+          var a = dlazdiceBarvy(e); if (!a) return;
+          var v = vybrane(), u = a.getAttribute('data-k4u');
+          if (!v.length) { a.href = u; return; }
+          cil(u, v).then(function (x) { if (vybrane().join('|') === v.join('|')) a.href = x; });
+        }, { passive: true });
+      });
+      box.addEventListener('click', function (e) {
+        var a = dlazdiceBarvy(e), v = vybrane();
+        if (!a || !v.length || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        var jdi = function (x) { if (jdi.ok) return; jdi.ok = 1; location.href = x; };
+        setTimeout(function () { jdi(a.getAttribute('data-k4u')); }, 2500);
+        cil(a.getAttribute('data-k4u'), v).then(jdi);
+      });
     })['catch'](function () {});
   }
 })();
