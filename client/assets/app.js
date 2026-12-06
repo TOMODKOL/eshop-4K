@@ -21,7 +21,7 @@
   var shipRefundName = form.getAttribute('data-ship-refund-name') || '';
   var shipRest = {}; try { shipRest = JSON.parse(form.getAttribute('data-ship-rest') || '{}'); } catch (e) { shipRest = {}; }
   var current = 1;
-  var LABEL = { vratit: 'Vrácení', vymenit: 'Výměna velikosti', reklamovat: 'Reklamace' };
+  var LABEL = { vratit: 'Odstoupení od smlouvy', vymenit: 'Výměna velikosti', reklamovat: 'Reklamace' };
   var nf = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 2 });
   function money(n) { return nf.format(n).replace(/\s/g, ' ') + ' Kč'; }
   function $(sel, root) { return (root || form).querySelector(sel); }
@@ -207,7 +207,8 @@
         (c.cod ? '<div class="sumrow"><span>Dobírka za doplatek</span><strong style="white-space:nowrap">+ ' + money(c.cod) + '</strong></div>' : '');
     }
     var sb = $('[data-submit]');
-    if (sb) { var sk = ship(); sb.textContent = sk === 'zbox' || sk === 'vm' ? 'Odeslat a získat kód →' : 'Odeslat →'; }
+    if (sb) { var sk = ship(); var odst = c.ch.some(function (i) { return i.act === 'vratit'; }); sb.textContent = odst ? 'Potvrdit odstoupení od smlouvy' : (sk === 'zbox' || sk === 'vm' ? 'Odeslat a získat kód →' : 'Odeslat →'); }
+    var ag = $('[data-agree]'); if (ag) { ag.hidden = c.onlyReturn; ag.style.display = c.onlyReturn ? 'none' : ''; }
     $$('[data-mtotal]').forEach(function (m) {
       m.hidden = !c.ch.length;
       $('[data-mtotal-label]', m).textContent = net > 0.005 ? 'Vrátíme vám' : (net < -0.005 ? 'Doplatíte' : 'Vychází nastejno');
@@ -370,7 +371,7 @@
   }
   form.addEventListener('submit', function (e) {
     for (var n = 1; n <= 3; n++) { if (!validate(n)) { e.preventDefault(); if (current !== n) { show(n); validate(n); } return; } }
-    if (!$('input[name="agree"]').checked) { e.preventDefault(); error('Potvrďte prosím souhlas s obchodními podmínkami.'); return; }
+    if (!calc().onlyReturn && !$('input[name="agree"]').checked) { e.preventDefault(); error('Potvrďte prosím souhlas s obchodními podmínkami.'); return; }
     var b = form.querySelector('button[type=submit]'); b.disabled = true; b.textContent = 'Odesílám…';
   });
 
