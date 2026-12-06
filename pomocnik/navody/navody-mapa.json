@@ -1,0 +1,384 @@
+[
+ {
+  "nazev": "Fizik Kudo",
+  "podminka": "SKz.Nazev LIKE 'helma Fizik%Kudo%' AND SKz.Nazev NOT LIKE '%Aero%'",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Fizik/fizik-helmy-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Fizik/fizik-kudo-prohlaseni-o-shode.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě – světlo",
+    "soubor": "Fizik/fizik-svetlo-helmy-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Fizik Kudo Aero",
+  "podminka": "SKz.Nazev LIKE 'helma Fizik%Kudo Aero%'",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Fizik/fizik-helmy-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Fizik/fizik-kudo-aero-prohlaseni-o-shode.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě – světlo",
+    "soubor": "Fizik/fizik-svetlo-helmy-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Fizik Kassis",
+  "podminka": "SKz.Nazev LIKE 'helma Fizik%Kassis%'",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Fizik/fizik-helmy-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Fizik/fizik-kassis-prohlaseni-o-shode.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě – světlo",
+    "soubor": "Fizik/fizik-svetlo-helmy-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Fizik Kunee",
+  "podminka": "SKz.Nazev LIKE 'helma Fizik%Kunee%'",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Fizik/fizik-helmy-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Fizik/fizik-kunee-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Fizik Kyros",
+  "podminka": "SKz.Nazev LIKE 'helma Fizik%Kyros%'",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Fizik/fizik-helmy-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Fizik/fizik-kyros-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Ventral Air SPIN",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Ventral Air%SPIN%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-ventral-air-spin-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Ventral SPIN",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Ventral%SPIN%' AND SKz.Nazev NOT LIKE '%Air%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-ventral-spin-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Omne Air SPIN",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Omne Air%SPIN%' AND SKz.Nazev NOT LIKE '%Resistance%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-omne-air-spin-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Tectal Race SPIN",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Tectal Race%SPIN%' AND SKz.Nazev NOT LIKE '%NFC%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-tectal-race-spin-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Axion SPIN",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Axion%SPIN%' AND SKz.Nazev NOT LIKE '%Race%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-axion-spin-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Ventral Air WF MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Ventral Air WF%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-ventral-air-wf-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Ventral Air MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Ventral Air%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-ventral-air-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Ventral Lite",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Ventral Lite%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-ventral-lite-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Omne Ultra MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Omne Ultra%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-omne-ultra-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Omne Lite",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Omne Lite%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-omne-lite-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC POCito Omne SPIN",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%POCito Omne SPIN%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-pocito-omne-spin-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC POCito Omne MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%POCito Omne%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-pocito-omne-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC POCito Crane MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%POCito Crane%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-pocito-crane-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Omne Air MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Omne Air%' AND SKz.Nazev NOT LIKE '%Resistance%' AND SKz.Nazev NOT LIKE '%WF%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-omne-air-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Cytal Carbon",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Cytal Carbon%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-cytal-carbon-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Cytal Lite",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Cytal Lite%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-cytal-lite-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Cytal",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Cytal%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-cytal-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Tectal Race MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Tectal Race%' AND SKz.Nazev NOT LIKE '%Spin%' AND SKz.Nazev NOT LIKE '%SPIN%' AND SKz.Nazev NOT LIKE '%NFC%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-tectal-race-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Tectal",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Tectal%' AND SKz.Nazev NOT LIKE '%Race%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-tectal-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Amidal",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Amidal%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-amidal-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Axion",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Axion%' AND SKz.Nazev NOT LIKE '%Race%' AND SKz.Nazev NOT LIKE '%Spin%' AND SKz.Nazev NOT LIKE '%SPIN%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-axion-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Corpora",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Corpora%' AND SKz.Nazev NOT LIKE '%Aid%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-corpora-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Cularis",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Cularis%' AND SKz.Nazev NOT LIKE '%Pure%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-cularis-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Fornix MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Fornix%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-fornix-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Elicit Toric",
+  "podminka": "(SKz.Nazev LIKE 'br_le POC%' OR SKz.Nazev LIKE 'ly_a_sk_ br_le POC%' OR SKz.Nazev LIKE 'd_tsk_ br_le POC%') AND SKz.Nazev LIKE '%Elicit Toric%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-elicit-toric-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Elicit",
+  "podminka": "(SKz.Nazev LIKE 'br_le POC%' OR SKz.Nazev LIKE 'ly_a_sk_ br_le POC%' OR SKz.Nazev LIKE 'd_tsk_ br_le POC%') AND SKz.Nazev LIKE '%Elicit%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-elicit-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Propel",
+  "podminka": "(SKz.Nazev LIKE 'br_le POC%' OR SKz.Nazev LIKE 'ly_a_sk_ br_le POC%' OR SKz.Nazev LIKE 'd_tsk_ br_le POC%') AND SKz.Nazev LIKE '%Propel%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-propel-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Aspire",
+  "podminka": "(SKz.Nazev LIKE 'br_le POC%' OR SKz.Nazev LIKE 'ly_a_sk_ br_le POC%' OR SKz.Nazev LIKE 'd_tsk_ br_le POC%') AND SKz.Nazev LIKE '%Aspire%' AND SKz.Nazev NOT LIKE '%Mid%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-aspire-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Fovea Mid",
+  "podminka": "(SKz.Nazev LIKE 'br_le POC%' OR SKz.Nazev LIKE 'ly_a_sk_ br_le POC%' OR SKz.Nazev LIKE 'd_tsk_ br_le POC%') AND SKz.Nazev LIKE '%Fovea Mid%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-fovea-mid-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC Zonula",
+  "podminka": "(SKz.Nazev LIKE 'br_le POC%' OR SKz.Nazev LIKE 'ly_a_sk_ br_le POC%' OR SKz.Nazev LIKE 'd_tsk_ br_le POC%') AND SKz.Nazev LIKE '%Zonula%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "POC/poc-zonula-prohlaseni-o-shode.pdf"
+   }
+  ]
+ }
+]

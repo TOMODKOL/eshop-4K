@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Návody a prohlášení o shodě | 4 KLUCI OD KOL</title>
+<style>
+@font-face { font-family: 'FKScreamer'; src: url('/data/user-content/media/fonts/FKScreamer-Upright.ttf'); font-display: swap; }
+@font-face { font-family: 'GoodSans'; src: url('/data/user-content/media/fonts/GoodSans-Regular.ttf'); font-display: swap; }
+@font-face { font-family: 'GoodSansBold'; src: url('/data/user-content/media/fonts/GoodSans-Bold.ttf'); font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #f2f2f2; color: #444; font-family: 'GoodSans', Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.6; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 24px 12px 40px; }
+.card { background: #fff; border-radius: 12px; overflow: hidden; }
+.head { display: flex; align-items: center; justify-content: space-between; padding: 22px 28px; border-bottom: 4px solid #111; }
+.head img { display: block; width: 140px; height: auto; }
+.head a.web { color: #888; font-size: 13px; text-decoration: none; }
+.body { padding: 28px; }
+.kicker { font-family: 'GoodSansBold', Arial, sans-serif; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: #2e9d4f; }
+h1 { font-family: 'FKScreamer', Impact, 'Arial Narrow', sans-serif; font-weight: normal; font-size: 44px; line-height: 1; letter-spacing: .5px; text-transform: uppercase; color: #111; margin: 8px 0 14px; }
+p { margin: 0 0 12px; }
+.item { border-top: 1px solid #e6e6e6; padding: 18px 0 6px; }
+.item:first-child { border-top: 0; }
+.name { font-family: 'GoodSansBold', Arial, sans-serif; color: #111; margin-bottom: 10px; }
+.btn { display: inline-block; margin: 0 8px 10px 0; padding: 11px 18px; background: #111; color: #fff; border-radius: 8px; text-decoration: none; font-family: 'GoodSansBold', Arial, sans-serif; font-size: 14px; }
+.btn.light { background: #fff; color: #111; border: 2px solid #111; padding: 9px 16px; }
+.note { margin-top: 18px; padding: 14px 16px; background: #f7f7f7; border-radius: 8px; font-size: 14px; }
+.note a { color: #111; }
+.foot { background: #f7f7f7; padding: 22px 28px; font-size: 12px; line-height: 1.7; color: #888; text-align: center; }
+.foot a { color: #444; }
+.muted { color: #888; font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="head">
+      <a href="https://www.4kluciodkol.cz/"><img src="https://www.4kluciodkol.cz/data/user-content/media/HPimages/logo_mail_v2.png" alt="4 KLUCI OD KOL"></a>
+      <a class="web" href="https://www.4kluciodkol.cz/">4kluciodkol.cz</a>
+    </div>
+    <div class="body">
+      <div class="kicker">Návody k vašemu nákupu</div>
+      <h1>Návody a prohlášení o shodě</h1>
+      <div id="obsah"><p class="muted">Načítám…</p></div>
+      <div class="note">Máte k výrobku dotaz? Zavolejte na <a href="tel:+420604998800">604 998 800</a> nebo napište na <a href="mailto:info@4kluciodkol.cz">info@4kluciodkol.cz</a>.</div>
+    </div>
+    <div class="foot"><strong style="color:#444">4 KLUCI OD KOL s.r.o.</strong> · U Vlečky 726/5c · 617 00 Brno<br>Telefon: +420 604 998 800 · <a href="mailto:info@4kluciodkol.cz">info@4kluciodkol.cz</a><br><a href="https://www.4kluciodkol.cz/">www.4kluciodkol.cz</a></div>
+  </div>
+</div>
+<script>
+(function () {
+  var obsah = document.getElementById('obsah');
+  var d = (new URLSearchParams(location.search).get('d') || '').replace(/[^0-9A-Za-z]/g, '');
+  var pokusu = 0;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+  function zprava(text) { obsah.innerHTML = ''; obsah.appendChild(el('p', '', text)); }
+  function vykresli(data) {
+    obsah.innerHTML = '';
+    var polozky = (data && data.polozky) || [];
+    if (!polozky.length) {
+      zprava('K tomuto nákupu nepatří žádné návody ani prohlášení o shodě.');
+      return;
+    }
+    obsah.appendChild(el('p', '', 'Doklad č. ' + d + '. Ke každému výrobku níže najdete návod k použití a prohlášení o shodě.'));
+    polozky.forEach(function (p) {
+      var box = el('div', 'item');
+      box.appendChild(el('div', 'name', p.nazev));
+      (p.odkazy || []).forEach(function (o, i) {
+        if (!/^https:\/\//.test(o.url || '')) return;
+        var a = el('a', 'btn' + (i ? ' light' : ''), o.popis || 'Otevřít');
+        a.href = o.url; a.target = '_blank'; a.rel = 'noopener';
+        box.appendChild(a);
+      });
+      obsah.appendChild(box);
+    });
+  }
+  function nacti() {
+    if (!d) { zprava('Odkaz neobsahuje číslo dokladu. Použijte prosím tlačítko z e-mailu s dokladem.'); return; }
+    fetch('doklady/' + d + '.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (r.status === 404) throw 404; if (!r.ok) throw r.status; return r.json(); })
+      .then(vykresli)
+      .catch(function (e) {
+        if (e === 404 && pokusu < 9) {
+          pokusu++;
+          zprava('Návody k dokladu č. ' + d + ' právě připravujeme. Stránka se sama obnoví, chvilku strpení.');
+          setTimeout(nacti, 20000);
+        } else if (e === 404) {
+          zprava('K dokladu č. ' + d + ' jsme žádné návody nenašli. Pokud nějaký potřebujete, rádi vám ho pošleme.');
+        } else {
+          zprava('Návody se teď nepodařilo načíst. Zkuste to prosím později, nebo nám zavolejte.');
+        }
+      });
+  }
+  nacti();
+})();
+</script>
+</body>
+</html>
