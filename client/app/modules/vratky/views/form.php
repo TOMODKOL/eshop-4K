@@ -29,10 +29,10 @@ $steps = ['Položky', 'Doprava', 'Kontakt a peníze', 'Souhrn'];
     <span class="hint" style="font-size:13px">Objednávka <?= e($order['order_no'] ?: $order['invoice_no']) ?> · faktura z <?= e(date_cz($order['invoice_date'])) ?></span>
   </div>
   <div class="grey">
-    <?php if ($dl['basis'] === 'waiting'): ?>Zásilku jste zatím nepřevzali – vrátit nebo vyměnit ji můžete do 14 dnů od převzetí.
-    <?php elseif ($dl['can_return'] && !empty($dl['xmas'])): ?>Vánoční nákup: vrátit nebo vyměnit můžete až do <strong style="color:var(--ink)"><?= e(date_cz($dl['return_until'])) ?></strong>.
-    <?php elseif ($dl['can_return'] && $dl['basis'] === 'delivered'): ?>Zásilku jste převzali <?= e(date_cz($dl['delivered'])) ?>. Vrátit nebo vyměnit můžete do <strong style="color:var(--ink)"><?= e(date_cz($dl['return_until'])) ?></strong>.
-    <?php elseif ($dl['can_return']): ?>Vrátit nebo vyměnit můžete do 14 dnů od převzetí zásilky, tedy zhruba do <strong style="color:var(--ink)"><?= e(date_cz($dl['return_until'])) ?></strong>.
+    <?php if ($dl['basis'] === 'waiting'): ?>Zásilku jste zatím nepřevzali – od smlouvy můžete odstoupit (vrátit zboží) nebo ho vyměnit do 14 dnů od převzetí.
+    <?php elseif ($dl['can_return'] && !empty($dl['xmas'])): ?>Vánoční nákup: od smlouvy můžete odstoupit (vrátit zboží) nebo ho vyměnit až do <strong style="color:var(--ink)"><?= e(date_cz($dl['return_until'])) ?></strong>.
+    <?php elseif ($dl['can_return'] && $dl['basis'] === 'delivered'): ?>Zásilku jste převzali <?= e(date_cz($dl['delivered'])) ?>. Od smlouvy můžete odstoupit (vrátit zboží) nebo ho vyměnit do <strong style="color:var(--ink)"><?= e(date_cz($dl['return_until'])) ?></strong>.
+    <?php elseif ($dl['can_return']): ?>Od smlouvy můžete odstoupit (vrátit zboží) nebo ho vyměnit do 14 dnů od převzetí zásilky, tedy zhruba do <strong style="color:var(--ink)"><?= e(date_cz($dl['return_until'])) ?></strong>.
     <?php else: ?>Lhůta pro vrácení a výměnu už uplynula, zboží můžete reklamovat. Pokud jste zásilku převzali později, zavolejte nám na <?= e(cfg('shop.phone')) ?>.<?php endif; ?>
     Reklamovat do <?= e(date_cz($dl['claim_until'])) ?>.
   </div>
@@ -52,10 +52,10 @@ $steps = ['Položky', 'Doprava', 'Kontakt a peníze', 'Souhrn'];
     <?php else: ?>
     <fieldset class="seg" style="border:0;padding:0;margin:0">
       <legend class="sr">Co chcete udělat s: <?= e($it['name']) ?></legend>
-      <?php foreach (['vratit' => 'Vrátit', 'vymenit' => 'Vyměnit', 'reklamovat' => 'Reklamovat'] as $a => $lab):
+      <?php foreach (['vratit' => 'Odstoupit', 'vymenit' => 'Vyměnit', 'reklamovat' => 'Reklamovat'] as $a => $lab):
         $dis = ($a !== 'reklamovat' && !$dl['can_return']) || ($a === 'reklamovat' && !$dl['can_claim']); ?>
         <label class="pill <?= $cur === $a ? 'on' : '' ?> <?= $dis ? 'na' : '' ?>" style="display:flex;align-items:center;justify-content:center">
-          <input class="sr" type="radio" name="act[<?= $id ?>]" value="<?= $a ?>" <?= $cur === $a ? 'checked' : '' ?> <?= $dis ? 'disabled' : '' ?>><?= $lab ?><?php if ($a === 'vymenit' && !$dis): ?><small class="fr">doprava zdarma</small><?php endif; ?></label>
+          <input class="sr" type="radio" name="act[<?= $id ?>]" value="<?= $a ?>" <?= $cur === $a ? 'checked' : '' ?> <?= $dis ? 'disabled' : '' ?>><?= $lab ?><?php if ($a === 'vymenit' && !$dis): ?><small class="fr">doprava zdarma</small><?php elseif ($a === 'vratit' && !$dis): ?><small class="fr" style="color:var(--muted)">vrátit zboží</small><?php endif; ?></label>
       <?php endforeach; ?>
     </fieldset>
     <button type="button" class="link js-only" data-clear="<?= $id ?>" style="align-self:flex-start;padding:0;font-size:13px<?= $cur ? '' : ';display:none' ?>">Zrušit výběr</button>
@@ -192,7 +192,7 @@ $steps = ['Položky', 'Doprava', 'Kontakt a peníze', 'Souhrn'];
   <h2 class="h2" style="padding:0 4px">SOUHRN</h2>
   <div class="card" style="padding:4px 18px 18px;gap:0"><div data-summary><span class="hint" style="padding:14px 0;display:block">Souhrn se zobrazí po výběru položek.</span></div>
   <div class="total" data-total hidden><strong data-total-label>Vrátíme vám</strong><span class="v" data-total-value>0 Kč</span></div></div>
-  <label class="chk"><input type="checkbox" name="agree" value="1" <?= $o('agree') ? 'checked' : '' ?> required>
+  <label class="chk" data-agree><input type="checkbox" name="agree" value="1" <?= $o('agree') ? 'checked' : '' ?>>
     <span>Souhlasím s <a href="<?= e(rtrim((string) cfg('shop.web'), '/')) ?>/obchodni-podminky/" target="_blank" rel="noopener">obchodními podmínkami</a> pro vrácení a reklamaci zboží.</span></label>
   <button class="btn dark" type="submit" data-submit>Odeslat →</button>
   <button type="button" class="link js-only" data-prev>Zpět</button>

@@ -17,6 +17,7 @@ $last = Service::payout($ret) > 0 ? 'Peníze odeslány' : ($hasSwap ? 'Nové zbo
 <div class="col">
   <div class="prog" aria-hidden="true"><div class="bars"><?php for ($i = 0; $i < 4; $i++): ?><i class="on"></i><?php endfor; ?></div><span class="kicker" style="color:var(--green)">✓ <?= e($title) ?><?= $isNew ? ' · přijato' : '' ?></span></div>
   <h2 class="h2" style="padding:0 4px"><?= $isNew ? 'HOTOVO, DÍKY!' : e(mb_strtoupper(Service::STATUS[$ret['status']] ?? '')) ?></h2>
+  <?php if (Service::hasAction($lines, 'vratit')): ?><div class="card"><span class="kicker">Potvrzení</span><p style="margin:0">Odstoupení od smlouvy jsme přijali <strong><?= e(date_cz((string) $ret['created_at'], true)) ?></strong>. Potvrzení jsme vám poslali i e-mailem.</p></div><?php endif; ?>
   <?php if ($ret['status'] === 'novy'): ?>
     <?php if ($ret['ship_method'] === 'osobne'): ?>
       <div class="card"><span class="kicker">Co teď</span><p style="margin:0">Zboží přineste na prodejnu <strong><?= e(cfg('shop.address')) ?></strong> (<?= e(cfg('shop.hours')) ?>) a řekněte <?= $byOrder ? 'číslo objednávky' : 'číslo' ?> <strong><?= e($ref) ?></strong>.</p></div>

@@ -86,9 +86,9 @@ final class Notify
         $pay = Service::payReady($ret) ? self::payData($ret) : null;
         $html = View::render('vratky:email', [
             'kicker' => Service::title($ret, $lines),
-            'heading' => 'Děkujeme, máme to',
+            'heading' => Service::hasAction($lines, 'vratit') ? 'Odstoupení od smlouvy jsme přijali' : 'Děkujeme, máme to',
             'ret' => $ret, 'lines' => $lines, 'showCode' => true,
-            'text' => self::nextStepText($ret),
+            'text' => (Service::hasAction($lines, 'vratit') ? 'Vaše odstoupení od smlouvy jsme přijali ' . date_cz((string) $ret['created_at'], true) . ".\n\n" : '') . self::nextStepText($ret),
             'pay' => $pay,
             'url' => self::statusUrl($ret),
         ]);

@@ -1,8 +1,8 @@
 <?php $byEmail = ($_GET['zpusob'] ?? '') === 'email'; ?>
 <div class="starthero">
-  <span class="kicker">Vrácení, výměna a reklamace</span>
+  <span class="kicker">Odstoupení od smlouvy, výměna a reklamace</span>
   <h1 class="h1">4 KLUCI → <span class="out">VRACÍ</span></h1>
-  <p>Vrácení, výměna za jinou velikost nebo jiné zboží i reklamace na pár kliknutí. Balík odnesete na výdejní místo Zásilkovny nebo do Z-BOXu, tisknout nic nemusíte.</p>
+  <p>Odstoupení od smlouvy (vrácení zboží), výměna za jinou velikost nebo jiné zboží i reklamace na pár kliknutí. Balík odnesete na výdejní místo Zásilkovny nebo do Z-BOXu, tisknout nic nemusíte.</p>
 </div>
 <div class="startgrid">
   <div class="col">

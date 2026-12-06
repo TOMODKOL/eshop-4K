@@ -56,6 +56,12 @@ Http::get('/vratky/objednavka', function () {
     Session::set('vr_email', $email);
     Session::set('vr_order', (int) $o['id']);
     Session::forget('vr_old');
+    // tlačítko „Odstoupit od smlouvy“ (e-mail, účet na e-shopu): předvybrat odstoupení u všech položek, které jde vrátit
+    if (($_GET['akce'] ?? '') === 'odstoupit' && Service::deadlines($o)['can_return']) {
+        $old = [];
+        foreach (Service::items((int) $o['id'], true) as $it) if ((int) $it['qty_left'] >= 1) $old['act'][(int) $it['id']] = 'vratit';
+        if ($old) Session::set('vr_old', $old);
+    }
     Http::redirect('/vratky/novy');
 });
 

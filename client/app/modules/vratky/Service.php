@@ -267,7 +267,9 @@ final class Service
         if ($calc['balance'] > 0 && !self::validAccount($account)) $errors[] = 'Vyplňte číslo účtu pro vrácení peněz (např. 123456789/0800).';
         if ($calc['balance'] < 0 && !in_array($pay, self::payMethods(), true)) $errors[] = 'Vyberte, jak doplatíte rozdíl v ceně.';
 
-        if (empty($post['agree'])) $errors[] = 'Potvrďte prosím souhlas s podmínkami vrácení a reklamace.';
+        // odstoupení od smlouvy je zákonné právo – nepodmiňujeme ho souhlasem s podmínkami (jen výměna a reklamace)
+        $onlyWithdrawal = $lines && count(array_filter($lines, fn($l) => $l['action'] !== 'vratit')) === 0;
+        if (!$onlyWithdrawal && empty($post['agree'])) $errors[] = 'Potvrďte prosím souhlas s podmínkami výměny a reklamace.';
 
         $phone = preg_replace('/[^\d+ ]/', '', (string) ($post['phone'] ?? $order['phone'])) ?? '';
 
@@ -1342,7 +1344,7 @@ final class Service
     public static function kind(array $lines): string
     {
         $k = [];
-        foreach ([['vratit', 'vrácení'], ['vymenit', 'výměna'], ['reklamovat', 'reklamace']] as [$a, $n]) if (self::hasAction($lines, $a)) $k[] = $n;
+        foreach ([['vratit', 'odstoupení od smlouvy'], ['vymenit', 'výměna'], ['reklamovat', 'reklamace']] as [$a, $n]) if (self::hasAction($lines, $a)) $k[] = $n;
         $t = $k ? implode(' a ', $k) : 'vrácení';
         return mb_strtoupper(mb_substr($t, 0, 1)) . mb_substr($t, 1);
     }
