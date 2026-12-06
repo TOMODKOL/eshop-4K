@@ -1,9 +1,11 @@
 <script>
-/* 4K – zákaznický účet (Přehled objednávek, detail objednávky, Přehled faktur), v1 23. 11. 2026.
+/* 4K – zákaznický účet (Přehled objednávek, detail objednávky, Přehled faktur), v1 23. 11. 2026, v2 6. 12. 2026 (Odstoupit od smlouvy).
    Patří ke stylesheetu „4K – účet zákazníka“ a na konec Zápatí. Na ostatních stránkách nedělá nic.
    - seznam objednávek a faktur jako karty (stav jako štítek, stornované sbalené na konci),
    - detail objednávky: stav, sledování zásilky, odkaz na fakturu, fotky zboží,
-     tlačítko „Vrátit / vyměnit / reklamovat“ do vratkového portálu client.4kluciodkol.cz.
+     tlačítka „Odstoupit od smlouvy“ a „Vyměnit / reklamovat“ do vratkového portálu client.4kluciodkol.cz
+     (tlačítková novela § 1830a OZ od 1. 1. 2027; přesnou lhůtu pro odstoupení hlídá portál).
+   - odkazy v HTML řetězcích se skládají jako 'hr' + 'ef=…' – BSSHOP jinak v uloženém kódu před text odkazu doplní //www.4kluciodkol.cz/ a odkaz rozbije.
    Bez aktivního stylesheetu (proměnná --k4u) skript nic nedělá. Když skript selže, zůstane původní vzhled BSSHOP (třída k4u se přidá až po úspěšném sestavení). */
 (function () {
   var B = document.body;
@@ -18,6 +20,8 @@
   var SK = '4k_ucet_stavy';
   var LHUTA = 730; // dní od objednávky, kdy ještě nabízet vrácení / reklamaci
   var ESHOP = /^8810\d{6}$/; // vratkový portál zná jen objednávky z e-shopu
+  var ODST = 30; // dní od objednávky, kdy nabízet „Odstoupit od smlouvy“ (14 dnů od převzetí + doručení; přesně hlídá portál)
+  var VANOCE = { od: new Date(2026, 11, 1), az: new Date(2026, 11, 24, 23, 59, 59), konec: new Date(2027, 0, 15, 23, 59, 59) }; // vánoční lhůta do 15. 1. 2027
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function txt(e) { return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
@@ -56,7 +60,12 @@
     var cesta = druh === 'obj' || druh === true ? 'objednavka-pdf' : (druh === 'zal' || /^\d{2}08/.test(num) ? 'zaloha-pdf' : 'faktura');
     return PDF.replace(/faktura$/, cesta) + '?c=' + encodeURIComponent(num) + '&email=' + encodeURIComponent(email || '');
   }
-  function vratkaUrl(num, email) { return CLIENT + '?obj=' + encodeURIComponent(num) + '&email=' + encodeURIComponent(email || ''); }
+  function vratkaUrl(num, email, akce) { return CLIENT + '?obj=' + encodeURIComponent(num) + '&email=' + encodeURIComponent(email || '') + (akce ? '&akce=' + encodeURIComponent(akce) : ''); }
+  function lzeOdst(d) {
+    if (!d) return false;
+    var n = Date.now();
+    return (n - d.getTime()) / 864e5 <= ODST || (d >= VANOCE.od && d <= VANOCE.az && n <= VANOCE.konec.getTime());
+  }
   function sledovani(item) {
     var a = item.querySelector('.packetNumbers a[href]');
     return a && a.getAttribute('href') ? { href: a.href, cislo: txt(a) } : null;
@@ -89,19 +98,21 @@
       mapa[o.cislo] = { stav: o.stav, cls: o.stavCls, z: o.zasilka };
       var storno = /cancel/i.test(o.stavCls);
       if (storno) { it.classList.add('k4u-storno'); storna++; }
-      var d = datum(o.datum), lzeVratit = !storno && ESHOP.test(o.cislo) && d && (Date.now() - d.getTime()) / 864e5 <= LHUTA;
+      var d = datum(o.datum), lzeVratit = !storno && ESHOP.test(o.cislo) && d && (Date.now() - d.getTime()) / 864e5 <= LHUTA,
+          lzeOdstoupit = lzeVratit && lzeOdst(d);
       var meta = [hezkeDatum(o.datum), o.platba, o.doprava].filter(Boolean).map(esc).join(' <i>·</i> ');
       var c = document.createElement('div');
       c.className = 'k4u-card';
       c.innerHTML =
-        '<div class="k4u-hl"><a class="k4u-num" href="' + esc(o.href) + '"><small>Objednávka</small>' + esc(o.cislo) + '</a>' +
+        '<div class="k4u-hl"><a class="k4u-num" hr' + 'ef="' + esc(o.href) + '"><small>Objednávka</small>' + esc(o.cislo) + '</a>' +
         '<span class="k4u-stav ' + stavTrida(o.stavCls) + '">' + esc(velke(o.stav)) + '</span></div>' +
         '<div class="k4u-meta">' + meta + '</div>' +
         '<div class="k4u-cena">' + esc(o.cena) + '</div>' +
         '<div class="k4u-akce">' +
-        (o.zasilka ? '<a class="k4u-btn k4u-btn-zl" href="' + esc(o.zasilka.href) + '" target="_blank" rel="noopener">Sledovat zásilku</a>' : '') +
-        '<a class="k4u-btn" href="' + esc(o.href) + '">Detail objednávky</a>' +
-        (lzeVratit ? '<a class="k4u-btn k4u-btn-txt k4u-vratit" data-obj="' + esc(o.cislo) + '" href="' + esc(vratkaUrl(o.cislo, '')) + '">Vrátit / reklamovat</a>' : '') +
+        (o.zasilka ? '<a class="k4u-btn k4u-btn-zl" hr' + 'ef="' + esc(o.zasilka.href) + '" target="_blank" rel="noopener">Sledovat zásilku</a>' : '') +
+        '<a class="k4u-btn" hr' + 'ef="' + esc(o.href) + '">Detail objednávky</a>' +
+        (lzeOdstoupit ? '<a class="k4u-btn k4u-odstoupit k4u-vratit" style="border-width:2px;font-weight:700" data-obj="' + esc(o.cislo) + '" data-akce="odstoupit" hr' + 'ef="' + esc(vratkaUrl(o.cislo, '', 'odstoupit')) + '">Odstoupit od smlouvy</a>' : '') +
+        (lzeVratit ? '<a class="k4u-btn k4u-btn-txt k4u-vratit" data-obj="' + esc(o.cislo) + '" hr' + 'ef="' + esc(vratkaUrl(o.cislo, '')) + '">' + (lzeOdstoupit ? 'Vyměnit / reklamovat' : 'Reklamovat') + '</a>' : '') +
         '</div>';
       it.appendChild(c);
     }
@@ -109,7 +120,7 @@
     emailUctu().then(function (e) {
       if (!e) return;
       var v = L.querySelectorAll('a.k4u-vratit');
-      for (var j = 0; j < v.length; j++) v[j].href = vratkaUrl(v[j].getAttribute('data-obj'), e);
+      for (var j = 0; j < v.length; j++) v[j].href = vratkaUrl(v[j].getAttribute('data-obj'), e, v[j].getAttribute('data-akce'));
     });
     // stornované sbalit (jen když jsou mezi nimi i platné)
     var vse = t.querySelectorAll(':scope > .item').length, sw = L.querySelector('.k4u-storna'); storna = t.querySelectorAll(':scope > .item.k4u-storno').length;
@@ -153,13 +164,13 @@
       var z = sledovani(r);
       var c = document.createElement('div'); c.className = 'k4u-card';
       c.innerHTML =
-        '<div class="k4u-hl"><a class="k4u-num" href="' + esc(href) + '"><small>' + (/^\d{2}08/.test(cislo) ? 'Zálohová faktura' : 'Faktura') + '</small>' + esc(cislo) + '</a>' +
+        '<div class="k4u-hl"><a class="k4u-num" hr' + 'ef="' + esc(href) + '"><small>' + (/^\d{2}08/.test(cislo) ? 'Zálohová faktura' : 'Faktura') + '</small>' + esc(cislo) + '</a>' +
         '<span class="k4u-stav ' + cls + '">' + esc(stav) + '</span></div>' +
-        '<div class="k4u-meta">' + meta + (objC ? ' <i>·</i> objednávka ' + (objH ? '<a href="' + esc(objH) + '">' + esc(objC) + '</a>' : esc(objC)) : '') + '</div>' +
+        '<div class="k4u-meta">' + meta + (objC ? ' <i>·</i> objednávka ' + (objH ? '<a hr' + 'ef="' + esc(objH) + '">' + esc(objC) + '</a>' : esc(objC)) : '') + '</div>' +
         '<div class="k4u-cena">' + esc(kc(txt(val(r, 'priceVat')))) + '</div>' +
-        '<div class="k4u-akce">' + (z ? '<a class="k4u-btn k4u-btn-zl" href="' + esc(z.href) + '" target="_blank" rel="noopener">Sledovat zásilku</a>' : '') +
-        '<a class="k4u-btn k4u-btn-zl k4u-pdf" data-c="' + esc(cislo) + '" href="' + esc(pdfUrl(cislo, '')) + '" target="_blank" rel="noopener">Stáhnout PDF</a>' +
-        '<a class="k4u-btn" href="' + esc(href) + '">Zobrazit fakturu</a></div>';
+        '<div class="k4u-akce">' + (z ? '<a class="k4u-btn k4u-btn-zl" hr' + 'ef="' + esc(z.href) + '" target="_blank" rel="noopener">Sledovat zásilku</a>' : '') +
+        '<a class="k4u-btn k4u-btn-zl k4u-pdf" data-c="' + esc(cislo) + '" hr' + 'ef="' + esc(pdfUrl(cislo, '')) + '" target="_blank" rel="noopener">Stáhnout PDF</a>' +
+        '<a class="k4u-btn" hr' + 'ef="' + esc(href) + '">Zobrazit fakturu</a></div>';
       it.appendChild(c);
     }
     emailUctu().then(function (e) {
@@ -206,12 +217,19 @@
       if (!s) { e.remove(); return; }
       e.className = 'k4u-stav ' + stavTrida(s.cls); e.textContent = velke(s.stav);
       var storno = /cancel/i.test(s.cls), d = datum(datumObj);
-      if (s.z && s.z.href) p.querySelector('.k4u-zas').innerHTML = '<a class="k4u-btn k4u-btn-zl" href="' + esc(s.z.href) + '" target="_blank" rel="noopener">Sledovat zásilku' + (s.z.cislo ? ' ' + esc(s.z.cislo) : '') + '</a>';
+      if (s.z && s.z.href) p.querySelector('.k4u-zas').innerHTML = '<a class="k4u-btn k4u-btn-zl" hr' + 'ef="' + esc(s.z.href) + '" target="_blank" rel="noopener">Sledovat zásilku' + (s.z.cislo ? ' ' + esc(s.z.cislo) : '') + '</a>';
       if (!storno && ESHOP.test(cislo) && d && (Date.now() - d.getTime()) / 864e5 <= LHUTA) {
+        var odst = lzeOdst(d);
         var a = document.createElement('a'); a.className = 'k4u-btn k4u-btn-zl k4u-vratit-velke'; a.href = vratkaUrl(cislo, email);
-        a.innerHTML = 'Vrátit / vyměnit / reklamovat'; akce.insertBefore(a, akce.firstChild);
+        a.textContent = odst ? 'Vyměnit / reklamovat' : 'Reklamovat'; akce.insertBefore(a, akce.firstChild);
+        if (odst) {
+          var o2 = document.createElement('a'); o2.className = 'k4u-btn k4u-odstoupit'; o2.style.borderWidth = '2px'; o2.style.fontWeight = '700';
+          o2.href = vratkaUrl(cislo, email, 'odstoupit'); o2.textContent = 'Odstoupit od smlouvy'; akce.insertBefore(o2, a);
+        }
         var info = document.createElement('p'); info.className = 'k4u-info';
-        info.textContent = 'Vrácení do 14 dnů, výměnu velikosti nebo reklamaci vyřídíte online ve vratkovém portálu – objednávka se v něm otevře sama.';
+        info.textContent = odst
+          ? 'Od smlouvy můžete odstoupit (vrátit zboží bez udání důvodu) do 14 dnů od převzetí. Výměnu velikosti nebo reklamaci vyřídíte online ve vratkovém portálu – objednávka se v něm otevře sama.'
+          : 'Reklamaci vyřídíte online ve vratkovém portálu – objednávka se v něm otevře sama.';
         akce.appendChild(info);
       }
     }
@@ -230,14 +248,14 @@
         var r = items[i].querySelector('dc-root') || items[i];
         if (txt(val(r, 'linkOrderNumber')) !== cislo) continue;
         var a = val(r, 'linkDocumentNumber');
-        if (a && a.getAttribute('href')) out.push('<a class="k4u-btn" href="' + esc(pdfUrl(txt(a), email)) + '" target="_blank" rel="noopener">' +
+        if (a && a.getAttribute('href')) out.push('<a class="k4u-btn" hr' + 'ef="' + esc(pdfUrl(txt(a), email)) + '" target="_blank" rel="noopener">' +
           (/^\d{2}08/.test(txt(a)) ? 'Zálohová faktura ' : 'Faktura ') + esc(txt(a)) + ' (PDF)</a>');
       }
       if (out.length) p.querySelector('.k4u-fa').insertAdjacentHTML('afterbegin', out.join(''));
       // vyřízená objednávka z e-shopu bez faktury = zaplacená na prodejně → prodejka (portál ji najde podle čísla objednávky)
       else if (ESHOP.test(cislo)) setTimeout(function () {
         if (!p.querySelector('.k4u-s-ok')) return;
-        p.querySelector('.k4u-fa').insertAdjacentHTML('afterbegin', '<a class="k4u-btn" href="' + esc(pdfUrl(cislo, email)) + '" target="_blank" rel="noopener">Doklad o koupi (PDF)</a>');
+        p.querySelector('.k4u-fa').insertAdjacentHTML('afterbegin', '<a class="k4u-btn" hr' + 'ef="' + esc(pdfUrl(cislo, email)) + '" target="_blank" rel="noopener">Doklad o koupi (PDF)</a>');
       }, 1500);
     }).catch(function () {});
 
