@@ -88,6 +88,21 @@ Stormware Pohoda SQL E1 běží v iPodnik Cloud (vzdálený server, bez Office, 
   - Vždy nejdřív ověřit aktuální stav přes mServer.
   - Zadání musí být přesné: čísla dokladů, data, částky a čas ověření.
 
+## Ceny na kartách – Běžná a Prodejní (ČOI, od 6. 12. 2026)
+Web ukazuje Běžnou cenu přeškrtnutou, když je Prodejní nižší. Pravidla podle Tomáše (6. 12. 2026) a § 12a zákona o ochraně spotřebitele:
+- **Běžná = MOC = cena, za kterou se zboží opravdu prodávalo** (zboží se prodává měsíce za MOC; každá sleva je akce; ceny jdou přirozeně jen dolů).
+- **Nová karta:** Běžná = Prodejní = MOC dodavatele (MOC jen od dodavatele, ne z webu výrobce). Karty se nekopírují Ctrl+K bez přepsání Běžné ceny a Výrobce (jsou na jiných záložkách) – tak vznikly chyby u Silky, KNOG a dalších (6. 12. 2026 opraveno 1 220 karet).
+- **Dodavatel zdraží (MOC nahoru):** zvednout Prodejní i Běžnou na stejnou cenu.
+- **Dodavatel zlevní nebo akce:** snížit jen Prodejní, Běžná zůstává (sleva je skutečná). Běžnou nikdy nezvedat nad cenu, za kterou jsme opravdu prodávali (např. když dodavatel zvedne MOC u zboží, které už je ve slevě – POC 6. 12.).
+- **Všechny velikosti a barvy jednoho výrobku** mají stejnou Běžnou.
+- **30 dní:** přeškrtnutá cena musí být nejnižší cena za 30 dní před slevou; slevu lze jen prohlubovat bez přerušení. Historie Prodejní je v Pohodě zapnutá (Nastavení cen → Ukládat historii).
+- **Black Friday** (cenová akce bez konce) zůstává; až Tomáš rozhodne, přejmenuje se na Výprodej se stejnými cenami.
+- **Výjimky** (skutečné slevy, které kontrola nemá hlásit): `D:\Pomocnik\slevy\vyjimky.csv`.
+- **Hromadná oprava:** Běžnou přes XML (stockPriceItem) zapsat nejde (odpověď ok, hodnota se nezmění). Tomáš přeceňuje v Pohodě (Záznam → Operace → Přecenění, u fixovaných i fixované ceny); Claude mu připraví výběr – Zásoby → Záznam → Výběr → Upravit dotaz → SQL definice `SKz.ID IN (…)`, název dotazu – a po přecenění výsledek ověří přes mServer (Běžná = Prodejní, Prodejní beze změny, nic mimo výběr).
+- **Fixace cen:** karty skupiny SK mají fixované ceny (Tomáš 6. 12. 2026); bez fixace by změna nákupní ceny přepočítala Prodejní.
+- Užitečné SQL sloupce: `SKz.IObchod` (Internet), `SKz.StavZ` (stav), `SKz.RelTpFix` (typ fixace, 0 = nefixováno), `SKz.RefSkSkup` (skupina zásob, 1 = SK).
+- **Robot Aspire** mění jen Prodejní; při zdražení zůstane Běžná nižší – Hlídač novinek a cen to ukáže štítkem „nižší“. Tomáš schválil upravit robota jen směrem nahoru (Běžná = nová Prodejní, když je vyšší); zatím neuděláno.
+
 ## 3a. RYCHLÉ HLEDÁNÍ – SQL podmínka (queryFilter) – VŽDY jako první volba
 Místo stahování celých agend (MB dat) hledat cíleně SQL podmínkou – stejná syntaxe jako v Pohodě „Vlastnosti dotazu“. Více hledání = více dataPackItem v jednom souboru (jedna cesta mServerem).
 ```xml

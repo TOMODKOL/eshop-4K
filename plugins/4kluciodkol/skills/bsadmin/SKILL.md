@@ -413,6 +413,23 @@ U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory
 - **OutOfMemoryException** (18. 11. 2026 ve 23:19 a 23:37, po velkých importech popisů): robot spadne a na web nejde nic z popisů ani názvů. V 0:08 prošel sám. Když se opakuje, je to pro podporu BSSHOP (paměť služby). Prevence: velké importy po dávkách a mezi nimi nechat robota doběhnout.
 - Chyba „Error reading item … Popis2/techspec“ v detailu není chyba konkrétní karty, ale důsledek nedostatku paměti.
 
+## Spotřebitelská pravidla (ČOI) – dodržovat trvale (od 6. 12. 2026)
+
+Vzniklo z auditu ČOI (Claude Doc „Audit ČOI – 4kluciodkol.cz“, id a64cfd8d-0def-4a1f-bea4-0a207953f47c – tam je stav a otevřené body). Při každé změně webu, šablon e-mailů, obchodních podmínek nebo cen tato pravidla zachovat.
+
+- **Slevy a přeškrtnuté ceny (§ 12a zákona o ochraně spotřebitele):** web ukazuje jako přeškrtnutou cenu **Běžnou** cenu z Pohody (popisek „Běžná cena“ skrývá CSS). Štítky slev nevypínat (Tomáš). Nastavení cen v BSADMIN neměnit (sloupec Běžná cena = běžná; historie Prodejní je zapnutá). Jak se Běžná a Prodejní na kartách nastavují, je ve skillu pohoda, oddíl „Ceny na kartách – Běžná a Prodejní“. Denní kontrolu změn cen dělá Hlídač novinek a cen (níže).
+- **Odstoupení od smlouvy – tlačítková novela (§ 1830a OZ, platí od 1. 1. 2027):** musí zůstat všechny vstupy:
+  - odkaz „ODSTOUPIT OD SMLOUVY“ v patičce (`web/skripty/zapati-zacatek-odkazy-a-bf-popup.html`),
+  - tlačítka „Odstoupit od smlouvy“ a „Vyměnit / reklamovat“ v Můj účet (`web/skripty/4K-ucet-skript.txt` v Zápatí, 2. obsah; `ODST = 30` dní, `VANOCE` = prodloužená vánoční lhůta),
+  - bílý box „Odstoupení od smlouvy“ v e-mailu Vyřízeno (expedováno) (`web/emaily/stav-expedovano-zluty-box.html`),
+  - klientský portál client.4kluciodkol.cz s potvrzovacím krokem (`objednavka?obj=…&email=…&akce=odstoupit`).
+  Po každé úpravě patičky, Můj účtu, šablon e-mailů nebo portálu ověřit, že tam jsou a fungují. BSSHOP přepisuje `href="'` na `href="//www…'` – v uloženém kódu skládat `'hr' + 'ef="'`.
+- **Obchodní podmínky v3 (platné od 6. 12. 2026, Tomáš schválil):** čl. 7 odstoupení (vzorový formulář; 7.9 vánoční lhůta), čl. 8 reklamační řád (součást OP, ne zvláštní dokument – Tomášovo přání), čl. 10 GDPR a Ověřeno zákazníky, čl. 11 řešení sporů a dozor (ČOI), čl. 12 závěrečná ustanovení. Zdroj `web/stranky/obchodni-podminky-v3.html`, na webu Uživatelské stránky ID 4. Stránka Reklamační podmínky (ID 5) jen odkazuje na čl. 8.
+  - **Každá změna OP = čtyři kroky:** (1) text na webu, (2) PDF přes `web/stranky/op-pdf` (WeasyPrint, firemní fonty) nahrát na FTP `/media/order/ObchodniPodminky_0_cz.pdf` (příloha e-mailu „Přijali jsme objednávku“; předtím zálohovat původní PDF), (3) nové datum „platné od“, (4) obsah schvaluje Tomáš.
+- **Termíny:** po 15. 1. 2027 odstranit z OP čl. 7.9 (vánoční lhůta) a přegenerovat PDF; před dalšími Vánoci nastavit nové datumy ve `VANOCE` (skript Můj účet) a v čl. 7.9. Cookie lišta: tlačítko „Odmítnout“ stejně výrazné jako „Přijmout“ (otevřené, do 31. 12. 2026).
+- **Přístupnost (zákon 424/2023 Sb.):** 4 KLUCI OD KOL je mikropodnik (méně než 10 zaměstnanců a obrat nebo bilanční suma do 2 mil. EUR), proto výjimka. Kdyby firma tyto hranice překročila, řešit přístupnost webu.
+- **Otevřené body auditu** (stav v dokumentu auditu): přesměrování /kontakt/, ověřit text tlačítka pro odeslání objednávky (musí jasně říkat, že zavazuje k platbě), údaje GPSR u produktů, body OP pro právníka.
+
 ## Hlídač novinek a cen (od 6. 12. 2026)
 
 - **Stránka:** „Hlídač novinek a cen“ https://claude.ai/artifact/3EJzHpcEhudE9ZTGtAb5Gx (artefakt Tomáše, slug 120e081c-3254-4640-b48a-9bdc24eda8ad). Dvě záložky: **Novinky ve feedech** a **Změny cen**.
