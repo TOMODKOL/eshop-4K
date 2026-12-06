@@ -382,8 +382,576 @@
   ]
  },
  {
-  "nazev": "Giro – cyklistické helmy",
-  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %'))",
+  "nazev": "Giro Aeon",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Aeon %')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-aeon-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Aerohead MIPS II",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Aerohead MIPS II%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-aerohead-mips-ii-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Aerohead MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Aerohead MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-aerohead-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Aether Spherical",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Aether Spherical%' OR SKz.Nazev LIKE '% Aether MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-aether-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Agilis MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Agilis MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-agilis-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Agilis",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Agilis %')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-agilis-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Aries Spherical",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Aries Spherical%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-aries-spherical-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Syntax / Artex MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Syntax MIPS%' OR SKz.Nazev LIKE '% Artex MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-syntax-artex-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Syntax / Artex",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Syntax %' OR SKz.Nazev LIKE '% Artex %')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-syntax-artex-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Caden II",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Caden II%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-caden-ii-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Cielo MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '%Cielo MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-cielo-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Cinder MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Cinder MIPS%' OR SKz.Nazev LIKE '% Ember MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-cinder-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Coalition Spherical",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Coalition Spherical%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-coalition-spherical-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Quarter / Dime FS MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Quarter FS MIPS%' OR SKz.Nazev LIKE '% Dime FS MIPS%' OR SKz.Nazev LIKE '% Quarter MIPS FS%' OR SKz.Nazev LIKE '% Dime MIPS FS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-quarter-dime-fs-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Quarter / Dime FS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Quarter FS%' OR SKz.Nazev LIKE '% Dime FS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-quarter-dime-fs-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Eclipse Pro",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Eclipse Pro%' OR SKz.Nazev LIKE '% Eclipse II%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-eclipse-pro-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Escape MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Escape MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-escape-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Ethos MIPS Shield",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Ethos MIPS Shield%' OR SKz.Nazev LIKE '% Ethos Shield MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-ethos-mips-shield-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Fixture II MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Fixture II MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě (model GH256-G MIPS)",
+    "soubor": "Giro/giro-fixture-ii-mips-gh256g-prohlaseni-o-shode.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě (model GH256-E MIPS)",
+    "soubor": "Giro/giro-fixture-ii-mips-gh256e-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Fixture II",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Fixture II%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě (model GH256-G)",
+    "soubor": "Giro/giro-fixture-ii-gh256g-prohlaseni-o-shode.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě (model GH256-E)",
+    "soubor": "Giro/giro-fixture-ii-gh256e-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Helios Spherical",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Helios Spherical%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-helios-spherical-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Hoxton MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Hoxton MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-hoxton-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Hoxton",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Hoxton %')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-hoxton-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Insurgent Spherical",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Insurgent Spherical%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-insurgent-spherical-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Register / Isode II MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Register II MIPS%' OR SKz.Nazev LIKE '% Isode II MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-register-isode-ii-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Register / Isode II",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Register II%' OR SKz.Nazev LIKE '% Isode II%') AND SKz.Nazev NOT LIKE '%Vent%'",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-register-isode-ii-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Manifest Spherical",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Manifest Spherical%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-manifest-spherical-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Merit Spherical",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Merit Spherical%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-merit-spherical-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Montaro MIPS III",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Montaro MIPS III%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-montaro-mips-iii-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Montaro Pro",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Montaro Pro Spherical%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-montaro-pro-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Radix MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Radix MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-radix-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Radix",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Radix %')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-radix-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Scamp II MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Scamp II MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-scamp-ii-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Scamp II",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Scamp II%') AND SKz.Nazev NOT LIKE '%Vent%'",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-scamp-ii-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Scamp",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Scamp %') AND SKz.Nazev NOT LIKE '% Scamp II%'",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-scamp-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Source MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Source MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-source-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Synthe MIPS II",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Synthe MIPS II%' OR SKz.Nazev LIKE '% Synthe II MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-synthe-mips-ii-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Synthe MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Synthe MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-synthe-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Tremor MIPS",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Tremor%MIPS%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-tremor-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro Tremor",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND (SKz.Nazev LIKE '% Tremor %')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Giro/giro-tremor-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Giro – cyklistické helmy (ostatní modely, jen návod)",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %')) AND SKz.Nazev NOT LIKE '%Vent%' AND SKz.Nazev NOT LIKE '%Pad Kit%' AND SKz.Nazev NOT LIKE '%Visor%' AND SKz.Nazev NOT LIKE '%Aerohead Shield%' AND SKz.Nazev NOT LIKE '%Tempo%' AND SKz.Nazev NOT LIKE '%Dropline%'",
   "odkazy": [
    {
     "popis": "Návod k použití (CZ)",
