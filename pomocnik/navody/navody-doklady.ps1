@@ -59,7 +59,7 @@ try {
     # --- 2) které karty patří do které skupiny mapy ---
     $mapa = Get-Content -LiteralPath (Join-Path $NavodyDir 'navody-mapa.json') -Raw -Encoding UTF8 | ConvertFrom-Json
     $idcka = @($doklady | ForEach-Object { $_.polozky } | ForEach-Object { $_.id } | Where-Object { $_ } | Sort-Object -Unique)
-    $skupinaKarty = @{}
+    $skupinaKarty = @{}; $eanKarty = @{}
     if ($idcka.Count -and $mapa.Count) {
         $in = 'SKz.ID IN (' + ($idcka -join ',') + ')'
         $dotazy = foreach ($g in $mapa) { "<lStk:listStockRequest version=`"2.0`" stockVersion=`"2.0`"><lStk:requestStock><ftr:queryFilter><ftr:filter>$(XmlText "$in AND ($($g.podminka))")</ftr:filter></ftr:queryFilter></lStk:requestStock></lStk:listStockRequest>" }
@@ -67,22 +67,45 @@ try {
         $n2 = NsMgr $d2
         $vys = @($d2.SelectNodes('//rsp:responsePackItem', $n2))
         for ($k = 0; $k -lt $mapa.Count; $k++) {
-            foreach ($id in $vys[$k].SelectNodes('.//stk:stockHeader/stk:id', $n2)) { if (-not $skupinaKarty.ContainsKey($id.InnerText)) { $skupinaKarty[$id.InnerText] = $mapa[$k] } }
+            foreach ($sh in $vys[$k].SelectNodes('.//stk:stockHeader', $n2)) {
+                $idt = $sh.SelectSingleNode('stk:id', $n2).InnerText
+                if (-not $skupinaKarty.ContainsKey($idt)) {
+                    $skupinaKarty[$idt] = $mapa[$k]
+                    $e = $sh.SelectSingleNode('stk:EAN', $n2); if ($e -and $e.InnerText.Trim()) { $eanKarty[$idt] = $e.InnerText.Trim() }
+                }
+            }
         }
     }
 
     # --- 3) JSON pro každý doklad ---
     function Url($o) { if ($o.url) { return $o.url }; return "$NavodyWeb/pdf/" + ((($o.soubor -split '/') | ForEach-Object { [Uri]::EscapeDataString($_) }) -join '/') }
-    $nahrat = @(); $pdfPotreba = @{}
+    # Skupina s "podleEan" (např. Uvex): prohlášení o shodě podle EAN karty z tabulky EAN → zdroj (PDF výrobce);
+    # PDF se stáhne k nám až při prvním prodeji (soubor podle vzoru "eanSoubor", {EAN} = EAN karty).
+    $nahrat = @(); $pdfPotreba = @{}; $zdroje = @{}; $eanTab = @{}
     foreach ($dk in $doklady) {
         $bezp = ($dk.cislo -replace '[^0-9A-Za-z]', '')
         if (-not $bezp) { continue }
         $vystup = @(); $videno = @{}
         foreach ($p in $dk.polozky) {
             $g = $skupinaKarty[$p.id]
-            if (-not $g -or $videno.ContainsKey($g.nazev)) { continue }
-            $videno[$g.nazev] = 1
+            if (-not $g) { continue }
+            $klic = if ($g.podleEan) { $g.nazev + '|' + $eanKarty[$p.id] } else { $g.nazev }
+            if ($videno.ContainsKey($klic)) { continue }
+            $videno[$klic] = 1
             $odk = @($g.odkazy | ForEach-Object { if ($_.soubor) { $pdfPotreba[$_.soubor] = 1 }; [ordered]@{ popis = $_.popis; url = (Url $_) } })
+            if ($g.podleEan) {
+                if (-not $eanTab.ContainsKey($g.podleEan)) {
+                    $tf = Join-Path $NavodyDir $g.podleEan
+                    $eanTab[$g.podleEan] = if (Test-Path -LiteralPath $tf) { Get-Content -LiteralPath $tf -Raw -Encoding UTF8 | ConvertFrom-Json } else { $null }
+                }
+                $t = $eanTab[$g.podleEan]; $ean = $eanKarty[$p.id]
+                if ($t -and $ean -and $t.$ean) {
+                    $sb = $g.eanSoubor -replace '\{EAN\}', $ean
+                    $pdfPotreba[$sb] = 1; $zdroje[$sb] = $t.$ean.zdroj
+                    $odk += [ordered]@{ popis = 'Prohlášení o shodě'; url = (Url ([pscustomobject]@{ soubor = $sb })) }
+                }
+            }
+            if (-not $odk.Count) { continue }
             $vystup += [ordered]@{ nazev = ($p.text -replace '\s+', ' ').Trim(); odkazy = $odk }
         }
         $json = ([ordered]@{ doklad = $bezp; polozky = $vystup } | ConvertTo-Json -Depth 6 -Compress)
@@ -97,15 +120,24 @@ try {
     # --- 4) PDF, která na FTP ještě nejsou ---
     $uz = @{}; if (Test-Path -LiteralPath $pdfF) { Get-Content -LiteralPath $pdfF -Encoding UTF8 | ForEach-Object { $uz[$_] = 1 } }
     $novaPdf = @($pdfPotreba.Keys | Where-Object { -not $uz.ContainsKey($_) })
+    $nahranaPdf = @()
     foreach ($s in $novaPdf) {
         $m = Join-Path (Join-Path $NavodyDir 'pdf') ($s -replace '/', '\')
-        if (Test-Path -LiteralPath $m) { $nahrat = @(@{ Mistni = $m; Vzdalena = "$NavodyFtp/pdf/$s" }) + $nahrat } else { Zapis-Log $uloha "Chybí PDF $m" }
+        if (-not (Test-Path -LiteralPath $m) -and $zdroje[$s] -and -not $Test) {
+            try {
+                [Net.ServicePointManager]::SecurityProtocol = 'Tls12'
+                New-Item -ItemType Directory -Force (Split-Path $m) | Out-Null
+                Invoke-WebRequest $zdroje[$s] -OutFile $m -UseBasicParsing -TimeoutSec 60
+                $b = [IO.File]::ReadAllBytes($m); if ([Text.Encoding]::ASCII.GetString($b, 0, 4) -ne '%PDF') { Remove-Item -LiteralPath $m; throw 'nejde o PDF' }
+            } catch { Zapis-Log $uloha "Nestáhl jsem $($zdroje[$s]): $($_.Exception.Message)" }
+        }
+        if (Test-Path -LiteralPath $m) { $nahrat = @(@{ Mistni = $m; Vzdalena = "$NavodyFtp/pdf/$s" }) + $nahrat; $nahranaPdf += $s } else { Zapis-Log $uloha "Chybí PDF $m" }
     }
 
     if ($Test) { "Doklady: $($doklady.Count), k nahrání: $($nahrat.Count)"; $nahrat | ForEach-Object { '  ' + $_.Vzdalena }; return }
     if ($nahrat.Count) {
         FtpNahraj $nahrat
-        if ($novaPdf.Count) { Add-Content -LiteralPath $pdfF -Value $novaPdf -Encoding UTF8 }
+        if ($nahranaPdf.Count) { Add-Content -LiteralPath $pdfF -Value $nahranaPdf -Encoding UTF8 }
         Zapis-Log $uloha ("Doklady: " + $doklady.Count + ", nahráno: " + $nahrat.Count)
     }
     if (-not $Cisla.Count) { Set-Content -LiteralPath $stavF $ted.ToString('s') }

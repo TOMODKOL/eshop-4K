@@ -1318,5 +1318,166 @@
     "soubor": "Oakley/oakley-oj9014-prohlaseni-o-shode.pdf"
    }
   ]
+ },
+ {
+  "nazev": "Mavic Deemax Trail",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'helma%' AND (SKz.Nazev LIKE '%Deemax Trail%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-deemax-trail-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Mavic Deemax MIPS / Deemax Pro MIPS",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'helma%' AND (SKz.Nazev LIKE '%Deemax%MIPS%' OR SKz.Nazev LIKE '%Deemax PRO%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-deemax-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Mavic Syncro SL MIPS",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'helma%' AND (SKz.Nazev LIKE '%Syncro SL%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-syncro-sl-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Mavic Crossride SL Elite",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'helma%' AND (SKz.Nazev LIKE '%Crossride SL%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-crossride-sl-elite-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Mavic Comete Ultimate MIPS",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'helma%' AND (SKz.Nazev LIKE '%Comete Ultimate%MIPS%') AND SKz.Nazev NOT LIKE '%Ultimate 2%' AND SKz.Nazev NOT LIKE '%Ultimate II%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-comete-ultimate-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Mavic Comete Ultimate 2 MIPS",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'helma%' AND (SKz.Nazev LIKE '%Comete Ultimate 2%' OR SKz.Nazev LIKE '%Comete Ultimate II%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-comete-ultimate-2-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Mavic Comete SL MIPS",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'helma%' AND (SKz.Nazev LIKE '%Comete SL%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-comete-sl-mips-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Mavic Aksium Elite",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'helma%' AND (SKz.Nazev LIKE '%Aksium Elite%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-aksium-elite-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Mavic Speedcity 2",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'helma%' AND (SKz.Nazev LIKE '%Speedcity 2%' OR SKz.Nazev LIKE '%Speedcity II%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-speedcity-2-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Mavic Speedcity",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'helma%' AND (SKz.Nazev LIKE '%Speedcity%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-speedcity-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Mavic Crossroad",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'helma%' AND (SKz.Nazev LIKE '%Crossroad%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-crossroad-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Mavic Junior Explorer",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'helma%' AND (SKz.Nazev LIKE '%junior%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-junior-explorer-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Mavic brýle AeroFrame",
+  "podminka": "(SKz.Nazev LIKE '%Mavic%' OR SKz.Vyrobce LIKE 'MAVIC%') AND SKz.Nazev LIKE 'br_le%aeroframe%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Mavic/mavic-aeroframe-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Uvex – helmy a brýle (prohlášení podle EAN karty)",
+  "podminka": "(SKz.Nazev LIKE '%uvex%' OR SKz.Vyrobce LIKE 'UVEX%') AND (SKz.Nazev LIKE '%helm%' OR SKz.Nazev LIKE '%br_le%')",
+  "podleEan": "uvex-doc.json",
+  "eanSoubor": "Uvex/uvex-{EAN}-prohlaseni-o-shode.pdf",
+  "odkazy": []
+ },
+ {
+  "nazev": "Rascal – dětské helmy (R05)",
+  "podminka": "(SKz.Nazev LIKE '%Rascal%' OR SKz.Vyrobce LIKE 'RASCAL%') AND SKz.Nazev LIKE '%helma%'",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Rascal/rascal-helma-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Woom – dětská helma READY",
+  "podminka": "(SKz.Nazev LIKE '%woom%' OR SKz.Vyrobce LIKE 'WOOM%') AND SKz.Nazev LIKE '%helma%' AND SKz.Nazev LIKE '%Ready%'",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (i česky)",
+    "soubor": "Woom/woom-ready-helma-navod.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě (anglicky)",
+    "soubor": "Woom/woom-ready-helma-prohlaseni-o-shode-en.pdf"
+   }
+  ]
  }
 ]
