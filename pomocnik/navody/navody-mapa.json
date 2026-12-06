@@ -380,5 +380,15 @@
     "soubor": "POC/poc-zonula-prohlaseni-o-shode.pdf"
    }
   ]
+ },
+ {
+  "nazev": "Giro – cyklistické helmy",
+  "podminka": "(SKz.Nazev LIKE 'helma Giro%' OR (SKz.Vyrobce LIKE 'GIRO%' AND SKz.Nazev LIKE 'helma %'))",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
+   }
+  ]
  }
 ]
