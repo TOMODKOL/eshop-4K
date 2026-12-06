@@ -413,6 +413,15 @@ U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory
 - **OutOfMemoryException** (18. 11. 2026 ve 23:19 a 23:37, po velkých importech popisů): robot spadne a na web nejde nic z popisů ani názvů. V 0:08 prošel sám. Když se opakuje, je to pro podporu BSSHOP (paměť služby). Prevence: velké importy po dávkách a mezi nimi nechat robota doběhnout.
 - Chyba „Error reading item … Popis2/techspec“ v detailu není chyba konkrétní karty, ale důsledek nedostatku paměti.
 
+## Hlídač novinek a cen (od 6. 12. 2026)
+
+- **Stránka:** „Hlídač novinek a cen“ https://claude.ai/artifact/3EJzHpcEhudE9ZTGtAb5Gx (artefakt Tomáše, slug 120e081c-3254-4640-b48a-9bdc24eda8ad). Dvě záložky: **Novinky ve feedech** a **Změny cen**.
+- **Jak vzniká:** KANCL úloha \Pomocnik\Hlidac denně 6:12 (`D:\Pomocnik\hlidac\hlidac.ps1`, asi 15 min) porovná feedy dodavatelů (Aspire, BikeBrothers, Progress, Schindler, Levelsport POC + LEZYNE, Cyklomax – staženy úlohou Feedy v 5:47) se snímkem z předchozího dne (`hlidac\snimky\feed_*.csv`) a přes mServer načte karty, které jsou na webu nebo skladem (`SKz.IObchod = 1 OR SKz.StavZ > 0`, asi 21 tisíc), a porovná Prodejní s předchozím snímkem (`snimky\karty.csv`). Výstup `hlidac\data.json` + `souhrn.txt`, log `hlidac\hlidac.log`. Naplánovaná úloha Clauda „Hlídač novinek a cen – ranní zveřejnění“ (denně 6:43) nahraje data.json do artefaktu a když je něco nového, založí úkol v Todoistu (projekt Otík, termín dnes).
+- **Zájem o značku** = značka má na webu aspoň jednu kartu (Internet zapnutý, členění SKLAD/Eshop…, podle pole Výrobce). Takové značky jsou na stránce nahoře (Tomáš: „zajímají nás značky, které aktivně prodáváme, tedy máme na webu“). Novinky se drží 45 dní, změny cen 30 dní.
+- **Volby uživatele** ukládá stránka do své databáze: kolekce `volby` (id = klíč výrobku `Zdroj|kód` s nepísmennými znaky nahrazenými `_`; pole `v` = `web` / `opravit` / `nechat`, `k`, `zn`, `n`, `z`, `kdy`) a `preceneno` (id `datum_idKarty`, pole `ok`). Číst přes db_list (slug výše).
+- **„Zpracuj výběr z hlídače“:** přečíst kolekci `volby`, výrobky `web` připravit jako u Přípravy značky (karta, kategorie, Internet, fotky – postup v `priprava-znacky.md`), `opravit` = jen kontrola názvu a ceny existující karty, `nechat` = nic. Po zpracování přehled Tomášovi.
+- Změny Prodejní dělají roboti BSADMIN průběžně (BikeBrothers, Progress, Schindler zhruba po 2 h); hlídač je ukáže další ráno. Štítek „nižší“ = Běžná je pod novou Prodejní (po zdražení), Běžnou je potřeba srovnat přeceněním v Pohodě.
+
 ## Úklid a automatizace
 
 - **Úklid karet z feedů do koše** (náhrada úlohy BSSHOP 93110; 4.–5. 12. 2026): pro všechny feedy dodavatelů, ne jen Aspire. Dělá to Claude sám v BSADMIN (neobjednávat u BSSHOP) a má běžet jako automatický robot, ne ruční měsíční klikání.
