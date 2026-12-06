@@ -1642,7 +1642,55 @@
   ]
  },
  {
-  "nazev": "Uvex – helmy a brýle (prohlášení podle EAN karty)",
+  "nazev": "Uvex – lyžařské helmy",
+  "podminka": "(SKz.Nazev LIKE '%uvex%' OR SKz.Vyrobce LIKE 'UVEX%') AND (SKz.Vyrobce LIKE 'UVEX ZIMN%' OR SKz.Nazev LIKE 'lyža%') AND SKz.Nazev LIKE '%helm%'",
+  "podleEan": "uvex-doc.json",
+  "eanSoubor": "Uvex/uvex-{EAN}-prohlaseni-o-shode.pdf",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Uvex/uvex-lyzarske-helmy-navod-cz.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Uvex – lyžařské brýle",
+  "podminka": "(SKz.Nazev LIKE '%uvex%' OR SKz.Vyrobce LIKE 'UVEX%') AND (SKz.Vyrobce LIKE 'UVEX ZIMN%' OR SKz.Nazev LIKE 'lyža%') AND SKz.Nazev LIKE '%br_le%'",
+  "podleEan": "uvex-doc.json",
+  "eanSoubor": "Uvex/uvex-{EAN}-prohlaseni-o-shode.pdf",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Uvex/uvex-lyzarske-bryle-navod-cz.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Uvex – cyklistické helmy",
+  "podminka": "(SKz.Nazev LIKE '%uvex%' OR SKz.Vyrobce LIKE 'UVEX%') AND (SKz.Nazev LIKE 'helma%' OR SKz.Nazev LIKE 'dětská helma%')",
+  "podleEan": "uvex-doc.json",
+  "eanSoubor": "Uvex/uvex-{EAN}-prohlaseni-o-shode.pdf",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Uvex/uvex-cyklisticke-helmy-navod-cz.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Uvex – sportovní brýle",
+  "podminka": "(SKz.Nazev LIKE '%uvex%' OR SKz.Vyrobce LIKE 'UVEX%') AND (SKz.Nazev LIKE 'br_le%' OR SKz.Nazev LIKE 'dětské br_le%')",
+  "podleEan": "uvex-doc.json",
+  "eanSoubor": "Uvex/uvex-{EAN}-prohlaseni-o-shode.pdf",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "Uvex/uvex-bryle-navod-cz.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Uvex – ostatní (jen prohlášení podle EAN)",
   "podminka": "(SKz.Nazev LIKE '%uvex%' OR SKz.Vyrobce LIKE 'UVEX%') AND (SKz.Nazev LIKE '%helm%' OR SKz.Nazev LIKE '%br_le%')",
   "podleEan": "uvex-doc.json",
   "eanSoubor": "Uvex/uvex-{EAN}-prohlaseni-o-shode.pdf",
