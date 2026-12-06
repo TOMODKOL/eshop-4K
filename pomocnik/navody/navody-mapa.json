@@ -958,5 +958,365 @@
     "soubor": "Giro/giro-cyklo-prilby-navod-cz.pdf"
    }
   ]
+ },
+ {
+  "nazev": "Oakley OO6046 Deadbolt",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO6046%' OR SKz.IDS LIKE '6046-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo6046-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO6048 Holbrook Ti",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO6048%' OR SKz.IDS LIKE '6048-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo6048-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO7050 Flight Deck XL",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO7050%' OR SKz.IDS LIKE '7050-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo7050-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO7064 Flight Deck M",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO7064%' OR SKz.IDS LIKE '7064-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo7064-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO7120 Target Line",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO7120%' OR SKz.IDS LIKE '7120-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo7120-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9102 Holbrook",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9102%' OR SKz.IDS LIKE '9102-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9102-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9188 Flak 2.0 XL",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9188%' OR SKz.IDS LIKE '9188-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9188-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9208 Radar EV Path",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9208%' OR SKz.IDS LIKE '9208-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9208-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9211 Radar EV Pitch",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9211%' OR SKz.IDS LIKE '9211-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9211-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9235 Encoder Strike",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9235%' OR SKz.IDS LIKE '9235-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9235-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9248 Corridor",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9248%' OR SKz.IDS LIKE '9248-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9248-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9265 Latch",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9265%' OR SKz.IDS LIKE '9265-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9265-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9280 BXTR",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9280%' OR SKz.IDS LIKE '9280-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9280-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9286 Thurso",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9286%' OR SKz.IDS LIKE '9286-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9286-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9290 Jawbreaker",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9290%' OR SKz.IDS LIKE '9290-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9290-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9340 Trillbe X",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9340%' OR SKz.IDS LIKE '9340-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9340-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9380 Double Edge",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9380%' OR SKz.IDS LIKE '9380-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9380-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9382 Crossrange Patch",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9382%' OR SKz.IDS LIKE '9382-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9382-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9401 Flight Jacket",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9401%' OR SKz.IDS LIKE '9401-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9401-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9402 Field Jacket",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9402%' OR SKz.IDS LIKE '9402-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9402-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9403 Sphaera",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9403%' OR SKz.IDS LIKE '9403-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9403-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9406 Sutro",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9406%' OR SKz.IDS LIKE '9406-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9406-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9415 Corridor SQ",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9415%' OR SKz.IDS LIKE '9415-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9415-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9417 Holbrook XL",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9417%' OR SKz.IDS LIKE '9417-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9417-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9440 Clifden",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9440%' OR SKz.IDS LIKE '9440-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9440-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9442 Radar EV Advancer",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9442%' OR SKz.IDS LIKE '9442-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9442-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9448 Sylas",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9448%' OR SKz.IDS LIKE '9448-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9448-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9453 EV Zero Ascend",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9453%' OR SKz.IDS LIKE '9453-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9453-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9454 EV Zero Blades",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9454%' OR SKz.IDS LIKE '9454-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9454-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9462 Sutro S",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9462%' OR SKz.IDS LIKE '9462-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9462-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9463 Sutro Lite",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9463%' OR SKz.IDS LIKE '9463-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9463-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9465 Sutro Lite Sweep",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9465%' OR SKz.IDS LIKE '9465-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9465-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9471 Encoder",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9471%' OR SKz.IDS LIKE '9471-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9471-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OO9496 Sutro Lite S",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OO9496%' OR SKz.IDS LIKE '9496-%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oo9496-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OJ9010 Resistor",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OOJ9010%' OR SKz.IDS LIKE 'OJ9010%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oj9010-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "Oakley OJ9014 Holbrook XXS",
+  "podminka": "(SKz.Nazev LIKE '%Oakley%' OR SKz.Vyrobce LIKE 'OAKLEY%') AND SKz.Nazev LIKE 'br_le%' AND (SKz.IDS LIKE 'OOJ9014%' OR SKz.IDS LIKE 'OJ9014%')",
+  "odkazy": [
+   {
+    "popis": "Prohlášení o shodě",
+    "soubor": "Oakley/oakley-oj9014-prohlaseni-o-shode.pdf"
+   }
+  ]
  }
 ]
