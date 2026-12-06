@@ -347,6 +347,11 @@ Podrobnosti dohledat přes WebFetch v příslušné kapitole: Finance/Banka, Fin
 - **Faktura za prodaný komis** (např. Cyklomax LAKE „z komise“; 18. 11. 2026): nová příjemka NEVZNIKÁ. Najít příjemku, kterou komisní zboží přišlo, v ní přepsat nákupní cenu na cenu z faktury a pak tuto konkrétní položku příjemky dát do přijaté faktury. Příjemku XML upravit neumí – oprava ručně v Pohodě na vzdálené ploše, vždy PŘED založením FP. Fakturované, ale dosud neprodané komisní kusy → převodka z KOMIS do vlastního skladu.
   - Od 5. 12. 2026 smí automatický hodinový běh faktur opravu ceny v příjemce na obrazovce udělat sám a komisní fakturu navést (dřív se tyto faktury odkládaly do běžného chatu).
 - Úklid karet do koše a názvy na webu: viz skill bsadmin.
+### Cenovky (štítky) k příjemce – jen na pokyn (6. 12. 2026)
+- Tiskne se **jen když o to Tomáš nebo kolega řekne** („vytiskni štítky k příjemce 26SP…“) – po založení příjemky automaticky NEtisknout (Tomáš 6. 12. 2026: „jenom když řekneme“).
+- Skript na KANCL: `cd D:\Pomocnik` a `.\stitky\stitky-prijemka.ps1 -Prijemka 26SP00920[,26SP00921] [-Tisk] [-JedenNaPolozku]`. Bez `-Tisk` jen náhledy (PNG do `stitky\nahled`). Data přes mServer: položky příjemky (`SKPP.Cislo IN (…)`, jen řádky se skladovou zásobou), z karty název a `stk:sellingPrice` (s DPH; když payVAT=false, dopočítá se sazba). Výchozí 1 štítek na každý kus, `-JedenNaPolozku` = 1 na položku.
+- Tiskárna **Brother QL-700** připojená k KANCL (USB, sdílená, tiskne se na ni i z Pohody), role **54 × 17 mm** (papír ovladače „17mm x 54mm“, na šířku). Vzhled jako sestava v Pohodě: Arial, název 7 b. na střed (max. 2 řádky), cena 12 b. tučně. Zkouška bez štítků: `-Tisk -Tiskarna 'Microsoft Print to PDF'`. Po tisku zkontrolovat `Get-PrintJob -PrinterName 'Brother QL-700'` (prázdná fronta = vytištěno).
+- Plán: řádek se složením textilu česky (audit ČOI) na štítek **54 × 29 mm** (role Brother DK-22210, nekonečná 29 mm, délka 54 mm); název 8 b., složení 6 b., cena 14 b. Složení bude volitelný parametr karty. Návrh v chatu 6. 12. 2026, doladí se, až bude role.
 
 ## 6. Banka
 ### Účty v Pohodě
