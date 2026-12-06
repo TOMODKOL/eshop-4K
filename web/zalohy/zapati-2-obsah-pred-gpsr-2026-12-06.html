@@ -1,0 +1,1019 @@
+<!--EXPERTMODE-->
+<div class="socSite bsuc-flex" style="font-size: 13px;">
+    <span>
+        <a style="color: #ffffff;" href="//www.4kluciodkol.cz/#kdoJsme"><span> KDO JSME </span></a>
+        <a style="color: #ffffff;" href="//www.4kluciodkol.cz/#servis">&nbsp;&nbsp;&nbsp;<span> SERVIS </span></a>
+        <a style="color: #ffffff;" href="//www.4kluciodkol.cz/#prodejna">&nbsp;&nbsp;&nbsp;<span> PRODEJNA </span></a>
+        <a style="color: #ffffff;" href="//www.4kluciodkol.cz/#kontakt">&nbsp;&nbsp;&nbsp;<span> KONTAKT </span></a>
+        <a style="color: #ffffff;" href="//www.4kluciodkol.cz/obchodni-podminky/" target="_self">&nbsp;&nbsp;&nbsp;<span> OBCHODNÍ PODMÍNKY </span></a>
+        <a style="color: #ffffff;" href="//www.4kluciodkol.cz/gdpr/" target="_self">&nbsp;&nbsp;&nbsp;<span> GDPR </span></a>
+        <a style="color: #ffffff;" href="https://client.4kluciodkol.cz/vratky" target="_self">&nbsp;&nbsp;&nbsp;<span>  ODSTOUPENÍ OD SMLOUVY  </span></a>
+        <a style="color: #ffffff;" href="//www.4kluciodkol.cz/essox/" target="_self">&nbsp;&nbsp;&nbsp;<span>  NÁKUP NA SPLÁTKY  </span></a>
+        <a style="color: #ffffff;" href="https://www.facebook.com/4kluciodkol" target="_blank">&nbsp;&nbsp;&nbsp;<span> facebook </span></a>
+        <a style="color: #ffffff;" href="https://www.instagram.com/4kluciodkol/" target="_blank" rel="noopener">&nbsp;&nbsp;&nbsp;<span> instagram </span></a>
+    </span>
+</div>
+<!-- 4K BLACK FRIDAY POP-UP (start) v4 | vlozit na konec Uzivatelskeho obsahu Zapati (HTML rezim) -->
+<div id="am4k-bf" class="am4k-bf" role="dialog" aria-modal="true" aria-label="Black Friday" style="display:none">
+  <div class="am4k-bf__box">
+    <button type="button" class="am4k-bf__close" aria-label="Zavřít">×</button>
+    <a class="am4k-bf__link" href="//www.4kluciodkol.cz/black-friday-c2130/">
+      <img class="am4k-bf__img" data-lazy src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" data-src="https://cdn.4kluciodkol.cz/data/user-content/Obr%C3%A1zky/Eshop/black-friday-popup-2026.webp" width="1000" height="1000" alt="Black Friday ve 4 KLUCI OD KOL" loading="lazy" />
+    </a>
+  </div>
+</div>
+<style>
+.am4k-bf{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(11,11,11,.72);opacity:0;transition:opacity .25s ease}
+.am4k-bf.is-show{display:flex!important}
+.am4k-bf.is-open{opacity:1}
+.am4k-bf__box{position:relative;width:min(520px,100%,calc(100vh - 32px));width:min(520px,100%,calc(100dvh - 32px));box-sizing:border-box;border:6px solid #ffc524;background:#0b0b0b;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 20px 60px rgba(0,0,0,.6);transform:translateY(12px);transition:transform .25s ease}
+.am4k-bf.is-open .am4k-bf__box{transform:none}
+.am4k-bf__link{display:block;text-decoration:none!important}
+.am4k-bf__img{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.am4k-bf__close{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#ffc524;color:#0b0b0b;font:400 30px/40px Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.am4k-bf__close:hover{background:#fff}
+@media (max-width:480px){.am4k-bf__box{border-width:4px}.am4k-bf__close{width:36px;height:36px;line-height:36px;font-size:26px}}
+@media (prefers-reduced-motion:reduce){.am4k-bf,.am4k-bf__box{transition:none}}
+</style>
+<script>
+(function(){
+  var KONEC = '2026-12-01T00:00:00';   /* od tohoto okamziku se pop-up uz nezobrazi */
+  var ZPOZDENI = 1500;                 /* ms po nacteni stranky */
+  var KLIC = 'am4k-bf-2026';           /* zmenou klice se pop-up ukaze znovu vsem */
+  var el = document.getElementById('am4k-bf');
+  if (!el || new Date() >= new Date(KONEC)) return;
+  if (/black-friday-c2130/.test(location.pathname)) return;
+  try { if (localStorage.getItem(KLIC) === new Date().toDateString()) return; } catch(e) {}
+  function zavrit(){
+    el.classList.remove('is-open');
+    setTimeout(function(){ el.classList.remove('is-show'); }, 250);
+    document.removeEventListener('keydown', esc);
+    try { localStorage.setItem(KLIC, new Date().toDateString()); } catch(e) {}
+  }
+  function esc(e){ if (e.key === 'Escape') zavrit(); }
+  function otevrit(){
+    if (el.parentNode !== document.body) document.body.appendChild(el); /* ven z obsahu zapati, aby byl nad hlavickou */
+    el.classList.add('is-show');
+    setTimeout(function(){ el.classList.add('is-open'); }, 30);
+    document.addEventListener('keydown', esc);
+  }
+  setTimeout(function(){
+    /* BSSHOP prepisuje obrazky na lazy-load (data-src), proto obrazek nacteme sami */
+    var img = el.querySelector('.am4k-bf__img');
+    var url = img.getAttribute('data-src') || img.getAttribute('src');
+    var pre = new Image();
+    pre.onload = function(){ img.removeAttribute('data-lazy'); img.src = url; otevrit(); };
+    pre.src = url;
+  }, ZPOZDENI);
+  el.querySelector('.am4k-bf__close').addEventListener('click', zavrit);
+  el.addEventListener('click', function(e){ if (e.target === el) zavrit(); });
+  el.querySelector('.am4k-bf__link').addEventListener('click', function(){
+    try { localStorage.setItem(KLIC, new Date().toDateString()); } catch(e) {}
+  });
+})();
+</script>
+<!-- 4K BLACK FRIDAY POP-UP (konec) -->
+
+<script>
+/* 4K – výměna za jiné zboží z vratkového portálu client.4kluciodkol.cz.
+   Zákazník přijde z formuláře vratky s #vratka=… (v adrese za #, parametr ?… BSSHOP přesměrováním zahodí) → dole žlutý pruh „Vyměňujete …“,
+   na detailu zboží tlačítko „Vyměnit za tento produkt“, které ho vrátí do formuláře
+   s vybraným zbožím a velikostí. Ostatní návštěvníci nic nevidí. Patří na konec Zápatí. */
+(function () {
+  var KEY = '4k_vymena';
+  var CLIENT = 'https://client.4kluciodkol.cz';
+  function read() {
+    try {
+      var m = location.hash.match(/vratka=([A-Za-z0-9_-]+)/);
+      if (m) {
+        var b = m[1].replace(/-/g, '+').replace(/_/g, '/');
+        while (b.length % 4) b += '=';
+        var d = JSON.parse(decodeURIComponent(escape(atob(b))));
+        sessionStorage.setItem(KEY, JSON.stringify(d));
+        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+        return d;
+      }
+      var s = sessionStorage.getItem(KEY);
+      return s ? JSON.parse(s) : null;
+    } catch (e) { return null; }
+  }
+  var v = read();
+  if (!v || !v.i || !v.n) return;
+  if (location.hash.indexOf('vymena-konec') >= 0) { try { sessionStorage.removeItem(KEY); history.replaceState(null, '', location.pathname + location.search); } catch (e) {} return; }
+
+  var nf = function (n) { return Math.round(n).toLocaleString('cs-CZ').replace(/\s/g, ' ') + ' Kč'; };
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var back = CLIENT + '/vratky/novy?krok=2';
+
+  var css = document.createElement('style');
+  css.textContent =
+    '#vx-bar{position:fixed;left:0;right:0;bottom:0;z-index:9999;box-shadow:0 -2px 12px rgba(0,0,0,.15);background:#ffc524;color:#231F20;font-family:"Good Sans",Arial,sans-serif}' +
+    '#vx-bar .in{max-width:1200px;margin:0 auto;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 16px;flex-wrap:wrap}' +
+    '#vx-bar .k{font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;display:block}' +
+    '#vx-bar .t{font-size:15px;line-height:1.35}#vx-bar a{color:#231F20;font-weight:700;font-size:14px;white-space:nowrap}' +
+    '#vx-box{width:100%;margin:12px 0;display:flex;flex-direction:column;gap:8px;font-family:"Good Sans",Arial,sans-serif}' +
+    '#vx-box #vx-go{display:block!important;width:100%!important;height:56px!important;min-height:56px!important;padding:0 16px!important;border:0!important;border-radius:10px!important;background:#ffc524!important;color:#231F20!important;font:700 18px/56px "Good Sans",Arial,sans-serif!important;cursor:pointer}' +
+    '#vx-box #vx-go[disabled]{background:#ecece8!important;color:#8a8a86!important;cursor:not-allowed}' +
+    '#vx-box #vx-info{height:auto!important;text-align:center;font-size:14px;line-height:1.4;color:#444}#vx-box #vx-go{transition:background-color .15s}#vx-box #vx-go:not([disabled]):hover{background:#e8b52b!important}' +
+    // na detailu zůstane počet kusů e-shopu [− 1 ks +], místo „Koupit“ je naše tlačítko a pod tím informace
+    '.PDAddToCart > #vx-box{display:contents!important}' +
+    '.PDAddToCart #vx-box #vx-go{grid-column:4!important;grid-row:1!important;margin:0 0 0 10px!important;width:auto!important;display:flex!important;align-items:center;justify-content:center;text-align:center;border-radius:6px!important;font:700 17px/1.15 "Good Sans",Arial,sans-serif!important}' +
+    '.PDAddToCart #vx-box #vx-info{grid-column:1/-1!important;grid-row:2!important;margin-top:10px!important}' +
+    '#vx-go .vx-s{display:none}@media (max-width:480px){.PDAddToCart #vx-go .vx-l{display:none}.PDAddToCart #vx-go .vx-s{display:inline}}';
+  document.head.appendChild(css);
+
+  var bar = document.createElement('div');
+  bar.id = 'vx-bar';
+  bar.innerHTML = '<div class="in"><span class="t"><span class="k">Vyměňujete</span>' + esc(v.n) + (v.c ? ' · kredit ' + nf(v.c) : '') +
+    '</span><span><button type="button" id="vx-back" style="background:none;border:0;padding:0;cursor:pointer;color:#231F20;font:700 14px \'Good Sans\',Arial,sans-serif;text-decoration:underline">Zpět do formuláře</button> &nbsp; <a href="#vymena-konec" onclick="setTimeout(function(){location.reload()},0)" style="font-weight:400">Ukončit výměnu</a></span></div>';
+  document.body.appendChild(bar); bar.querySelector('#vx-back').addEventListener('click', function () { location.href = back; }); // e-shop přepisuje absolutní href v odkazech → tlačítko
+  document.body.style.paddingBottom = '76px';
+
+  function price() {
+    var els = document.querySelectorAll('.price.vat.primary.user .value, .price.vat.primary.user');
+    for (var i = 0; i < els.length; i++) {
+      var e = els[i];
+      if (e.closest('.SimpleBasketView, .ProductView, #vx-box')) continue;
+      var n = parseFloat(e.textContent.replace(/[^\d,]/g, '').replace(',', '.'));
+      if (n > 0) return n;
+    }
+    return null;
+  }
+  // počet kusů z pole e-shopu [− 1 ks +]
+  function qty() {
+    var i = document.querySelector('.PDAddToCart .quantity input.real') || document.querySelector('.PDAddToCart .quantity input');
+    var n = i ? parseInt(i.value, 10) : 1;
+    return n > 0 ? Math.min(n, 20) : 1;
+  }
+  function state() {
+    var tiles = document.querySelectorAll('#PDVariantSelector .buttons .value');
+    var sel = document.querySelector('#PDVariantSelector .buttons .value.selected');
+    var av = document.querySelector('.PDAvailabilityInfo');
+    var tav = sel ? sel.querySelector('.availabilityInfo') : null;
+    var variants = tiles.length > 1;
+    return {
+      variants: variants, size: sel ? sel.getAttribute('data-value') : '',
+      ok: variants ? !!(tav && /\bzelena\b/.test(tav.className)) : !!(av && /\bcs_zelena\b/.test(av.className))
+    };
+  }
+  function render() {
+    // kam tlačítko: nad „Do košíku“, u karty bez vybrané velikosti pod dlaždice velikostí
+    // (detail je mřížka – box jde dovnitř bloku „Do košíku“ přes celou šířku, jinak na konec výběru velikosti)
+    var atc = document.querySelector('.PDAddToCart'), vs = document.getElementById('PDVariantSelector');
+    var parent = atc || vs;
+    if (!parent || (!vs && !document.querySelector('.PDAvailabilityInfo'))) return;
+    var box = document.getElementById('vx-box');
+    if (box && !parent.contains(box)) { box.remove(); box = null; }
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'vx-box';
+      box.innerHTML = '<button type="button" id="vx-go"><span class="vx-l">Vyměnit za tento produkt</span><span class="vx-s">Vyměnit</span>&nbsp;→</button><div id="vx-info"></div>';
+      if (atc) {
+        parent.insertBefore(box, parent.firstChild);
+        // mřížka „Do košíku“ má pevné výšky řádků – inline !important přebije styly e-shopu
+        parent.style.setProperty('grid-template-rows', '56px auto', 'important');
+        parent.style.setProperty('height', 'auto', 'important');
+      } else parent.appendChild(box);
+      box.querySelector('#vx-go').addEventListener('click', function () {
+        var s = state();
+        if (!s.ok || (s.variants && !s.size)) return;
+        var q = qty();
+        try { sessionStorage.removeItem(KEY); } catch (e) {}
+        location.href = CLIENT + '/vratky/novy?krok=2&swap=' + encodeURIComponent(v.i) +
+          '&url=' + encodeURIComponent(location.origin + location.pathname + location.search) + '&size=' + encodeURIComponent(s.variants ? s.size : '') + '&qty=' + q;
+      });
+    }
+    var s = state(), p = price(), n = qty(), go = box.querySelector('#vx-go'), info = box.querySelector('#vx-info');
+    var dis = true, txt;
+    if (s.variants && !s.size) txt = 'Vyberte velikost.';
+    else if (!s.ok) txt = 'Tato velikost není skladem ani u dodavatele – k výměně ji vybrat nejde.';
+    else {
+      dis = false;
+      var d = p !== null && v.c ? p * n - v.c : null;
+      txt = (d === null ? '' : (Math.abs(d) < 1 ? 'Bez doplatku · ' : (d > 0 ? 'Doplatíte ' + nf(d) : 'Vrátíme vám ' + nf(-d)) + ' · ')) + 'doprava zdarma';
+    }
+    if (go.disabled !== dis) go.disabled = dis; if (atc) for (var k = atc.firstElementChild; k; k = k.nextElementSibling) if (k !== box && !/\b(decrease|increase|quantity)\b/.test(k.className) && k.style.display !== 'none') k.style.setProperty('display', 'none', 'important'); // při výměně bez „Koupit“, počet kusů zůstává
+    if (info.textContent !== txt) info.textContent = txt;
+  }
+  render();
+  // změna počtu kusů (tlačítka − / + i ruční zápis) → přepočítat doplatek
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.PDAddToCart .button')) setTimeout(render, 60); }, true);
+  document.addEventListener('input', function (e) { if (e.target.closest && e.target.closest('.PDAddToCart .quantity')) setTimeout(render, 60); }, true);
+  // varianty se přepínají bez načtení stránky → hlídat změny
+  var t = null;
+  new MutationObserver(function () { clearTimeout(t); t = setTimeout(render, 150); })
+    .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+
+<script>
+/* 4K – cena pod každou velikostí na detailu zboží (jako ve vratkovém portálu).
+   Ceny bere z JSON-LD stránky (hasVariant → offers.price), dlaždici najde podle konce názvu varianty
+   nebo podle konce názvu obrázku (…-42-5.jpg). Patří na konec Zápatí. */
+(function () {
+  function vars() {
+    var s = document.querySelectorAll('script[type="application/ld+json"]');
+    for (var i = 0; i < s.length; i++) {
+      try { var j = JSON.parse(s[i].textContent); if (j && j.hasVariant && j.hasVariant.length) return j.hasVariant; } catch (e) {}
+    }
+    return [];
+  }
+  var slug = function (s) { return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); };
+  var nf = function (n) { return Math.round(n).toLocaleString('cs-CZ').replace(/\s/g, ' ') + ' Kč'; };
+  function price(v) { var o = v.offers; if (o && o.length) o = o[0]; var p = o ? parseFloat(o.price) : NaN; return p > 0 ? p : null; }
+  function run() {
+    var tiles = document.querySelectorAll('#PDVariantSelector .buttons .value[data-value]');
+    if (tiles.length < 2) return;
+    var map = {}, vs = vars();
+    for (var i = 0; i < vs.length; i++) {
+      var p = price(vs[i]); if (p === null) continue;
+      var last = String(vs[i].name || '').trim().split(/\s+/).pop().replace(/^vel\.?/i, '').toLowerCase();
+      var file = slug(String(vs[i].image || '').split('?')[0].split('/').pop().replace(/\.[a-z0-9]+$/i, ''));
+      var hit = null, len = 0;
+      for (var k = 0; k < tiles.length; k++) {
+        var val = tiles[k].getAttribute('data-value'), sv = slug(val);
+        if (val.toLowerCase() === last) { hit = val; break; }
+        if (sv && sv.length > len && file.slice(-sv.length - 1) === '-' + sv) { hit = val; len = sv.length; }
+      }
+      if (hit !== null && map[hit] === undefined) map[hit] = p;
+    }
+    // jen když se ceny velikostí liší – při stejné ceně u všech nic nepřidávat
+    for (var q = 0; q < tiles.length; q++) { var aq = tiles[q].querySelector('.availabilityInfo'); if (!aq || !/\bzelena\b/.test(aq.className)) delete map[tiles[q].getAttribute('data-value')]; } var seen = {}, n = 0; // cena jen u velikostí skladem / u dodavatele
+    for (var key in map) if (!seen[Math.round(map[key])]) { seen[Math.round(map[key])] = 1; n++; }
+    if (n < 2) map = {};
+    for (var t = 0; t < tiles.length; t++) {
+      var v = tiles[t].getAttribute('data-value'), el = tiles[t].querySelector('.k4-cena');
+      if (map[v] === undefined) { if (el) el.remove(); continue; }
+      if (!el) { el = document.createElement('span'); el.className = 'k4-cena'; tiles[t].appendChild(el); }
+      if (el.textContent !== nf(map[v])) el.textContent = nf(map[v]);
+    }
+  }
+  var css = document.createElement('style');
+  css.textContent = '#PDVariantSelector .buttons .value{height:auto!important;min-height:69px}#PDVariantSelector .buttons .value .k4-cena{display:block;font-size:13px;line-height:1.3;color:#7a7a76;margin-top:2px}#PDVariantSelector .buttons .value.selected .k4-cena{color:#d6d6d2}';
+  document.head.appendChild(css);
+  run();
+  var t = null;
+  new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 150); })
+    .observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+
+<script>
+/* 4K – zákaznický účet (Přehled objednávek, detail objednávky, Přehled faktur), v1 23. 11. 2026.
+   Patří ke stylesheetu „4K – účet zákazníka“ a na konec Zápatí. Na ostatních stránkách nedělá nic.
+   - seznam objednávek a faktur jako karty (stav jako štítek, stornované sbalené na konci),
+   - detail objednávky: stav, sledování zásilky, odkaz na fakturu, fotky zboží,
+     tlačítko „Vrátit / vyměnit / reklamovat“ do vratkového portálu client.4kluciodkol.cz.
+   Bez aktivního stylesheetu (proměnná --k4u) skript nic nedělá. Když skript selže, zůstane původní vzhled BSSHOP (třída k4u se přidá až po úspěšném sestavení). */
+(function () {
+  var B = document.body;
+  if (!B) return;
+  var OL = B.classList.contains('OrderListState'), OD = B.classList.contains('OrderDetailState'),
+      IL = B.classList.contains('InvoiceListState'), ID = B.classList.contains('InvoiceDetailState');
+  if (!OL && !OD && !IL && !ID) return;
+  // stylesheet „4K – účet zákazníka“ vypnutý → nic neměnit
+  if (!getComputedStyle(document.documentElement).getPropertyValue('--k4u').trim()) return;
+  var CLIENT = 'https://client.4kluciodkol.cz/vratky/objednavka';
+  var PDF = 'https://client.4kluciodkol.cz/faktura';   // faktura v PDF z Pohody (stejná, jakou tiskneme)
+  var SK = '4k_ucet_stavy';
+  var LHUTA = 730; // dní od objednávky, kdy ještě nabízet vrácení / reklamaci
+  var ESHOP = /^8810\d{6}$/; // vratkový portál zná jen objednávky z e-shopu
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function txt(e) { return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function next(el) { var n = el ? el.nextElementSibling : null; while (n && n.tagName === 'BS-EMPTY') n = n.nextElementSibling; return n; }
+  function val(root, cls) {
+    var n = next(root.querySelector('.' + cls));
+    // prázdná hodnota: BSSHOP místo ní dá jen <bs-empty> a další je už popisek jiného sloupce
+    return n && n.tagName === 'DIV' && n.querySelector('.caption') ? null : n;
+  }
+  function kc(s) { return String(s || '').replace(/,00(?=\s*Kč)/, ''); }
+  function datum(s) { var m = String(s).match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/); return m ? new Date(+m[3], +m[2] - 1, +m[1]) : null; }
+  function hezkeDatum(s) { var d = datum(s); return d ? d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear() : s; }
+  function stavTrida(c) {
+    c = String(c || '');
+    if (/cancel/i.test(c)) return 'k4u-s-storno';
+    if (/(^|\s)(delivered|completed|done|finished|executed)/i.test(c) && !/particular/i.test(c)) return 'k4u-s-ok';
+    return 'k4u-s-bezi';
+  }
+  function velke(s) { s = String(s || ''); return s.charAt(0).toUpperCase() + s.slice(1); }
+  function ulozStavy(m) { try { var o = JSON.parse(sessionStorage.getItem(SK) || '{}'); for (var k in m) o[k] = m[k]; sessionStorage.setItem(SK, JSON.stringify(o)); } catch (e) {} }
+  function nactiStav(n) { try { return (JSON.parse(sessionStorage.getItem(SK) || '{}'))[n] || null; } catch (e) { return null; } }
+  var emailP = null;
+  function emailUctu() {
+    if (emailP) return emailP;
+    var s = null; try { s = sessionStorage.getItem('4k_ucet_email'); } catch (e) {}
+    if (s) return (emailP = Promise.resolve(s));
+    return (emailP = fetch('/registrace/zmena-udaju/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+      var d = new DOMParser().parseFromString(t, 'text/html'), i = d.querySelector('input[type="email"]');
+      var e = i ? i.value : '';
+      try { if (e) sessionStorage.setItem('4k_ucet_email', e); } catch (x) {}
+      return e;
+    }).catch(function () { return ''; }));
+  }
+  // druh: '' = faktura, 'obj' = potvrzení objednávky, 'zal' = zálohová faktura (2608…)
+  function pdfUrl(num, email, druh) {
+    var cesta = druh === 'obj' || druh === true ? 'objednavka-pdf' : (druh === 'zal' || /^\d{2}08/.test(num) ? 'zaloha-pdf' : 'faktura');
+    return PDF.replace(/faktura$/, cesta) + '?c=' + encodeURIComponent(num) + '&email=' + encodeURIComponent(email || '');
+  }
+  function vratkaUrl(num, email) { return CLIENT + '?obj=' + encodeURIComponent(num) + '&email=' + encodeURIComponent(email || ''); }
+  function sledovani(item) {
+    var a = item.querySelector('.packetNumbers a[href]');
+    return a && a.getAttribute('href') ? { href: a.href, cislo: txt(a) } : null;
+  }
+
+  /* ---------- údaje z řádku seznamu objednávek ---------- */
+  function radekObjednavky(it) {
+    var r = it.querySelector('dc-root') || it;
+    var a = val(r, 'linkDocumentNumber'), st = val(r, 'orderStatus'), dp = r.querySelector('.deliveryPayment');
+    var dpv = dp ? next(dp) : null;
+    return {
+      cislo: txt(a), href: a && a.getAttribute('href'), datum: txt(val(r, 'issued')), cena: kc(txt(val(r, 'priceVat'))),
+      stav: txt(st), stavCls: (st && st.className) || it.className,
+      platba: txt(dpv && dpv.querySelector('.payment')), doprava: txt(dpv && dpv.querySelector('.delivery')),
+      zasilka: sledovani(r)
+    };
+  }
+
+  /* ---------- seznam objednávek ---------- */
+  function seznamObjednavek() {
+    var L = document.getElementById('PohodaOrderList'); if (!L) return;
+    var t = L.querySelector('.table'); if (!t) return;
+    var items = t.querySelectorAll(':scope > .item'); if (!items.length) return;
+    var mapa = {}, storna = 0, hotovo = true;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.querySelector('.k4u-card')) continue;
+      var o = radekObjednavky(it);
+      if (!o.cislo || !o.href) { hotovo = false; continue; }
+      mapa[o.cislo] = { stav: o.stav, cls: o.stavCls, z: o.zasilka };
+      var storno = /cancel/i.test(o.stavCls);
+      if (storno) { it.classList.add('k4u-storno'); storna++; }
+      var d = datum(o.datum), lzeVratit = !storno && ESHOP.test(o.cislo) && d && (Date.now() - d.getTime()) / 864e5 <= LHUTA;
+      var meta = [hezkeDatum(o.datum), o.platba, o.doprava].filter(Boolean).map(esc).join(' <i>·</i> ');
+      var c = document.createElement('div');
+      c.className = 'k4u-card';
+      c.innerHTML =
+        '<div class="k4u-hl"><a class="k4u-num" href="//www.4kluciodkol.cz/' + esc(o.href) + '"><small>Objednávka</small>' + esc(o.cislo) + '</a>' +
+        '<span class="k4u-stav ' + stavTrida(o.stavCls) + '">' + esc(velke(o.stav)) + '</span></div>' +
+        '<div class="k4u-meta">' + meta + '</div>' +
+        '<div class="k4u-cena">' + esc(o.cena) + '</div>' +
+        '<div class="k4u-akce">' +
+        (o.zasilka ? '<a class="k4u-btn k4u-btn-zl" href="//www.4kluciodkol.cz/' + esc(o.zasilka.href) + '" target="_blank" rel="noopener">Sledovat zásilku</a>' : '') +
+        '<a class="k4u-btn" href="//www.4kluciodkol.cz/' + esc(o.href) + '">Detail objednávky</a>' +
+        (lzeVratit ? '<a class="k4u-btn k4u-btn-txt k4u-vratit" data-obj="' + esc(o.cislo) + '" href="//www.4kluciodkol.cz/' + esc(vratkaUrl(o.cislo, '')) + '">Vrátit / reklamovat</a>' : '') +
+        '</div>';
+      it.appendChild(c);
+    }
+    ulozStavy(mapa);
+    emailUctu().then(function (e) {
+      if (!e) return;
+      var v = L.querySelectorAll('a.k4u-vratit');
+      for (var j = 0; j < v.length; j++) v[j].href = vratkaUrl(v[j].getAttribute('data-obj'), e);
+    });
+    // stornované sbalit (jen když jsou mezi nimi i platné)
+    var vse = t.querySelectorAll(':scope > .item').length, sw = L.querySelector('.k4u-storna'); storna = t.querySelectorAll(':scope > .item.k4u-storno').length;
+    if (storna && storna < vse) {
+      if (!sw) {
+        sw = document.createElement('button'); sw.type = 'button'; sw.className = 'k4u-storna';
+        sw.addEventListener('click', function () { L.classList.toggle('k4u-storna-open'); popis(); });
+        t.parentNode.insertBefore(sw, t.nextSibling);
+      }
+      var popis = function () { sw.textContent = (L.classList.contains('k4u-storna-open') ? 'Skrýt stornované' : 'Zobrazit stornované') + ' (' + L.querySelectorAll('.item.k4u-storno').length + ')'; };
+      popis();
+      L.classList.add('k4u-sbalit');
+    } else { L.classList.remove('k4u-sbalit'); if (sw) sw.remove(); }
+    // filtr je schovaný; „Jen nevyřízené“ se ukáže jen při víc než jedné stránce objednávek
+    L.classList.toggle('k4u-vice-stran', L.querySelectorAll('.PagingView a.page').length > 1 || !!L.querySelector('.onlyNotCompleted input:checked'));
+    if (hotovo) document.documentElement.classList.add('k4u');
+  }
+
+  /* ---------- seznam faktur ---------- */
+  function seznamFaktur() {
+    var L = document.getElementById('PohodaInvoiceList'); if (!L) return;
+    var items = L.querySelectorAll('.table > .item'); if (!items.length) return;
+    var hotovo = true, dnes = new Date(); dnes.setHours(0, 0, 0, 0);
+    var sum = L.querySelector('.summary');
+    if (sum) { var ss = sum.querySelectorAll('dc-root > span'); for (var q = 0; q < ss.length; q++) if (!/\d/.test(txt(ss[q]))) ss[q].classList.add('k4u-prazdne'); }
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i]; if (it.querySelector('.k4u-card')) continue;
+      var r = it.querySelector('dc-root') || it;
+      var a = val(r, 'linkDocumentNumber'), obj = val(r, 'linkOrderNumber');
+      var cislo = txt(a), href = a && a.getAttribute('href');
+      if (!cislo || !href) { hotovo = false; continue; }
+      var zbyva = txt(val(r, 'settlement')), splat = txt(val(r, 'dueDate'));
+      var dluh = parseFloat(zbyva.replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+      var ds = datum(splat), poSpl = dluh > 0 && ds && ds < dnes;
+      var stav = dluh > 0 ? (poSpl ? 'Po splatnosti' : 'K úhradě ' + kc(zbyva)) : 'Uhrazeno';
+      var cls = dluh > 0 ? (poSpl ? 'k4u-s-pozde' : 'k4u-s-bezi') : 'k4u-s-ok';
+      var objC = txt(obj), objH = obj && obj.getAttribute && obj.getAttribute('href');
+      var dp = r.querySelector('.deliveryPayment'), dpv = dp ? next(dp) : null;
+      var meta = ['Vystaveno ' + hezkeDatum(txt(val(r, 'issued'))), dluh > 0 && splat ? 'splatnost ' + hezkeDatum(splat) : '', txt(dpv && dpv.querySelector('.payment'))]
+        .filter(Boolean).map(esc).join(' <i>·</i> ');
+      var z = sledovani(r);
+      var c = document.createElement('div'); c.className = 'k4u-card';
+      c.innerHTML =
+        '<div class="k4u-hl"><a class="k4u-num" href="//www.4kluciodkol.cz/' + esc(href) + '"><small>' + (/^\d{2}08/.test(cislo) ? 'Zálohová faktura' : 'Faktura') + '</small>' + esc(cislo) + '</a>' +
+        '<span class="k4u-stav ' + cls + '">' + esc(stav) + '</span></div>' +
+        '<div class="k4u-meta">' + meta + (objC ? ' <i>·</i> objednávka ' + (objH ? '<a href="//www.4kluciodkol.cz/' + esc(objH) + '">' + esc(objC) + '</a>' : esc(objC)) : '') + '</div>' +
+        '<div class="k4u-cena">' + esc(kc(txt(val(r, 'priceVat')))) + '</div>' +
+        '<div class="k4u-akce">' + (z ? '<a class="k4u-btn k4u-btn-zl" href="//www.4kluciodkol.cz/' + esc(z.href) + '" target="_blank" rel="noopener">Sledovat zásilku</a>' : '') +
+        '<a class="k4u-btn k4u-btn-zl k4u-pdf" data-c="' + esc(cislo) + '" href="//www.4kluciodkol.cz/' + esc(pdfUrl(cislo, '')) + '" target="_blank" rel="noopener">Stáhnout PDF</a>' +
+        '<a class="k4u-btn" href="//www.4kluciodkol.cz/' + esc(href) + '">Zobrazit fakturu</a></div>';
+      it.appendChild(c);
+    }
+    emailUctu().then(function (e) {
+      if (!e) return;
+      var v = L.querySelectorAll('a.k4u-pdf');
+      for (var j = 0; j < v.length; j++) v[j].href = pdfUrl(v[j].getAttribute('data-c'), e);
+    });
+    if (hotovo) document.documentElement.classList.add('k4u');
+  }
+
+  /* ---------- detail objednávky ---------- */
+  function detailObjednavky() {
+    var M = document.getElementById('PohodaOrderMaster'); if (!M || M.querySelector('.k4u-panel')) return;
+    var cislo = (location.pathname.match(/objednavka\/([^\/]+)/) || [])[1]; if (!cislo) return;
+    cislo = decodeURIComponent(cislo);
+    // prázdné řádky (Jméno: bez hodnoty…) schovat
+    var cap = M.querySelectorAll('.formFields > .caption');
+    for (var i = 0; i < cap.length; i++) { var v = next(cap[i]); if (v && !txt(v)) { cap[i].classList.add('k4u-prazdne'); v.classList.add('k4u-prazdne'); } }
+    var em = M.querySelector('.PohodaOrderContactDetails .caption.email'), email = txt(next(em));
+    var datumObj = txt(next(M.querySelector('.PohodaOrderMainDetails .caption.created')));
+
+    function pole(blok, cls) { return txt(next(M.querySelector('.' + blok + ' .caption.' + cls))); }
+    var platba = pole('PohodaOrderMainDetails', 'payment');
+    var dodani = [pole('PohodaOrderDeliveryDetails', 'deliveryFullName') || pole('PohodaOrderDeliveryDetails', 'deliveryCompany'),
+      pole('PohodaOrderDeliveryDetails', 'deliveryStreet'),
+      (pole('PohodaOrderDeliveryDetails', 'deliveryZip') + ' ' + pole('PohodaOrderDeliveryDetails', 'deliveryCity')).trim()].filter(Boolean).join(', ');
+    var meta = [datumObj ? 'Objednáno ' + hezkeDatum(datumObj) : '', platba, dodani ? 'Doručení: ' + dodani : ''].filter(Boolean).map(esc).join(' <i>·</i> ');
+    M.classList.add('k4u-kompakt');   // 4 bloky s adresami schová CSS, souhrn je v panelu
+    var p = document.createElement('div'); p.className = 'k4u-panel';
+    p.innerHTML = '<div class="k4u-hl"><span class="k4u-stav k4u-s-nacitam">Zjišťuji stav…</span><span class="k4u-zas"></span><span class="k4u-fa"></span></div>' +
+      (meta ? '<div class="k4u-meta">' + meta + '</div>' : '') + '<div class="k4u-akce"></div>';
+    var h1 = M.querySelector('h1'); h1.parentNode.insertBefore(p, h1.nextSibling);
+    var akce = p.querySelector('.k4u-akce');
+    // potvrzení objednávky v PDF z Pohody místo tisku stránky (jen objednávky z e-shopu)
+    if (ESHOP.test(cislo)) {
+      var op = document.createElement('a'); op.className = 'k4u-btn'; op.target = '_blank'; op.rel = 'noopener';
+      op.href = pdfUrl(cislo, email, true); op.textContent = 'Objednávka (PDF)';
+      p.querySelector('.k4u-fa').appendChild(op);
+      M.classList.add('k4u-obj-pdf');
+    }
+
+    function ukazStav(s) {
+      var e = p.querySelector('.k4u-stav');
+      if (!s) { e.remove(); return; }
+      e.className = 'k4u-stav ' + stavTrida(s.cls); e.textContent = velke(s.stav);
+      var storno = /cancel/i.test(s.cls), d = datum(datumObj);
+      if (s.z && s.z.href) p.querySelector('.k4u-zas').innerHTML = '<a class="k4u-btn k4u-btn-zl" href="//www.4kluciodkol.cz/' + esc(s.z.href) + '" target="_blank" rel="noopener">Sledovat zásilku' + (s.z.cislo ? ' ' + esc(s.z.cislo) : '') + '</a>';
+      if (!storno && ESHOP.test(cislo) && d && (Date.now() - d.getTime()) / 864e5 <= LHUTA) {
+        var a = document.createElement('a'); a.className = 'k4u-btn k4u-btn-zl k4u-vratit-velke'; a.href = vratkaUrl(cislo, email);
+        a.innerHTML = 'Vrátit / vyměnit / reklamovat'; akce.insertBefore(a, akce.firstChild);
+        var info = document.createElement('p'); info.className = 'k4u-info';
+        info.textContent = 'Vrácení do 14 dnů, výměnu velikosti nebo reklamaci vyřídíte online ve vratkovém portálu – objednávka se v něm otevře sama.';
+        akce.appendChild(info);
+      }
+    }
+    var s = nactiStav(cislo);
+    if (s) ukazStav(s);
+    else fetch('/objednavky/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+      var d = new DOMParser().parseFromString(t, 'text/html'), items = d.querySelectorAll('#PohodaOrderList .table > .item'), m = {};
+      for (var i = 0; i < items.length; i++) { var o = radekObjednavky(items[i]); m[o.cislo] = { stav: o.stav, cls: o.stavCls, z: o.zasilka }; }
+      ulozStavy(m); ukazStav(m[cislo] || null);
+    }).catch(function () { ukazStav(null); });
+
+    // faktura k objednávce (podle čísla objednávky v Přehledu faktur)
+    fetch('/faktury/', { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+      var d = new DOMParser().parseFromString(t, 'text/html'), items = d.querySelectorAll('#PohodaInvoiceList .table > .item'), out = [];
+      for (var i = 0; i < items.length; i++) {
+        var r = items[i].querySelector('dc-root') || items[i];
+        if (txt(val(r, 'linkOrderNumber')) !== cislo) continue;
+        var a = val(r, 'linkDocumentNumber');
+        if (a && a.getAttribute('href')) out.push('<a class="k4u-btn" href="//www.4kluciodkol.cz/' + esc(pdfUrl(txt(a), email)) + '" target="_blank" rel="noopener">' +
+          (/^\d{2}08/.test(txt(a)) ? 'Zálohová faktura ' : 'Faktura ') + esc(txt(a)) + ' (PDF)</a>');
+      }
+      if (out.length) p.querySelector('.k4u-fa').insertAdjacentHTML('afterbegin', out.join(''));
+      // vyřízená objednávka z e-shopu bez faktury = zaplacená na prodejně → prodejka (portál ji najde podle čísla objednávky)
+      else if (ESHOP.test(cislo)) setTimeout(function () {
+        if (!p.querySelector('.k4u-s-ok')) return;
+        p.querySelector('.k4u-fa').insertAdjacentHTML('afterbegin', '<a class="k4u-btn" href="//www.4kluciodkol.cz/' + esc(pdfUrl(cislo, email)) + '" target="_blank" rel="noopener">Doklad o koupi (PDF)</a>');
+      }, 1500);
+    }).catch(function () {});
+
+    // nadpis „Objednávka č. …“, ceny bez „,00“, prázdná poznámka pryč
+    var h = M.querySelector('h1'); if (h) h.textContent = 'Objednávka ' + cislo;
+    var ceny = M.querySelectorAll('#PohodaOrderItemList .totalPriceValue, #PohodaOrderItemList .footer .value');
+    for (var c = 0; c < ceny.length; c++) ceny[c].textContent = kc(ceny[c].textContent);
+    var pozn = M.querySelector('.PohodaOrderOtherDetails');
+    if (pozn) { var pt = pozn.cloneNode(true), ti = pt.querySelector('.title'); if (ti) ti.remove(); if (!txt(pt)) pozn.classList.add('k4u-prazdne'); }
+    // položka bez odkazu (zboží už není na webu): stejné místo na fotku
+    var bez = M.querySelectorAll('#PohodaOrderItemList .item dc-root > .linkNameValue');
+    for (var b = 0; b < bez.length; b++) { var f = document.createElement('span'); f.className = 'k4u-foto k4u-foto-nic'; bez[b].insertBefore(f, bez[b].firstChild); }
+
+    // fotky zboží (og:image z detailu produktu)
+    var odkazy = M.querySelectorAll('#PohodaOrderItemList .item dc-root > a[href]');
+    for (var j = 0; j < odkazy.length && j < 30; j++) (function (a) {
+      var box = document.createElement('span'); box.className = 'k4u-foto'; a.insertBefore(box, a.firstChild);
+      fetch(a.getAttribute('href')).then(function (r) { return r.ok ? r.text() : ''; }).then(function (t) {
+        var m = t.match(/<meta[^>]+property="og:image"[^>]+content="([^"]+)"/i);
+        if (!m) { box.classList.add('k4u-foto-nic'); return; }
+        // BSSHOP mění nové obrázky na lazy-load (data-src) → obrázek načteme sami a src nastavíme až po načtení
+        var url = m[1].replace(/&amp;/g, '&'), im = document.createElement('img'), pre = new Image();
+        im.alt = ''; box.appendChild(im);
+        pre.onload = function () { im.removeAttribute('data-lazy'); im.removeAttribute('data-src'); im.src = url; };
+        pre.src = url;
+      }).catch(function () { box.classList.add('k4u-foto-nic'); });
+    })(odkazy[j]);
+    document.documentElement.classList.add('k4u');
+  }
+
+  /* ---------- detail faktury: tlačítko PDF z Pohody ---------- */
+  function detailFaktury() {
+    if (document.querySelector('.k4u-pdf-detail')) return;
+    var cislo = (location.pathname.match(/faktura\/(\d+)/) || [])[1];
+    if (!cislo) return;
+    var tisk = document.querySelector('a.print, a[href*="print=1"]');
+    if (!tisk) return;
+    var a = document.createElement('a'); a.className = 'k4u-btn k4u-btn-zl k4u-pdf-detail'; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = /^\d{2}08/.test(cislo) ? 'Stáhnout zálohovou fakturu (PDF)' : 'Stáhnout fakturu (PDF)'; a.href = pdfUrl(cislo, '');
+    tisk.parentNode.insertBefore(a, tisk);
+    emailUctu().then(function (e) { if (e) a.href = pdfUrl(cislo, e); });
+  }
+
+  function run() {
+    try { if (OL) seznamObjednavek(); else if (IL) seznamFaktur(); else if (OD) detailObjednavky(); else if (ID) detailFaktury(); }
+    catch (e) { document.documentElement.classList.remove('k4u'); }
+  }
+  run();
+  // BSSHOP při filtrování a stránkování seznam překresluje → sestavit znovu
+  var host = document.getElementById(OL ? 'PohodaOrderList' : IL ? 'PohodaInvoiceList' : OD ? 'PohodaOrderMaster' : 'Master');
+  if (host && window.MutationObserver) {
+    var tm = null;
+    new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(run, 60); }).observe(host.parentNode || host, { childList: true, subtree: true });
+  }
+})();
+</script>
+
+<script>
+/* 4K – vlastní vyhledávání (ostrý provoz od 24. 11. 2026): zapnuté pro všechny; #hledani=0 ho v daném prohlížeči vypne, #hledani=1 zase zapne.
+   Kód: github.com/TOMODKOL/eshop-4K, složka web/hledani. Když se index nenačte, zůstane původní hledání BSSHOP. */
+(function () { var on = true; try { var m = (location.search + location.hash).match(/[?&#]hledani=([01])/); if (m) localStorage.setItem('4k_hledani', m[1]); on = localStorage.getItem('4k_hledani') !== '0'; } catch (e) {} if (!on) return; var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/gh/TOMODKOL/eshop-4K@main/web/hledani/4K-hledani.js?h=' + Math.floor(Date.now() / 36e5); document.head.appendChild(s); })();
+</script>
+<!-- 4K – výpis produktů: otevírání/zavírání panelu filtru (patří ke stylesheetu „4K – výpis produktů“), 25. 11. 2026 -->
+<script>
+/* 4K – filtr ve výpisu: panel se otevře kliknutím na Cena / Barva / Výrobce…,
+   zůstane otevřený při zaklikávání hodnot a zavře se kliknutím mimo, klávesou Esc
+   nebo dalším kliknutím na stejné tlačítko. Patří k stylesheetu „4K – výpis produktů“.
+   v2 (27. 11. 2026): přepínání záložek řídí skript – BSSHOP na dotykových displejích
+   záložky jen přidával (multiSelected), takže bylo otevřených víc panelů najednou.
+   Po výběru hodnoty BSSHOP filtr překreslí – skript vrátí naposledy otevřenou záložku
+   a hlídá, aby byl otevřený vždy jen jeden panel (v3, 27. 11. 2026).
+   v4 (27. 11. 2026): hodnoty filtru Velikost jsou seskupené podle typu (oblečení, rozpětí, US, EU, EU Wide) – skupiny dělí jen větší mezera;
+   parametry typu „značka + číslo“ (Model telefonu…) podle značky, uvnitř značky větší mezera
+   mezi řadami (11, 12, 13…); rozměry s jednotkou (ložiska…) podle jednotky (palce, mm, závit)
+   a uvnitř seřazené podle velikosti čísla. Platí ve všech kategoriích, ostatní filtry se nemění. */
+(function () {
+  var F = '#AttributeTabsFilter';
+  var posledni = null;
+  function H() { return document.documentElement; }
+  if (H()) H().classList.add('fx-js');
+  function vyber(box, id) {
+    var els = box.querySelectorAll('.tab, .page');
+    for (var i = 0; i != els.length; i++) {
+      var m = els[i].getAttribute('data-pageid') === id;
+      els[i].classList.toggle('selected', m);
+      els[i].classList.toggle('multiSelected', m);
+    }
+  }
+  window.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var tab = t.closest(F + ' .tab');
+    if (tab) {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      var otevreno = H().classList.contains('fx-open') && tab.classList.contains('selected');
+      posledni = tab.getAttribute('data-pageid');
+      vyber(tab.closest(F), posledni);
+      H().classList.toggle('fx-open', !otevreno);
+      return;
+    }
+    if (t.closest(F + ' .SimpleFilter')) { H().classList.remove('fx-open'); return; }
+    if (!t.closest(F)) H().classList.remove('fx-open');
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') H().classList.remove('fx-open');
+  });
+  /* velikosti seskupit podle typu – jen nastaví pořadí (CSS order) a vloží prázdné oddělovače, prvky BSSHOP nepřesouvá */
+  function skupina(v) {
+    v = (v || '').trim();
+    if (/wide/i.test(v)) return 4;
+    if (/^\d+X*[SL]$/i.test(v)) return 0;
+    if (/^\d+([,.]\d+)?\s*[-\/]\s*\d+([,.]\d+)?$/.test(v)) return 1;
+    var n = parseFloat(v.replace(',', '.'));
+    if (/^\d+([,.]\d+)?$/.test(v)) return n !== n ? 5 : (Math.max(n, 20) === n ? 3 : 2);
+    if (/^[0-9]/.test(v)) return 5;
+    return 0;
+  }
+  /* model telefonu: skupina = značka (text před prvním číslem), např. „iPhone“, „Samsung Galaxy S“ */
+  function rada(v) {
+    var m = (v || '').trim().match(/^\D*/);
+    return (m ? m[0] : '').trim().toLowerCase();
+  }
+  /* rozměry s jednotkou (ložiska, osy…): skupina = jednotka (palce, mm, …, závit), hodnota = číslo pro řazení */
+  var JEDN = { 'in': 1, 'mm': 2, 'zavit': 9 };
+  function jednotka(v) {
+    v = (v || '').trim();
+    if (v.indexOf('"') !== -1 || /″/.test(v)) return 'in';
+    if (/^M[0-9]/i.test(v)) return 'zavit';
+    var m = v.match(/^[0-9][0-9.,\/\- ]*\s*([a-zA-Z]+)/);
+    return m ? m[1].toLowerCase() : null;
+  }
+  function cislo(v) {
+    v = (v || '').trim().split(',')[0];
+    if (v.indexOf('"') === -1) { var f0 = parseFloat(v.replace(/^M/i, '')); return f0 === f0 ? f0 : 0; }   /* mm: 28/32mm → 28 */
+    var m = v.match(/^([0-9]+)-([0-9]+)\/([0-9]+)/);
+    if (m) return +m[1] + m[2] / m[3];
+    m = v.match(/^([0-9]+)\/([0-9]+)/);
+    if (m) return m[1] / m[2];
+    var f = parseFloat(v.replace(/^M/i, ''));
+    return f === f ? f : 0;
+  }
+  function seskupJednotky(con, hodnoty) {
+    var data = [], poradiJ = {}, dalsi = 3;
+    for (var i = 0; i != hodnoty.length; i++) {
+      var inp = hodnoty[i].querySelector('input'), v = inp ? inp.getAttribute('data-value') : hodnoty[i].textContent;
+      var j = jednotka(v);
+      if (!(j in poradiJ)) poradiJ[j] = (j in JEDN) ? JEDN[j] : dalsi++;
+      data.push({ el: hodnoty[i], g: poradiJ[j], n: cislo(String(v).trim().split(',')[0]), i: i });
+    }
+    data.sort(function (x, y) { return x.g - y.g || x.n - y.n || x.i - y.i; });
+    var skupiny = [];
+    for (var k = 0; k != data.length; k++) {
+      data[k].el.style.order = String(data[k].g * 1000 + k + 1);
+      if (skupiny.indexOf(data[k].g) === -1) skupiny.push(data[k].g);
+    }
+    for (var s2 = 1; s2 != skupiny.length; s2++) {
+      var odd = document.createElement('div');
+      odd.className = 'fx-skup';
+      odd.style.cssText = 'order:' + (skupiny[s2] * 1000) + ';flex:0 0 100%;height:0;margin:6px 0 0;padding:0';
+      con.appendChild(odd);
+    }
+  }
+  function seskup() {
+    var cony = document.querySelectorAll(F + ' .AttributeFilterValues dc-con');
+    for (var c = 0; c != cony.length; c++) {
+      var con = cony[c];
+      if (con.getAttribute('data-fx5') === '1') continue;
+      if (con.querySelectorAll('.value input').length === 0) continue;   /* hodnoty se ještě načítají */
+      con.setAttribute('data-fx5', '1');
+      /* Velikost (v kterékoli kategorii) → podle typu velikosti; jiný parametr, jehož všechny hodnoty
+         jsou „značka + číslo“ (iPhone 15, Galaxy S24, Pixel 9…) → podle značky a řady; ostatní (barva,
+         výrobce, šířka…) zůstávají beze změny */
+      var velikost = !!con.closest('.attr_Velikost');
+      var vsechny = con.querySelectorAll('.value input'), model = !velikost && vsechny.length !== 0;
+      for (var t = 0; t != vsechny.length; t++) {
+        if (!/^[^0-9]*[A-Za-z][^0-9]*[0-9]/.test(vsechny[t].getAttribute('data-value') || '')) { model = false; break; }
+      }
+      if (!velikost && !model) {
+        var jednotky = vsechny.length !== 0;
+        for (var t2 = 0; t2 != vsechny.length; t2++) {
+          if (!jednotka(vsechny[t2].getAttribute('data-value'))) { jednotky = false; break; }
+        }
+        if (jednotky) seskupJednotky(con, con.querySelectorAll('.value'));
+        continue;
+      }
+      var hodnoty = con.querySelectorAll('.value'), klice = [], poradi = {}, skup = [], rady = [];
+      for (var i = 0; i != hodnoty.length; i++) {
+        var inp = hodnoty[i].querySelector('input'), v = inp ? inp.getAttribute('data-value') : hodnoty[i].textContent;
+        var g = model ? rada(v) : skupina(v);
+        if (!(g in poradi)) { poradi[g] = model ? klice.length : g; klice.push(g); }
+        hodnoty[i].style.order = String(poradi[g] * 1000 + i + 1);
+        skup.push(poradi[g]);
+        rady.push(model ? ((v || '').trim().match(/^\D*\d+/) || [''])[0].toLowerCase() : '');
+      }
+      /* uvnitř značky větší mezera mezi řadami (11 | 12 | 13…) – pravý okraj posledního modelu řady,
+         na konci řádku se neprojeví, takže další řádek nezačíná odsazený */
+      for (var a = 0; a != hodnoty.length; a++) {
+        for (var b = a + 1; b != hodnoty.length; b++) {
+          if (skup[b] !== skup[a]) continue;
+          if (rady[b] !== rady[a]) hodnoty[a].style.setProperty('margin-right', '18px', 'important');
+          break;
+        }
+      }
+      if (klice.length === 0 || klice.length === 1) continue;
+      var cisla = [];
+      for (var k = 0; k != klice.length; k++) cisla.push(poradi[klice[k]]);
+      cisla.sort(function (x, y) { return x - y; });
+      for (var k2 = 1; k2 != cisla.length; k2++) {
+        var odd = document.createElement('div');
+        odd.className = 'fx-skup';
+        odd.style.cssText = 'order:' + (cisla[k2] * 1000) + ';flex:0 0 100%;height:0;margin:6px 0 0;padding:0';
+        con.appendChild(odd);
+      }
+    }
+  }
+  /* po překreslení filtru (AJAX) vrátit otevřenou záložku */
+  var cekam = false;
+  function obnov() {
+    cekam = false;
+    seskup();
+    if (posledni === null || !H().classList.contains('fx-open')) return;
+    var box = document.querySelector(F);
+    if (!box) return;
+    var tab = box.querySelector('.tab[data-pageid="' + posledni + '"]');
+    if (!tab) { H().classList.remove('fx-open'); return; }
+    var jine = ':not([data-pageid="' + posledni + '"])';
+    var navic = box.querySelector('.tab.selected' + jine + ', .tab.multiSelected' + jine + ', .page.selected' + jine + ', .page.multiSelected' + jine);
+    if (navic || !tab.classList.contains('selected') || !tab.classList.contains('multiSelected')) vyber(box, posledni);
+  }
+  function start() {
+    seskup();
+    new MutationObserver(function () {
+      if (!cekam) { cekam = true; setTimeout(obnov, 30); }
+    }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
+</script>
+
+
+
+<!-- 4K – výpis produktů (konec) -->
+<!-- 4K – ostřejší náhledy v řádkovém výpisu: velikost 3 (50 px) → 0 (800 px). Mřížka už má od BSSHOP 800 px (1. 12. 2026), tu skript nemění. -->
+<script>
+(function () {
+  /* adresa obrázku: cdn.4kluciodkol.cz/images/poradi/hash/velikost/nazev */
+  function zmen(v, z, na) {
+    var c = v.split('/'), i = c.indexOf('images');
+    if (i == -1 || c[i + 3] !== z) return v;
+    c[i + 3] = na;
+    return c.join('/');
+  }
+  function fix() {
+    var imgs = document.querySelectorAll('#ProductListCustom1 img.miniThumbnail');
+    for (var k = 0; k != imgs.length; k++) {
+      var i = imgs[k];
+      ['data-src', 'src'].forEach(function (a) {
+        var v = i.getAttribute(a);
+        if (!v || v.indexOf('cdn.4kluciodkol.cz/images/') == -1) return;
+        var n = zmen(v, '3', '0');
+        if (n != v) i.setAttribute(a, n);
+      });
+    }
+  }
+  fix();
+  new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+<!-- 4K – ostřejší náhledy (konec) -->
+<script>
+/* 4K - odkaz Tabulka velikosti u dlazdic velikosti na detailu zbozi (1. 12. 2026).
+   Jen u produktu se zalozkou Tabulka velikosti (#PDDescription3). Klik otevre jeji obsah v okne nad strankou
+   (na mobilu panel zespodu); zakaznik zustane u vyberu velikosti. Kod: github TOMODKOL/eshop-4K web/skripty. */
+(function () {
+  var TXT = 'Tabulka velikost\u00ed', ov = null;
+  function src() { return document.querySelector('#PDTabsMaster .tabs .pDDescription3') && document.getElementById('PDDescription3'); }
+  function close() {
+    if (!ov) return;
+    ov.classList.remove('k4-tv-on');
+    document.documentElement.classList.remove('k4-tv-lock');
+    var o = ov; ov = null; setTimeout(function () { o.remove(); }, 200);
+  }
+  function open() {
+    var s = src(); if (!s) return;
+    close();
+    ov = document.createElement('div');
+    ov.className = 'k4-tv';
+    ov.innerHTML = '<div class="k4-tv-box" role="dialog" aria-modal="true" aria-label="' + TXT + '">'
+      + '<div class="k4-tv-head"><span>' + TXT + '</span><button type="button" class="k4-tv-x" aria-label="Zav\u0159\u00edt"></button></div>'
+      + '<div class="k4-tv-body"></div></div>';
+    var body = ov.querySelector('.k4-tv-body');
+    body.innerHTML = s.innerHTML;
+    body.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    ov.addEventListener('click', function (e) { if (e.target === ov || e.target.closest('.k4-tv-x')) close(); });
+    document.body.appendChild(ov);
+    document.documentElement.classList.add('k4-tv-lock');
+    requestAnimationFrame(function () { if (ov) ov.classList.add('k4-tv-on'); });
+    ov.querySelector('.k4-tv-x').focus();
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  function run() {
+    var caps = document.querySelectorAll('#PDVariantSelector .caption');
+    if (!src() || !caps.length) return;
+    var cap = caps[0];
+    for (var i = 0; i < caps.length; i++) if (/velikost/i.test(caps[i].textContent)) { cap = caps[i]; break; }
+    if (cap.querySelector('.k4-tabvel')) return;
+    var a = document.createElement('a');
+    a.className = 'k4-tabvel'; a.href = '#'; a.setAttribute('role', 'button'); a.textContent = TXT;
+    a.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(); });
+    cap.appendChild(a);
+  }
+  var css = document.createElement('style');
+  css.textContent = '#PDVariantSelector .caption:has(.k4-tabvel){display:flex!important;align-items:baseline}'
+    + '#PDVariantSelector .caption:has(.k4-tabvel)::after{order:1}'
+    + '#PDVariantSelector .k4-tabvel{order:2;margin-left:auto;padding:0 0 2px 12px;font:400 14px \'GoodSans-Regular\',Arial,sans-serif;color:#231f20;text-decoration:none;border-bottom:1px solid #c9c9c4;white-space:nowrap;cursor:pointer}'
+    + '#PDVariantSelector .k4-tabvel::after{content:"\u203a";margin-left:6px}'
+    + '#PDVariantSelector .k4-tabvel:hover{border-bottom-color:#231f20}'
+    + 'html.k4-tv-lock,html.k4-tv-lock body{overflow:hidden!important}'
+    + '.k4-tv{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(35,31,32,0);transition:background .2s}'
+    + '.k4-tv.k4-tv-on{background:rgba(35,31,32,.55)}'
+    + '.k4-tv-box{display:flex;flex-direction:column;width:100%;max-width:820px;max-height:calc(100vh - 48px);background:#fff;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.25);overflow:hidden;opacity:0;transform:translateY(16px);transition:opacity .2s,transform .2s}'
+    + '.k4-tv-on .k4-tv-box{opacity:1;transform:none}'
+    + '.k4-tv-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 14px 24px;border-bottom:1px solid #e6e6e3;font:400 17px \'GoodSans-Bold\',Arial,sans-serif;color:#231f20}'
+    + '.k4-tv-x{position:relative;flex:0 0 auto;width:40px;height:40px;border:0;border-radius:50%;background:#f1f1ef;cursor:pointer}'
+    + '.k4-tv-x:hover{background:#e6e6e3}'
+    + '.k4-tv-x::before,.k4-tv-x::after{content:"";position:absolute;left:12px;right:12px;top:50%;height:2px;margin-top:-1px;background:#231f20;transform:rotate(45deg)}'
+    + '.k4-tv-x::after{transform:rotate(-45deg)}'
+    + '.k4-tv-body{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 24px 24px}'
+    + '@media(max-width:600px){.k4-tv{align-items:flex-end;padding:0}'
+    + '.k4-tv-box{max-width:none;max-height:90vh;border-radius:14px 14px 0 0;transform:translateY(40px)}'
+    + '.k4-tv-head{padding:12px 12px 12px 16px}.k4-tv-body{padding:4px 16px 20px}}';
+  document.head.appendChild(css);
+  run();
+  var tm = null;
+  new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(run, 150); })
+    .observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+<!-- 4K - pruh kategorii na mobilu (1. 12. 2026): kopie odkazu z menu do hlavicky; vzhled ve stylesheetu 4K - mobilni hlavicka -->
+<script>
+(function(){
+function k4Vyska(){var p=document.querySelector('dc-gi.headerFixPivot'),h=document.querySelector('dc-con.dcHeader');
+ if(!p||!h||!document.querySelector('.k4-katpruh'))return;
+ if(window.innerWidth<768){if(p.style.height!==h.offsetHeight+'px'||!p.style.getPropertyPriority('height'))p.style.setProperty('height',h.offsetHeight+'px','important');p.k4=1}else if(p.k4){p.style.removeProperty('height');p.k4=0}}
+function k4Pruh(){
+ if(document.querySelector('.k4-katpruh'))return true;
+ var src=document.querySelectorAll('#MenuCategories ul.root>li>a.name');
+ var c=document.querySelector('dc-con.dcHeader');
+ if(!src.length||!c)return false;
+ var n=document.createElement('nav');n.className='k4-katpruh';n.setAttribute('aria-label','Kategorie');
+ for(var i=0;i<src.length;i++){var a=src[i],li=a.parentNode,l=document.createElement('a');
+  l.href=a.getAttribute('href');l.textContent=a.textContent.replace(/\s+/g,' ').trim();
+  if(li.className.indexOf('cs_blackfriday')>-1)l.className='k4-bf';
+  else if(li.className.indexOf('selected')>-1)l.className='k4-sel';
+  n.appendChild(l);}
+ c.appendChild(n);
+ var s=n.querySelector('.k4-sel');if(s&&s.offsetLeft+s.offsetWidth>n.clientWidth-16)n.scrollLeft=s.offsetLeft-16;
+ k4Vyska();window.addEventListener('resize',k4Vyska);
+ if(window.ResizeObserver)new ResizeObserver(k4Vyska).observe(c);
+ setInterval(k4Vyska,700);window.addEventListener('scroll',k4Vyska,{passive:true});
+ return true;}
+var t=0,iv=setInterval(function(){if(k4Pruh()||++t>40)clearInterval(iv)},250);
+})();
+</script>
+<!-- 4K VANOCE – VRACENI DO 15. 1. POP-UP (start) v2 obrazek | zobrazuje se 1. 12. – 24. 12. 2026 -->
+<div id="am4k-xm" class="am4k-xm" role="dialog" aria-modal="true" aria-label="Vánoce: vrácení až do 15. 1. 2027" style="display:none">
+  <div class="am4k-xm__box">
+    <button type="button" class="am4k-xm__close" aria-label="Zavřít">×</button>
+    <a class="am4k-xm__link" href="//www.4kluciodkol.cz/obchodni-podminky/#vanoce">
+      <img class="am4k-xm__img" data-lazy src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==" data-src="https://cdn.4kluciodkol.cz/data/user-content/Obr%C3%A1zky/Eshop/Akce/vanoce-popup-2026.webp" width="1080" height="1080" alt="Když se Ježíšek netrefí? Nevadí… Vánoční dárky můžete vrátit nebo vyměnit až do 15. ledna 2027. Platí pro nákupy na e-shopu i na prodejně od 1. do 24. 12. 2026." loading="lazy" />
+    </a>
+  </div>
+</div>
+<style>
+.am4k-xm{position:fixed;inset:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(11,11,11,.72);opacity:0;transition:opacity .25s ease}
+.am4k-xm.is-show{display:flex!important}
+.am4k-xm.is-open{opacity:1}
+.am4k-xm__box{position:relative;width:min(520px,100%,calc(100vh - 32px));width:min(520px,100%,calc(100dvh - 32px));box-sizing:border-box;border:6px solid #ffc524;background:#0b0b0b;box-shadow:0 0 0 1px rgba(0,0,0,.25),0 20px 60px rgba(0,0,0,.6);transform:translateY(12px);transition:transform .25s ease}
+.am4k-xm.is-open .am4k-xm__box{transform:none}
+.am4k-xm__link{display:block;text-decoration:none!important}
+.am4k-xm__img{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.am4k-xm__close{position:absolute;top:8px;right:8px;z-index:2;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#ffc524;color:#0b0b0b;font:400 30px/40px Arial,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.am4k-xm__close:hover{background:#fff}
+@media (max-width:480px){.am4k-xm__box{border-width:4px}.am4k-xm__close{width:36px;height:36px;line-height:36px;font-size:26px}}
+@media (prefers-reduced-motion:reduce){.am4k-xm,.am4k-xm__box{transition:none}}
+</style>
+<script>
+(function(){
+  var OD = '2026-12-01T00:00:00';      /* od kdy se pop-up ukazuje */
+  var KONEC = '2026-12-25T00:00:00';   /* od tohoto okamziku se pop-up uz nezobrazi */
+  var ZPOZDENI = 1500;                 /* ms po nacteni stranky */
+  var PAUZA_DNI = 7;                   /* po zavreni se znovu ukaze az za tolik dni */
+  var KLIC = 'am4k-xm-2026';           /* zmenou klice se pop-up ukaze znovu vsem */
+  var el = document.getElementById('am4k-xm');
+  var ted = new Date();
+  if (!el || ted < new Date(OD) || ted >= new Date(KONEC)) return;
+  if (/obchodni-podminky/.test(location.pathname)) return;
+  try { var z = +localStorage.getItem(KLIC); if (z && ted.getTime() - z < PAUZA_DNI * 864e5) return; } catch(e) {}
+  function ulozit(){ try { localStorage.setItem(KLIC, String(Date.now())); } catch(e) {} }
+  function zavrit(){
+    el.classList.remove('is-open');
+    setTimeout(function(){ el.classList.remove('is-show'); }, 250);
+    document.removeEventListener('keydown', esc);
+    ulozit();
+  }
+  function esc(e){ if (e.key === 'Escape') zavrit(); }
+  function otevrit(){
+    if (document.querySelector('.am4k-bf.is-show')) return; /* nikdy dva pop-upy naraz */
+    if (el.parentNode !== document.body) document.body.appendChild(el);
+    el.classList.add('is-show');
+    setTimeout(function(){ el.classList.add('is-open'); }, 30);
+    document.addEventListener('keydown', esc);
+  }
+  setTimeout(function(){
+    /* BSSHOP prepisuje obrazky na lazy-load (data-src), proto obrazek nacteme sami */
+    var img = el.querySelector('.am4k-xm__img');
+    var url = img.getAttribute('data-src') || img.getAttribute('src');
+    var pre = new Image();
+    pre.onload = function(){ img.removeAttribute('data-lazy'); img.src = url; otevrit(); };
+    pre.src = url;
+  }, ZPOZDENI);
+  el.querySelector('.am4k-xm__close').addEventListener('click', zavrit);
+  el.addEventListener('click', function(e){ if (e.target === el) zavrit(); });
+  el.querySelector('.am4k-xm__link').addEventListener('click', ulozit);
+})();
+</script>
+<!-- 4K VANOCE POP-UP (konec) -->
+<!-- 4K VANOCE - PRUH NA DETAILU PRODUKTU (start) | pod vyberem velikosti / u ceny, ukazuje se do 24. 12. 2026 vcetne; po akci smazat -->
+<style>
+.am4k-xp{margin:10px 0 0;padding:10px 12px;background:#fff6d6;border:2px solid #ffc524;border-radius:8px;font-size:13px;line-height:1.5;color:#231F20;}
+.am4k-xp b{font-weight:700}
+.am4k-xp a{color:#231F20;text-decoration:underline;white-space:nowrap}
+html.k4-xmas body #PDAvailabilityPanel::after{content:"Vr\E1 cen\ED  a\17E  do 15. 1. 2027"}
+html.k4-xmas body:has(.BreadcrumbNavigation a[href*="tretry"]) #PDAvailabilityPanel::after{content:"Vr\E1 cen\ED  a\17E  do 15. 1. 2027 \2013  i v\FD m\11B na velikosti"}
+</style>
+<script>
+(function(){
+  var KONEC = new Date('2026-12-25T00:00:00');  /* od pulnoci 25. 12. se pruh neukazuje */
+  if (new Date() >= KONEC) return;
+  document.documentElement.classList.add('k4-xmas');  /* radek „Vraceni do 14 dnu“ v ramecku dostupnosti -> do 15. 1. 2027 (CSS vyse) */
+  var box = null;
+  function umistit(){
+    if (document.getElementById('vx-box')) { if (box) box.remove(); return; }  /* rezim vymeny z portalu vratek - bez pruhu */
+    /* detail je mrizka s pevnymi pozicemi bloku - pruh patri DOVNITR bloku: konec vyberu velikosti, u produktu bez velikosti konec bloku s cenou */
+    var cil = document.getElementById('PDVariantSelector') || document.getElementById('PDTable');
+    if (!cil) return;
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'am4k-xp'; box.className = 'am4k-xp';
+      box.innerHTML = '<b>V\u00e1noce bez starost\u00ed:</b> n\u00e1kup do 24.\u00a012. m\u016f\u017eete vr\u00e1tit nebo vym\u011bnit a\u017e do 15.\u00a01.\u00a02027. <a href="//www.4kluciodkol.cz/obchodni-podminky/#vanoce" target="_blank" rel="noopener">Podm\u00ednky akce</a>';
+    }
+    if (box.parentNode !== cil || cil.lastElementChild !== box) cil.appendChild(box);
+  }
+  function start(){
+    var m = document.getElementById('PDMaster');
+    if (!m) return;
+    umistit();
+    new MutationObserver(function(){ umistit(); }).observe(m, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<!-- 4K VANOCE - PRUH NA DETAILU PRODUKTU (konec) -->
+
+<script>
+/* 4K - uklid zalozky Specifikace (5. 12. 2026).
+   Feed Aspire plni 4. Eshop popis (zalozka Specifikace) tabulkou parametru. Nektere nic nerikaji
+   (Kartonove mnozstvi, Rocnik, Platforma, SKU, Typ produktu, kategorie nahradnich dilu, poznamka "*").
+   Skript je na detailu produktu skryje. Udaj GPSR (vyrobce / odpovedna osoba v EU) musi zustat videt:
+   presune se na konec tabulky; kdyz v tabulce nic jineho nezbude, zalozka se skryje
+   a udaj GPSR se zobrazi drobne pod popisem. Kod: github TOMODKOL/eshop-4K web/skripty. */
+(function () {
+  var JUNK = /^(kartonové množství|ročník|platforma|\*|sku|kategorie nd|podkategorie nd|typ produktu)$/i;
+  var GPSR = /^gpsr/i;
+  var GPSR_TXT = 'Výrobce / odpovědná osoba v EU';
+  function txt(el) { return (el.textContent || '').replace(/\s+/g, ' ').trim(); }
+  function run() {
+    var page = document.getElementById('PDDescription4');
+    if (!page || page.getAttribute('data-k4uklid')) return;
+    var rows = page.querySelectorAll('tr');
+    if (!rows.length) return;
+    var gpsr = null, left = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var tds = rows[i].querySelectorAll('td');
+      if (tds.length < 2) { left++; continue; }
+      var cap = txt(tds[0]);
+      if (JUNK.test(cap)) { rows[i].parentNode.removeChild(rows[i]); continue; }
+      if (GPSR.test(cap) || rows[i].className === 'k4-gpsr-row') { gpsr = rows[i]; rows[i].className = 'k4-gpsr-row'; tds[0].textContent = GPSR_TXT; continue; }
+      left++;
+    }
+    if (gpsr) gpsr.parentNode.appendChild(gpsr);
+    if (left === 0) {
+      var tab = document.querySelector('#PDTabsMaster .tabs .pDDescription4');
+      if (!tab) return;
+      var vg = gpsr ? txt(gpsr.querySelectorAll('td')[1]) : '';
+      if (tab.classList.contains('selected')) {
+        var first = document.querySelector('#PDTabsMaster .tabs > span:not(.pDDescription4)');
+        if (first) first.click();
+      }
+      tab.style.display = 'none';
+      page.style.display = 'none';
+      var desc = document.getElementById('PDDescription');
+      if (vg && desc && !desc.querySelector('.k4-gpsr')) {
+        var p = document.createElement('p');
+        p.className = 'k4-gpsr';
+        p.style.cssText = 'max-width:1000px;margin:24px auto 0;font-size:13px;line-height:1.5;color:#6a6a66';
+        p.textContent = GPSR_TXT + ': ' + vg;
+        desc.appendChild(p);
+      }
+      if (vg && !desc) { tab.style.display = ''; page.style.display = ''; }
+    }
+    page.setAttribute('data-k4uklid', '1');
+  }
+  var n = 0;
+  function tick() { run(); if (++n < 20 && !document.querySelector('#PDDescription4[data-k4uklid]')) setTimeout(tick, 300); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
+})();
+</script>
