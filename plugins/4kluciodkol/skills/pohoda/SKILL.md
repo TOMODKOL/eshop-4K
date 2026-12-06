@@ -251,6 +251,7 @@ Podrobnosti dohledat přes WebFetch v příslušné kapitole: Finance/Banka, Fin
 3. Od 15. 11. 2026 vše do přijatých faktur, pokladna jen likviduje (hotovost, dobírka, cizí karta). Zboží: karty → příjemka → FP z příjemky → (hotově) pokladní doklad s likvidací; převodem/kartou likviduje banka.
 4. U zboží ověřit karty (kód, EAN) – i v Koš-skladu a !Importy (karty z feedu); chybějící připravit z feedu dodavatele. U existujících karet VŽDY zkontrolovat název (zvyklosti níže), členění, výrobce a MOC podle feedu a navrhnout opravu.
    - Karty nalezené v !Importy/Import Claude zatím SÁM NEPŘESOUVÁ – kolega musí nejdřív udělat master atd.; Claude přesun jen navrhne a zeptá se (26. 11. 2026, později se zautomatizuje). Výjimka: karty Peak Design z feedu OneFive u faktur Agora (viz Dodavatelé).
+   - **Elektrozařízení = vždy recyklační příspěvek** (6. 12. 2026): u každé karty elektra na dokladu (nové i existující) zkontrolovat a případně doplnit recyklační příspěvek – postup a zkratky v kap. 5, „Recyklační příspěvek“.
    - **Chybějící karty při příjmu zboží** (4. 12. 2026, např. ASSOS s daty z xlsx předobjednávky W26): kartu založit s vypnutým Internetem, dát do správné kategorie, doplnit popisy jako obvykle, master (všechny velikosti dané barvy) a obvyklé parametry; Internet zapnout až po dokončení (postup popisů, masterů a parametrů viz skill bsadmin). Stejně se zpracují přijímané karty, které leží v Importu (názvy by už měly být v pořádku).
 5. Od 15. 11. 2026 večer smí Claude doklady navádět SÁM bez souhlasu (uživatel to čeká) a poslat až přehled; odložit a zeptat se jen u nejasností (nový dodavatel, chybějící karta, nesedící součet, nejasná úhrada). XML do fronty, zkontrolovat odpověď a součet dokladu.
 6. Nové pravidlo → navrhnout úpravu tohoto skillu.
@@ -338,6 +339,7 @@ Podrobnosti dohledat přes WebFetch v příslušné kapitole: Finance/Banka, Fin
 - Při každém příjmu zboží název zkontrolovat a opravit, i u karet z feedu (koš, !Importy mají název bez typu). Pravidla názvů jsou ve skillu bsadmin (Názvy karet); technika přejmenování v kap. 3.
 ### Pole nové karty
 - kód, název, EAN, MJ ks, sklad SKLAD, členění podle podobných karet, DPH nákup/prodej 21 %, Odbyt zaškrtnutý, Internet VYPNUTÝ, typ ceny SK, nákupní cena, prodejní s DPH = MOC, Běžná = prodejní, Výrobce VŽDY (velkými). Dodavatel zatím ne.
+- U elektrozařízení navíc VŽDY recyklační příspěvek (viz „Recyklační příspěvek“ níže).
 - Nová karta: správný název, kategorie, EAN, prodejní cena atd. – z B2B portálu nebo katalogu dodavatele. Automatické čárové kódy se nepoužívají.
 - Odkud MOC, když není ve feedu ani v Ceníky (pořadí): 1) veřejný katalog/web dodavatele (Paul Lange: viz Dodavatelé), 2) B2B přes uložený údaj a stahovací skript. Web výrobce jako zdroj MOC NEPOUŽÍVAT (rozhodnutí 27. 11. 2026) – MOC jen od dodavatele. Fakturu odložit jen tehdy, když MOC nenajde ani jeden z těchto zdrojů – a v důvodu napsat, které zdroje už zkusil.
 - Karty mají fixovanou Prodejní i Běžnou cenu (Běžná = referenční pro slevy, záložka Slevy).
@@ -347,6 +349,30 @@ Podrobnosti dohledat přes WebFetch v příslušné kapitole: Finance/Banka, Fin
 - **Faktura za prodaný komis** (např. Cyklomax LAKE „z komise“; 18. 11. 2026): nová příjemka NEVZNIKÁ. Najít příjemku, kterou komisní zboží přišlo, v ní přepsat nákupní cenu na cenu z faktury a pak tuto konkrétní položku příjemky dát do přijaté faktury. Příjemku XML upravit neumí – oprava ručně v Pohodě na vzdálené ploše, vždy PŘED založením FP. Fakturované, ale dosud neprodané komisní kusy → převodka z KOMIS do vlastního skladu.
   - Od 5. 12. 2026 smí automatický hodinový běh faktur opravu ceny v příjemce na obrazovce udělat sám a komisní fakturu navést (dřív se tyto faktury odkládaly do běžného chatu).
 - Úklid karet do koše a názvy na webu: viz skill bsadmin.
+### Recyklační příspěvek u elektrozařízení (6. 12. 2026)
+Tomáš 6. 12. 2026: „když se navádí elektrozařízení, musí se řešit recyklační poplatky“. Zákon 542/2020 (§ 73) ukládá i poslednímu prodejci uvádět recyklační příspěvek na dokladu (prodejka, faktura) odděleně od ceny; na cenovkách a webu povinný není, cena ho ale musí obsahovat.
+- **Kdy:** při každém navádění příjemky/faktury se zbožím, které je elektrozařízení, a při zakládání nové karty elektra. Karta bez příspěvku = doplnit hned (XML níže), nečekat na pokyn.
+- **Co je elektrozařízení:** elektrokola; světla, blikačky, čelovky (i se zabudovanou dobíjecí baterií); navigace, cyklopočítače, radary, snímače, wattmetry (i kliky/pedály s wattmetrem); hodinky; trenažéry a ventilátor Headwind; nabíječky; elektronické řazení AXS/Di2 (přehazovačky, přesmykače, páky ED, ovladače/pody, sady, upgrade kity, kabely a propojky Di2); Reverb AXS; motory a displeje e-kol (Bosch Kiox/Purion/Intuvia, Shimano); kabeláže; powerbanky; Knog Scout.
+- **Bez příspěvku:** běžná kola s AXS/Di2/SmartSense (Aspire na ně příspěvek neúčtuje); baterie a akumulátory včetně CR2032 (vlastní režim – oddělený příspěvek se u přenosných baterií neuvádí); držáky, gumičky, kryty, náhradní díly, řetězy; pláště na kola (zákon o pneumatikách se jízdních kol netýká).
+- **Agenda Pohody „Recyklační příspěvky“** (Zásoby → Recyklační příspěvky; text na dokladu „Cena zahrnuje recyklační příspěvek“). Zkratky (částka bez DPH / ks):
+
+| Zkratka | Kč | Použití |
+|---|---|---|
+| ebike | 25,21 | elektrokola Aspire (Cannondale, Whyte) – sazba z faktur Aspire (např. 202503729: „Elektrická vozítka, elektrokola… 25,21 bez DPH za ks“). AMFLOW zatím taky ebike – Tomáš řeší s dovozcem (KROSS). |
+| GAR | 1,68 | Garmin navigace, radary, Varia – Garmin Czech na faktuře „5.45 Recyklační příspěvek (1,68 Kč/ks)“ |
+| GARSNIMAC | 0,84 | Garmin snímače, pedály Rally |
+| 5.11 | 3,05 | váha Garmin |
+| CAT | 1,50 | cyklopočítače, navigace a snímače ne-Garmin (Wahoo, Hammerhead, Lezyne, Cycplus), wattmetry, displeje Bosch |
+| Světla | 2,10 | světla, blikačky, čelovky, Lezyne LED, Exposure, SmartSense světla/radar, Knog |
+| MAL100 | 0,90 | malá elektronika do 100 g: hodinky, kabely/propojky Di2, ovladače AXS, kabeláže, snímač STePS |
+| MAL1000 | 2,90 | malá elektronika nad 100 g: přehazovačky, přesmykače, páky AXS/Di2, sady, Reverb AXS, nabíječky, motory, Headwind |
+| VELDO25 | 12,90 | trenažéry do 25 kg (Kickr, Core, Climb, Rollr, Neo 2T) |
+| VELOD25 | 27,00 | trenažéry nad 25 kg (Kickr Bike, Kickr Move, Tacx NEO Bike) |
+
+- **Částka – pořadí zdrojů:** 1) faktura dodavatele (řádek nebo poznámka „Recyklační příspěvek…“ / „cena zahrnuje recyklační příspěvek…“) – když se liší od zkratky, založit pro dodavatele novou zkratku nebo upozornit Tomáše; 2) existující zkratka stejné kategorie; 3) veřejný ceník ELEKTROWIN (2026: elektrokola 27,00, svítidla 2,10, cyklopočítače 1,50, GPS 5,10, ostatní malá 0,1–5 kg 2,90 Kč).
+- **XML (ověřeno 6. 12. 2026 na 757 kartách):** `stk:update` + `ftr:id` a ve `stk:stockHeader`: `<stk:recyclingContrib><stk:recyclingContribType><typ:ids>ZKRATKA</typ:ids></stk:recyclingContribType><stk:coefficientOfRecyclingContrib>1</stk:coefficientOfRecyclingContrib></stk:recyclingContrib>`. Stejný prvek i při zakládání karty. Při čtení (listStock) je v `stk:recyclingContrib`. SQL sloupec pro filtr se nepodařilo najít (RefRecPr, RelRP… vrací 0) – karty bez příspěvku filtrovat lokálně z odpovědi. Seznam doplněných karet: `D:\Pomocnik\hlidac\coi\recyklacni_prispevky_doplneno.csv`.
+- **Dovoz napřímo** (AMFLOW od KROSS z Polska): kdo uvádí elektrozařízení na český trh jako první, je „výrobce“ a musí být v kolektivním systému – řeší Tomáš s dovozcem.
+
 ### Cenovky (štítky) k příjemce – jen na pokyn (6. 12. 2026)
 - Tiskne se **jen když o to Tomáš nebo kolega řekne** („vytiskni štítky k příjemce 26SP…“) – po založení příjemky automaticky NEtisknout (Tomáš 6. 12. 2026: „jenom když řekneme“).
 - Skript na KANCL: `cd D:\Pomocnik` a `.\stitky\stitky-prijemka.ps1 -Prijemka 26SP00920[,26SP00921] [-Tisk] [-JedenNaPolozku]`. Bez `-Tisk` jen náhledy (PNG do `stitky\nahled`). Data přes mServer: položky příjemky (`SKPP.Cislo IN (…)`, jen řádky se skladovou zásobou), z karty název a `stk:sellingPrice` (s DPH; když payVAT=false, dopočítá se sazba). Výchozí 1 štítek na každý kus, `-JedenNaPolozku` = 1 na položku.
