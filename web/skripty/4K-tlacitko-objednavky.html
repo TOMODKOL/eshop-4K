@@ -1,0 +1,16 @@
+<style>.submitOrder span{line-height:1.2}@media (max-width:600px){.submitOrder span{font-size:17px}}</style>
+<script>
+/* 4K – text tlačítka pro odeslání objednávky (audit ČOI, 6. 12. 2026).
+   § 1826a odst. 2 OZ: tlačítko musí říkat, že objednávka zavazuje k platbě. BSSHOP píše „Koupit“,
+   to podle výkladů nestačí. Tlačítko je <a> bez href, funguje jen s JavaScriptem, takže přepis je spolehlivý. */
+(function () {
+  var TEXT = 'Objednávka zavazující k platbě';
+  function prepis() {
+    var b = document.querySelectorAll('.submitOrder span');
+    for (var i = 0; i < b.length; i++) { if (b[i].textContent !== TEXT) b[i].textContent = TEXT; }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prepis); else prepis();
+  new MutationObserver(function () { if (document.querySelector('.submitOrder')) prepis(); })
+    .observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
