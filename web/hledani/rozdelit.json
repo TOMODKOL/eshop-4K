@@ -1,5 +1,5 @@
 {
- "_popis": "Kola se stejným názvem, ale jinou specifikací komponentů (jiný ročník). Ve vyhledávání se neseskupí dohromady. Každá položka = model, uvnitř skupiny kódů (master/SKU z e-shopu), které spolu seskupit smějí. Porovnáno podle specifikace z feedu Aspire bez SKU, barvy, hmotnosti a ročníku (26. 11. 2026). U nových barev téhož modelu doplnit kód do správné skupiny.",
+ "_popis": "Kola se stejným názvem, ale jinou specifikací komponentů (jiný ročník). Ve vyhledávání se neseskupí dohromady. Každá položka = model, uvnitř skupiny kódů (master/SKU z e-shopu), které spolu seskupit smějí. Porovnáno podle specifikace z feedu Aspire bez SKU, barvy, hmotnosti a ročníku (26. 11. 2026). U nových barev téhož modelu doplnit kód do správné skupiny. Také stará a nová verze téhož výrobku, které se nesmí míchat (Giro: helmy se starým logem ve výprodeji × nové logo, 6. 12. 2026).",
  "kolo Cannondale Moterra Carbon 1": [
   [
    "00096630",
@@ -102,6 +102,15 @@
   ],
   [
    "00085880"
+  ]
+ ],
+ "helma Giro Cielo MIPS (staré logo ve výprodeji × nové logo)": [
+  [
+   "0116259"
+  ],
+  [
+   "0175729",
+   "0175730"
   ]
  ]
 }
