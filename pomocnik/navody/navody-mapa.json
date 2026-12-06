@@ -1528,7 +1528,11 @@
     "soubor": "Mavic/mavic-helmy-navod-cz.pdf"
    },
    {
-    "popis": "Prohlášení o shodě",
+    "popis": "Prohlášení o shodě (český překlad)",
+    "soubor": "Mavic/mavic-comete-ultimate-mips-prohlaseni-o-shode-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě (francouzsky a anglicky)",
     "soubor": "Mavic/mavic-comete-ultimate-mips-prohlaseni-o-shode.pdf"
    }
   ]
@@ -1570,7 +1574,11 @@
     "soubor": "Mavic/mavic-helmy-navod-cz.pdf"
    },
    {
-    "popis": "Prohlášení o shodě",
+    "popis": "Prohlášení o shodě (český překlad)",
+    "soubor": "Mavic/mavic-aksium-elite-prohlaseni-o-shode-cz.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě (francouzsky a anglicky)",
     "soubor": "Mavic/mavic-aksium-elite-prohlaseni-o-shode.pdf"
    }
   ]
@@ -1713,6 +1721,10 @@
    {
     "popis": "Návod k použití (i česky)",
     "soubor": "Woom/woom-ready-helma-navod.pdf"
+   },
+   {
+    "popis": "Prohlášení o shodě (český překlad)",
+    "soubor": "Woom/woom-ready-helma-prohlaseni-o-shode-cz.pdf"
    },
    {
     "popis": "Prohlášení o shodě (anglicky)",
