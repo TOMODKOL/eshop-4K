@@ -6,7 +6,8 @@
 # v navody-mapa.json, přidá tyto dokumenty. Na FTP e-shopu se PDF nahraje až při prvním prodeji.
 # Anglické návody nad 20 MB vedou rovnou na Aspire; když tam přestanou fungovat, přepne se odkaz na naši kopii
 # a přepíšou se i dřívější doklady. Kopie všech PDF a tabulky se zálohují do OneDrive\Pomocnik\Navody.
-#   (bez parametrů)  noční běh: nové výrobky a výrobky kontrolované před víc než 30 dny, kopie, záloha;
+#   (bez parametrů)  noční běh: nové výrobky a výrobky kontrolované před víc než 30 dny, kopie, přepočet dokladů
+#                    z posledních 2 dnů, záloha;
 #                    v neděli navíc kontrola odkazů na Aspire
 #   -Kar '00101895','00070469'  jen tyto výrobky (číslo karty Aspire)
 #   -Max 50          nejvýš tolik výrobků v jednom běhu (0 = bez omezení)
@@ -325,6 +326,12 @@ try {
             if ($dokl.Count) { & (Join-Path $NavodyDir 'navody-doklady.ps1') -Cisla $dokl -Vynutit }
             Zapis-Log $uloha "Odkazy přepnuté na naši kopii: $($prepnout.Count), přepsané doklady: $($dokl.Count)"
         }
+    }
+
+    # nové výrobky v tabulce → doklady z posledních 2 dnů znovu (zboží prodané dřív, než ho tabulka znala)
+    if ($sDok -gt 0 -and -not $Kar.Count) {
+        try { & (Join-Path $NavodyDir 'navody-doklady.ps1') -Od ((Get-Date).AddDays(-2).ToString('yyyy-MM-dd')) }
+        catch { Zapis-Log $uloha "Přepočet dokladů: $($_.Exception.Message)" }
     }
 
     # záloha do OneDrive (jen kopíruje nové a změněné, nic nemaže)
