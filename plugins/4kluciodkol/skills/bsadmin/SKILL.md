@@ -108,6 +108,7 @@ Platí pro každé větší zavedení (nová značka, přestavba kategorií, sto
 
 ## Karty, mastery, seskupení
 
+- **Starý design ve slevě nepatří do Variant** (6. 12. 2026): Giro změnilo logo – zlevněná karta se starým logem se v barevných „Varianty (N)“ neseskupuje s novými barvami (Giro Cielo MIPS: nová Black jen s novou White). Obdobně u jiných značek po změně designu.
 - **Kdy master.** Jen u produktů s více variantami – zpravidla velikosti. Ne u karet z feedu Aspire (robot master zruší) – tam velikost/délku ukážou naše Varianty. Barevné verze (např. kryty Peak Design) jsou samostatné produkty bez masteru (26. 11. 2026).
 - **Tvorba masteru.** Označit karty → **Seskupit položky** → uložit. Tomášův Claude to dělá sám (povolení z 28. 11. 2026); u Ondry připravit filtr a nechat seskupení na něm.
 - **Přidání karet k existujícímu masteru.** Označit existující master (i se skupinou) a nové karty → Seskupit. Jinak vznikne nový master.
@@ -275,7 +276,7 @@ Tak se importuje vše (popisy, názvy, velikosti, geometrie, klíčová slova, S
 
 Jak má popis vypadat (obsah, šablony, terminologie, oslovení, kontakt) je jen ve skillu **popisy-produktu**. Tady je jen technika webu:
 - **Tabulka parametrů BSSHOP** pod popisem je skrytá přes CSS.
-- **Záložka Specifikace z feedu** (Whyte, Cannondale) se nemění.
+- **Záložka Specifikace z feedu** (Whyte, Cannondale) se nemění. Nesmyslné parametry feedu (Kartonové množství, Ročník, Platforma) se u všech produktů Aspire na záložce Specifikace nezobrazují (Tomáš 5. 12. 2026).
 - **Feedy a popisy:** Aspire nepřepíše popis, který byl jakkoli upraven.
 - Hromadně se popisy dostávají na web jen přes složku Importy (`import-…csv`).
 
@@ -403,6 +404,9 @@ U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory
     - Internetový parametr **Model telefonu** (iPhone 18 Pro, iPhone 15, Samsung …) na kartách Peak Design zakládá a plní Claude (přání 27. 11. 2026). Postup zápisu parametru je ve skillu pohoda.
     - Everyday Case „s poutkem“: zatím se neprodávají, na web je nedávat (27. 11. 2026).
 - **Bez feedu:** Paul Lange.
+  - Cyklospeciality (6. 12. 2026): feed napojit „pořádně, jak jsme zvyklí“ (robot jako u ostatních feedů, přehled pro Tomáše). Na web **Woom** (kola, odrážedla, helmy, oblečení, doplňky; náhradní díly Woom jen opravit), **FÍHA** a **Daysaver** – jen položky skladem u nás nebo u dodavatele a s cenou. Jen opravit: Fidlock, Haven, TowWhee, Liix, Abus, SKS. Ostatní značky (i Micro) neřešit.
+  - Rascal (6. 12. 2026): vlastní feed z rascal-bikes.cz; MOC podle feedu robotem BSADMIN (jako BikeBrothers/Schindler); na web chybějící barvy kol a příslušenství – všechny položky, ne jen skladem.
+  - Osprey (Aspire, 6. 12. 2026): na web všechny řady, i necyklistické (cestovní tašky, běžecké vesty, vaky, organizéry), každá karta s nenulovou cenou, i když není skladem.
 - **Dovozci:** Cyklospeciality (Woom, Rascal, FÍHA), Bottico (DT Swiss).
 - **Data pro nové karty** se berou z B2B portálů. Přihlašovací údaje ukládá uživatel přes pomocníka (viz skill pohoda).
 
@@ -433,7 +437,7 @@ Vzniklo z auditu ČOI (Claude Doc „Audit ČOI – 4kluciodkol.cz“, id a64cfd
 - **Tlačítko objednávky (§ 1826a odst. 2 OZ):** v posledním kroku košíku musí stát „Objednávka zavazující k platbě“ (BSSHOP píše „Koupit“, to nestačí). Dělá to `web/skripty/4K-tlacitko-objednavky.html` v **Uživatelský obsah → Objednávka → Krok 3.** (Zobrazit responsivní zapnuto). Zápatí se v košíku (objednat-krok1–3) nevykresluje – skripty pro košík patří do skupiny Objednávka. Ověřit lze jen průchodem košíkem do kroku 3 bez odeslání (vyplnit kontaktní údaje, nikdy neklikat na tlačítko).
 - **Cookie lišta (ÚOOÚ):** text v Uživatelský obsah → Ostatní → Souhlas s užíváním cookies (nesmí říkat, že používáním webu souhlasíte); tlačítko „Odmítnout vše“ stejně výrazné jako „Povolit vše“ dělá `web/skripty/4K-cookies-odmitnout.html` v Zápatí 2. obsah a v Objednávka → Krok 3. Odmítnutí = uložit výběr bez kategorií (cookie `cookies_confirmed=FC;AD,AN,4,5`, Google consent denied). Odkaz „Cookies“ v patičce otevírá nastavení znovu.
 - **Kontakt:** stránka /kontakt/ (Uživatelské stránky → KONTAKT) má úplné údaje (firma, adresa, IČO, DIČ, telefon, e-maily, otevírací doba) – klik v menu vede na /#kontakt, ale přímá adresa musí fungovat taky.
-- **GPSR:** blok „Výrobce / odpovědná osoba v EU“ na kartách (skript v Zápatí, mapa výrobců podle značky, 73 značek k 6. 12. 2026) a H-věty u chemie podle kódu výrobku. **Nová značka na webu = doplnit ji do mapy výrobců** (výrobce s adresou a e-mailem/webem, u výrobce mimo EU i odpovědnou osobu – obvykle dovozce).
+- **GPSR:** blok „Výrobce / odpovědná osoba v EU“ na kartách (skript v Zápatí, mapa výrobců podle značky, 73 značek k 6. 12. 2026) a H-věty u chemie podle kódu výrobku. **Nová značka na webu = doplnit ji do mapy výrobců** (výrobce s adresou a e-mailem/webem, u výrobce mimo EU i odpovědnou osobu – obvykle dovozce). U Wahoo (nakupujeme přímo) je odpovědnou osobou/dovozcem 4 KLUCI OD KOL; Chromag = Protocycles, Sahmurai = FC Bike Import; značka GT už neexistuje (6. 12. 2026).
 - **Otevřené body auditu** (stav v dokumentu auditu): nejnižší cena za 30 dní u slev (Tomáš štítky nevypíná), kontrola OP advokátem (Tomáš).
 
 ## Hlídač novinek a cen (od 6. 12. 2026)
@@ -443,6 +447,7 @@ Vzniklo z auditu ČOI (Claude Doc „Audit ČOI – 4kluciodkol.cz“, id a64cfd
 - **Zájem o značku** = značka má na webu aspoň jednu kartu (Internet zapnutý, členění SKLAD/Eshop…, podle pole Výrobce). Takové značky jsou na stránce nahoře (Tomáš: „zajímají nás značky, které aktivně prodáváme, tedy máme na webu“). Novinky se drží 45 dní, změny cen 30 dní.
 - **Volby uživatele** ukládá stránka do své databáze: kolekce `volby` (id = klíč výrobku `Zdroj|kód` s nepísmennými znaky nahrazenými `_`; pole `v` = `web` / `opravit` / `nechat`, `k`, `zn`, `n`, `z`, `kdy`) a `preceneno` (id `datum_idKarty`, pole `ok`). Číst přes db_list (slug výše).
 - **„Zpracuj výběr z hlídače“:** přečíst kolekci `volby`, výrobky `web` připravit jako u Přípravy značky (karta, kategorie, Internet, fotky – postup v `priprava-znacky.md`), `opravit` = jen kontrola názvu a ceny existující karty, `nechat` = nic. Po zpracování přehled Tomášovi.
+- Do hlídače patří i nové feedy Rascal a Cyklospeciality; hlídač se řeší ve vlastním projektu claude.ai „Hlídač novinek z feedů“ a o novinkách ví i Ondra (6. 12. 2026).
 - Změny Prodejní dělají roboti BSADMIN průběžně (BikeBrothers, Progress, Schindler zhruba po 2 h); hlídač je ukáže další ráno. Štítek „nižší“ = Běžná je pod novou Prodejní (po zdražení), Běžnou je potřeba srovnat přeceněním v Pohodě.
 
 ## Úklid a automatizace
@@ -487,7 +492,11 @@ Vzniklo z auditu ČOI (Claude Doc „Audit ČOI – 4kluciodkol.cz“, id a64cfd
 - **Číslo zásilky** patří do Poznámky vydané faktury, a to co nejdřív. Jinak robot pošle „Odesláno“ bez čísla.
 - **Plán:** Zásilkovna/GLS přes API.
 - **Doprava podle příznaků karty** (BSADMIN, Příznaky produktu): kola mají „Jízdní kola (A)“ (jen PPL, platí i pro rámy). Nadrozměrné zboží – zapletená kola, ráfky (Zapletená kola → Ráfky), velké pumpy, trenažéry – má „Pouze GLS na adresu (D)“: nejde přes Zásilkovnu a vratky jen vlastní dopravou zákazníka. Příznak se zatím nastavuje ručně u celých kategorií, u nových karet těchto kategorií ho zkontrolovat (24. 11. 2026).
+- **Návody k dokladům** (od 6. 12. 2026): zákazník má dostat klikací odkazy na návody a prohlášení o shodě ke všemu, co koupil – v textu e-mailu s dokladem z Pohody (HTML šablona z info@) i ve faktuře, kterou BSADMIN posílá ve 20:00 (šablona je stejná). Odkazy vždy aktivní. Dokumenty Aspire z B2B pro celou nabídku z feedu, která je opravená nebo na webu (kola, pláště, Motorex, Peaty's…), kopie na disku D a v OneDrive, FTP jen podle potřeby. Kde odkazy na kartě leží: skill pohoda, Pole nové karty.
 - **Dárkové poukazy:** zatím tištěné, uplatňují se číslem v poznámce.
+
+## Malé cenovky zboží
+- Tisk z Pohody na Brother QL-700 (ne DYMO), štítky 54 × 17 mm, lepí se na původní visačky – co nejmenší. Chce se na ně přidat složení česky; u oblečení (dlouhé názvy s barvou) stejná délka, větší výška (6. 12. 2026, doladí se). Tisk jen na vyžádání (viz skill pohoda).
 
 ## Cenovky kol
 

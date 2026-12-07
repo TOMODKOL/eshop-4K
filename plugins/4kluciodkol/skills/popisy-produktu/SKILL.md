@@ -182,7 +182,8 @@ Barvy jsou na webu samostatné produkty se stejným textem, což Google bere jak
 ## Video
 
 - Zdroj: vlastní soubor výrobce nebo dovozce. **Z YouTube nestahujeme** (podmínky YouTube). Seznam videí k vyžádání od dovozců: https://claude.ai/artifact/RaecTyMwkNzSznvzHLqLPF. Uživatel videa stáhne sám a dá do `Pomocnik\Fotky\<Značka>`.
-- Úprava (ffmpeg): `-vf "scale=1920:-2,fps=30,format=yuv420p" -c:v libx264 -preset veryfast -crf 25 -maxrate 4M -bufsize 8M -an -movflags +faststart`. Dlouhé filmy zkrátit `-t 60` (Giro Eclipse Pro) nebo `-t 120` (Whyte Karve). Bez zvuku.
+- Úprava (ffmpeg): `-vf "scale=1920:-2,fps=30,format=yuv420p" -c:v libx264 -preset veryfast -crf 25 -maxrate 4M -bufsize 8M -c:a aac -b:a 128k -movflags +faststart`. Dlouhé filmy zkrátit `-t 60` (Giro Eclipse Pro) nebo `-t 120` (Whyte Karve).
+- **Zvuk zachovat** (6. 12. 2026, mění dřívější „bez zvuku“ / `-an`): video se samo spouští ztlumené (`muted`) a zákazník si zvuk zapne. **Video s mluveným slovem musí mít české titulky** (Tomáš připomínal dvakrát u Osprey).
 - Náhled: snímek z videa jako `<název>-nahled.webp` (`-quality 82`).
 - Název: `<značka>-<model>-video.mp4`. Video patří nahoru místo úvodní fotky, ne doprostřed textu.
 - Soubor přes 23 MB nejde zapsat na KANCL přímo: poslat přes SendUserFile a pak zapsat přes fileUuid, nebo překódovat menší.
