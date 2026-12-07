@@ -25,7 +25,7 @@
   function hlaska(bunka) {
     var o = bunka.querySelector('.k4-kod-ok');
     if (!o) { o = document.createElement('span'); o.className = 'k4-kod-ok'; bunka.appendChild(o); }
-    o.textContent = 'Zkopírováno';
+    o.textContent = 'Zkop\u00edrov\u00e1no';
     clearTimeout(o.k4t);
     o.k4t = setTimeout(function () { o.remove(); }, 1200);
   }
