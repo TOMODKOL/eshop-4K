@@ -1,0 +1,106 @@
+<script>
+/* 4K - znacka (7. 12. 2026).
+   1) Detail produktu: napis znacky nad nazvem je odkaz na cely e-shop jen s touto znackou (/eshop-c372/<znacka>/).
+   2) Vypis s vybranou jednou znackou: dlazdice kategorii, kde znacka neni, zesednou a nejdou rozkliknout;
+      ostatni dlazdice a drobeckova navigace vedou do kategorie se stejnou znackou. Vedle nadpisu je stitek na zruseni znacky.
+   Prehled "znacka - kategorie" je v web/hledani/znacky.json (stavi ho nocni index vyhledavani, build_index.py).
+   Kdyz se soubor nenacte, web se chova jako driv. Kod: github TOMODKOL/eshop-4K web/skripty. */
+(function () {
+  var SRC = 'https://cdn.jsdelivr.net/gh/TOMODKOL/eshop-4K@main/web/hledani/znacky.json?h=' + Math.floor(Date.now() / 36e5);
+  var data = null, zname = null, nacitam = false, styl = false;
+  function slug(s) {
+    s = String(s || '').toLowerCase();
+    if (s.normalize) s = s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+    return s.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function css() {
+    if (styl) return; styl = true;
+    var s = document.createElement('style');
+    s.textContent = 'bs-grid-item.maker a.k4-znacka-odkaz{color:inherit;text-decoration:none;border-bottom:1px solid transparent}'
+      + 'bs-grid-item.maker a.k4-znacka-odkaz:hover,bs-grid-item.maker a.k4-znacka-odkaz:focus{border-bottom-color:currentColor}'
+      + 'nav.FlatCategoriesRwdView li.k4-neni{opacity:.32;filter:grayscale(1);pointer-events:none}'
+      + 'a.k4-znacka-zrusit{display:inline-block;margin:0 0 14px;padding:7px 14px;border-radius:999px;background:#0b0b0b;color:#fff;font-size:15px;line-height:1.2;text-decoration:none}'
+      + 'a.k4-znacka-zrusit b{color:#ffc524;font-weight:normal}'
+      + 'a.k4-znacka-zrusit:hover{background:#2b2b2b}';
+    document.head.appendChild(s);
+  }
+  function detail() {
+    var m = document.querySelector('bs-grid-item.maker.value span');
+    if (!m || m.querySelector('a')) return;
+    var t = (m.textContent || '').trim(), sl = slug(t);
+    if (!sl) return;
+    css();
+    var a = document.createElement('a');
+    a.className = 'k4-znacka-odkaz';
+    a.setAttribute('hr' + 'ef', '/eshop-c372/' + sl + '/');
+    a.title = 'Celý e-shop jen se značkou ' + t;
+    a.textContent = t;
+    m.textContent = '';
+    m.appendChild(a);
+  }
+  function nacti(cb) {
+    if (data) { cb(); return; }
+    if (nacitam || !window.fetch) return;
+    nacitam = true;
+    fetch(SRC).then(function (r) { return r.json(); }).then(function (j) {
+      var z = (j && j.z) || {}, k, i;
+      zname = {};
+      for (k in z) for (i = 0; i !== z[k][1].length; i++) zname[z[k][1][i]] = 1;
+      data = z; cb();
+    })['catch'](function () {});
+  }
+  function znacka() {   /* slug znacky, kdyz je ve filtru Vyrobce vybrana prave jedna a je v adrese */
+    var c = document.querySelectorAll('input[aria-label^="Výrobce:"]:checked');
+    if (c.length !== 1) return '';
+    var s = slug(c[0].getAttribute('data-value'));
+    return s && location.pathname.indexOf('/' + s + '/') !== -1 ? s : '';
+  }
+  function odkaz(a, s) {   /* odkaz na kategorii: pridat / odebrat znacku */
+    var p = a.getAttribute('data-k4-puvodni');
+    if (p === null) { p = a.getAttribute('href') || ''; a.setAttribute('data-k4-puvodni', p); }
+    if (!/-c\d+\/?$/.test(p)) return;
+    var n = s ? p.replace(/\/?$/, '/') + s + '/' : p;
+    if (a.getAttribute('href') !== n) a.setAttribute('href', n);
+  }
+  function vypis() {
+    var nav = document.querySelector('nav.FlatCategoriesRwdView'), h = document.querySelector('h1.Heading');
+    var s = znacka(), z = s && data[s], i, j;
+    if (!z) s = '';
+    if (nav) {
+      var lis = nav.querySelectorAll('li[data-cat-id]');
+      for (i = 0; i !== lis.length; i++) {
+        var id = +lis[i].getAttribute('data-cat-id'), as = lis[i].querySelectorAll('a[href]');
+        var neni = !!s && zname[id] === 1 && z[1].indexOf(id) === -1;
+        if (lis[i].classList.contains('k4-neni') !== neni) lis[i].classList.toggle('k4-neni', neni);
+        for (j = 0; j !== as.length; j++) odkaz(as[j], neni ? '' : s);
+      }
+    }
+    var dr = document.querySelectorAll('.path a[href]');
+    for (i = 0; i !== dr.length; i++) odkaz(dr[i], s);
+    var st = document.querySelector('a.k4-znacka-zrusit');
+    if (!s || !h) { if (st) st.remove(); return; }
+    css();
+    var zpet = location.pathname.replace('/' + s + '/', '/');
+    if (!st) {
+      st = document.createElement('a');
+      st.className = 'k4-znacka-zrusit';
+      h.parentNode.insertBefore(st, h.nextSibling);
+    }
+    if (st.getAttribute('data-k4') !== s + zpet) {
+      st.setAttribute('data-k4', s + zpet);
+      st.setAttribute('hr' + 'ef', zpet);
+      st.title = 'Zrušit výběr značky';
+      st.innerHTML = 'Značka: <b></b> ×';
+      st.querySelector('b').textContent = (document.querySelector('input[aria-label^="Výrobce:"]:checked') || {}).getAttribute('data-value') || z[0];
+    }
+  }
+  function krok() {
+    try {
+      detail();
+      if (document.querySelector('nav.FlatCategoriesRwdView, input[aria-label^="Výrobce:"]')) nacti(vypis);
+    } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', krok); else krok();
+  setInterval(krok, 700);
+})();
+</script>
