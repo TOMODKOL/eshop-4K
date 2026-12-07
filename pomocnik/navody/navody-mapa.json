@@ -86,6 +86,10 @@
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Ventral Air%SPIN%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-ventral-air-spin-prohlaseni-o-shode.pdf"
    }
@@ -95,6 +99,10 @@
   "nazev": "POC Ventral SPIN",
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Ventral%SPIN%' AND SKz.Nazev NOT LIKE '%Air%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-ventral-spin-prohlaseni-o-shode.pdf"
@@ -106,6 +114,10 @@
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Omne Air%SPIN%' AND SKz.Nazev NOT LIKE '%Resistance%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-omne-air-spin-prohlaseni-o-shode.pdf"
    }
@@ -115,6 +127,10 @@
   "nazev": "POC Tectal Race SPIN",
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Tectal Race%SPIN%' AND SKz.Nazev NOT LIKE '%NFC%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-tectal-race-spin-prohlaseni-o-shode.pdf"
@@ -126,6 +142,10 @@
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Axion%SPIN%' AND SKz.Nazev NOT LIKE '%Race%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-axion-spin-prohlaseni-o-shode.pdf"
    }
@@ -135,6 +155,10 @@
   "nazev": "POC Ventral Air WF MIPS",
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Ventral Air WF%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-ventral-air-wf-mips-prohlaseni-o-shode.pdf"
@@ -146,6 +170,10 @@
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Ventral Air%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-ventral-air-mips-prohlaseni-o-shode.pdf"
    }
@@ -155,6 +183,10 @@
   "nazev": "POC Ventral Lite",
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Ventral Lite%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-ventral-lite-prohlaseni-o-shode.pdf"
@@ -166,6 +198,10 @@
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Omne Ultra%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-omne-ultra-mips-prohlaseni-o-shode.pdf"
    }
@@ -175,6 +211,10 @@
   "nazev": "POC Omne Lite",
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Omne Lite%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-omne-lite-prohlaseni-o-shode.pdf"
@@ -186,6 +226,10 @@
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%POCito Omne SPIN%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-pocito-omne-spin-prohlaseni-o-shode.pdf"
    }
@@ -195,6 +239,10 @@
   "nazev": "POC POCito Omne MIPS",
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%POCito Omne%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-pocito-omne-mips-prohlaseni-o-shode.pdf"
@@ -206,6 +254,10 @@
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%POCito Crane%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-pocito-crane-mips-prohlaseni-o-shode.pdf"
    }
@@ -215,6 +267,10 @@
   "nazev": "POC Omne Air MIPS",
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Omne Air%' AND SKz.Nazev NOT LIKE '%Resistance%' AND SKz.Nazev NOT LIKE '%WF%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-omne-air-mips-prohlaseni-o-shode.pdf"
@@ -226,6 +282,10 @@
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Cytal Carbon%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-cytal-carbon-prohlaseni-o-shode.pdf"
    }
@@ -235,6 +295,10 @@
   "nazev": "POC Cytal Lite",
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Cytal Lite%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-cytal-lite-prohlaseni-o-shode.pdf"
@@ -246,6 +310,10 @@
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Cytal%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-cytal-prohlaseni-o-shode.pdf"
    }
@@ -255,6 +323,10 @@
   "nazev": "POC Tectal Race MIPS",
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Tectal Race%' AND SKz.Nazev NOT LIKE '%Spin%' AND SKz.Nazev NOT LIKE '%SPIN%' AND SKz.Nazev NOT LIKE '%NFC%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-tectal-race-mips-prohlaseni-o-shode.pdf"
@@ -266,6 +338,10 @@
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Tectal%' AND SKz.Nazev NOT LIKE '%Race%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-tectal-prohlaseni-o-shode.pdf"
    }
@@ -275,6 +351,10 @@
   "nazev": "POC Amidal",
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Amidal%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-amidal-prohlaseni-o-shode.pdf"
@@ -286,6 +366,10 @@
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Axion%' AND SKz.Nazev NOT LIKE '%Race%' AND SKz.Nazev NOT LIKE '%Spin%' AND SKz.Nazev NOT LIKE '%SPIN%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-axion-prohlaseni-o-shode.pdf"
    }
@@ -296,6 +380,10 @@
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Corpora%' AND SKz.Nazev NOT LIKE '%Aid%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-corpora-prohlaseni-o-shode.pdf"
    }
@@ -305,6 +393,10 @@
   "nazev": "POC Cularis",
   "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev LIKE '%Cularis%' AND SKz.Nazev NOT LIKE '%Pure%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-cularis-prohlaseni-o-shode.pdf"
@@ -326,6 +418,10 @@
   "podminka": "(SKz.Nazev LIKE 'br_le POC%' OR SKz.Nazev LIKE 'ly_a_sk_ br_le POC%' OR SKz.Nazev LIKE 'd_tsk_ br_le POC%') AND SKz.Nazev LIKE '%Elicit Toric%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-elicit-toric-prohlaseni-o-shode.pdf"
    }
@@ -335,6 +431,10 @@
   "nazev": "POC Elicit",
   "podminka": "(SKz.Nazev LIKE 'br_le POC%' OR SKz.Nazev LIKE 'ly_a_sk_ br_le POC%' OR SKz.Nazev LIKE 'd_tsk_ br_le POC%') AND SKz.Nazev LIKE '%Elicit%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-elicit-prohlaseni-o-shode.pdf"
@@ -346,6 +446,10 @@
   "podminka": "(SKz.Nazev LIKE 'br_le POC%' OR SKz.Nazev LIKE 'ly_a_sk_ br_le POC%' OR SKz.Nazev LIKE 'd_tsk_ br_le POC%') AND SKz.Nazev LIKE '%Propel%'",
   "odkazy": [
    {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-propel-prohlaseni-o-shode.pdf"
    }
@@ -355,6 +459,10 @@
   "nazev": "POC Aspire",
   "podminka": "(SKz.Nazev LIKE 'br_le POC%' OR SKz.Nazev LIKE 'ly_a_sk_ br_le POC%' OR SKz.Nazev LIKE 'd_tsk_ br_le POC%') AND SKz.Nazev LIKE '%Aspire%' AND SKz.Nazev NOT LIKE '%Mid%'",
   "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   },
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-aspire-prohlaseni-o-shode.pdf"
@@ -378,6 +486,36 @@
    {
     "popis": "Prohlášení o shodě",
     "soubor": "POC/poc-zonula-prohlaseni-o-shode.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC – ostatní cyklistické helmy (jen návod)",
+  "podminka": "(SKz.Nazev LIKE 'helma POC%' OR SKz.Nazev LIKE 'POC helma%' OR SKz.Nazev LIKE 'd_tsk_ helma POC%') AND SKz.Nazev NOT LIKE '%Fornix%' AND SKz.Nazev NOT LIKE '%Obex%'",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC – ostatní cyklistické brýle (jen návod)",
+  "podminka": "(SKz.Nazev LIKE 'br_le POC%' OR SKz.Nazev LIKE 'd_tsk_ br_le POC%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
+   }
+  ]
+ },
+ {
+  "nazev": "POC – chrániče a rukavice (jen návod)",
+  "podminka": "SKz.Nazev LIKE '%POC%' AND (SKz.Nazev LIKE 'chr_ni%' OR SKz.Nazev LIKE 'rukavice%' OR SKz.Nazev LIKE 'd_tsk_ rukavice%' OR SKz.Nazev LIKE 'd_tsk_ chr_ni%')",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (CZ)",
+    "soubor": "POC/poc-navod-cz.pdf"
    }
   ]
  },
