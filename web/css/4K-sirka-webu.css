@@ -3,3 +3,5 @@
 @media (min-width:1400px){:root{--k4-sloupce:4 !important}}
 /* 4K - sirka rozbalovaciho menu (7. 12. 2026): panel kategorii stejne siroky jako lista menu (BSSHOP ma pevne max. 1260 px) */
 @media (min-width:1340px){.MenuCategoriesRwdView.v1.big ul.root>li>ul.child{width:var(--eshop-max-width) !important;max-width:none !important}}
+/* 4K - menu bez probliknuti (7. 12. 2026): panel kategorii se ukaze hned, bez 0,1s animace BSSHOP (pri prejeti mezi polozkami problikla stranka) */
+.MenuCategoriesRwdView.v1.big ul.root>li>ul.child,.MenuCategoriesRwdView.v1.big ul.root>li>a.name:after{animation:none !important}
