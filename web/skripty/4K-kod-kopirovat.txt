@@ -1,0 +1,46 @@
+<script>
+/* 4K - kod produktu do schranky (7. 12. 2026).
+   Detail produktu: klik na kod (Kod: 0094871) ho zkopiruje do schranky a kratce ukaze "Zkopirovano".
+   Pouziva obsluha pri praci s Pohodou. Po vyberu velikosti kopiruje kod, ktery je prave zobrazeny.
+   Kod: github TOMODKOL/eshop-4K web/skripty. */
+(function () {
+  var styl = false;
+  function css() {
+    if (styl) return; styl = true;
+    var s = document.createElement('style');
+    s.textContent = 'bs-grid-item.code.value span{cursor:copy}'
+      + 'bs-grid-item.code.value span:hover{text-decoration:underline;text-decoration-style:dotted}'
+      + 'bs-grid-item.code.value{position:relative}'
+      + '.k4-kod-ok{position:absolute;left:0;top:-26px;padding:2px 8px;border-radius:4px;background:#0b0b0b;color:#fff;font-size:12px;line-height:20px;white-space:nowrap;pointer-events:none}';
+    document.head.appendChild(s);
+  }
+  function stara(t) {
+    var a = document.createElement('textarea');
+    a.value = t; a.setAttribute('readonly', '');
+    a.style.position = 'fixed'; a.style.top = '-1000px';
+    document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    a.remove();
+  }
+  function hlaska(bunka) {
+    var o = bunka.querySelector('.k4-kod-ok');
+    if (!o) { o = document.createElement('span'); o.className = 'k4-kod-ok'; bunka.appendChild(o); }
+    o.textContent = 'Zkopírováno';
+    clearTimeout(o.k4t);
+    o.k4t = setTimeout(function () { o.remove(); }, 1200);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('bs-grid-item.code.value') : null;
+    if (!b) return;
+    var sp = b.querySelector('span');
+    var t = ((sp || b).textContent || '').trim();
+    if (!t) return;
+    if (navigator.clipboard) navigator.clipboard.writeText(t)['catch'](function () { stara(t); });
+    else stara(t);
+    hlaska(b);
+  });
+  function start() { if (document.querySelector('bs-grid-item.code.value')) css(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+  setTimeout(start, 1500);
+})();
+</script>
