@@ -2,7 +2,7 @@
 python build_index.py produkty.json index.json
 p = [url, název, obrázek "hash|soubor", cena, dostupnost 0/1/2, značka, kategorie, kód, EAN, skupina barev]
 c = [cesta "Eshop > …", url kategorie], b = [značky]"""
-import json, re, sys, unicodedata, datetime
+import json, os, re, sys, unicodedata, datetime
 
 src, out = sys.argv[1], sys.argv[2]
 d = json.load(open(src, encoding='utf-8'))
@@ -258,5 +258,5 @@ for p in prods:
         m = re.search(r'-c(\d+)/', chain2url.get(tuple(slug(x) for x in segs[:k]), ''))
         if m: ids.add(int(m.group(1)))
 json.dump({'v': datetime.date.today().isoformat(), 'z': {k: [v[0], sorted(v[1])] for k, v in sorted(zn.items())}},
-          open(re.sub(r'[^/\\]*$', 'znacky.json', out), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+          open(os.path.join(os.path.dirname(out), 'znacky.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 print('produktů', len(prods), 'kategorií', len(cats), 'bez url kategorie', sum(1 for c in cats if not c[1]), 'značek', len(brands))
