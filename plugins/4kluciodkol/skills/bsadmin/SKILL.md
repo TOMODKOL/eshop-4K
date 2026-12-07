@@ -105,7 +105,7 @@ Platí pro každé větší zavedení (nová značka, přestavba kategorií, sto
 12. **Video výrobce**, pokud ho má k většině produktů (jinak vynechat).
 12a. **Recyklační příspěvek** u každé karty elektrozařízení (e-kola, světla, navigace, AXS/Di2, nabíječky…) – postup a zkratky ve skillu pohoda, kap. 5 „Recyklační příspěvek“.
 13. **Kontrola na webu po synchronizaci:** drobečková navigace (chyba Archiv), sitemap, filtr, mobil.
-14. **GPSR (výrobce / odpovědná osoba v EU):** blok pod popisem se řídí značkou (skript `4K-specifikace-uklid.txt`, objekt `ZNACKY`), ne kartou. U nové značky doplnit výrobce (název, adresa, e-mail nebo kontaktní stránka) a u výrobce mimo EU odpovědnou osobu = dovozce, od kterého nakupujeme, do tabulky „GPSR – výrobci a odpovědné osoby“ (https://claude.ai/artifact/LrWGd9Zp2MfUMEdpfv6s8V) i do skriptu. Karty z Aspire s řádkem „GPSR kontakt v EU“ se nemění.
+14. **GPSR (výrobce / odpovědná osoba v EU):** blok pod popisem se řídí značkou (skript `4K-specifikace-uklid.txt`, objekt `ZNACKY`), ne kartou. U nové značky doplnit výrobce (název, adresa, e-mail nebo kontaktní stránka) a u výrobce mimo EU odpovědnou osobu = dovozce, od kterého nakupujeme, do tabulky „GPSR – výrobci a odpovědné osoby“ (https://claude.ai/artifact/LrWGd9Zp2MfUMEdpfv6s8V) i do skriptu. Karty z Aspire s řádkem „GPSR kontakt v EU“ (kola Cannondale a Whyte, Fizik…) mají od 7. 12. 2026 blok pod popisem taky (Tomáš: „ke kolům na stejné místo jako u ostatního zboží“): výrobce podle značky, odpovědná osoba z řádku GPSR, když je to jiná firma; řádek ve Specifikaci zůstává.
 
 ## Karty, mastery, seskupení
 

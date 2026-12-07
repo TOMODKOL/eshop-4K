@@ -5,6 +5,8 @@
    Skript je na detailu produktu skryje. Udaj GPSR (vyrobce / odpovedna osoba v EU) musi zustat videt:
    presune se na konec tabulky; kdyz v tabulce nic jineho nezbude, zalozka se skryje
    a udaj GPSR se zobrazi drobne pod popisem. Kod: github TOMODKOL/eshop-4K web/skripty.
+   7. 12. 2026: blok pod popisem maji i karty s radkem GPSR z feedu Aspire (kola Cannondale, Whyte, Fizik...):
+   Vyrobce podle znacky, odpovedna osoba z radku GPSR (kdyz je to jina firma); radek ve Specifikaci zustava.
    6. 12. 2026: karty bez radku GPSR (vse mimo feed Aspire) dostanou pod popis blok
    "Vyrobce / odpovedna osoba v EU" podle znacky (JSON-LD brand). Data: tabulka GPSR
    (Claude Sheets "GPSR - vyrobci a odpovedne osoby"), znacky se znamou adresou vyrobce
@@ -37,21 +39,25 @@
     }
     return '';
   }
+  function stejnaFirma(a, b) { var x = klic((a || '').split(',')[0]).slice(0, 10), y = klic((b || '').split(',')[0]).slice(0, 10); return x.length > 3 && x === y; }
   function blokZnacky() {
     if (document.querySelector('.k4-gpsr')) return;
     var desc = document.getElementById('PDDescription'), za = null;
     if (!desc) { za = document.getElementById('PDTabsMaster') || document.getElementById('PDProductDescription'); if (!za) return; }
-    var p4 = document.getElementById('PDDescription4');
-    if (p4) { var r = p4.querySelectorAll('tr'); for (var i = 0; i < r.length; i++) { var t = r[i].querySelector('td'); if (t && (GPSR.test(txt(t)) || r[i].className === 'k4-gpsr-row')) return; } }
+    var vg = '', p4 = document.getElementById('PDDescription4');
+    if (p4) { var r = p4.querySelectorAll('tr'); for (var i = 0; i < r.length; i++) { var t = r[i].querySelectorAll('td'); if (t.length > 1 && (GPSR.test(txt(t[0])) || r[i].className === 'k4-gpsr-row')) { vg = txt(t[1]); break; } } }
     var z = ZNACKY[klic(znacka())];
-    if (!z) return;
+    if (!z && !vg) return;
     var p = document.createElement('p');
     p.className = 'k4-gpsr';
     p.style.cssText = 'max-width:1000px;margin:24px auto 0;font-size:13px;line-height:1.5;color:#6a6a66';
     p.appendChild(document.createTextNode(GPSR_TXT + ': '));
-    p.appendChild(document.createElement('br'));
-    p.appendChild(document.createTextNode('V\u00fdrobce: ' + z.v));
-    if (z.o) { p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode('Odpov\u011bdn\u00e1 osoba v EU: ' + z.o)); }
+    if (z) {
+      p.appendChild(document.createElement('br'));
+      p.appendChild(document.createTextNode('V\u00fdrobce: ' + z.v));
+      var o = vg ? (stejnaFirma(vg, z.v) ? '' : vg) : z.o;
+      if (o) { p.appendChild(document.createElement('br')); p.appendChild(document.createTextNode('Odpov\u011bdn\u00e1 osoba v EU: ' + o)); }
+    } else p.appendChild(document.createTextNode(vg));
     if (desc) desc.appendChild(p); else za.parentNode.insertBefore(p, za.nextSibling);
   }
   function sku() {
@@ -97,22 +103,13 @@
     if (left === 0) {
       var tab = document.querySelector('#PDTabsMaster .tabs .pDDescription4');
       if (!tab) return;
-      var vg = gpsr ? txt(gpsr.querySelectorAll('td')[1]) : '';
       if (tab.classList.contains('selected')) {
         var first = document.querySelector('#PDTabsMaster .tabs > span:not(.pDDescription4)');
         if (first) first.click();
       }
       tab.style.display = 'none';
       page.style.display = 'none';
-      var desc = document.getElementById('PDDescription');
-      if (vg && desc && !desc.querySelector('.k4-gpsr')) {
-        var p = document.createElement('p');
-        p.className = 'k4-gpsr';
-        p.style.cssText = 'max-width:1000px;margin:24px auto 0;font-size:13px;line-height:1.5;color:#6a6a66';
-        p.textContent = GPSR_TXT + ': ' + vg;
-        desc.appendChild(p);
-      }
-      if (vg && !desc) { tab.style.display = ''; page.style.display = ''; }
+      /* udaj GPSR ukaze pod popisem blokZnacky() */
     }
     page.setAttribute('data-k4uklid', '1');
   }
