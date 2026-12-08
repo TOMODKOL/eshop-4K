@@ -211,7 +211,9 @@
   #PDGallery .galleryPageNumbers { font-size: 28px !important; }
   #PDGallery .closeButton { top: 12px !important; right: 16px !important; width: 48px !important; height: 48px !important; }
   #PDGallery .closeButton::before, #PDGallery .closeButton::after { left: 13px; top: 23px; }
-  #PDGallery .content1.galleryRow { height: auto !important; padding: 0; order: 1; position: relative; }
+  #PDGallery .content1.galleryRow { flex: 0 0 auto !important; height: auto !important; padding: 0; order: 1; position: relative; }
+  #PDGallery .galleryMainImage, #PDGallery .galleryMainImgWrap { flex: 0 0 auto !important; height: auto !important; width: 100% !important; }
+  #PDGallery .content2.galleryRow, #PDGallery .header.galleryRow { flex: 0 0 auto !important; }
   #PDGallery img.galleryMainImg { max-height: 60vh !important; width: 100% !important; }
   #PDGallery .galleryButtonPrev, #PDGallery .galleryButtonNext { position: absolute; top: 0; bottom: 0; width: 30% !important; z-index: 2; }
   #PDGallery .galleryButtonPrev { left: 0; } #PDGallery .galleryButtonNext { right: 0; }
