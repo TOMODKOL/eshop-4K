@@ -15,6 +15,11 @@
 }
 .bs-dialog-overlay { background: #ffffff !important; opacity: 1 !important; }
 
+/* modry ramecek (focus prohlizece, hlavne Safari) kolem sloupce nahledu a dalsich casti - skryt;
+   tlacitka sipek a krizek si ho pri ovladani klavesnici nechavaji */
+#PDGallery, #PDGallery dc-con, #PDGallery div, #PDGallery img { outline: none !important; }
+#PDGallery a:focus:not(:focus-visible) { outline: none; }
+
 /* horni lista: nazev vlevo */
 #PDGallery .header.galleryRow {
   position: absolute; top: 0; left: 0; right: 0; height: 96px;

@@ -45,4 +45,12 @@
     if (e.target && e.target.closest && e.target.closest('#PDGallery')) setTimeout(doZoru, 250);
   }, true);
   document.addEventListener('keyup', function () { if (document.getElementById('PDGallery')) setTimeout(doZoru, 250); }, true);
+  /* nadpis galerie: BSSHOP pise nazev fotky s poradim "(13)" - nechat jen nazev produktu */
+  function nadpis() {
+    var h = document.querySelector('#PDGallery .galleryName');
+    if (!h) return;
+    var t = h.textContent, n = t.replace(/\s*\(\d+\)\s*$/, '');
+    if (n !== t) h.textContent = n;
+  }
+  new MutationObserver(function () { nadpis(); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 })();
