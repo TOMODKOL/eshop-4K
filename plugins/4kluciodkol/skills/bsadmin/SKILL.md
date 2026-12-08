@@ -319,7 +319,7 @@ Postup a testování:
 - Testovat na šířce 1440 px a 390 px.
 - Stránky kol se poznají podle `/jizdni-kola-c276/`.
 
-Podpora BSSHOP je potřeba jen na šablonu detailu a galerii. Práce na webu u BSSHOP neobjednávat, když to jde udělat sami (Tomáš 1. 12. 2026: trvá dlouho a stojí peníze) – nejdřív to zkusit sami (CSS, skripty, uživatelský obsah, importy).
+Podpora BSSHOP je potřeba jen na šablonu detailu. Galerii přes celou obrazovku máme od 8. 12. 2026 vlastní (`web/galerie/`, popis ve `web/README.md`): na počítači náhledy ve sloupci vlevo, na mobilu bez náhledů jen čárky pod fotkou a listování prstem jako v galerii telefonu, v titulku bez počtu fotek; šipka vždy uprostřed kruhu. Práce na webu u BSSHOP neobjednávat, když to jde udělat sami (Tomáš 1. 12. 2026: trvá dlouho a stojí peníze) – nejdřív to zkusit sami (CSS, skripty, uživatelský obsah, importy).
 
 ### Kde je kód webu
 
