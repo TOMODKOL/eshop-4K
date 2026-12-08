@@ -224,8 +224,8 @@
   #PDGallery img.galleryMainImg { max-height: 60vh !important; width: 100% !important; }
   #PDGallery .galleryButtonPrev, #PDGallery .galleryButtonNext { position: absolute; top: 0; bottom: 0; width: 30% !important; z-index: 2; }
   #PDGallery .galleryButtonPrev { left: 0; } #PDGallery .galleryButtonNext { right: 0; }
-  #PDGallery .galleryButtonPrev span, #PDGallery .galleryButtonNext span { display: none !important; }
-  #PDGallery .buttonZoom { display: none !important; }
+  /* na mobilu se listuje jen prstem: bez tukacich ploch (delaly modrou caru) a bez lupy BSSHOP (tuknuti fotku obri zvetsilo) */
+  #PDGallery .galleryButtonPrev, #PDGallery .galleryButtonNext, #PDGallery .buttonZoom, #PDGallery .zoomContainerWrap { display: none !important; }
   /* carky misto nahledu */
   #PDGallery .content2.galleryRow { display: block !important; order: 2; height: auto !important; padding: 20px 16px 0; }
   #PDGallery .galleryButtonScrollLeft, #PDGallery .galleryButtonScrollRight { display: none !important; }

@@ -7,11 +7,11 @@
    3) aktivni nahled drzi ve viditelne casti sloupce, nadpis bez "(13)". */
 (function () {
   if (window.k4Galerie) return; window.k4Galerie = 1;
-  /* styl je pripnuty na konkretni verzi (commit) - jsDelivr drzi vetev @main az 12 h v mezipameti.
-     Po zmene 4K-galerie.css sem zapsat commit, ve kterem je nova verze CSS. */
-  var CSS_VERZE = 'cea396b5f2ba9314c0e36fe2624ef4d71cb6882c';
+  /* styl ze stejne verze (commitu) jako tento skript - loader v Zapati si zjisti posledni commit pres GitHub API */
+  var ja = document.currentScript && document.currentScript.src || '';
+  var m = /eshop-4K@([^/]+)\//.exec(ja), verze = m ? m[1] : 'main';
   var l = document.createElement('link');
-  l.rel = 'stylesheet'; l.href = 'https://cdn.jsdelivr.net/gh/TOMODKOL/eshop-4K@' + CSS_VERZE + '/web/galerie/4K-galerie.css';
+  l.rel = 'stylesheet'; l.href = 'https://cdn.jsdelivr.net/gh/TOMODKOL/eshop-4K@' + verze + '/web/galerie/4K-galerie.css';
   document.head.appendChild(l);
 
   function $(s) { return document.querySelector('#PDGallery ' + s); }
