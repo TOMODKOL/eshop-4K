@@ -55,16 +55,27 @@
   function priprav() {
     var g = document.getElementById('PDGallery');
     var obal = $('.galleryMainImgWrap');
-    if (!g || !obal || !mobil()) { if (g) g.classList.remove('k4-svajp'); return; }
+    if (!g || !obal || !mobil()) {
+      if (g) { g.classList.remove('k4-svajp'); var m = $('img.galleryMainImg'); if (m) m.style.visibility = ''; }
+      if (pas && pas.parentNode) pas.parentNode.removeChild(pas); pas = null; return;
+    }
     fotky = adresy();
     if (fotky.length < 1) return;
     if (!pas || !obal.contains(pas)) {
+      /* zakladni styly primo zde, at pas funguje i se starsi verzi CSS v mezipameti */
       pas = document.createElement('div'); pas.className = 'k4-pas';
+      pas.style.cssText = 'position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;z-index:1;touch-action:pan-y pinch-zoom';
       vnitrek = document.createElement('div'); vnitrek.className = 'k4-pas-in';
-      for (var k = 0; k < 3; k++) { var im = document.createElement('img'); im.alt = ''; im.draggable = false; vnitrek.appendChild(im); }
+      vnitrek.style.cssText = 'position:absolute;top:0;right:0;bottom:0;left:0;will-change:transform';
+      for (var k = 0; k < 3; k++) {
+        var im = document.createElement('img'); im.alt = ''; im.draggable = false;
+        im.style.cssText = 'position:absolute;top:0;width:100%;height:100%;object-fit:contain;background:#fff;-webkit-user-drag:none;user-select:none';
+        vnitrek.appendChild(im);
+      }
       pas.appendChild(vnitrek); obal.appendChild(pas);
     }
     g.classList.add('k4-svajp');
+    var hl = $('img.galleryMainImg'); if (hl) hl.style.visibility = 'hidden';
     if (!animace) { index = aktivni(); vykresli(); }
   }
 
