@@ -18,7 +18,8 @@
 /* modry ramecek (focus prohlizece, hlavne Safari) kolem sloupce nahledu a dalsich casti - skryt;
    tlacitka sipek a krizek si ho pri ovladani klavesnici nechavaji */
 #PDGallery, #PDGallery dc-con, #PDGallery div, #PDGallery img { outline: none !important; }
-#PDGallery a:focus:not(:focus-visible) { outline: none; }
+#PDGallery a { outline: none !important; -webkit-tap-highlight-color: transparent; }
+#PDGallery a:focus-visible span { box-shadow: 0 0 0 3px var(--k4-zluta); }
 
 /* horni lista: nazev vlevo */
 #PDGallery .header.galleryRow {
