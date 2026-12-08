@@ -202,7 +202,8 @@
 
 /* mobil */
 @media (max-width: 767px) {
-  #PDGallery .contentRight { display: none !important; }
+  #PDGallery .contentRight { flex: 0 0 0 !important; width: 0 !important; max-width: 0 !important; padding: 0 !important; overflow: visible; }
+  #PDGallery .rightTable { display: none !important; }
   #PDGallery .contentLeft { padding-top: 72px; display: flex !important; flex-direction: column; justify-content: center; }
   #PDGallery .header.galleryRow { position: static; height: auto; padding: 16px 16px 0; border: 0; order: 3; background: transparent; }
   #PDGallery .galleryName { font-size: 28px !important; white-space: normal; }
