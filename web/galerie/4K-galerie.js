@@ -33,4 +33,16 @@
       if (b) b.click();
     }
   }, { capture: true });
+  /* aktivni nahled drzet ve viditelne casti sloupce (u produktu s mnoha fotkami) */
+  function doZoru() {
+    var a = document.querySelector('#PDGallery .galleryOtherImagesVerticalContainer img.active');
+    var sl = document.querySelector('#PDGallery .contentRight');
+    if (!a || !sl) return;
+    var ra = a.getBoundingClientRect(), rs = sl.getBoundingClientRect();
+    if (ra.top < rs.top + 110 || ra.bottom > rs.bottom - 16) sl.scrollTop += ra.top - rs.top - rs.height / 2 + ra.height / 2;
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target && e.target.closest && e.target.closest('#PDGallery')) setTimeout(doZoru, 250);
+  }, true);
+  document.addEventListener('keyup', function () { if (document.getElementById('PDGallery')) setTimeout(doZoru, 250); }, true);
 })();
