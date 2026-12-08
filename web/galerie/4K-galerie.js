@@ -47,7 +47,7 @@
     for (var k = -1; k <= 1; k++) {
       var img = imgs[k + 1], i = ((index + k) % n + n) % n;
       if (img.getAttribute('src') !== fotky[i]) img.setAttribute('src', fotky[i]);
-      img.style.left = (k * 100) + '%';
+      img.style.left = 'calc(' + (k * 100) + '% + ' + (k * 16) + 'px)';
       img.style.display = (n < 2 && k !== 0) ? 'none' : '';
     }
     posun(0, false);
@@ -99,7 +99,7 @@
     if (fotky.length > 1 && (Math.abs(dx) > sirka * 0.22 || rychle)) {
       var smer = dx < 0 ? 1 : -1;
       animace = true;
-      posun(-smer * sirka, true);
+      posun(-smer * (sirka + 16), true);
       setTimeout(function () {
         index = ((index + smer) % fotky.length + fotky.length) % fotky.length;
         vykresli();
