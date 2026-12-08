@@ -207,7 +207,8 @@
 #PDGallery .galleryButtonPrev:hover span, #PDGallery .galleryButtonNext:hover span { background-color: var(--k4-zluta) !important; border-color: var(--k4-zluta); }
 
 /* mobil */
-@media (max-width: 767px) {
+/* mobil na vysku i na sirku (telefon otoceny na sirku ma sirku pres 767 px, proto i podle vysky) */
+@media (max-width: 767px), (pointer: coarse) and (max-height: 500px) {
   #PDGallery .contentRight { flex: 0 0 0 !important; width: 0 !important; max-width: 0 !important; padding: 0 !important; overflow: visible; }
   #PDGallery .rightTable { display: none !important; }
   #PDGallery .contentLeft { padding-top: 72px; display: flex !important; flex-direction: column; justify-content: center; }
@@ -236,4 +237,24 @@
     background: var(--k4-linka); object-position: -9999px 0; opacity: 1;
   }
   #PDGallery .galleryOtherImagesHorizontalContainer img.active { background: var(--k4-cerna); }
+}
+
+/* plynule listovani prstem (4K-galerie.js): pas se tremi fotkami pres hlavni fotku */
+#PDGallery .k4-pas { position: absolute; inset: 0; overflow: hidden; z-index: 1; touch-action: pan-y pinch-zoom; }
+#PDGallery .k4-pas-in { position: absolute; inset: 0; will-change: transform; }
+#PDGallery .k4-pas-in img { position: absolute; top: 0; width: 100%; height: 100%; object-fit: contain; background: #ffffff; -webkit-user-drag: none; user-select: none; }
+#PDGallery.k4-svajp img.galleryMainImg { visibility: hidden; }
+#PDGallery.k4-svajp .galleryLoading { display: none !important; }
+
+/* telefon otoceny na sirku: fotka pres celou vysku displeje, nazev schovany, pocitadlo a krizek nad fotkou */
+@media (pointer: coarse) and (max-height: 500px) and (orientation: landscape) {
+  #PDGallery .contentLeft { padding-top: 0 !important; justify-content: flex-start; }
+  #PDGallery .header.galleryRow { display: none !important; }
+  #PDGallery .footer.galleryRow { position: absolute; top: 0; left: 16px; height: 56px; z-index: 5; }
+  #PDGallery .galleryPageNumbers { font-size: 22px !important; }
+  #PDGallery .closeButton { top: 8px !important; right: 16px !important; width: 40px !important; height: 40px !important; z-index: 6; }
+  #PDGallery .closeButton::before, #PDGallery .closeButton::after { left: 10px; top: 19px; width: 20px; }
+  #PDGallery .content1.galleryRow, #PDGallery .galleryMainImage, #PDGallery .galleryMainImgWrap { height: 100vh !important; height: 100dvh !important; }
+  #PDGallery img.galleryMainImg { max-height: 100vh !important; max-height: 100dvh !important; height: 100% !important; width: 100% !important; object-fit: contain; }
+  #PDGallery .content2.galleryRow { position: absolute; left: 0; right: 0; bottom: 10px; padding: 0 16px !important; z-index: 5; }
 }

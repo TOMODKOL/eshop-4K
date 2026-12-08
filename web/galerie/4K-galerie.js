@@ -1,9 +1,10 @@
 /* 4K - galerie pres celou obrazovku (8. 12. 2026)
    Nacita ho web/skripty/zapati-galerie-loader.html (Zapati -> 2. obsah).
    1) pripoji styl 4K-galerie.css (vzhled galerie podle navrhu "Detail produktu 4K"),
-   2) listovani prstem na mobilu: tah doleva = dalsi fotka, doprava = predchozi.
-      Vlastni ovladac bezi v capture fazi a dotyky v oblasti fotky dal nepousti,
-      aby se nesetkal s puvodnim chovanim BSSHOP (to listovalo nespolehlive). */
+   2) na mobilu (na vysku i na sirku) plynule listovani prstem jako v galerii telefonu:
+      fotka jde za prstem, vedle se vysouva dalsi; po pusteni dojede na misto.
+      Pocitadlo, carky a nadpis dal ridi BSSHOP (skript po prejeti klikne na jeho sipku).
+   3) aktivni nahled drzi ve viditelne casti sloupce, nadpis bez "(13)". */
 (function () {
   if (window.k4Galerie) return; window.k4Galerie = 1;
   var BASE = 'https://cdn.jsdelivr.net/gh/TOMODKOL/eshop-4K@main/web/galerie/';
@@ -12,28 +13,107 @@
   l.rel = 'stylesheet'; l.href = BASE + '4K-galerie.css?h=' + h;
   document.head.appendChild(l);
 
-  var sx = 0, sy = 0, aktivni = false;
+  function $(s) { return document.querySelector('#PDGallery ' + s); }
+  function mobil() {
+    return window.matchMedia('(max-width: 767px), (pointer: coarse) and (max-height: 500px)').matches;
+  }
+
+  /* ---------- pas se tremi fotkami (predchozi, aktualni, dalsi) ---------- */
+  var pas = null, vnitrek = null, fotky = [], index = 0, sirka = 0, animace = false;
+
+  function adresy() {
+    var a = document.querySelectorAll('#PDGallery .galleryOtherImagesHorizontalContainer img');
+    var main = $('img.galleryMainImg');
+    var hash = main && /hash=(\d+)/.exec(main.src); hash = hash ? hash[1] : '';
+    return Array.prototype.map.call(a, function (i) {
+      var u = i.getAttribute('src') || i.getAttribute('data-src') || '';
+      u = u.replace(/(\/images\/\d+\/[0-9a-f]+\/)\d+(\/)/, '$12$2');
+      if (hash) u = u.replace(/hash=\d+/, 'hash=' + hash);
+      return u;
+    });
+  }
+  function aktivni() {
+    var a = document.querySelectorAll('#PDGallery .galleryOtherImagesHorizontalContainer img');
+    for (var i = 0; i < a.length; i++) if (a[i].classList.contains('active')) return i;
+    return 0;
+  }
+  function posun(x, plynule) {
+    vnitrek.style.transition = plynule ? 'transform .28s cubic-bezier(.2,.8,.2,1)' : 'none';
+    vnitrek.style.transform = 'translate3d(' + x + 'px,0,0)';
+  }
+  function vykresli() {
+    if (!pas) return;
+    var n = fotky.length, imgs = vnitrek.children;
+    for (var k = -1; k <= 1; k++) {
+      var img = imgs[k + 1], i = ((index + k) % n + n) % n;
+      if (img.getAttribute('src') !== fotky[i]) img.setAttribute('src', fotky[i]);
+      img.style.left = (k * 100) + '%';
+      img.style.display = (n < 2 && k !== 0) ? 'none' : '';
+    }
+    posun(0, false);
+  }
+  function priprav() {
+    var g = document.getElementById('PDGallery');
+    var obal = $('.galleryMainImgWrap');
+    if (!g || !obal || !mobil()) { if (g) g.classList.remove('k4-svajp'); return; }
+    fotky = adresy();
+    if (fotky.length < 1) return;
+    if (!pas || !obal.contains(pas)) {
+      pas = document.createElement('div'); pas.className = 'k4-pas';
+      vnitrek = document.createElement('div'); vnitrek.className = 'k4-pas-in';
+      for (var k = 0; k < 3; k++) { var im = document.createElement('img'); im.alt = ''; im.draggable = false; vnitrek.appendChild(im); }
+      pas.appendChild(vnitrek); obal.appendChild(pas);
+    }
+    g.classList.add('k4-svajp');
+    if (!animace) { index = aktivni(); vykresli(); }
+  }
+
+  /* ---------- dotyky ---------- */
+  var sx = 0, sy = 0, dx = 0, t0 = 0, stav = 0; /* 0 nic, 1 zacatek, 2 vodorovne, 3 svisle */
   function vGalerii(e) { return e.target && e.target.closest && e.target.closest('#PDGallery .content1'); }
-  function zoom() { var z = document.querySelector('#PDGallery img.zoom'); return z && z.offsetWidth > 0; }
   document.addEventListener('touchstart', function (e) {
-    if (!vGalerii(e) || e.touches.length > 1 || zoom()) { aktivni = false; return; }
-    e.stopPropagation(); aktivni = true;
-    sx = e.touches[0].clientX; sy = e.touches[0].clientY;
+    if (!vGalerii(e) || e.touches.length > 1 || animace) { stav = 0; return; }
+    priprav();
+    if (!pas) { stav = 0; return; }
+    e.stopPropagation();
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; dx = 0; t0 = Date.now(); stav = 1;
+    sirka = pas.offsetWidth || window.innerWidth;
   }, { capture: true, passive: true });
   document.addEventListener('touchmove', function (e) {
-    if (!aktivni) return;
-    if (e.touches.length > 1) { aktivni = false; return; }
+    if (!stav) return;
+    if (e.touches.length > 1) { stav = 0; posun(0, true); return; }
     e.stopPropagation();
-  }, { capture: true, passive: true });
+    var x = e.touches[0].clientX - sx, y = e.touches[0].clientY - sy;
+    if (stav === 1 && (Math.abs(x) > 8 || Math.abs(y) > 8)) stav = Math.abs(x) > Math.abs(y) ? 2 : 3;
+    if (stav === 2) {
+      if (e.cancelable) e.preventDefault();
+      dx = x; if (fotky.length < 2) dx = x / 3;
+      posun(dx, false);
+    }
+  }, { capture: true, passive: false });
   document.addEventListener('touchend', function (e) {
-    if (!aktivni) return; aktivni = false; e.stopPropagation();
-    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) {
-      var b = document.querySelector('#PDGallery ' + (dx < 0 ? '.galleryButtonNext' : '.galleryButtonPrev'));
-      if (b) b.click();
+    if (!stav) return;
+    var byl = stav; stav = 0; e.stopPropagation();
+    if (byl !== 2) return;
+    var rychle = Math.abs(dx) / Math.max(1, Date.now() - t0) > 0.45 && Math.abs(dx) > 30;
+    if (fotky.length > 1 && (Math.abs(dx) > sirka * 0.22 || rychle)) {
+      var smer = dx < 0 ? 1 : -1;
+      animace = true;
+      posun(-smer * sirka, true);
+      setTimeout(function () {
+        index = ((index + smer) % fotky.length + fotky.length) % fotky.length;
+        vykresli();
+        animace = false;
+        var b = $(smer > 0 ? '.galleryButtonNext' : '.galleryButtonPrev');
+        if (b) b.click();
+      }, 290);
+    } else {
+      posun(0, true);
     }
   }, { capture: true });
-  /* aktivni nahled drzet ve viditelne casti sloupce (u produktu s mnoha fotkami) */
+  document.addEventListener('touchcancel', function () { if (stav) { stav = 0; posun(0, true); } }, true);
+
+  /* ---------- aktivni nahled ve viditelne casti sloupce (pocitac) ---------- */
   function doZoru() {
     var a = document.querySelector('#PDGallery .galleryOtherImagesVerticalContainer img.active');
     var sl = document.querySelector('#PDGallery .contentRight');
@@ -45,12 +125,24 @@
     if (e.target && e.target.closest && e.target.closest('#PDGallery')) setTimeout(doZoru, 250);
   }, true);
   document.addEventListener('keyup', function () { if (document.getElementById('PDGallery')) setTimeout(doZoru, 250); }, true);
-  /* nadpis galerie: BSSHOP pise nazev fotky s poradim "(13)" - nechat jen nazev produktu */
+
+  /* ---------- nadpis bez "(13)" + srovnani pasu po zmenach BSSHOP (tuknuti, otevreni, otoceni) ---------- */
   function nadpis() {
-    var h = document.querySelector('#PDGallery .galleryName');
-    if (!h) return;
-    var t = h.textContent, n = t.replace(/\s*\(\d+\)\s*$/, '');
-    if (n !== t) h.textContent = n;
+    var t = $('.galleryName');
+    if (!t) return;
+    var s = t.textContent, n = s.replace(/\s*\(\d+\)\s*$/, '');
+    if (n !== s) t.textContent = n;
   }
-  new MutationObserver(function () { nadpis(); }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  var cekani = null;
+  new MutationObserver(function () {
+    nadpis();
+    if (cekani) return;
+    cekani = setTimeout(function () {
+      cekani = null;
+      if (!document.getElementById('PDGallery')) { pas = null; return; }
+      if (!animace && pas && aktivni() !== index) { index = aktivni(); vykresli(); }
+      else if (!pas || !document.contains(pas)) priprav();
+    }, 60);
+  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('resize', function () { setTimeout(priprav, 200); });
 })();
