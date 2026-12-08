@@ -294,7 +294,7 @@ html:not(.fx-js) #AttributeTabsFilter .tab.selected{background:#231F20!important
 #AttributeTabsFilter .page:not([data-pageid="0"]){flex:1 1 100%!important;max-width:none!important}
 
 
-/* mobil: hodnoty filtru (Vyrobce, Velikost...) v mrizce 2 sloupcu, velikosti 4 sloupce, mensi dlazdice,
+/* mobil: hodnoty filtru (Vyrobce, Velikost...) v mrizce 2 sloupcu, velikosti 4 sloupce, mensi dlazdice, pocet vzdy pod nazvem,
    dlouhy seznam se posouva uvnitr panelu (8. 12. 2026) */
 @media (max-width:700px){
 #AttributeTabsFilter .page:not([data-pageid="0"]){padding:12px!important;max-height:62vh;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
@@ -302,7 +302,7 @@ html:not(.fx-js) #AttributeTabsFilter .tab.selected{background:#231F20!important
 #AttributeTabsFilter .AttributeFilterValues.attr_Velikost>dc-con{grid-template-columns:repeat(4,minmax(0,1fr))}
 #AttributeTabsFilter .AttributeFilterValues .fx-skup{grid-column:1/-1;margin:0!important}
 #AttributeTabsFilter .AttributeFilterValues .value{min-width:0!important}
-#AttributeTabsFilter .AttributeFilterValues .value dc-root{flex-wrap:wrap;column-gap:5px;row-gap:0;min-height:40px;min-width:0;height:100%;padding:4px 8px!important;border-radius:6px}
+#AttributeTabsFilter .AttributeFilterValues .value dc-root{flex-direction:column;flex-wrap:nowrap;row-gap:1px;min-height:40px;min-width:0;height:100%;padding:4px 8px!important;border-radius:6px}
 #AttributeTabsFilter .AttributeFilterValues .value label{white-space:normal!important;font-size:14px!important;line-height:1.15!important}
-#AttributeTabsFilter .AttributeFilterValues .value .count{font-size:11px!important;white-space:nowrap}
+#AttributeTabsFilter .AttributeFilterValues .value .count{margin:0!important;font-size:11px!important;line-height:1.1;white-space:nowrap}
 }
