@@ -474,6 +474,7 @@ Vzniklo z auditu ČOI (Claude Doc „Audit ČOI – 4kluciodkol.cz“, id a64cfd
 ## Vyhledávání
 
 - **Vlastní vyhledávání:** objednávka Elasticsearch u BSSHOP je zrušená (24. 11. 2026). BSSHOP přesto 1. 12. 2026 zapnul test Elasticsearch (testovací režim jen v prohlížeči, který otevře jejich aktivační odkaz; cena 1 500 Kč/měsíc) – Tomáš zvažuje, jestli se vyplatí proti vlastnímu vyhledávání. Vyhledávání (našeptávač + stránka výsledků) dělá Claude vlastním skriptem. Placené AI vyhledávání (Luigi's Box apod.) nechceme.
+- **Kódy a označení přesně** (8. 12. 2026, Tomáš: „vyfiltrovat přesně podle toho co napíšu“): slovo s číslicí (61801, 12x21x5) se hledá jen přesně nebo jako začátek kódu; podobné kódy (61803, 6801) jen jako záchrana při překlepu, když přesná shoda není vůbec. Text v uvozovkách ("61801 LLB") musí být v názvu nebo kódu přesně v tomto pořadí. Neoslabovat zpět na podobnostní hledání čísel.
 - **Seskupování variant ve výsledcích jen podle barvy** v celém sortimentu. Jiný model, velikost nebo verze (iPhone Pro × Pro Max, Cytal × Cytal Lite, SuperSix EVO 1 × EVO 1 SL) je samostatný produkt.
 - **Ladění:** na skutečných dotazech ze Statistik vyhledávání.
 - **Synonyma:** navrhnout, nasadit až po OK.

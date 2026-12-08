@@ -116,7 +116,9 @@
 
   // pro jedno slovo dotazu: { index produktu: skóre }
   function matchTerm(q, last) {
-    var out = {}, s = stem(q);
+    // slovo s číslicí = kód / označení (61801, 12x21x5): jen přesně nebo jako začátek kódu, podobné kódy (61803, 6801)
+    // jen jako záchrana při překlepu, když přesná shoda není vůbec (8. 12. 2026)
+    var out = {}, s = stem(q), cis = /\d/.test(q);
     function take(t, qual) {
       var a = VOC[t]; if (!a) return;
       for (var i in a) { var v = a[i] * qual; if (!(out[i] >= v)) out[i] = v; }
@@ -131,7 +133,7 @@
       }
     }
     // část slova uvnitř jiného slova („duše“ → bezdušové ventilky, Bezduše; „sada“ → „opravnasada“), jen když od začátku slova skoro nic nenajdeme (4. 12. 2026)
-    if (s.length >= 4 && Object.keys(out).length < 3) {
+    if (!cis && s.length >= 4 && Object.keys(out).length < 3) {
       var sz = s.replace(/[aeiouy]$/, '');   // slova v indexu jsou zkrácená („bezdušové“ → „bezdusov“), proto bez koncové samohlásky
       // jen za českou předponou („bez|duš“, „celo|odpruž“), jinak by „duše“ našlo „Dusk“ nebo „Industrial“
       for (var z = 0; z < VKEYS.length; z++) {
@@ -139,7 +141,7 @@
         if (at > 0 && w.length > sz.length && PREDP[w.slice(0, at)] && !BIG[w]) take(w, 0.75);   // ne spojená dvě slova („Pro Dusk“)
       }
     }
-    if (s.length >= 5 && Object.keys(out).length < 3) {
+    if (s.length >= 5 && Object.keys(out).length < (cis ? 1 : 3)) {
       var max = s.length >= 7 ? 2 : 1;
       for (var m = 0; m < VKEYS.length; m++) {
         var u = VKEYS[m];
@@ -152,6 +154,9 @@
   }
 
   function search(query) {
+    // text v uvozovkách ("61801 LLB", „…“) musí být v názvu nebo kódu přesně v tomto pořadí (8. 12. 2026)
+    var fraze = [];
+    String(query).replace(/["„“”]([^"„“”]+)["„“”]?/g, function (x, f) { var n = norm(f); if (n) fraze.push(' ' + n + ' '); return ' '; });
     var raw = norm(query).split(' ').filter(function (t) { return t && !STOP[t]; });
     if (!raw.length) return { items: [], ignored: [] };
     // spojit sousední slova, když spojení existuje („super six“ → „supersix“)
@@ -185,6 +190,10 @@
       res.push([+id, sc]);
     }
     }
+    if (fraze.length) res = res.filter(function (r) {
+      var p = D.p[r[0]], t = ' ' + norm(p[1] + ' ' + (p[7] || '') + ' ' + (p[8] || '')) + ' ';
+      return fraze.every(function (f) { return t.indexOf(f) >= 0; });
+    });
     res.sort(function (a, b) { return b[1] - a[1] || (D.p[b[0]][4] === 1) - (D.p[a[0]][4] === 1) || D.p[b[0]][3] - D.p[a[0]][3]; });
     var seen = {}, items = [];
     res.forEach(function (r) { var g = D.p[r[0]][9]; if (g == null || GRP[g].length < 2) items.push(r[0]); else if (!seen[g]) { seen[g] = 1; items.push(r[0]); } });
