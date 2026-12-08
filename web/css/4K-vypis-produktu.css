@@ -1,8 +1,8 @@
 /* 4K – výpis produktů (v2, 25. 11. 2026 – tlačítka filtru se zalamují do řádků)
    Filtr jako řádek tlačítek, mřížka produktů, nová karta produktu.
-   Vypnutí: Internetový obchod → Stylesheety → odškrtnout Aktivní.
+   Vypnutí: Internetový obchod › Stylesheety › odškrtnout Aktivní.
 
-   ▶ POČET PRODUKTŮ VEDLE SEBE NA POČÍTAČI: změňte číslo 3 na 4 (nic jiného měnit netřeba). */
+   ? POČET PRODUKTŮ VEDLE SEBE NA POČÍTAČI: změňte číslo 3 na 4 (nic jiného měnit netřeba). */
 :root{--k4-sloupce:3}
 
 /* ===================== FILTR ===================== */
@@ -15,14 +15,14 @@
 #AttributeTabsFilter dc-con.bottom{background:none!important;padding:0!important;margin:0!important;border:0!important}
 #ScrollToProductHost{display:none!important}
 
-/* řádek tlačítek: Cena ▾ Velikost ▾ Výrobce ▾ | Skladem · Skladem u dodavatele · Black Friday */
+/* řádek tlačítek: Cena ? Velikost ? Výrobce ? | Skladem · Skladem u dodavatele · Black Friday */
 #AttributeTabsFilter .tabpages{display:flex!important;flex-wrap:wrap!important;column-gap:8px!important;row-gap:8px!important;align-items:center;margin:0!important;padding:14px 0!important;background:none!important;border:0!important;border-top:1px solid #e6e6e3!important;border-bottom:1px solid #e6e6e3!important}
 #AttributeTabsFilter .tab{order:0!important;flex:0 0 auto;box-sizing:border-box;height:44px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px;margin:0!important;padding:0 16px!important;border:1px solid #dcdcd8!important;border-radius:22px!important;background:#fff!important;color:#231F20!important;font:400 15px 'GoodSans-Regular',Arial,sans-serif!important;line-height:1!important;cursor:pointer;box-shadow:none!important;white-space:nowrap;user-select:none}
 #AttributeTabsFilter .tab:hover{border-color:#231F20!important}
 #AttributeTabsFilter .tab span{align-self:center!important;color:inherit!important;font:inherit!important;padding:0!important;margin:0!important}
 #AttributeTabsFilter .tab::before{display:none!important}
 #AttributeTabsFilter .tab::after{content:""!important;display:block!important;position:static!important;align-self:center!important;width:7px!important;height:7px!important;margin:-4px 0 0!important;border:0!important;border-right:2px solid currentColor!important;border-bottom:2px solid currentColor!important;background:none!important;transform:rotate(45deg)!important}
-/* „Cena a Dostupnost“ → „Cena“ */
+/* „Cena a Dostupnost“ › „Cena“ */
 #AttributeTabsFilter .tab[data-pageid="0"] span{font-size:0!important}
 #AttributeTabsFilter .tab[data-pageid="0"] span::before{content:"Cena";font-size:15px}
 /* u záložky s aktivním filtrem žlutá tečka */
@@ -108,7 +108,7 @@ html:not(.fx-js) #AttributeTabsFilter .tab.selected{background:#231F20!important
 /* tlačítko „Zobrazit vybrané“ uvnitř panelu – výpis se filtruje hned, není potřeba */
 #AttributeTabsFilter .page .button.update,#AttributeTabsFilter .page .ScrollButtonView,#AttributeTabsFilter .AttributeFilterValues .button.showItems{display:none!important}
 
-/* aktivní filtry: „Velikost: S ✕ · M ✕   Zrušit vše“ */
+/* aktivní filtry: „Velikost: S ? · M ?   Zrušit vše“ */
 #AttributeFilterActiveValues{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 0!important;padding:0!important;background:none!important;border:0!important;font:400 14px 'GoodSans-Regular',Arial,sans-serif}
 #AttributeFilterActiveValues .activeValuesCaption{font-size:0!important}
 #AttributeFilterActiveValues .activeValues{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0!important;padding:0!important}
@@ -119,7 +119,7 @@ html:not(.fx-js) #AttributeTabsFilter .tab.selected{background:#231F20!important
 #AttributeFilterActiveValues .attribute a.value{display:inline-flex!important;align-items:center;gap:6px;height:32px;margin:0!important;padding:0 10px 0 12px!important;border:0!important;border-radius:16px!important;background:#231F20!important;color:#fff!important;font-size:14px!important;cursor:pointer;text-decoration:none}
 #AttributeFilterActiveValues .attribute a.value span{color:inherit!important;font:inherit!important}
 #AttributeFilterActiveValues .attribute a.value::before,#AttributeFilterActiveValues .attribute a.value span::before,#AttributeFilterActiveValues .attribute a.value span::after{display:none!important}
-#AttributeFilterActiveValues .attribute a.value::after{content:"✕"!important;display:inline!important;position:static!important;width:auto!important;height:auto!important;background:none!important;font-size:11px;color:#c9c9c4}
+#AttributeFilterActiveValues .attribute a.value::after{content:"?"!important;display:inline!important;position:static!important;width:auto!important;height:auto!important;background:none!important;font-size:11px;color:#c9c9c4}
 #AttributeFilterActiveValues .removeAllAttrValues{display:none!important}
 #AttributeFilterActiveValues .clearAll{width:auto!important;height:auto!important;white-space:nowrap;display:inline-flex!important;margin:0!important;padding:0!important;border:0!important;background:none!important;color:#231F20!important;font-size:14px!important;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 #AttributeFilterActiveValues .clearAll span{color:inherit!important;font:inherit!important}
@@ -177,7 +177,7 @@ html:not(.fx-js) #AttributeTabsFilter .tab.selected{background:#231F20!important
 #ProductListDefault .ProductView .dcPrice .price.user .value{font-family:'FKScreamer-Upright',Impact,sans-serif!important;font-weight:400!important;font-synthesis:none!important;font-size:calc(28px + (4 - var(--k4-sloupce)) * 6px)!important;line-height:1!important;color:#231F20!important}
 #ProductListDefault .ProductView .dcPrice .price.retail .value{font:400 15px 'GoodSans-Regular',Arial,sans-serif!important;color:#8a8a86!important;text-decoration:line-through}
 #ProductListDefault .ProductView .dcPrice .price{margin:0!important;padding:0!important}
-/* „Varianty“ jen otevírá detail → schované (klikací je celá karta); „Do košíku“ u produktů bez variant zůstává */
+/* „Varianty“ jen otevírá detail › schované (klikací je celá karta); „Do košíku“ u produktů bez variant zůstává */
 #ProductListDefault .ProductView .AddToCartWithDropdown:has(.button.buy.master){display:none!important}
 #ProductListDefault .ProductView .AddToCartWithDropdown{position:relative;z-index:2;margin-left:auto!important}
 
@@ -290,9 +290,9 @@ html:not(.fx-js) #AttributeTabsFilter .tab.selected{background:#231F20!important
 
 /* iPhone: tažení posuvníku ceny nesmí posouvat celou stránku (27. 11. 2026) */
 #PriceFilter .slider,#PriceFilter .ui-slider,#PriceFilter .ui-slider-handle{touch-action:none!important}
-
 /* počítač: panel s hodnotami filtru (barva, model…) přes celou šířku stránky (27. 11. 2026) */
 #AttributeTabsFilter .page:not([data-pageid="0"]){flex:1 1 100%!important;max-width:none!important}
+
 
 /* mobil: hodnoty filtru (Vyrobce, Velikost...) v mrizce 2 sloupcu, velikosti 4 sloupce, mensi dlazdice,
    dlouhy seznam se posouva uvnitr panelu (8. 12. 2026) */
