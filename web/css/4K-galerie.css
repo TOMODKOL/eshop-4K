@@ -1,0 +1,129 @@
+/* 4K - galerie pres celou obrazovku (v1, 8. 12. 2026)
+   Navrh: Design "Detail produktu 4K", plochy GalerieDesktop a GalerieMobil.
+   Pocitac: bile pozadi, horni lista (nazev, pocitadlo, zavrit), nahledy ve sloupci vlevo,
+   velka fotka, kulate sipky s sipkou FK Screamer.
+   Mobil (do 767 px): bez nahledu, pod fotkou carky podle poctu fotek, listovani prstem. */
+
+#PDGallery.bs-dialog {
+  --k4-cerna: #231F20;
+  --k4-seda: #5a5a5a;
+  --k4-linka: #e6e6e3;
+  --k4-zluta: #ffc524;
+  background: #ffffff !important;
+  color: var(--k4-cerna) !important;
+  font-family: GoodSans-Regular, Arial, sans-serif;
+}
+.bs-dialog-overlay { background: #ffffff !important; opacity: 1 !important; }
+
+/* horni lista: nazev vlevo */
+#PDGallery .header.galleryRow {
+  position: absolute; top: 0; left: 0; right: 0; height: 96px;
+  box-sizing: border-box; padding: 0 260px 0 40px;
+  display: flex; align-items: center; justify-content: flex-start;
+  border-bottom: 1px solid var(--k4-linka); background: #ffffff; z-index: 2;
+}
+#PDGallery .galleryName {
+  margin: 0; color: var(--k4-cerna) !important;
+  font-family: FKScreamer-Upright, Impact, sans-serif !important; font-weight: normal;
+  font-size: 34px !important; line-height: 1; text-transform: uppercase; text-align: left;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
+
+/* pocitadlo "2 / 9" vpravo nahore vedle krizku */
+#PDGallery .footer.galleryRow { position: absolute; top: 0; right: 120px; height: 96px; z-index: 3; display: flex; align-items: center; }
+#PDGallery .galleryPageNumbers {
+  color: var(--k4-cerna) !important;
+  font-family: FKScreamer-Upright, Impact, sans-serif !important;
+  font-size: 30px !important; line-height: 1; letter-spacing: .02em;
+}
+
+/* zavrit: cerne kolecko s krizkem */
+#PDGallery .closeButton {
+  position: absolute !important; top: 22px !important; right: 40px !important; left: auto !important;
+  width: 52px !important; height: 52px !important; padding: 0 !important;
+  border-radius: 50%; background: var(--k4-cerna) none !important; cursor: pointer; z-index: 4;
+  transition: background-color .15s;
+}
+#PDGallery .closeButton span { display: none !important; }
+#PDGallery .closeButton::before, #PDGallery .closeButton::after {
+  content: ""; position: absolute; left: 15px; top: 25px; width: 22px; height: 2px;
+  background: #ffffff; border-radius: 2px; transform: rotate(45deg);
+}
+#PDGallery .closeButton::after { transform: rotate(-45deg); }
+#PDGallery .closeButton:hover { background-color: var(--k4-zluta) !important; }
+#PDGallery .closeButton:hover::before, #PDGallery .closeButton:hover::after { background: var(--k4-cerna); }
+
+/* rozlozeni: sloupec nahledu vlevo, fotka vpravo */
+#PDGallery .contentRight {
+  order: -1; flex: 0 0 132px !important; width: 132px !important; max-width: 132px !important;
+  box-sizing: border-box; padding: 120px 0 24px 40px !important; background: transparent !important;
+  overflow-y: auto; scrollbar-width: none;
+}
+#PDGallery .contentRight::-webkit-scrollbar { display: none; }
+#PDGallery .contentLeft { flex: 1 1 auto !important; min-width: 0; padding-top: 96px; box-sizing: border-box; }
+#PDGallery .rightTable { display: block !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; position: static !important; }
+#PDGallery .galleryButtonScrollTop, #PDGallery .galleryButtonScrollBottom { display: none !important; }
+#PDGallery .galleryOtherImagesVertical { width: auto !important; height: auto !important; overflow: visible !important; }
+#PDGallery .galleryOtherImagesVerticalContainer { display: flex !important; flex-direction: column; gap: 10px; width: auto !important; height: auto !important; top: auto !important; position: static !important; }
+#PDGallery .galleryOtherImagesVerticalContainer .column { display: contents !important; }
+#PDGallery .galleryOtherImagesVerticalContainer img {
+  display: block !important; box-sizing: content-box; width: 72px !important; height: 72px !important;
+  margin: 0 !important; padding: 0 0 0 10px !important; object-fit: contain; background: #ffffff;
+  border: 0 !important; border-left: 3px solid transparent !important; border-radius: 0;
+  opacity: .45; cursor: pointer; transition: opacity .15s; outline: none !important; box-shadow: none !important;
+}
+#PDGallery .galleryOtherImagesVerticalContainer img:hover { opacity: 1; }
+#PDGallery .galleryOtherImagesVerticalContainer img.active { opacity: 1; border-left-color: var(--k4-cerna) !important; }
+
+/* hlavni fotka */
+#PDGallery .content1.galleryRow { height: calc(100vh - 96px) !important; box-sizing: border-box; padding: 24px 0; align-items: center; }
+#PDGallery .galleryMainImage, #PDGallery .galleryMainImgWrap { background: transparent !important; }
+#PDGallery img.galleryMainImg { max-height: calc(100vh - 96px - 48px) !important; max-width: 100% !important; width: auto !important; height: auto !important; object-fit: contain; }
+#PDGallery .buttonZoom { opacity: .6; }
+
+/* sipky: kulata tlacitka, sipka z pisma FK Screamer */
+#PDGallery .galleryButtonPrev, #PDGallery .galleryButtonNext {
+  flex: 0 0 104px !important; width: 104px !important; display: flex !important;
+  align-items: center; justify-content: center; background: transparent !important; text-decoration: none;
+}
+#PDGallery .galleryButtonPrev span, #PDGallery .galleryButtonNext span {
+  display: flex !important; align-items: center; justify-content: center;
+  width: 64px !important; height: 64px !important; box-sizing: border-box; border-radius: 50%;
+  border: 2px solid var(--k4-linka); background: #ffffff none !important; color: var(--k4-cerna);
+  transition: background-color .15s, border-color .15s;
+}
+#PDGallery .galleryButtonPrev span::before, #PDGallery .galleryButtonNext span::before {
+  content: "\2192"; display: block; font-family: FKScreamer-Upright, Impact, sans-serif;
+  font-size: 36px; line-height: 1; transform: translateY(-.17em);
+}
+#PDGallery .galleryButtonPrev span::before { transform: translateY(-.17em) scaleX(-1); }
+#PDGallery .galleryButtonPrev:hover span, #PDGallery .galleryButtonNext:hover span { background-color: var(--k4-zluta) !important; border-color: var(--k4-zluta); }
+
+/* mobil */
+@media (max-width: 767px) {
+  #PDGallery .contentRight { display: none !important; }
+  #PDGallery .contentLeft { padding-top: 72px; display: flex !important; flex-direction: column; justify-content: center; }
+  #PDGallery .header.galleryRow { position: static; height: auto; padding: 16px 16px 0; border: 0; order: 3; background: transparent; }
+  #PDGallery .galleryName { font-size: 28px !important; white-space: normal; }
+  #PDGallery .footer.galleryRow { top: 0; left: 16px; right: auto; height: 72px; }
+  #PDGallery .galleryPageNumbers { font-size: 28px !important; }
+  #PDGallery .closeButton { top: 12px !important; right: 16px !important; width: 48px !important; height: 48px !important; }
+  #PDGallery .closeButton::before, #PDGallery .closeButton::after { left: 13px; top: 23px; }
+  #PDGallery .content1.galleryRow { height: auto !important; padding: 0; order: 1; position: relative; }
+  #PDGallery img.galleryMainImg { max-height: 60vh !important; width: 100% !important; }
+  #PDGallery .galleryButtonPrev, #PDGallery .galleryButtonNext { position: absolute; top: 0; bottom: 0; width: 30% !important; z-index: 2; }
+  #PDGallery .galleryButtonPrev { left: 0; } #PDGallery .galleryButtonNext { right: 0; }
+  #PDGallery .galleryButtonPrev span, #PDGallery .galleryButtonNext span { display: none !important; }
+  #PDGallery .buttonZoom { display: none !important; }
+  /* carky misto nahledu */
+  #PDGallery .content2.galleryRow { display: block !important; order: 2; height: auto !important; padding: 20px 16px 0; }
+  #PDGallery .galleryButtonScrollLeft, #PDGallery .galleryButtonScrollRight { display: none !important; }
+  #PDGallery .galleryOtherImagesHorizontal { display: block !important; width: auto !important; height: auto !important; overflow: visible !important; }
+  #PDGallery .galleryOtherImagesHorizontalContainer { display: flex !important; gap: 4px; width: auto !important; left: auto !important; position: static !important; }
+  #PDGallery .galleryOtherImagesHorizontalContainer img {
+    flex: 1 1 0; display: block !important; width: auto !important; min-width: 0; height: 3px !important;
+    margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 2px;
+    background: var(--k4-linka); object-position: -9999px 0; opacity: 1;
+  }
+  #PDGallery .galleryOtherImagesHorizontalContainer img.active { background: var(--k4-cerna); }
+}
