@@ -96,7 +96,7 @@ Web ukazuje Běžnou cenu přeškrtnutou, když je Prodejní nižší. Pravidla 
 - **Dodavatel zlevní nebo akce:** snížit jen Prodejní, Běžná zůstává (sleva je skutečná). Běžnou nikdy nezvedat nad cenu, za kterou jsme opravdu prodávali (např. když dodavatel zvedne MOC u zboží, které už je ve slevě – POC 6. 12.).
 - **Všechny velikosti a barvy jednoho výrobku** mají stejnou Běžnou.
 - **30 dní:** přeškrtnutá cena musí být nejnižší cena za 30 dní před slevou; slevu lze jen prohlubovat bez přerušení. Historie Prodejní je v Pohodě zapnutá (Nastavení cen → Ukládat historii).
-- **Black Friday** (cenová akce bez konce) zůstává; až Tomáš rozhodne, přejmenuje se na Výprodej se stejnými cenami.
+- **Black Friday** (cenová akce bez konce) zůstává se stejnými cenami; vzhled BF na webu je od 9. 12. 2026 vypnutý (postup v repozitáři `web/akce/black-friday/POSTUP.md`, skill bsadmin).
 - **Výjimky** (skutečné slevy, které kontrola nemá hlásit): `D:\Pomocnik\slevy\vyjimky.csv`.
 - **Hromadná oprava:** Běžnou přes XML (stockPriceItem) zapsat nejde (odpověď ok, hodnota se nezmění). Tomáš přeceňuje v Pohodě (Záznam → Operace → Přecenění, u fixovaných i fixované ceny); Claude mu připraví výběr – Zásoby → Záznam → Výběr → Upravit dotaz → SQL definice `SKz.ID IN (…)`, název dotazu – a po přecenění výsledek ověří přes mServer (Běžná = Prodejní, Prodejní beze změny, nic mimo výběr).
 - **Fixace cen:** karty skupiny SK mají fixované ceny (Tomáš 6. 12. 2026); bez fixace by změna nákupní ceny přepočítala Prodejní.

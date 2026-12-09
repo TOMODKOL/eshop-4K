@@ -46,12 +46,6 @@
 #AttributeTabsFilter .SimpleFilter label.onlyOnStore::before,#AttributeTabsFilter .SimpleFilter label.onlyOnAnyStore::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#1f7a3a}
 #AttributeTabsFilter .SimpleFilter label.onlyOnAnyStore::before{background:#a85200}
 #AttributeTabsFilter .SimpleFilter label.onlyOnStore:has(input:checked)::before,#AttributeTabsFilter .SimpleFilter label.onlyOnAnyStore:has(input:checked)::before{box-shadow:0 0 0 2px #fff}
-/* Black Friday: černé se žlutým písmem, zapnuté naopak žluté
-   (název „BLACK FRIDAY“ místo „Výprodej“ dodává hlavní CSS – po akci stačí tyto 4 řádky smazat) */
-#AttributeTabsFilter .SimpleFilter label.flag03{background:#231F20;border-color:#231F20;color:#FFC524}
-#AttributeTabsFilter .SimpleFilter label.flag03 span::after{color:#FFC524!important;font:400 15px 'GoodSans-Regular',Arial,sans-serif!important}
-#AttributeTabsFilter .SimpleFilter label.flag03:has(input:checked){background:#FFC524;border-color:#FFC524;color:#231F20}
-#AttributeTabsFilter .SimpleFilter label.flag03:has(input:checked) span::after{color:#231F20!important}
 
 /* panel pod tlačítky (bílá karta) */
 #AttributeTabsFilter .page:not([data-pageid="0"]),#AttributeTabsFilter #PriceFilter{order:3!important;flex:0 1 720px;box-sizing:border-box;width:100%;max-width:720px;margin:6px 0 0!important;padding:22px!important;border:1px solid #e6e6e3!important;border-radius:10px!important;background:#fff!important;box-shadow:0 12px 32px rgba(35,31,32,.10)!important}

@@ -1,0 +1,7 @@
+/* 4K – BLACK FRIDAY: řádky ze stylesheetu „4K – výpis produktů“ (Stylesheety, pořadí 50).
+   Při akci VLOŽIT do stylesheetu za blok „Skladem / Skladem u dodavatele“ (před „panel pod tlačítky“), po akci smazat. Odebráno 9. 12. 2026. */
+/* Black Friday: tlačítko filtru černé se žlutým písmem, zapnuté naopak žluté */
+#AttributeTabsFilter .SimpleFilter label.flag03{background:#231F20;border-color:#231F20;color:#FFC524}
+#AttributeTabsFilter .SimpleFilter label.flag03 span::after{color:#FFC524!important;font:400 15px 'GoodSans-Regular',Arial,sans-serif!important}
+#AttributeTabsFilter .SimpleFilter label.flag03:has(input:checked){background:#FFC524;border-color:#FFC524;color:#231F20}
+#AttributeTabsFilter .SimpleFilter label.flag03:has(input:checked) span::after{color:#231F20!important}

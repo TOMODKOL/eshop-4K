@@ -9,7 +9,7 @@ Stav nasazení a rozhodnutí jsou v dokumentu „E-shop 4K – stav a rozhodnut�
 | `css/4K-detail-produktu-specifikace.css` | Záložka Specifikace a tabulka parametrů pod popisem | Internetový obchod → Stylesheety → „4K – detail produktu“ (pořadí 0) |
 | `css/4K-novy-detail-produktu.css` | Nový detail produktu (v8.2.1 z 5. 11. + dlaždice velikostí a šikmá cena 6. 11. + záložky Popis/Tabulka velikostí 26. 11.) | Stylesheety → „4K – Nový detail produktu“ (pořadí 10) |
 | `css/4K-popisy-na-mobilu.css` | Popisy na mobilu: fotky v rozbalovacích sadách ve 2 sloupcích | Stylesheety → „4K - popisy na mobilu“ (pořadí 20) |
-| `css/4K-black-friday-menu.css` | Black Friday v hlavním menu (po akci vypnout) | Stylesheety → „4K - Black Friday menu“ (pořadí 30) |
+| `css/4K-black-friday-menu.css` | Black Friday v hlavním menu (od 9. 12. 2026 vypnuto, Aktivní = NE; na akci zapnout – celý postup `akce/black-friday/POSTUP.md`) | Stylesheety → „4K - Black Friday menu“ (pořadí 30) |
 | `css/4K-ucet-zakaznika.css` | Účet zákazníka (objednávky, faktury) | Stylesheety → „4K – účet zákazníka“ (pořadí 40) |
 | `css/4K-vypis-produktu.css` | Výpis kategorie: filtr, mřížka, řádkový výpis, stránkování | Stylesheety → „4K – výpis produktů“ (pořadí 50) |
 | `css/4K-sirka-webu.css` | Šířka webu: obsah do 1600 px (okraj min. 40 px) místo 1260 px, výpis 4 sloupce od 1400 px; mobil a tablet beze změny (1. 12. 2026); od 7. 12. 2026 i rozbalovací panel menu kategorií na celou šířku webu (BSSHOP ho držel na 1260 px) | Stylesheety → „4K – šířka webu“ (pořadí 60) |
