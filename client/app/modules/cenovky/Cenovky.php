@@ -132,6 +132,45 @@ final class Cenovky
         return null;
     }
 
+    /**
+     * Hromadný výběr: výsledky vyhledávání na e-shopu nebo obsah kategorie (dlaždice s obrázkem, cenou a dostupností).
+     * q = hledaný text, nebo odkaz / cesta na kategorii e-shopu (…-c123/).
+     */
+    public static function hledej(string $q, int $max = 192): array
+    {
+        $q = trim($q);
+        if ($q === '') return [];
+        $path = null;
+        if (preg_match('#^(?:https?://(?:www\.)?4kluciodkol\.cz)?(/[^?\s]*-c\d+/)#i', $q, $m)) $path = $m[1];
+        $out = []; $seen = [];
+        for ($f = 0; $f < $max; $f += 24) {
+            $url = $path ? self::ESHOP . $path . ($f ? '?f=' . $f : '') : self::ESHOP . '/hledat/?q=' . rawurlencode($q) . ($f ? '&f=' . $f : '');
+            $h = self::stahni($url);
+            if (!$h) break;
+            $parts = explode('<div class="productHolder', $h);
+            array_shift($parts);
+            $n = 0;
+            foreach ($parts as $p) {
+                if (!preg_match('#<h2><a href="(/[^"?]+)[^"]*"><span>(.*?)</span>#s', $p, $m)) continue;
+                $u = $m[1];
+                if (isset($seen[$u])) continue;
+                $seen[$u] = 1; $n++;
+                $cena = fn(string $cls) => preg_match('#class="price bs-priceLayout[^"]*\b' . $cls . '"><span class="value">([^<]+)</span>#', $p, $c) ? (int) preg_replace('/\D/', '', html_entity_decode($c[1], ENT_QUOTES, 'UTF-8')) : 0;
+                $out[] = [
+                    'url' => $u,
+                    'nazev' => html_entity_decode(strip_tags($m[2]), ENT_QUOTES, 'UTF-8'),
+                    'img' => preg_match('#data-src="([^"]+)"#', $p, $i) ? html_entity_decode($i[1], ENT_QUOTES, 'UTF-8') : '',
+                    'kod' => preg_match('#data-clipboard="([^"]*)"#', $p, $k) ? html_entity_decode($k[1], ENT_QUOTES, 'UTF-8') : '',
+                    'price' => $cena('user'),
+                    'old' => $cena('retail'),
+                    'dost' => preg_match('#AvailabilityInfo"[^>]*>\s*<span[^>]*>([^<]+)</span>#', $p, $d) ? html_entity_decode($d[1], ENT_QUOTES, 'UTF-8') : '',
+                ];
+            }
+            if ($n < 24 || !str_contains($h, '?f=' . ($f + 24)) && !str_contains($h, 'f=' . ($f + 24) . '&amp;')) break;
+        }
+        return $out;
+    }
+
     public static function stahni(string $url): ?string
     {
         if (function_exists('curl_init')) {
@@ -317,7 +356,12 @@ final class Cenovky
         $bat = self::najdi('Baterie', $v);
         if ($bat !== '') $n['Baterie'] = preg_match('#(\d{3,4})\s*Wh#i', $bat, $m) ? $m[1] . ' Wh' : self::zkrat('Baterie', $bat);
         $raf = self::najdi('Ráfky', $v);
-        if ($raf !== '') $n['Ráfky'] = trim((string) preg_replace('#,.*$#u', '', $raf));
+        if ($raf !== '') {
+            $r = trim((string) preg_replace('#,.*$#u', '', $raf));
+            $r = trim((string) preg_replace('#\\b(Spline|One|Carbon|Alloy|Lightweight|Hi-Impact|tubeless|ready|rims?|double-wall|disc)\\b#iu', '', $r));
+            $w = preg_split('#\\s+#u', trim((string) preg_replace('#\\s+#u', ' ', $r)));
+            $n['Ráfky'] = implode(' ', array_slice($w, 0, 4));
+        }
         $p = (string) ($v['Převody'] ?? '');
         if ($p === '') $p = self::prevody($v);
         if ($p === '' && in_array($kat, ['Dětská', 'Odrážedla'], true)) $p = 'Bez převodů';

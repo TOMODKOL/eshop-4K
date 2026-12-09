@@ -54,6 +54,13 @@ Http::post('/admin/cenovky/schema/vychozi', function () {
     Http::redirect('/admin/cenovky#schemata');
 });
 
+// hromadný výběr: vyhledávání nebo kategorie na e-shopu (s obrázky)
+Http::get('/admin/cenovky/hledat', function () {
+    Auth::require('cenovky');
+    @set_time_limit(90);
+    Http::json(['ok' => true, 'vysledky' => Cenovky::hledej(Http::input('q'))]);
+});
+
 // editor sady
 Http::get('/admin/cenovky/{id}', function (string $id) {
     Auth::require('cenovky');

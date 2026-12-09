@@ -109,19 +109,78 @@
   }
   $('#cv-nazev').addEventListener('input', ulozit);
 
-  // ---- přidání zboží z e-shopu
+  // ---- přidání zboží z e-shopu: vyhledávání / kategorie s obrázky, hromadný výběr
+  var res = [], vybrane = {}, hq = $('#cv-q'), htm = null, hseq = 0;
+  function produktOdkazy(t) { return t.split(/[\s]+/).filter(function (x) { return /-p\d+\/?/.test(x); }); }
+  function hledat() {
+    var q = hq.value.trim(), my = ++hseq;
+    if (produktOdkazy(q).length) { res = []; vybrane = {}; kresli(); $('#cv-hinfo').textContent = 'Odkaz na produkt – klikněte na Přidat vybrané.'; $('.cv-resbar').hidden = false; return; }
+    if (q.length < 2) { res = []; kresli(); $('#cv-hinfo').textContent = ''; return; }
+    $('#cv-hinfo').textContent = 'Hledám na e-shopu…';
+    fetch(D.base_url + '/hledat?q=' + encodeURIComponent(q), { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (r) {
+      if (my !== hseq) return;
+      res = r.vysledky || []; vybrane = {}; kresli();
+    }).catch(function () { if (my === hseq) $('#cv-hinfo').textContent = 'Hledání se nepovedlo.'; });
+  }
+  function filtr() {
+    var sk = $('#cv-f-sklad').checked, sl = $('#cv-f-sleva').checked, rm = $('#cv-f-ramy') && $('#cv-f-ramy').checked;
+    return res.filter(function (x) { return (!sk || x.dost === 'Skladem') && (!sl || x.old > x.price) && (!rm || !/^rám\s/i.test(x.nazev)); });
+  }
+  function kresli() {
+    var f = filtr(), uz = {};
+    items.forEach(function (it) { uz[it.url] = 1; });
+    $('#cv-res').innerHTML = f.map(function (x) {
+      var on = !!vybrane[x.url];
+      return '<button type="button" class="cv-r" data-u="' + esc(x.url) + '" aria-pressed="' + on + '">' +
+        '<span class="ck" aria-hidden="true">' + (on ? '✓' : '') + '</span>' + (uz[x.url] ? '<span class="in tb ok">v sadě</span>' : '') +
+        (x.img ? '<img loading="lazy" alt="" src="' + esc(x.img) + '">' : '') +
+        '<span class="n">' + esc(x.nazev) + '</span><span class="k">' + esc(x.kod) + '</span>' +
+        '<span class="p">' + kc(x.price) + (x.old > x.price ? '<s>' + kc(x.old) + '</s>' : '') + '</span>' +
+        '<span class="d' + (x.dost === 'Skladem' ? ' ok' : '') + '">' + esc(x.dost) + '</span></button>';
+    }).join('');
+    var n = Object.keys(vybrane).length;
+    if (res.length) $('#cv-hinfo').textContent = 'Nalezeno ' + res.length + (f.length !== res.length ? ', po filtru ' + f.length : '') + ' · vybráno ' + n;
+    else if (hq.value.trim().length >= 2 && !produktOdkazy(hq.value).length) $('#cv-hinfo').textContent = 'Nic nenalezeno.';
+    $('.cv-resbar').hidden = !f.length && !produktOdkazy(hq.value).length;
+    $('#cv-pridat').textContent = n ? 'Přidat vybrané (' + n + ')' : 'Přidat vybrané';
+  }
+  hq.addEventListener('input', function () { clearTimeout(htm); htm = setTimeout(hledat, 450); });
+  hq.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(htm); hledat(); } });
+  ['#cv-f-sklad', '#cv-f-sleva', '#cv-f-ramy'].forEach(function (s) { var el = $(s); if (el) el.addEventListener('change', kresli); });
+  $('#cv-res').addEventListener('click', function (e) {
+    var b = e.target.closest('.cv-r'); if (!b) return;
+    var u = b.dataset.u; if (vybrane[u]) delete vybrane[u]; else vybrane[u] = 1;
+    kresli();
+  });
+  $('#cv-vse').addEventListener('click', function () {
+    var f = filtr(), all = f.every(function (x) { return vybrane[x.url]; });
+    f.forEach(function (x) { if (all) delete vybrane[x.url]; else vybrane[x.url] = 1; });
+    kresli();
+  });
   $('#cv-pridat').addEventListener('click', function () {
-    var t = $('#cv-odkazy').value.split(/\n+/).map(function (s) { return s.trim(); }).filter(Boolean);
-    if (!t.length) { $('#cv-odkazy').focus(); return; }
-    var btn = this; btn.disabled = true; var msg = $('#cv-nacitam'); msg.textContent = 'Načítám z e-shopu (' + t.length + ')…';
-    post(D.url + '/nacist', { odkazy: t.join('\n') }).then(function (r) {
-      btn.disabled = false;
-      var chyby = (r.polozky || []).filter(function (x) { return x.chyba; });
-      (r.polozky || []).filter(function (x) { return !x.chyba; }).forEach(function (x) { items.push(x); });
-      msg.innerHTML = chyby.length ? chyby.map(function (x) { return '<div class="tb bad">' + esc(x.vstup) + ': ' + esc(x.chyba) + '</div>'; }).join('') : '';
-      $('#cv-odkazy').value = chyby.map(function (x) { return x.vstup; }).join('\n');
-      draw(); ulozit();
-    }).catch(function () { btn.disabled = false; msg.textContent = 'Načtení se nepovedlo. Zkuste to znovu.'; });
+    var t = Object.keys(vybrane).concat(produktOdkazy(hq.value));
+    if (!t.length) { hq.focus(); return; }
+    var btn = this; btn.disabled = true; var msg = $('#cv-nacitam'); msg.textContent = 'Načítám ' + t.length + ' ' + (t.length === 1 ? 'položku' : 'položek') + ' z e-shopu…';
+    var davky = []; for (var k = 0; k < t.length; k += 8) davky.push(t.slice(k, k + 8));
+    var chyby = [], hotovo = 0, slouceno = 0;
+    (function dalsi() {
+      if (!davky.length) {
+        btn.disabled = false; vybrane = {}; kresli(); draw(); ulozit();
+        msg.innerHTML = chyby.length ? chyby.map(function (x) { return '<div class="tb bad">' + esc(x.vstup) + ': ' + esc(x.chyba) + '</div>'; }).join('') : 'Přidáno ' + hotovo + '.' + (slouceno ? ' Stejných modelů v jiné barvě za stejnou cenu: ' + slouceno + ' – mají společnou cenovku.' : '');
+        return;
+      }
+      post(D.url + '/nacist', { odkazy: davky.shift().join('\n') }).then(function (r) {
+        (r.polozky || []).forEach(function (x) {
+          if (x.chyba) { chyby.push(x); return; }
+          // přilby a tretry: stejný model za stejnou cenu v jiné barvě = jedna cenovka
+          var klic = function (y) { return [String(y.brand).toUpperCase(), String(y.model).toUpperCase(), +y.price, +y.old].join('|'); };
+          if (typ !== 'kola' && items.some(function (y) { return klic(y) === klic(x); })) { slouceno++; return; }
+          items.push(x); hotovo++;
+        });
+        msg.textContent = 'Načítám… ' + hotovo + ' / ' + t.length;
+        dalsi();
+      }).catch(function () { btn.disabled = false; msg.textContent = 'Načtení se nepovedlo. Zkuste to znovu.'; });
+    })();
   });
 
   // ---- vykreslení seznamu

@@ -22,6 +22,22 @@ $data = [
 #cv-ed #cv-nazev{flex:1 1 260px;min-height:48px;border:1px solid var(--line);border-radius:var(--r-ctl);padding:0 12px;font:inherit;font-size:18px;font-weight:700;background:#fff;color:var(--ink)}
 #cv-ed .bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px;color:var(--muted)}
 #cv-ed .bar .btn{height:48px;display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+#cv-ed #cv-q{flex:1 1 300px;min-height:50px;border:1px solid var(--line);border-radius:var(--r-ctl);padding:0 14px;font:inherit;font-size:16px;background:#fff}
+#cv-ed .cv-flt{gap:4px 16px}
+#cv-ed .cv-res{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;max-height:640px;overflow:auto}
+#cv-ed .cv-res:empty{display:none}
+#cv-ed .cv-r{position:relative;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:var(--r-card);padding:8px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+#cv-ed .cv-r[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink);background:var(--yel-soft)}
+#cv-ed .cv-r img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-radius:6px}
+#cv-ed .cv-r .n{font-size:13px;font-weight:700;line-height:1.25}
+#cv-ed .cv-r .k{font-size:11px;color:var(--muted)}
+#cv-ed .cv-r .p{font-size:14px;font-weight:700}
+#cv-ed .cv-r .p s{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px}
+#cv-ed .cv-r .d{font-size:11px;font-weight:700;color:var(--muted)}
+#cv-ed .cv-r .d.ok{color:var(--green)}
+#cv-ed .cv-r .ck{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font-size:15px;font-weight:700}
+#cv-ed .cv-r[aria-pressed=true] .ck{background:var(--ink);border-color:var(--ink);color:#fff}
+#cv-ed .cv-r .in{position:absolute;top:8px;left:8px}
 #cv-ed .add textarea{width:100%;min-height:92px;border:1px solid var(--line);border-radius:var(--r-ctl);padding:10px 12px;font:inherit;font-size:15px;resize:vertical}
 #cv-ed .add .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #cv-ed .add .btn{height:46px}
@@ -86,11 +102,20 @@ $data = [
   </div>
 
   <div class="card add">
-    <label for="cv-odkazy"><b>Přidat zboží z e-shopu</b></label>
-    <textarea id="cv-odkazy" placeholder="Každé na řádek: odkaz z 4kluciodkol.cz nebo kód zboží"></textarea>
+    <label for="cv-q"><b>Přidat zboží z e-shopu</b></label>
     <div class="row">
-      <button type="button" class="btn" id="cv-pridat">Načíst</button>
-      <span class="hint">Cenu, slevu, výbavu a odkaz pro QR doplním z e-shopu. Pak vše jde upravit.</span>
+      <input id="cv-q" type="search" autocomplete="off" placeholder="Hledejte jako na e-shopu (např. topstone, fizik tretry) nebo vložte odkaz na kategorii či produkt">
+    </div>
+    <div class="row cv-flt">
+      <label class="ck"><input type="checkbox" id="cv-f-sklad"> Jen skladem na prodejně</label>
+      <label class="ck"><input type="checkbox" id="cv-f-sleva"> Jen ve slevě</label>
+      <?php if ($typ === 'kola'): ?><label class="ck"><input type="checkbox" id="cv-f-ramy" checked> Skrýt rámy</label><?php endif; ?>
+      <span class="hint" id="cv-hinfo" aria-live="polite"></span>
+    </div>
+    <div id="cv-res" class="cv-res"></div>
+    <div class="row cv-resbar" hidden>
+      <button type="button" class="btn ghost" id="cv-vse">Vybrat vše</button>
+      <button type="button" class="btn" id="cv-pridat">Přidat vybrané</button>
     </div>
     <div id="cv-nacitam" aria-live="polite"></div>
   </div>
