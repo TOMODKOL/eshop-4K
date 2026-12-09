@@ -13,7 +13,7 @@ html,body{margin:0}
   --ok-soft:#e3f1e7; --red-soft:#fbe4e1; --chip:#efefec; --r-card:10px; --r-ctl:6px;
   color-scheme:light;
 }
-body{background:var(--bg);color:var(--ink);font-family:"Good Sans",Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
+body{background:var(--bg);color:var(--ink);font-family:"Good Sans",Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 body.adm{font-family:"Good Sans Admin","Good Sans",Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}
 button,input,textarea,select{font-family:inherit;color:var(--ink)}
