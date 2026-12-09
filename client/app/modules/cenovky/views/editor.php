@@ -65,6 +65,15 @@ $data = [
 #cv-ed .cv-prev-kola .cv-tag{background:#d8b98f}
 #cv-ed .cv-form{display:flex;flex-direction:column;gap:10px}
 #cv-ed .cv-row{display:flex;gap:8px;flex-wrap:wrap}
+#cv-ed .cv-g{display:grid;gap:8px;align-items:end}
+#cv-ed .cv-g.g1{grid-template-columns:minmax(0,1fr)}
+#cv-ed .cv-g.g2{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}
+#cv-ed .cv-g.g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.55fr)}
+#cv-ed .cv-g.gq{grid-template-columns:minmax(0,1fr) auto}
+#cv-ed .cv-g>label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);min-width:0}
+#cv-ed .cv-g>label>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cv-ed .cv-g input:not([type=checkbox]),#cv-ed .cv-g select{min-height:42px;border:1px solid var(--line);border-radius:var(--r-ctl);padding:0 10px;font-size:15px;background:#fff;width:100%;min-width:0}
+#cv-ed .cv-g input:disabled,#cv-ed .cv-g select:disabled{background:var(--soft);color:var(--muted)}
 #cv-ed .cv-row>label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);flex:1 1 120px;min-width:0}
 #cv-ed .cv-row>label small{font-size:11px}
 #cv-ed input,#cv-ed select{font:inherit;color:var(--ink)}
@@ -76,7 +85,7 @@ $data = [
 #cv-ed .cv-dlh b{font-size:14px;margin-right:auto}
 #cv-ed .cv-dlh select{min-height:40px;border:1px solid var(--line);border-radius:var(--r-ctl);padding:0 8px;font-size:14px;background:#fff;max-width:240px}
 #cv-ed button.lnk{border:0;background:none;color:var(--green);font:inherit;font-size:14px;font-weight:700;cursor:pointer;min-height:40px;padding:0 4px}
-#cv-ed .cv-dl{display:grid;grid-template-columns:auto minmax(0,9em) minmax(0,1fr) auto;gap:6px;align-items:center;background:var(--soft);border-radius:8px;padding:4px 6px}
+#cv-ed .cv-dl{display:grid;grid-template-columns:auto minmax(0,8.5em) minmax(0,1fr) auto;gap:6px;align-items:center;background:var(--soft);border-radius:8px;padding:4px 6px}
 #cv-ed .cv-dl.drag{opacity:.45}
 #cv-ed .cv-dl.over{outline:2px dashed var(--ink)}
 #cv-ed .cv-grip{cursor:grab;color:var(--muted);font-weight:700;letter-spacing:-2px;padding:6px 4px;touch-action:none;user-select:none}
@@ -87,7 +96,7 @@ $data = [
 #cv-ed .cv-sf .btn{height:42px}
 #cv-ed .del-set{border:0;background:none;color:var(--red);font:inherit;font-size:14px;cursor:pointer;min-height:40px}
 #cv-ed button:focus-visible,#cv-ed a:focus-visible,#cv-ed input:focus-visible,#cv-ed select:focus-visible,#cv-ed textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-@media(max-width:760px){#cv-ed .cv-ib{grid-template-columns:minmax(0,1fr)}#cv-ed .cv-dl{grid-template-columns:auto minmax(0,1fr) auto}#cv-ed .cv-dl input{grid-column:1/-1}}
+@media(max-width:760px){#cv-ed .cv-ib{grid-template-columns:minmax(0,1fr)}#cv-ed .cv-dl{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:'g s a' 'i i i'}#cv-ed .cv-dl .cv-grip{grid-area:g}#cv-ed .cv-dl select{grid-area:s}#cv-ed .cv-dl input{grid-area:i}#cv-ed .cv-dl .cv-arr{grid-area:a}#cv-ed .cv-dlh select{flex:1 1 160px;max-width:100%;min-width:0}}
 </style>
 <div class="col wide" id="cv-ed">
   <div class="hd">

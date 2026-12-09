@@ -17,7 +17,7 @@
 .cv-kola .cv-sp{padding:1.8mm 2mm 1.8mm 0;margin-right:2mm;border-right:.25mm solid #000;min-width:0}
 .cv-kola .cv-sp:last-child{border-right:0;margin-right:0}
 .cv-kola .cv-l{font-size:3mm;line-height:1.1}
-.cv-kola .cv-v{font-family:CvS;font-size:5.2mm;line-height:1;margin-top:.8mm;overflow-wrap:anywhere}
+.cv-kola .cv-v{font-family:CvS;font-size:5.2mm;line-height:1;margin-top:.8mm;white-space:nowrap;overflow:hidden}
 .cv-kola .cv-grow{flex:1}
 .cv-kola .cv-bottom{display:flex;align-items:stretch;justify-content:space-between;gap:3mm}
 .cv-kola .cv-pr{display:flex;flex-direction:column;gap:1.5mm}

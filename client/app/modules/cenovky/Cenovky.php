@@ -13,6 +13,7 @@ use App\Core\Db;
 final class Cenovky
 {
     public const ESHOP = 'https://www.4kluciodkol.cz';
+    public const ZNACKY = 'Shimano|SRAM|Campagnolo|microSHIFT|SunRace|Box|TRP|L-TWOO|Bosch|Shimano Steps';
 
     public const TYPY = [
         'kola'   => ['nazev' => 'Kola',   'popis' => 'A6 na šířku, 4 ks na A4, kraftový papír'],
@@ -207,7 +208,10 @@ final class Cenovky
                 if (($d['@type'] ?? '') === 'ProductGroup') {
                     // zboží s velikostmi: cena a dostupnost z variant
                     $ceny = []; $sk = false;
-                    foreach ($d['hasVariant'] ?? [] as $v) {
+                    $vars = $d['hasVariant'] ?? [];
+                    if (isset($vars['@type'])) $vars = [$vars];   // jediná varianta = objekt, ne seznam
+                    $d['hasVariant'] = $vars;
+                    foreach ($vars as $v) {
                         if (isset($v['offers']['price'])) $ceny[] = (float) $v['offers']['price'];
                         if (str_contains((string) ($v['offers']['availability'] ?? ''), 'InStock')) $sk = true;
                     }
@@ -224,6 +228,9 @@ final class Cenovky
         $nazev = html_entity_decode((string) ($prod['name'] ?? ''), ENT_QUOTES, 'UTF-8');
         $brand = (string) ($prod['brand']['name'] ?? '');
         $price = (int) round((float) ($prod['offers']['price'] ?? 0));
+        if ($price <= 0 && preg_match_all('#class="price bs-priceLayout[^"]*\\buser"[^>]*><span class="value">([^<]+)</span>#', $h, $pm)) {
+            foreach ($pm[1] as $x) { $x = (int) preg_replace('/\\D/', '', html_entity_decode($x, ENT_QUOTES, 'UTF-8')); if ($x > 0) { $price = $x; break; } }
+        }
         $old = 0;
         if (preg_match('#class="price bs-priceLayout[^"]*\bretail"[^>]*>(.{0,400})#s', $h, $m)) {
             $t = html_entity_decode(strip_tags($m[1]), ENT_QUOTES, 'UTF-8');
@@ -350,6 +357,12 @@ final class Cenovky
         // sada / přehazovačka: značka + skupina, bez doplňků
         foreach (['Sada' => ['Řazení', 'Sada', 'Skupina', 'Přehazovačka'], 'Přehazovačka' => ['Přehazovačka', 'Řazení']] as $l => $src) {
             foreach ($src as $k) if (!empty($v[$k])) { $n[$l] = self::cistitSkupinu(self::zkrat($l, (string) $v[$k])); break; }
+            // bez značky („GRX Di2“) → doplnit značku z přehazovačky, klik, kazety nebo brzd
+            if (!empty($n[$l]) && !preg_match('#^(' . self::ZNACKY . ')\\b#iu', $n[$l])) {
+                foreach (['Přehazovačka', 'Řazení', 'Řadicí páky', 'Kliky', 'Kazeta', 'Brzdy', 'Brzdové páky'] as $k) {
+                    if (!empty($v[$k]) && preg_match('#\\b(' . self::ZNACKY . ')\\b#iu', (string) $v[$k], $mb)) { $n[$l] = self::cistitSkupinu($mb[1] . ' ' . $n[$l]); break; }
+                }
+            }
         }
         $mot = self::najdi('Motor', $v);
         if ($mot !== '') $n['Motor'] = self::zkrat('Motor', $mot);
@@ -360,7 +373,7 @@ final class Cenovky
             $r = trim((string) preg_replace('#,.*$#u', '', $raf));
             $r = trim((string) preg_replace('#\\b(Spline|One|Carbon|Alloy|Lightweight|Hi-Impact|tubeless|ready|rims?|double-wall|disc)\\b#iu', '', $r));
             $w = preg_split('#\\s+#u', trim((string) preg_replace('#\\s+#u', ' ', $r)));
-            $n['Ráfky'] = implode(' ', array_slice($w, 0, 4));
+            $n['Ráfky'] = str_replace('|', '/', implode(' ', array_slice($w, 0, 4)));
         }
         $p = (string) ($v['Převody'] ?? '');
         if ($p === '') $p = self::prevody($v);

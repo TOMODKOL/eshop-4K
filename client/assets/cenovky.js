@@ -30,7 +30,8 @@
       }
       var qt = (+it.barvy > 1) ? 'Všechny barvy<br>na e-shopu →' : 'Detail, geometrie<br>a velikosti<br>na e-shopu →';
       var specs = (it.dlazdice || []).slice(0, 4).map(function (d) {
-        return '<div class="cv-sp"><div class="cv-l">' + esc(d[0]) + '</div><div class="cv-v">' + esc(d[1]).replace(/\\n|\n/g, '<br>') + '</div></div>';
+        var t = String(d[1] == null ? '' : d[1]).replace(/\\n/g, '\n');
+        return '<div class="cv-sp"><div class="cv-l">' + esc(d[0]) + '</div><div class="cv-v" data-t="' + esc(t) + '">' + esc(t).replace(/\n/g, '<br>') + '</div></div>';
       }).join('');
       return '<div class="cv-tag cv-kola"><div class="cv-in"><div class="cv-top"><div class="cv-brand">' + esc(it.brand) + '</div></div>' +
         '<div class="cv-model"><span>' + esc(it.model) + '</span></div><div class="cv-specs">' + specs + '</div><div class="cv-grow"></div>' +
@@ -48,11 +49,55 @@
   /** Doladění po vykreslení: dlouhé hodnoty na 2 řádky, zmenšení modelu a ceny, aby nic nepřeteklo. */
   function fit(root) {
     var lines = function (e) { var r = document.createRange(); r.selectNodeContents(e); var s = {}; [].forEach.call(r.getClientRects(), function (x) { s[Math.round(x.top)] = 1; }); return Object.keys(s).length; };
-    [].forEach.call(root.querySelectorAll('.cv-kola .cv-v'), function (e) {
-      if (e.querySelector('br') || lines(e) < 2) return;
-      var t = e.textContent, i = t.indexOf(' · '), a, b;
-      if (i > 0) { a = t.slice(0, i); b = t.slice(i + 3); } else { var j = t.indexOf(' '); if (j < 0) return; a = t.slice(0, j); b = t.slice(j + 1); }
-      e.textContent = ''; e.append(a, document.createElement('br'), b);
+    // dlaždice kol: šířka sloupců podle obsahu, hodnota na 1–2 vyrovnané řádky, dlouhá se zmenší
+    var cx = document.createElement('canvas').getContext('2d');
+    var meas = function (el, t) { var c = getComputedStyle(el); cx.font = c.fontWeight + ' ' + c.fontSize + ' ' + c.fontFamily; return cx.measureText(t).width; };
+    // nejlepší zlom na 2 řádky: přednostně u „ · “ nebo „ + “, jinak u mezery, aby byly řádky co nejvyrovnanější
+    var best = function (el, t) {
+      if (t.indexOf('\n') >= 0) { var p = t.split('\n'); return { a: p[0], b: p.slice(1).join(' '), w: Math.max(meas(el, p[0]), meas(el, p.slice(1).join(' '))) }; }
+      var one = { a: t, b: '', w: meas(el, t) }, r = null;
+      t.replace(/ · | \+ | /g, function (m, i) {
+        if (t.charAt(i - 1) === '×' || t.charAt(i + m.length) === '×') return m;   // „50/34 × 11–34“ nedělit
+        var a = t.slice(0, i), b = (m === ' + ' ? '+ ' : '') + t.slice(i + m.length), w = Math.max(meas(el, a), meas(el, b)) * (m === ' ' ? 1 : 0.85);
+        if (!r || w < r.w) r = { a: a, b: b, w: Math.max(meas(el, a), meas(el, b)), k: w };
+        return m;
+      });
+      return { one: one, two: r };
+    };
+    [].forEach.call(root.querySelectorAll('.cv-kola .cv-specs'), function (g) {
+      var sps = [].slice.call(g.querySelectorAll('.cv-sp'));
+      var data = sps.map(function (sp) {
+        var v = sp.querySelector('.cv-v'), l = sp.querySelector('.cv-l');
+        v.style.fontSize = '';
+        var t = v.dataset.t || v.textContent.replace(/\s+/g, ' ').trim();
+        if (!v.dataset.t) v.dataset.t = (v.innerHTML.indexOf('<br') >= 0 ? v.innerHTML.split(/<br\s*\/?>/i).map(function (x) { var d = document.createElement('div'); d.innerHTML = x; return d.textContent; }).join('\n') : t);
+        t = v.dataset.t;
+        var b = best(v, t);
+        return { v: v, t: t, lw: meas(l, l.textContent), b: b };
+      });
+      // potřebná šířka sloupce: jednořádková hodnota, nebo vyrovnané 2 řádky
+      var total = g.clientWidth - 6 * 4;  // mezery a čáry mezi dlaždicemi (cca)
+      var need = data.map(function (d) { var w1 = d.b.one ? d.b.one.w : d.b.w; return Math.max(d.lw, w1) + 2; });
+      var sum = need.reduce(function (a, b) { return a + b; }, 0);
+      // nevejde-li se vše na jeden řádek: krátké hodnoty (Bosch CX, WTB ST i25 TCS) nechat vcelku, dlouhé zalomit
+      if (sum > total) need = data.map(function (d, i) {
+        var w1 = d.b.one ? d.b.one.w : d.b.w, w2 = d.b.two ? d.b.two.w : w1;
+        return Math.max(d.lw, w1 <= total * 0.24 ? w1 : Math.min(w1, w2)) + 2;
+      });
+      sum = need.reduce(function (a, b) { return a + b; }, 0);
+      var fr = need.map(function (w) { return Math.max(0.55, Math.min(2.2, w / (sum / 4))); });
+      g.style.gridTemplateColumns = fr.map(function (f) { return 'minmax(0,' + f.toFixed(3) + 'fr)'; }).join(' ');
+      data.forEach(function (d) {
+        var v = d.v, cw = v.clientWidth, f = parseFloat(getComputedStyle(v).fontSize), min = f * 0.72;
+        var put = function () {
+          var b = best(v, d.t), useOne = b.one && b.one.w <= cw, x = useOne ? b.one : (b.two || b.one || b);
+          v.textContent = '';
+          if (x.b) v.append(x.a, document.createElement('br'), x.b); else v.append(x.a);
+          return x.w;
+        };
+        var w = put();
+        while (w > cw + 0.5 && f > min) { f -= 0.5; v.style.fontSize = f + 'px'; w = put(); }
+      });
     });
     [].forEach.call(root.querySelectorAll('.cv-model'), function (m) {
       var s = m.firstElementChild, w = m.clientWidth, f = parseFloat(getComputedStyle(m).fontSize), min = f * 0.5;
@@ -225,10 +270,10 @@
       '<div class="cv-ia"><button type="button" data-a="nahoru" aria-label="Posunout výš" title="Výš"' + (i ? '' : ' disabled') + '>↑</button><button type="button" data-a="dolu" aria-label="Posunout níž" title="Níž"' + (i < items.length - 1 ? '' : ' disabled') + '>↓</button>' +
       '<button type="button" data-a="kopie" title="Přidat kopii">Kopie</button><button type="button" data-a="pryc" class="del" title="Odebrat ze sady">Odebrat</button></div></div>' +
       '<div class="cv-ib"><div class="cv-prev cv-prev-' + typ + '"><div class="cv-sc">' + tag(it, typ, D.loga, base) + '</div></div>' +
-      '<div class="cv-form"><div class="cv-row">' + f('Značka', 'brand') + f('Model', 'model') + '</div>' +
-      '<div class="cv-row">' + f('Cena Kč', 'price', ' inputmode="numeric"') + f('Původní cena Kč <small>(jen při slevě)</small>', 'old', ' inputmode="numeric"') + f('Počet ks', 'ks', ' inputmode="numeric"') + '</div>' +
-      '<div class="cv-row">' + f('QR kód vede na', 'qr', ' placeholder="/cesta-na-e-shopu/"') +
-      (typ === 'kola' ? '<label><span>Text u QR</span><select data-f="barvy"><option value="1"' + (+it.barvy > 1 ? '' : ' selected') + '>Detail, geometrie a velikosti</option><option value="2"' + (+it.barvy > 1 ? ' selected' : '') + '>Všechny barvy</option></select></label>' : '') +
+      '<div class="cv-form"><div class="cv-g g2">' + f('Značka', 'brand') + f('Model', 'model') + '</div>' +
+      '<div class="cv-g g3">' + f('Cena Kč', 'price', ' inputmode="numeric"') + f('Původní cena Kč', 'old', ' inputmode="numeric" placeholder="bez slevy"') + f('Kusů', 'ks', ' inputmode="numeric"') + '</div>' +
+      '<div class="cv-g g1">' + f('QR kód vede na', 'qr', ' placeholder="/cesta-na-e-shopu/"' + (it.bez_qr ? ' disabled' : '')) + '</div>' +
+      '<div class="cv-g gq">' + (typ === 'kola' ? '<label><span>Text u QR</span><select data-f="barvy"' + (it.bez_qr ? ' disabled' : '') + '><option value="1"' + (+it.barvy > 1 ? '' : ' selected') + '>Detail, geometrie a velikosti</option><option value="2"' + (+it.barvy > 1 ? ' selected' : '') + '>Všechny barvy</option></select></label>' : '') +
       '<label class="ck"><input type="checkbox" data-f="bez_qr"' + (it.bez_qr ? ' checked' : '') + '> Bez QR kódu</label></div>' + kola + '</div></div></article>';
   }
   function draw() {
@@ -263,7 +308,7 @@
       it.dlazdice[j] = [lab, hodnota(it, lab)];
       el.closest('.cv-dl').querySelector('[data-f=dv]').value = it.dlazdice[j][1];
     }
-    else if (f === 'bez_qr') it.bez_qr = el.checked;
+    else if (f === 'bez_qr') { it.bez_qr = el.checked; c.querySelectorAll('[data-f=qr],[data-f=barvy]').forEach(function (x) { x.disabled = el.checked; }); }
     else if (['price', 'old', 'ks', 'barvy'].indexOf(f) >= 0) it[f] = parseInt(String(el.value).replace(/\D/g, ''), 10) || 0;
     else it[f] = el.value;
     redrawOne(i); ulozit();
