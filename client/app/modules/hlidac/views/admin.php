@@ -4,35 +4,26 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
 $pick = fn(array $rows, array $keys) => array_map(fn($r) => array_intersect_key($r, array_flip($keys)), $rows);
 ?>
 <style>
-#hl{--chip:#efefec;--green:#1f7a3a;--red:#b23a2c}
+
 #hl .hd{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end;justify-content:space-between}
 #hl .meta{color:var(--muted);font-size:13px}
-#hl .tabs{display:flex;gap:6px;flex-wrap:wrap}
-#hl .tabs a{text-decoration:none;color:var(--ink);font-weight:700;padding:10px 16px;border-radius:999px;background:#fff;border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center;gap:8px}
-#hl .tabs a[aria-current=page]{background:var(--ink);color:#fff;border-color:var(--ink)}
-#hl .tabs .n{background:var(--yel);color:var(--ink);border-radius:20px;padding:0 9px;font-size:13px}
 #hl .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-#hl .seg{display:inline-flex;background:var(--chip);border-radius:10px;padding:3px}
-#hl .seg button{border:0;background:none;padding:8px 14px;border-radius:8px;min-height:40px;cursor:pointer;font:inherit;font-size:14px}
+#hl .seg{display:inline-flex;background:var(--chip);border-radius:999px;padding:3px}
+#hl .seg button{border:0;background:none;padding:8px 16px;border-radius:999px;min-height:40px;cursor:pointer;font:inherit;font-size:14px}
 #hl .seg button[aria-pressed=true]{background:#fff;box-shadow:0 1px 2px #0002;font-weight:700}
-#hl .bar select,#hl .bar input[type=search]{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:0 12px;font:inherit;font-size:16px}
+#hl .bar select,#hl .bar input[type=search]{min-height:44px;border:1px solid var(--line);background:#fff;border-radius:var(--r-ctl);padding:0 12px;font:inherit;font-size:16px}
 #hl .bar input[type=search]{flex:1 1 200px}
 #hl .bar label{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-size:14px}
-#hl .go{margin-left:auto;border:0;background:var(--yel);color:var(--ink);border-radius:10px;padding:0 16px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+#hl .go{margin-left:auto;border:0;background:var(--yel);color:var(--ink);border-radius:var(--r-ctl);padding:0 16px;min-height:44px;font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
 #hl .go:disabled{background:var(--off);color:var(--muted);cursor:default}
-#hl .note{background:var(--yel-soft);border-left:4px solid var(--yel);padding:12px 14px;border-radius:8px;font-size:14px}
+#hl .note{background:var(--yel-soft);border-left:4px solid var(--yel);padding:12px 14px;border-radius:var(--r-ctl);font-size:14px}
 #hl .note button{border:1px solid var(--ink);background:#fff;border-radius:8px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;margin-left:6px}
-#hl .empty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--muted)}
-#hl .grp{background:#fff;border-radius:12px;overflow:hidden}
+#hl .empty{background:#fff;border:1px dashed var(--line);border-radius:var(--r-card);padding:26px;text-align:center;color:var(--muted)}
+#hl .grp{background:#fff;border-radius:var(--r-card);overflow:hidden}
 #hl .grp>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:14px 16px}
 #hl .grp>summary::-webkit-details-marker{display:none}
 #hl .grp h2{margin:0;font-family:"FK Screamer",Impact,sans-serif;font-weight:400;font-size:28px;line-height:1;flex:1 1 200px}
 #hl .cnt{color:var(--muted);font-size:13px}
-#hl .tag{display:inline-block;font-size:12px;font-weight:700;border-radius:20px;padding:2px 9px;background:var(--chip);white-space:nowrap}
-#hl .tag.web{background:var(--yel)}
-#hl .tag.ok{background:#dff3e5;color:var(--green)}
-#hl .tag.warn{background:#fde2de;color:var(--red)}
-#hl .tag.run{background:var(--yel-soft);border:1px solid var(--yel)}
 #hl .bulk{display:flex;gap:6px;flex-wrap:wrap;padding:0 16px 12px;align-items:center}
 #hl .bulk span{color:var(--muted);font-size:13px}
 #hl .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;padding:12px 16px;border-top:1px solid var(--line2);align-items:center}
@@ -43,23 +34,25 @@ $pick = fn(array $rows, array $keys) => array_map(fn($r) => array_intersect_key(
 #hl .it .sub a.wl{color:var(--green);font-weight:700;white-space:nowrap}
 #hl .it.done .nm{color:var(--muted)}
 #hl .ch{display:inline-flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-#hl .ch button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;min-height:40px;cursor:pointer;font:inherit;font-size:14px;white-space:nowrap}
+#hl .ch button{border:1px solid var(--line);background:#fff;border-radius:var(--r-ctl);padding:7px 12px;min-height:40px;cursor:pointer;font:inherit;font-size:14px;white-space:nowrap}
 #hl .ch button:hover{border-color:var(--ink)}
 #hl .ch button[aria-pressed=true][data-v=web]{background:var(--green);color:#fff;border-color:var(--green)}
 #hl .ch button[aria-pressed=true][data-v=opravit]{background:var(--yel);border-color:var(--yel)}
 #hl .ch button[aria-pressed=true][data-v=nechat]{background:var(--red);color:#fff;border-color:var(--red)}
 #hl .ch button[data-bulk=web]{border-color:var(--green);color:var(--green)}
 #hl .ch button[data-bulk=nechat]{border-color:var(--red);color:var(--red)}
-#hl .day{background:#fff;border-radius:12px;overflow:hidden}
+#hl .day{background:#fff;border-radius:var(--r-card);overflow:hidden}
 #hl .day .dh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:14px 16px}
 #hl .day h2{margin:0;font-family:"FK Screamer",Impact,sans-serif;font-weight:400;font-size:26px;line-height:1;flex:1 1 auto}
-#hl .day .dh button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 12px;min-height:40px;cursor:pointer;font:inherit;font-size:14px}
+#hl .day .dh button{border:1px solid var(--line);background:#fff;border-radius:var(--r-ctl);padding:7px 12px;min-height:40px;cursor:pointer;font:inherit;font-size:14px}
 #hl table{width:100%;border-collapse:collapse;font-size:14px}
 #hl th,#hl td{padding:10px 12px;text-align:left;border-top:1px solid var(--line2);vertical-align:middle}
 #hl thead th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);background:var(--soft)}
 #hl td.num,#hl th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 #hl td .kod{color:var(--muted);font-size:12px}
 #hl .up{color:var(--red);font-weight:700}#hl .down{color:var(--green);font-weight:700}
+#hl .pr{font-family:"FK Screamer",Impact,sans-serif;font-weight:400;font-size:20px;letter-spacing:.01em}
+#hl .sub b.m{font-family:"FK Screamer",Impact,sans-serif;font-weight:400;font-size:17px;letter-spacing:.01em}
 #hl td.ck input{width:24px;height:24px;accent-color:var(--ink);cursor:pointer}
 #hl tr.done td{color:var(--muted)}
 #hl button:focus-visible,#hl a:focus-visible,#hl input:focus-visible,#hl select:focus-visible,#hl summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
@@ -68,7 +61,7 @@ $pick = fn(array $rows, array $keys) => array_map(fn($r) => array_intersect_key(
 </style>
 <div class="col wide" id="hl">
   <div class="hd">
-    <h1 class="h2">HLÍDAČ NOVINEK A CEN</h1>
+    <?= claim('HLÍDAJÍ') ?>
     <span class="meta" id="meta"><?= $data ? 'Data z ' . e(date_cz((string) ($data['vytvoreno'] ?? ''), true)) : 'Zatím žádná data z hlídače.' ?></span>
   </div>
   <div class="tabs" role="navigation" aria-label="Části">
@@ -123,7 +116,7 @@ const dt=s=>{if(!s)return '';const [y,m,d]=String(s).slice(0,10).split('-');retu
 const sid=k=>String(k).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,140);
 const VOL=[['web','Na web'],['opravit','Jen opravit'],['nechat','Nechat']];
 const VT={web:'Na web',opravit:'Jen opravit'};
-const ZS={rozpracovano:['Rozpracováno','run'],hotovo:['Hotovo','ok'],problem:['Problém','warn']};
+const ZS={rozpracovano:['Rozpracováno','todo'],hotovo:['Hotovo','ok'],problem:['Problém','bad']};
 const CMD='zpracuj výběr z hlídače';
 const st={f:'zaj',zdroj:'',q:'',vs:'nove',c:'vse',cq:'',cp:false};
 const info=(sel,h)=>{$(sel).innerHTML=h?`<div class="note">${h}</div>`:''};
@@ -134,7 +127,7 @@ async function post(url,body){
   const r=await fetch(url,{method:'POST',body:f,credentials:'same-origin',headers:{'Accept':'application/json'}});
   if(!r.ok)throw new Error(r.status);return r.json();
 }
-const stTag=id=>{const z=zpr[id];if(!z||!ZS[z.stav])return '<span class="tag">Čeká na zpracování</span>';const [t,c]=ZS[z.stav];return `<span class="tag ${c}">${t}${z.kdo?' · '+esc(z.kdo):''}</span>`};
+const stTag=id=>{const z=zpr[id];if(!z||!ZS[z.stav])return '<span class="tb">Čeká na zpracování</span>';const [t,c]=ZS[z.stav];return `<span class="tb ${c}">${t}${z.kdo?' · '+esc(z.kdo):''}</span>`};
 const zs=x=>{const o=volby[sid(x.k)];if(!o)return 'nove';if(!VT[o.v])return 'nechat';return zpr[sid(x.k)]?.stav==='hotovo'?'hotovo':'ceka'};
 const odkaz=x=>/^https:\/\//.test(x.u||'')?x.u:(x.z==='Aspire'&&String(x.k).includes('|')?'https://cyklo.aspire.cz/Katalog/Hledat?hledatText='+encodeURIComponent(x.k.split('|')[1]):x.z==='BikeBrothers'&&/\|BB0*\d+$/.test(x.k)?'https://b2b.bikebrothers.cz/produkt-p'+parseInt(x.k.split('|')[1].replace(/\D/g,''),10)+'/':'');
 const plural=(n,a,b,c)=>n===1?a:n>1&&n<5?b:c;
@@ -152,12 +145,12 @@ function rNov(){
   const gs=[...g.entries()].sort((a,b)=>(b[1][0].zaj-a[1][0].zaj)||(b[1].length-a[1].length)||a[0].localeCompare(b[0],'cs'));
   $('#nov-seznam').innerHTML=gs.map(([zn,a],gi)=>{
     const zdr=[...new Set(a.map(x=>x.z))].join(', ');
-    return `<details class="grp" ${gi<8||a[0].zaj?'open':''}><summary><h2>${esc(zn)}</h2>${a[0].zaj?'<span class="tag web">na webu</span>':''}<span class="cnt">${a.length} ${plural(a.length,'výrobek','výrobky','výrobků')} · ${esc(zdr)}</span></summary>
+    return `<details class="grp" ${gi<8||a[0].zaj?'open':''}><summary><h2>${esc(zn)}</h2>${a[0].zaj?'<span class="tb ink">značka na webu</span>':''}<span class="cnt">${a.length} ${plural(a.length,'výrobek','výrobky','výrobků')} · ${esc(zdr)}</span></summary>
     <div class="bulk"><span>Celá značka:</span>${VOL.map(([v,t])=>`<div class="ch"><button type="button" data-bulk="${v}">${t}</button></div>`).join('')}</div>
     ${a.map(x=>{const id=sid(x.k),o=volby[id],v=o?.v||'',url=odkaz(x),z=zpr[id]||{};
       const wu=/^https:\/\/www\.4kluciodkol\.cz\//.test(z.url||'')?z.url:(/^\d+$/.test(String(z.karta||''))?'https://www.4kluciodkol.cz/x-p'+z.karta:'');
       return `<div class="it${v?' done':''}" data-k="${esc(x.k)}"><div><div class="nm">${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(x.n)}</a>`:esc(x.n)}</div>
-      <div class="sub">${x.t?`<span>${esc(x.t)}</span>`:''}${x.m?`<span>MOC <b>${kc(x.m)}</b></span>`:''}<span>u dodavatele <b>${esc(x.s)} ks</b></span>${x.v>1?`<span>${esc(x.v)} variant</span>`:''}<span>${esc(x.z)} · od ${dt(x.d)}</span>${x.mame?`<span class="tag ok">${x.web?'máme kartu na webu':'máme kartu (ID '+esc(x.mame)+')'}</span>`:''}${v?`<span>volba: ${esc(o.kdo||'')}</span>`:''}${v&&v!=='nechat'?stTag(id):''}</div>
+      <div class="sub">${x.t?`<span>${esc(x.t)}</span>`:''}${x.m?`<span>MOC <b>${kc(x.m)}</b></span>`:''}<span>u dodavatele <b>${esc(x.s)} ks</b></span>${x.v>1?`<span>${esc(x.v)} variant</span>`:''}<span>${esc(x.z)} · od ${dt(x.d)}</span>${x.mame?`<span class="tb ok">${x.web?'máme kartu na webu':'máme kartu (ID '+esc(x.mame)+')'}</span>`:''}${v?`<span>volba: ${esc(o.kdo||'')}</span>`:''}${v&&v!=='nechat'?stTag(id):''}</div>
       ${v&&(z.pozn||wu)?`<div class="sub">${z.pozn?`<span>${esc(z.pozn)}</span>`:''}${wu?`<a class="wl" href="${esc(wu)}" target="_blank" rel="noopener">Zobrazit na webu →</a>`:''}</div>`:''}</div>
       <div class="ch">${VOL.map(([vv,t])=>`<button type="button" data-v="${vv}" aria-pressed="${v===vv}">${t}</button>`).join('')}</div></div>`}).join('')}</details>`}).join('');
 }
@@ -171,7 +164,7 @@ function rCen(){
   $('#cen-seznam').innerHTML=[...g.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([d,a])=>`<div class="day"><div class="dh"><h2>${dt(d)}</h2><span class="cnt">${a.length} ${plural(a.length,'karta','karty','karet')}, skladem ${a.filter(x=>x.st>0).length}</span><button type="button" data-all="${esc(d)}">Vše za den přeceněno</button></div>
   <div class="scroll"><table class="stack"><thead><tr><th>Karta</th><th>Sklad</th><th class="num">Kusů</th><th class="num">Prodejní dřív</th><th class="num">Prodejní teď</th><th class="num">Běžná</th><th>Přeceněno</th></tr></thead><tbody>
   ${a.sort((p,q)=>(q.st>0)-(p.st>0)||String(p.n).localeCompare(String(q.n),'cs')).map(x=>{const k=sid(x.d+'_'+x.id),ok=!!prec[k],r=x.p1-x.p0,pc=x.p0?Math.round(r/x.p0*100):0;
-    return `<tr class="${ok?'done':''}"><td data-l="Karta">${esc(x.n)}<div class="kod">${esc(x.kod)} · ID ${esc(x.id)}</div></td><td data-l="Sklad">${esc(x.sk)}</td><td class="num" data-l="Kusů">${esc(x.st)}</td><td class="num" data-l="Prodejní dřív">${kc(x.p0)}</td><td class="num" data-l="Prodejní teď"><span class="${r>0?'up':'down'}">${kc(x.p1)}</span> <small>(${r>0?'+':''}${pc} %)</small></td><td class="num" data-l="Běžná">${kc(x.b)}${x.b<x.p1-0.5?' <span class="tag warn" title="Běžná je nižší než nová Prodejní – po slevnění by se sleva neukázala">nižší</span>':''}</td><td class="ck" data-l="Přeceněno"><input type="checkbox" data-pk="${esc(k)}" ${ok?'checked':''} aria-label="Přeceněno ${esc(x.n)}">${ok&&prec[k].kdo?` <small>${esc(prec[k].kdo)}</small>`:''}</td></tr>`}).join('')}</tbody></table></div></div>`).join('');
+    return `<tr class="${ok?'done':''}"><td data-l="Karta">${esc(x.n)}<div class="kod">${esc(x.kod)} · ID ${esc(x.id)}</div></td><td data-l="Sklad">${esc(x.sk)}</td><td class="num" data-l="Kusů">${esc(x.st)}</td><td class="num" data-l="Prodejní dřív">${kc(x.p0)}</td><td class="num" data-l="Prodejní teď"><span class="pr ${r>0?'up':'down'}">${kc(x.p1)}</span> <small>(${r>0?'+':''}${pc} %)</small></td><td class="num" data-l="Běžná">${kc(x.b)}${x.b<x.p1-0.5?' <span class="tb bad" title="Běžná je nižší než nová Prodejní – po slevnění by se sleva neukázala">nižší</span>':''}</td><td class="ck" data-l="Přeceněno"><input type="checkbox" data-pk="${esc(k)}" ${ok?'checked':''} aria-label="Přeceněno ${esc(x.n)}">${ok&&prec[k].kdo?` <small>${esc(prec[k].kdo)}</small>`:''}</td></tr>`}).join('')}</tbody></table></div></div>`).join('');
 }
 function render(){const h=location.hash==='#ceny'?'ceny':'novinky';
   $('#v-novinky').hidden=h!=='novinky';$('#v-novinky').style.display=h==='novinky'?'flex':'none';

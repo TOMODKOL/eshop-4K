@@ -12,21 +12,25 @@ $u = \App\Core\Auth::user(); $active = $active ?? ''; ?>
 <link rel="shortcut icon" href="<?= asset('favicon.ico') ?>">
 </head>
 <body>
-<header class="top"><div class="in">
-  <a class="logo" href="<?= url('/admin') ?>" aria-label="Administrace"><img src="<?= asset('logo-white.png') ?>" alt="4 KLUCI OD KOL" width="187" height="28"></a>
-  <?php if ($u): ?>
-  <nav class="adminnav" aria-label="Administrace">
-    <a href="<?= url('/admin') ?>" class="<?= $active === 'home' ? 'on' : '' ?>">Přehled</a>
-    <?php foreach (\App\Core\Auth::modulesFor($u) as $m): $mm = \App\Core\App::MODULES[$m]; ?>
-      <a href="<?= url($mm['path']) ?>" class="<?= $active === $m ? 'on' : '' ?>"><?= e($mm['label']) ?></a>
-    <?php endforeach; ?>
-    <?php if (\App\Core\Auth::canUser($u, 'vratky')): ?><a href="<?= url('/admin/napoveda') ?>" class="<?= $active === 'napoveda' ? 'on' : '' ?>">Nápověda</a><?php endif; ?>
-    <?php if ($u['role'] === 'admin'): ?><a href="<?= url('/admin/uzivatele') ?>" class="<?= $active === 'users' ? 'on' : '' ?>">Kolegové</a><?php endif; ?>
-    <?php if ($u['role'] === 'admin'): ?><a href="<?= url('/admin/emaily') ?>" class="<?= $active === 'emaily' ? 'on' : '' ?>">E-maily</a><?php endif; ?>
-    <span><?= e($u['name']) ?></span>
-    <form method="post" action="<?= url('/admin/odhlaseni') ?>" style="margin:0"><?= csrf_field() ?><button class="link" style="color:#fff;padding:0;font-size:13px">Odhlásit</button></form>
+<header class="top adm" id="adm-top"><div class="in">
+  <a class="logo" href="<?= url('/admin') ?>" aria-label="4K Admin – přehled"><img src="<?= asset('logo-white.png') ?>" alt="4 KLUCI OD KOL" width="187" height="28"></a>
+  <?php if ($u): $isAdmin = $u['role'] === 'admin'; ?>
+  <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="adm-nav" onclick="var t=document.getElementById('adm-top');var o=t.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false')"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <nav class="adm-nav" id="adm-nav" aria-label="Administrace">
+    <div class="adm-mods">
+      <a href="<?= url('/admin') ?>" class="<?= $active === 'home' ? 'on' : '' ?>">Přehled</a>
+      <?php foreach (\App\Core\Auth::modulesFor($u) as $m): $mm = \App\Core\App::MODULES[$m]; ?>
+        <a href="<?= url($mm['path']) ?>" class="<?= $active === $m ? 'on' : '' ?>"><?= e($mm['short'] ?? $mm['label']) ?></a>
+      <?php endforeach; ?>
+    </div>
+    <div class="adm-acc">
+      <?php if (\App\Core\Auth::canUser($u, 'vratky')): ?><a href="<?= url('/admin/napoveda') ?>" class="<?= $active === 'napoveda' ? 'on' : '' ?>">Nápověda</a><?php endif; ?>
+      <?php if ($isAdmin): ?><a href="<?= url('/admin/uzivatele') ?>" class="<?= $active === 'users' ? 'on' : '' ?>">Kolegové</a><a href="<?= url('/admin/emaily') ?>" class="<?= $active === 'emaily' ? 'on' : '' ?>">E-maily</a><?php endif; ?>
+      <a href="<?= url('/admin/uzivatele/ja') ?>" style="font-weight:400;color:#bdbdb8"><?= e($u['name']) ?></a>
+      <form method="post" action="<?= url('/admin/odhlaseni') ?>" style="margin:0"><?= csrf_field() ?><button>Odhlásit</button></form>
+    </div>
   </nav>
-  <?php else: ?><span class="staff">Administrace</span><?php endif; ?>
+  <?php else: ?><span class="staff">4K Admin</span><?php endif; ?>
 </div></header>
 <?php if (trim((string) cfg('mail.redirect_to', '')) !== ''): ?><div style="background:#ffc524;color:#231F20;font-weight:700;font-size:13px;text-align:center;padding:8px max(16px, env(safe-area-inset-left, 0px))">Testovací režim: všechny e-maily (i zákazníkům) chodí jen na <?= e((string) cfg('mail.redirect_to')) ?></div><?php endif; ?>
 <div class="wrap">

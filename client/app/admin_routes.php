@@ -63,13 +63,26 @@ Http::get('/admin', function () {
     $u = Auth::require();
     $tiles = [];
     foreach (Auth::modulesFor($u) as $m) {
-        $t = App::MODULES[$m] + ['key' => $m, 'badge' => null];
-        if ($m === 'vratky') {
-            try {
-                $n = (int) Db::value("SELECT COUNT(*) FROM returns WHERE status NOT IN ('vyrizeno','zamitnuto')");
-                $t['badge'] = $n ? $n . ' rozpracovaných' : 'nic nečeká';
-            } catch (\Throwable) {}
-        }
+        $t = App::MODULES[$m] + ['key' => $m, 'badge' => null, 'tone' => ''];
+        try {
+            if ($m === 'vratky') {
+                $mine = 0;
+                foreach (Db::all("SELECT * FROM returns WHERE status NOT IN ('vyrizeno','zamitnuto')") as $r) {
+                    $r['lines'] = \App\Modules\Vratky\Service::lines((int) $r['id']);
+                    $td = \App\Modules\Vratky\Service::todo($r);
+                    if ($td && in_array($td['who'], ['vy', 'tomas'], true)) $mine++;
+                }
+                [$t['badge'], $t['tone']] = $mine ? [$mine . ' čeká na vás', 'todo'] : ['nic na vás nečeká', 'ok'];
+            } elseif ($m === 'hlidac') {
+                $d = \App\Modules\Hlidac\Hlidac::data();
+                $vol = \App\Modules\Hlidac\Hlidac::volby(); $pr = \App\Modules\Hlidac\Hlidac::preceneno();
+                $sid = fn($k) => \App\Modules\Hlidac\Hlidac::sid((string) $k);
+                $nov = count(array_filter($d['novinky'] ?? [], fn($x) => !empty($x['zaj']) && !isset($vol[$sid($x['k'])])));
+                $cen = count(array_filter($d['zmeny'] ?? [], fn($x) => !isset($pr[$sid($x['d'] . '_' . $x['id'])])));
+                $parts = array_filter([$nov ? $nov . ' k rozhodnutí' : '', $cen ? $cen . ' k přecenění' : '']);
+                [$t['badge'], $t['tone']] = $parts ? [implode(' · ', $parts), 'todo'] : ['vše vyřízeno', 'ok'];
+            }
+        } catch (\Throwable) {}
         $tiles[] = $t;
     }
     View::page('admin/home', ['title' => 'Přehled', 'tiles' => $tiles, 'active' => 'home'], 'admin');

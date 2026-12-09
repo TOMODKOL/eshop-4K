@@ -5,7 +5,7 @@ $held = count(array_filter($rows, fn($r) => str_starts_with($r['state'], 'NEODES
 $err  = count(array_filter($rows, fn($r) => $r['state'] === 'CHYBA' && str_starts_with($r['at'], $dnes)));
 ?>
 <div class="col wide">
-  <div style="display:flex;flex-direction:column;gap:6px"><span class="kicker">Administrace</span><h1 class="h2">ODESLANÉ E-MAILY</h1></div>
+  <div style="display:flex;flex-direction:column;gap:6px"><?= claim('POSÍLAJÍ') ?><span style="color:var(--muted);font-size:14px">Odeslané e-maily zákazníkům</span></div>
   <span class="hint">Client posílá e-maily přímo přes server, do schránky eshop@ se kopie neukládá. Tady je záznam všech pokusů (posledních 500).</span>
   <div class="stat">
     <div><b><?= $sent ?></b><span>Dnes odesláno</span></div>

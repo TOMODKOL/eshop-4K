@@ -43,3 +43,9 @@ function qty_stepper(string $name, string $id, int $val, int $max, string $attrs
         . '<label class="st-v"><input type="number" inputmode="numeric" id="' . e($id) . '" name="' . e($name) . '" value="' . $val . '" min="1" max="' . $max . '"' . $attrs . '><span>ks</span></label>'
         . '<button type="button" class="st-b" data-step="1" aria-label="Více"' . ($val >= $max ? ' disabled' : '') . '>+</button></div>';
 }
+
+/** Nadpis ve stylu webu: „4 KLUCI → <obrys>SLOVO</obrys>“ (třída .claim nebo .h1). */
+function claim(string $word, string $class = 'claim', string $tag = 'h1'): string
+{
+    return '<' . $tag . ' class="' . e($class) . '">4 KLUCI → <span class="out">' . e($word) . '</span></' . $tag . '>';
+}

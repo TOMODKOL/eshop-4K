@@ -5,7 +5,7 @@ $eta = Service::pohodaEta();
 ?>
 <div class="col wide help">
   <a class="link" href="<?= url('/admin/vratky') ?>" style="align-self:flex-start;padding:0">← Přehled</a>
-  <div style="display:flex;flex-direction:column;gap:6px"><span class="kicker">Prodejna</span><h1 class="h2">NÁPOVĚDA</h1></div>
+  <div style="display:flex;flex-direction:column;gap:6px"><?= claim('RADÍ') ?><span style="color:var(--muted);font-size:14px">Nápověda k vratkám a reklamacím</span></div>
 
   <div class="card">
     <strong style="font-size:17px">Jak s tím pracovat</strong>

@@ -6,7 +6,8 @@ html,body{margin:0}
 @font-face{font-family:"Good Sans";src:url("fonts/GoodSans-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
 :root{
   --bg:#f2f2f2; --card:#ffffff; --ink:#231F20; --muted:#777777; --text:#444444; --line:#dcdcd8; --line2:#ececea;
-  --yel:#ffc524; --yel-soft:#fff8e6; --yel-ink:#6b5a2a; --green:#2e9d4f; --off:#e6e6e2; --soft:#f7f7f7; --red:#c0392b;
+  --yel:#ffc524; --yel-soft:#fff8e6; --yel-ink:#6b5a2a; --green:#1f7a3a; --off:#e6e6e2; --soft:#f7f7f7; --red:#c0392b;
+  --ok-soft:#e3f1e7; --red-soft:#fbe4e1; --chip:#efefec; --r-card:10px; --r-ctl:6px;
   color-scheme:light;
 }
 body{background:var(--bg);color:var(--ink);font-family:"Good Sans",Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
@@ -409,10 +410,7 @@ span.ai-img{background:var(--soft)}
 @media (max-width:520px){.paybox .ai-sum{flex:0 0 auto}}
 
 /* přehled: záložky Reklamace / Vratky / Výměny */
-.tabs{display:flex;gap:4px;border-bottom:2px solid var(--ink);margin:4px 0 2px}
-.tabs a{padding:10px 18px 9px;border-radius:10px 10px 0 0;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;background:#fff;border:2px solid transparent;border-bottom:0;margin-bottom:-2px}
-.tabs a.on{background:var(--ink);color:#fff}
-.tabs a small{display:inline-block;min-width:22px;padding:1px 7px;margin-left:4px;border-radius:999px;background:var(--yel);color:var(--ink);font-size:12px;text-align:center}
+
 .vcard .typ{font-family:inherit;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 /* průběh v administraci (jako v e-mailech e-shopu) */
 .prog .bars i.ok{background:var(--green)}
@@ -452,17 +450,62 @@ span.ai-img{background:var(--soft)}
 .howto.more summary::before{content:"+";background:var(--off);color:var(--ink);font-size:14px}
 .howto.more[open] summary::before{content:"−"}
 .col.wide>.layout{width:100%}
-@media (max-width:520px){
-  .tabs{overflow-x:auto;scrollbar-width:none}
-  .tabs a{padding:8px 12px 7px;font-size:14px;white-space:nowrap;flex-shrink:0}
-}
 
+/* ================= 4K Admin – jednotný vzhled (9. 12. 2026) =================
+   Podle webu 4kluciodkol.cz a návrhu nové úvodní stránky: FK Screamer na nadpisy a menu,
+   Good Sans na text, antracit #231F20, žlutá #ffc524 = akce / čeká na vás, zelená #1f7a3a = hotovo (jako „Skladem“ na webu).
+   Zaoblení: karty 10 px, tlačítka a pole 6 px, filtry a štítky jako pilulky. */
+.card,.opt,.code,.prod,.vcard,.stat div,.stat a,table.t,.scroll,.toast,.zbox{border-radius:var(--r-card)}
+input.f,textarea.f,select.f,.btn,.ordrow,.res,.upl,.flash,.note,.grey,.copybox,.custnote,.freeswap,.vcard .act button,.zbox .cd,.qr img{border-radius:var(--r-ctl)}
+input[type=checkbox],input[type=radio]{accent-color:var(--ink)}
+.claim{margin:0;font-family:"FK Screamer",Impact,sans-serif;font-weight:400;font-size:44px;line-height:.95;text-wrap:balance}
+.claim .ar{font-size:.8em}
+.claim .out{-webkit-text-stroke-width:1.2px}
+@media (min-width:900px){.claim{font-size:52px}}
+/* záložky = pilulky jako filtry na webu (Skladem, Výprodej) */
+.tabs{display:flex;gap:6px;margin:4px 0 2px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.tabs a:hover{background:var(--off)}
+.tabs a.on,.tabs a[aria-current=page]{background:var(--ink);color:#fff}
+.tabs a small,.tabs a .n{display:inline-block;min-width:22px;padding:1px 8px;border-radius:999px;background:var(--yel);color:var(--ink);font-size:12px;font-weight:700;text-align:center}
+/* štítky stavu: žlutá = čeká na vás, zelená = hotovo, červená = problém, šedá = info */
+.tb{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap;background:var(--chip);color:var(--text)}
+.tb.todo{background:var(--yel);color:var(--ink)}
+.tb.ok{background:var(--ok-soft);color:var(--green)}
+.tb.bad{background:var(--red-soft);color:var(--red)}
+.tb.ink{background:var(--ink);color:#fff}
+/* hlavička administrace: moduly písmem FK Screamer jako menu webu, účet malým písmem, na mobilu hamburger */
+header.top.adm .in{max-width:1000px}
+.adm-nav{display:flex;align-items:center;gap:22px}
+.adm-mods{display:flex;align-items:center;gap:18px}
+.adm-mods a{color:#fff;text-decoration:none;font-family:"FK Screamer",Impact,sans-serif;font-size:22px;line-height:1;text-transform:uppercase;letter-spacing:.01em;padding:6px 0;border-bottom:2px solid transparent}
+.adm-mods a:hover{color:var(--yel)}
+.adm-mods a.on{color:var(--yel);border-bottom-color:var(--yel)}
+.adm-acc{display:flex;align-items:center;gap:14px;font-size:13px;color:#bdbdb8}
+.adm-acc a{color:#fff;text-decoration:none;font-weight:700}
+.adm-acc a.on{color:var(--yel)}
+.adm-acc button{background:none;border:0;padding:0;color:#fff;font-size:13px;text-decoration:underline}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:var(--r-ctl);background:#1f1f1f;color:#fff;align-items:center;justify-content:center}
+@media (max-width:899px){
+  header.top.adm .in{flex-wrap:wrap}
+  .burger{display:inline-flex}
+  .adm-nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0}
+  header.top.adm.open .adm-nav{display:flex}
+  .adm-mods,.adm-acc{flex-direction:column;align-items:stretch;gap:0}
+  .adm-mods a{font-size:24px;padding:12px 0;border-top:1px solid #3a3536;border-bottom:0}
+  .adm-mods a.on{border-bottom:0}
+  .adm-acc{font-size:15px;border-top:1px solid #3a3536;padding-top:6px}
+  .adm-acc>*{padding:9px 0}
+  .adm-acc button{font-size:15px;text-align:left}
+}
 /* 4K Admin – rozcestník modulů */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-.tile{text-decoration:none;color:var(--ink);min-height:132px;border:1px solid transparent;transition:border-color .15s}
-.tile:hover,.tile:focus-visible{border-color:var(--yel);outline:none}
-.tile strong{font-size:18px}
+.tile{text-decoration:none;color:var(--ink);min-height:168px;border:2px solid transparent;transition:border-color .15s}
+.tile:hover,.tile:focus-visible{border-color:var(--ink);outline:none}
+.tile .tt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:"FK Screamer",Impact,sans-serif;font-size:30px;line-height:1;text-transform:uppercase}
+.tile .tt span{font-size:26px}
 .tile .d{color:var(--text);font-size:14px;line-height:1.45}
-.tile .b{margin-top:auto;align-self:flex-start;background:var(--yel-soft);color:var(--yel-ink);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+.tile .tb{margin-top:auto}
 .mods{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
 .mods label{display:inline-flex;align-items:center;gap:6px;min-height:32px}
