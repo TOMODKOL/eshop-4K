@@ -8,8 +8,8 @@ $u = \App\Core\Auth::user(); $active = $active ?? ''; ?>
 <meta name="robots" content="noindex">
 <title><?= e($title ?? 'Administrace') ?> · Client 4K</title>
 <link rel="stylesheet" href="<?= asset('app.css') ?>">
-<link rel="icon" href="<?= asset('favicon.ico') ?>" sizes="any">
-<link rel="shortcut icon" href="<?= asset('favicon.ico') ?>">
+<link rel="icon" href="<?= asset('favicon-admin.ico') ?>" sizes="any">
+<link rel="shortcut icon" href="<?= asset('favicon-admin.ico') ?>">
 </head>
 <body>
 <header class="top adm" id="adm-top"><div class="in">
