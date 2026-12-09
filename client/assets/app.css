@@ -4,6 +4,9 @@ html,body{margin:0}
 @font-face{font-family:"FK Screamer Slanted";src:url("fonts/FKScreamer-Slanted.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Good Sans";src:url("fonts/GoodSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Good Sans";src:url("fonts/GoodSans-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+/* 4K Admin: jemnější písmo – místo Bold se všude kreslí Good Sans Medium (Tomáš 9. 12. 2026) */
+@font-face{font-family:"Good Sans Admin";src:url("fonts/GoodSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Good Sans Admin";src:url("fonts/GoodSans-Medium.ttf") format("truetype");font-weight:500 900;font-display:swap}
 :root{
   --bg:#f2f2f2; --card:#ffffff; --ink:#231F20; --muted:#777777; --text:#444444; --line:#dcdcd8; --line2:#ececea;
   --yel:#ffc524; --yel-soft:#fff8e6; --yel-ink:#6b5a2a; --green:#1f7a3a; --off:#e6e6e2; --soft:#f7f7f7; --red:#c0392b;
@@ -11,6 +14,7 @@ html,body{margin:0}
   color-scheme:light;
 }
 body{background:var(--bg);color:var(--ink);font-family:"Good Sans",Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
+body.adm{font-family:"Good Sans Admin","Good Sans",Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}
 button,input,textarea,select{font-family:inherit;color:var(--ink)}
 button{cursor:pointer}

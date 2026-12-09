@@ -11,7 +11,7 @@ $u = \App\Core\Auth::user(); $active = $active ?? ''; ?>
 <link rel="icon" href="<?= asset('favicon-admin.ico') ?>" sizes="any">
 <link rel="shortcut icon" href="<?= asset('favicon-admin.ico') ?>">
 </head>
-<body>
+<body class="adm">
 <header class="top adm" id="adm-top"><div class="in">
   <a class="logo" href="<?= url('/admin') ?>" aria-label="4K Admin – přehled"><img src="<?= asset('logo-white.png') ?>" alt="4 KLUCI OD KOL" width="187" height="28"></a>
   <?php if ($u): $isAdmin = $u['role'] === 'admin'; ?>
