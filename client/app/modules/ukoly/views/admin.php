@@ -22,7 +22,11 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
 #uk .pan{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
 #uk .pan>h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;padding:12px 16px;border-bottom:1px solid var(--line2);font-family:"FK Screamer",Impact,sans-serif;font-weight:400;font-size:22px;line-height:1;letter-spacing:.01em}
 #uk .pan>h2 small{font-family:inherit;font:12px/1.2 "Good Sans",sans-serif;color:var(--muted);letter-spacing:0}
-#uk table{width:100%;border-collapse:collapse;font-size:14px}
+#uk table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+#uk th.n,#uk td.n{width:104px}
+#uk table.bk th:first-child{width:40%}
+#uk td{overflow-wrap:anywhere}
+#uk td .sub.cl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #uk th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:8px 16px;background:var(--soft);border-bottom:1px solid var(--line2)}
 #uk td{padding:9px 16px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.4}
 #uk tr:last-child td{border-bottom:0}
@@ -71,7 +75,7 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
   var TD = function (t) { return 'https://app.todoist.com/app/task/' + encodeURIComponent(t.id); };
   function termin(t) {
     var dn = dnesD();
-    if (!t.termin) return '<span class="c">bez termínu</span>';
+    if (!t.termin) return '<span class="c">bez data</span>';
     if (t.termin < dn) return '<span class="po">' + dm(t.termin) + '</span>';
     if (t.termin === dn) return '<span class="dnes">dnes</span>';
     return dm(t.termin);
@@ -79,7 +83,7 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
   function radekUkol(t) {
     var pd = t.priorita >= 4 ? 'bad' : t.priorita === 3 ? 'todo' : '';
     return '<tr><td><span class="dot ' + pd + '"></span><a href="' + TD(t) + '" target="_blank" rel="noopener">' + esc(t.nazev) + '</a>' +
-      (t.popis ? '<span class="sub">' + esc(t.popis.length > 140 ? t.popis.slice(0, 140) + '…' : t.popis) + '</span>' : '') + '</td>' +
+      (t.popis ? '<span class="sub cl">' + esc(t.popis) + '</span>' : '') + '</td>' +
       '<td class="n">' + termin(t) + (t.komentare ? '<span class="sub">💬 ' + t.komentare + '</span>' : '') + '</td></tr>';
   }
   function hezky(t) { // „2026-12-08 06:43 – výpisy…“ → [text, „8. 12. 6:43“]
@@ -102,9 +106,9 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
       if (st === 'ok') ok++;
       var txt = ceka.length ? ceka.map(function (t) { return '<a href="' + TD(t) + '" target="_blank" rel="noopener">' + esc(t.nazev) + '</a>'; }).join('<br>') + (x[0] ? '<span class="sub">' + esc(x[0]) + '</span>' : '')
         : esc(x[0] || d[4]) + (!x[0] ? '' : '');
-      return '<tr' + (ceka.length ? ' class="hl"' : '') + '><td style="white-space:nowrap"><span class="dot ' + st + '"></span><b>' + d[0] + '</b><span class="sub" style="margin-left:17px">' + (x[1] ? 'ověřeno ' + x[1] : 'zatím bez záznamu') + '</span></td><td>' + txt + '</td></tr>';
+      return '<tr' + (ceka.length ? ' class="hl"' : '') + '><td><span class="dot ' + st + '"></span><b>' + d[0] + '</b><span class="sub" style="margin-left:17px">' + (x[1] ? 'ověřeno ' + x[1] : 'zatím bez záznamu') + '</span></td><td>' + txt + '</td></tr>';
     });
-    return { ok: ok, html: '<table><thead><tr><th>Banka</th><th>Stav</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' };
+    return { ok: ok, html: '<table class="bk"><thead><tr><th>Banka</th><th>Stav</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' };
   }
   function render() {
     var el = document.getElementById('uk-obsah');
