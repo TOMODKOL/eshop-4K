@@ -153,7 +153,7 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
     P += '<details><summary>Všechny úlohy (' + ul.length + ')</summary><table><thead><tr><th>Úloha</th><th class="n hide-s">Poslední</th><th class="n">Další</th></tr></thead><tbody>' + ul.map(function (u) {
       var st = u.stav === 'Running' ? 'todo' : (u.vysledek && [267009, 267011, 267014].indexOf(u.vysledek) < 0) ? 'bad' : 'ok';
       return '<tr><td><span class="dot ' + st + '"></span>' + esc(u.nazev) + '</td><td class="c n hide-s">' + kdy(u.posledni) + '</td><td class="c n">' + kdy(u.dalsi) + '</td></tr>'; }).join('') + '</tbody></table></details></section>';
-    h += '<div class="two"><div class="stk">' + L + P + '</div><div class="stk">' + F + B + '</div></div>';
+    h += '<div class="two"><div class="stk">' + L + '</div><div class="stk">' + F + B + P + '</div></div>';
     el.innerHTML = h;
     stari();
   }
