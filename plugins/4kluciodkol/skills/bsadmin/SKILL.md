@@ -346,7 +346,7 @@ U Tomáše na Macu leží pracovní kopie ve Stažených (`~/Downloads`, soubory
 - **Žádné abstrakce**, pokud o ně někdo výslovně nepožádá. Logo vždy z originálního souboru.
 - **Grafické prvky webu:**
   - šipka → z loga v drobečkové navigaci
-  - přeškrtnutá cena šikmo – čára vede zleva shora doprava dolů (ne zleva zdola nahoru)
+  - přeškrtnutá cena šikmo, všude stejně jako na e-shopu – čára vede zleva zdola doprava nahoru (asi −14°), ne vodorovně (Tomáš 9. 12. 2026, nahrazuje dřívější směr)
   - žlutý štítek slevy #ffc524 a zelená „skladem“, jen na webu
   - „4 KLUCI → RADÍ“: slovo za šipkou písmem Slanted, obrysem
 - **Responzivita:** web musí fungovat na iPhonu i na desktopu.
