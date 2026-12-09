@@ -99,6 +99,14 @@
         while (w > cw + 0.5 && f > min) { f -= 0.5; v.style.fontSize = f + 'px'; w = put(); }
       });
     });
+    // QR kód kol: na všech cenovkách stejně velký (23 mm před zvětšením na A6 = asi 26 mm na papíře); menší jen když se nevejde
+    [].forEach.call(root.querySelectorAll('.cv-kola .cv-in'), function (inn) {
+      var q = inn.querySelector('.cv-qr'), sp = inn.querySelector('.cv-specs'); if (!q || !sp) return;
+      var mm = inn.offsetWidth / 130, pad = parseFloat(getComputedStyle(inn).paddingBottom);
+      var free = inn.offsetHeight - pad - (sp.offsetTop + sp.offsetHeight) - 1.5 * mm;
+      var h = Math.max(18 * mm, Math.min(23 * mm, free));
+      q.style.height = q.style.width = h + 'px';
+    });
     [].forEach.call(root.querySelectorAll('.cv-model'), function (m) {
       var s = m.firstElementChild, w = m.clientWidth, f = parseFloat(getComputedStyle(m).fontSize), min = f * 0.5;
       m.style.fontSize = '';
