@@ -19,6 +19,7 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
 #uk .kpi .bad{background:var(--red-soft);box-shadow:inset 0 3px 0 var(--red)}#uk .kpi .bad b{color:var(--red)}
 #uk .kpi .ok{box-shadow:inset 0 3px 0 var(--green)}
 #uk .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+#uk .stk{display:flex;flex-direction:column;gap:14px;min-width:0}
 #uk .pan{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
 #uk .pan>h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;padding:12px 16px;border-bottom:1px solid var(--line2);font-family:"FK Screamer",Impact,sans-serif;font-weight:400;font-size:22px;line-height:1;letter-spacing:.01em}
 #uk .pan>h2 small{font-family:inherit;font:12px/1.2 "Good Sans",sans-serif;color:var(--muted);letter-spacing:0}
@@ -130,26 +131,29 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
       '<div class="' + (bk.ok === 5 ? 'ok' : 'todo') + '"><span class="l">Banky v pořádku</span><b>' + bk.ok + ' / 5</b><span class="s">Fio · Oberbank · GP · ZAS · Revolut</span></div>' +
       '<div class="' + (chyb ? 'bad' : 'ok') + '"><span class="l">Pomocník KANCL</span><b>' + (chyb ? chyb : 'OK') + '</b><span class="s">' + (chyb ? 'chyb k řešení' : ul.length + ' úloh bez chyby') + '</span></div></div>';
     // úkoly + banky
-    h += '<div class="two"><section class="pan"><h2>Čeká na vás <small>Todoist · projekt Otík</small></h2>';
-    h += hned.length ? '<table><thead><tr><th>Úkol</th><th class="n">Termín</th></tr></thead><tbody>' + hned.map(radekUkol).join('') + '</tbody></table>' : '<p class="empty ok">✓ Nic nečeká – Otík zvládá vše sám.</p>';
-    if (pozdeji.length) h += '<details><summary>Později (' + pozdeji.length + ')</summary><table><tbody>' + pozdeji.map(radekUkol).join('') + '</tbody></table></details>';
-    h += '</section><section class="pan"><h2>Banky a platby</h2>' + bk.html + '</section></div>';
+    var L = '<section class="pan"><h2>Čeká na vás <small>Todoist · projekt Otík</small></h2>';
+    L += hned.length ? '<table><thead><tr><th>Úkol</th><th class="n">Termín</th></tr></thead><tbody>' + hned.map(radekUkol).join('') + '</tbody></table>' : '<p class="empty ok">✓ Nic nečeká – Otík zvládá vše sám.</p>';
+    if (pozdeji.length) L += '<details><summary>Později (' + pozdeji.length + ')</summary><table><tbody>' + pozdeji.map(radekUkol).join('') + '</tbody></table></details>';
+    L += '</section>';
+    var B = '<section class="pan"><h2>Banky a platby</h2>' + bk.html + '</section>';
     // faktury + pomocník
-    h += '<div class="two"><section class="pan"><h2>Faktury <small>' + esc(f.bezi && f.bezi !== 'hotovo' ? 'Otík právě zpracovává (od ' + f.bezi + ')' : 'zpracování každou hodinu po–so') + '</small></h2>';
-    if (odl.length) h += '<table><thead><tr><th>Čeká na vaši odpověď</th><th class="n">Od</th></tr></thead><tbody>' + odl.map(function (o) {
+    var F = '<section class="pan"><h2>Faktury <small>' + esc(f.bezi && f.bezi !== 'hotovo' ? 'Otík právě zpracovává (od ' + f.bezi + ')' : 'zpracování každou hodinu po–so') + '</small></h2>';
+    if (odl.length) F += '<table><thead><tr><th>Čeká na vaši odpověď</th><th class="n">Od</th></tr></thead><tbody>' + odl.map(function (o) {
       return '<tr class="hl"><td><span class="dot todo"></span>' + esc(o.text) + '</td><td class="c n">' + (o.od ? dm(o.od) : '') + '</td></tr>'; }).join('') + '</tbody></table>';
     var pol = f.polozky || [];
-    h += pol.length ? '<table><thead><tr><th>Navedeno dnes (' + pol.length + ')</th></tr></thead><tbody>' + pol.map(function (p) { return '<tr><td><span class="dot ok"></span>' + esc(p.text) + '</td></tr>'; }).join('') + '</tbody></table>'
+    F += pol.length ? '<table><thead><tr><th>Navedeno dnes (' + pol.length + ')</th></tr></thead><tbody>' + pol.map(function (p) { return '<tr><td><span class="dot ok"></span>' + esc(p.text) + '</td></tr>'; }).join('') + '</tbody></table>'
       : '<p class="empty">Dnes zatím nic navedeno.</p>';
-    if ((f.nefaktura || 0) + (f.uz || 0)) h += '<p class="empty">Další dokumenty dnes: ' + (f.nefaktura || 0) + '× není faktura, ' + (f.uz || 0) + '× už v Pohodě.</p>';
-    h += '</section><section class="pan"><h2>Pomocník na KANCL <small>mServer odpověděl ' + kdy(ms.posledni_odpoved) + '</small></h2>';
+    if ((f.nefaktura || 0) + (f.uz || 0)) F += '<p class="empty">Další dokumenty dnes: ' + (f.nefaktura || 0) + '× není faktura, ' + (f.uz || 0) + '× už v Pohodě.</p>';
+    F += '</section>';
+    var P = '<section class="pan"><h2>Pomocník na KANCL <small>mServer odpověděl ' + kdy(ms.posledni_odpoved) + '</small></h2>';
     var rows = spatne.map(function (u) { return '<tr class="hl"><td><span class="dot bad"></span><b>' + esc(u.nazev) + '</b><span class="sub">kód ' + u.vysledek + '</span></td><td class="c n">' + kdy(u.posledni) + '</td></tr>'; });
     if (ms.chyby_dnes) rows.push('<tr class="hl"><td><span class="dot bad"></span><b>mServer</b><span class="sub">' + ms.chyby_dnes + ' chybových odpovědí dnes</span></td><td></td></tr>');
     ch.forEach(function (c) { rows.push('<tr class="hl"><td colspan="2"><span class="dot bad"></span>' + esc(c) + '</td></tr>'); });
-    h += rows.length ? '<table><thead><tr><th>Chyba</th><th class="n">Kdy</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' : '<p class="empty ok">✓ Všechny úlohy doběhly bez chyby.</p>';
-    h += '<details><summary>Všechny úlohy (' + ul.length + ')</summary><table><thead><tr><th>Úloha</th><th class="n hide-s">Poslední</th><th class="n">Další</th></tr></thead><tbody>' + ul.map(function (u) {
+    P += rows.length ? '<table><thead><tr><th>Chyba</th><th class="n">Kdy</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' : '<p class="empty ok">✓ Všechny úlohy doběhly bez chyby.</p>';
+    P += '<details><summary>Všechny úlohy (' + ul.length + ')</summary><table><thead><tr><th>Úloha</th><th class="n hide-s">Poslední</th><th class="n">Další</th></tr></thead><tbody>' + ul.map(function (u) {
       var st = u.stav === 'Running' ? 'todo' : (u.vysledek && [267009, 267011, 267014].indexOf(u.vysledek) < 0) ? 'bad' : 'ok';
-      return '<tr><td><span class="dot ' + st + '"></span>' + esc(u.nazev) + '</td><td class="c n hide-s">' + kdy(u.posledni) + '</td><td class="c n">' + kdy(u.dalsi) + '</td></tr>'; }).join('') + '</tbody></table></details></section></div>';
+      return '<tr><td><span class="dot ' + st + '"></span>' + esc(u.nazev) + '</td><td class="c n hide-s">' + kdy(u.posledni) + '</td><td class="c n">' + kdy(u.dalsi) + '</td></tr>'; }).join('') + '</tbody></table></details></section>';
+    h += '<div class="two"><div class="stk">' + L + P + '</div><div class="stk">' + F + B + '</div></div>';
     el.innerHTML = h;
     stari();
   }
