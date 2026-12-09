@@ -1,19 +1,7 @@
 /* 4K – BLACK FRIDAY: kód z HLAVNÍHO CSS (Nastavení aplikace → expertní → Vlastní HTML → Všechny stránky → Vlastní CSS styly).
-   Při akci VLOŽIT NA KONEC hlavního CSS, po akci smazat. Odebráno 9. 12. 2026. */
+   Při akci VLOŽIT NA KONEC hlavního CSS, po akci smazat. Odebráno 9. 12. 2026.
+   Barvy položky BLACK FRIDAY v menu (dříve tady, RJ/164318) jsou od 9. 12. 2026 ve stylesheetu „4K - Black Friday menu“. */
 
-/* RJ/164318 */
-.MenuCategoriesRwdView.v1.big ul.root>li.cs_blackfriday,
-.MenuCategoriesRwdView.v1.big ul.root>li.cs_blackfriday:hover {
-    background-color: #000 !important;
-}
-.MenuCategoriesRwdView.v1.big ul.root>li.cs_blackfriday a,
-.MenuCategoriesRwdView.v1.big ul.root>li.cs_blackfriday a span {
-    color: #FFC524 !important;
-}
-.MenuCategoriesRwdView.v1.big ul.root>li.cs_blackfriday:hover a,
-.MenuCategoriesRwdView.v1.big ul.root>li.cs_blackfriday:hover a span {
-    color: #FFE066 !important;
-}
 /* 4K – filtr Výprodej přejmenovat na BLACK FRIDAY (po akci smazat) */
 .SimpleFilterView label.flag03 span {
     font-size: 0 !important;
