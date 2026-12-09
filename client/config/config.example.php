@@ -20,7 +20,7 @@ return [
     'modules' => [
         'vratky' => true,
         'hlidac' => true,
-        'cenovky' => false,
+        'cenovky' => true,
         'servis' => false,
     ],
 

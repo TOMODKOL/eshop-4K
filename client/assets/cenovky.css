@@ -1,0 +1,58 @@
+/* Cenovky 4 KLUCI OD KOL – vzhled cenovek (stejný v náhledu i při tisku). Rozměry v mm. */
+@font-face{font-family:CvS;src:url("fonts/FKScreamer-Upright.ttf") format("truetype")}
+@font-face{font-family:CvSS;src:url("fonts/FKScreamer-Slanted.ttf") format("truetype")}
+@font-face{font-family:CvG;font-weight:400;src:url("fonts/GoodSans-Regular.ttf") format("truetype")}
+@font-face{font-family:CvG;font-weight:500;src:url("fonts/GoodSans-Medium.ttf") format("truetype")}
+
+.cv-tag,.cv-tag *{box-sizing:border-box}
+.cv-tag{font-family:CvG;color:#000;background:#fff;-webkit-font-smoothing:antialiased;line-height:normal;text-align:left}
+
+/* ---------- KOLA: A6 na šířku (148,5 × 105 mm), potisk od horního okraje, dole místo na klip ---------- */
+.cv-kola{width:148.5mm;height:105mm;display:flex;justify-content:center;padding-top:6.5mm;overflow:hidden}
+.cv-kola .cv-in{width:130mm;height:75.4mm;flex:none;transform:scale(1.1387);transform-origin:top center;padding:0 5.5mm 4.5mm;display:flex;flex-direction:column}
+.cv-kola .cv-top{padding-bottom:2mm;border-bottom:.5mm solid #000}
+.cv-kola .cv-brand{font-size:5mm;line-height:1;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
+.cv-kola .cv-model{font-family:CvSS;font-size:13.5mm;line-height:.95;margin-top:3mm;text-transform:uppercase;white-space:nowrap}
+.cv-kola .cv-specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:3.5mm;border-top:.25mm solid #000;border-bottom:.25mm solid #000}
+.cv-kola .cv-sp{padding:1.8mm 2mm 1.8mm 0;margin-right:2mm;border-right:.25mm solid #000;min-width:0}
+.cv-kola .cv-sp:last-child{border-right:0;margin-right:0}
+.cv-kola .cv-l{font-size:3mm;line-height:1.1}
+.cv-kola .cv-v{font-family:CvS;font-size:5.2mm;line-height:1;margin-top:.8mm;overflow-wrap:anywhere}
+.cv-kola .cv-grow{flex:1}
+.cv-kola .cv-bottom{display:flex;align-items:stretch;justify-content:space-between;gap:3mm}
+.cv-kola .cv-pr{display:flex;flex-direction:column;gap:1.5mm}
+.cv-kola .cv-sale{display:flex;align-items:center;gap:2.5mm}
+.cv-kola .cv-badge{background:#000;color:#fff;font-family:CvS;font-size:5.5mm;line-height:1;padding:.8mm 2mm .5mm}
+.cv-kola .cv-old{font-size:4.5mm;position:relative;display:inline-block}
+.cv-kola .cv-old::after{content:'';position:absolute;left:-.5mm;right:-.5mm;top:40%;border-top:.3mm solid #000;transform:rotate(11deg)}
+.cv-kola .cv-price{font-family:CvS;font-size:15mm;line-height:.85;white-space:nowrap}
+.cv-kola .cv-q{display:flex;align-items:flex-start;gap:2.5mm}
+.cv-kola .cv-qt{align-self:flex-end;font-size:3mm;line-height:1.25;text-align:right}
+.cv-kola .cv-qr{height:calc(100% + .8mm);width:auto;aspect-ratio:1/1;display:block}
+
+/* ---------- PŘILBY (100 × 50 mm) a TRETRY (100 × 70 mm): logo s linkou, model, cena, QR ---------- */
+.cv-prilby,.cv-tretry{width:100mm;position:relative;padding:4.5mm 5mm;overflow:hidden;outline:.1mm solid #999;outline-offset:-.05mm}
+.cv-prilby{height:50mm}.cv-tretry{height:70mm}
+.cv-prilby .cv-top,.cv-tretry .cv-top{display:flex;justify-content:space-between;align-items:center;height:8mm;padding-bottom:2mm;border-bottom:.35mm solid #000;box-sizing:content-box}
+.cv-prilby .cv-logo,.cv-tretry .cv-logo{height:7.5mm;display:block;max-width:60mm;object-fit:contain;object-position:left center}
+.cv-prilby .cv-bt,.cv-tretry .cv-bt{font-size:6.5mm;height:7.5mm;display:flex;align-items:center;font-weight:500;letter-spacing:.12em;text-transform:uppercase;line-height:1}
+.cv-prilby .cv-cat,.cv-tretry .cv-cat{font-size:3.4mm;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.cv-prilby .cv-model,.cv-tretry .cv-model{font-family:CvSS;font-size:11.5mm;line-height:1;text-transform:uppercase;white-space:nowrap;margin-top:3mm;height:11mm}
+.cv-prilby .cv-bot,.cv-tretry .cv-bot{position:absolute;left:5mm;right:5mm;bottom:4.5mm;display:flex;justify-content:space-between;align-items:flex-end;gap:2mm}
+.cv-prilby .cv-pr,.cv-tretry .cv-pr{display:flex;align-items:baseline;gap:3.2mm;white-space:nowrap;min-width:0}
+.cv-prilby .cv-price,.cv-tretry .cv-price{font-family:CvS;font-size:14mm;line-height:.8;white-space:nowrap}
+.cv-prilby .cv-old,.cv-tretry .cv-old{font-size:5.6mm;line-height:1;position:relative;display:inline-block}
+.cv-prilby .cv-old::after,.cv-tretry .cv-old::after{content:'';position:absolute;left:-.4mm;right:-.4mm;top:45%;border-top:.3mm solid #000;transform:rotate(9deg)}
+.cv-prilby .cv-qr,.cv-tretry .cv-qr{height:19mm;width:19mm;display:block;flex:none}
+.cv-tretry .cv-qr{height:20mm;width:20mm}
+
+/* ---------- archy A4 k tisku ---------- */
+.cv-page{position:relative;overflow:hidden;background:#fff;page-break-after:always;break-after:page}
+.cv-page:last-child{page-break-after:auto;break-after:auto}
+.cv-page.kola{width:297mm;height:210mm}
+.cv-page.kola .cv-grid{position:absolute;inset:0;display:grid;grid-template-columns:148.5mm 148.5mm;grid-template-rows:105mm 105mm}
+.cv-page.kola .cv-cut{position:absolute;background:#000;z-index:2}
+.cv-page .cv-kola{background:transparent}
+.cv-page.prilby,.cv-page.tretry{width:210mm;height:297mm}
+.cv-page.prilby .cv-grid{position:absolute;left:5mm;top:23.5mm;display:grid;grid-template-columns:100mm 100mm;grid-template-rows:repeat(5,50mm)}
+.cv-page.tretry .cv-grid{position:absolute;left:5mm;top:8.5mm;display:grid;grid-template-columns:100mm 100mm;grid-template-rows:repeat(4,70mm)}

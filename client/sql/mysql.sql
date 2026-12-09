@@ -203,3 +203,25 @@ CREATE TABLE IF NOT EXISTS hlidac_zpracovani (
   url VARCHAR(500) NOT NULL DEFAULT '',
   kdy DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+-- 4K Admin – modul Cenovky: uložené sady cenovek (kola, přilby, tretry)
+CREATE TABLE IF NOT EXISTS cenovky_sady (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nazev VARCHAR(190) NOT NULL,
+  typ VARCHAR(10) NOT NULL,
+  polozky MEDIUMTEXT NOT NULL,
+  vytvoril VARCHAR(100) NOT NULL DEFAULT '',
+  vytvoreno DATETIME NOT NULL,
+  upravil VARCHAR(100) NOT NULL DEFAULT '',
+  upraveno DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+-- schémata dlaždic na cenovkách kol (pořadí 4 údajů); kategorie = výchozí pro tuto kategorii kol
+CREATE TABLE IF NOT EXISTS cenovky_schemata (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nazev VARCHAR(120) NOT NULL,
+  kategorie VARCHAR(60) NOT NULL DEFAULT '',
+  dlazdice TEXT NOT NULL,
+  upravil VARCHAR(100) NOT NULL DEFAULT '',
+  upraveno DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;

@@ -30,7 +30,7 @@ final class Installer
     }
 
     /** Doplnění sloupců do už nainstalované databáze (na Forpsi). Značka v storage/ zajistí, že se to spustí jen jednou. */
-    public const SCHEMA = 19;
+    public const SCHEMA = 20;
 
     /** Tabulka plateb kartou (GP webpay) z sql/mysql.sql – pro doplnění do už nainstalované databáze. */
     public static function cardPaymentsSql(): string
@@ -113,6 +113,9 @@ final class Installer
             self::tableSql('hlidac_volby'),
             self::tableSql('hlidac_preceneno'),
             self::tableSql('hlidac_zpracovani'),
+            // v20: modul Cenovky
+            self::tableSql('cenovky_sady'),
+            self::tableSql('cenovky_schemata'),
         ];
         foreach ($cols as $sql) {
             try { Db::exec($sql); } catch (\Throwable $e) {
