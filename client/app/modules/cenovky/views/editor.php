@@ -104,12 +104,11 @@ $data = [
   <div class="card add">
     <label for="cv-q"><b>Přidat zboží z e-shopu</b></label>
     <div class="row">
-      <input id="cv-q" type="search" autocomplete="off" placeholder="Hledejte jako na e-shopu (např. topstone, fizik tretry) nebo vložte odkaz na kategorii či produkt">
+      <input id="cv-q" type="search" autocomplete="off" placeholder="<?= e(['kola' => 'Hledejte kola jako na e-shopu (např. topstone, woom)', 'prilby' => 'Hledejte přilby jako na e-shopu (např. poc, giro)', 'tretry' => 'Hledejte tretry jako na e-shopu (např. fizik, lake)'][$typ] ?? '') ?> nebo vložte odkaz na kategorii či produkt">
     </div>
     <div class="row cv-flt">
       <label class="ck"><input type="checkbox" id="cv-f-sklad"> Jen skladem na prodejně</label>
       <label class="ck"><input type="checkbox" id="cv-f-sleva"> Jen ve slevě</label>
-      <?php if ($typ === 'kola'): ?><label class="ck"><input type="checkbox" id="cv-f-ramy" checked> Skrýt rámy</label><?php endif; ?>
       <span class="hint" id="cv-hinfo" aria-live="polite"></span>
     </div>
     <div id="cv-res" class="cv-res"></div>

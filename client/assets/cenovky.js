@@ -123,8 +123,10 @@
     }).catch(function () { if (my === hseq) $('#cv-hinfo').textContent = 'Hledání se nepovedlo.'; });
   }
   function filtr() {
-    var sk = $('#cv-f-sklad').checked, sl = $('#cv-f-sleva').checked, rm = $('#cv-f-ramy') && $('#cv-f-ramy').checked;
-    return res.filter(function (x) { return (!sk || x.dost === 'Skladem') && (!sl || x.old > x.price) && (!rm || !/^rám\s/i.test(x.nazev)); });
+    var sk = $('#cv-f-sklad').checked, sl = $('#cv-f-sleva').checked;
+    // jen zboží, pro které je sada: kola (i dětská, elektro a odrážedla), přilby, tretry – podle názvu na e-shopu
+    var druh = { kola: /^(dětské\s+)?(elektro)?kolo\b|^odrážedlo\b/i, prilby: /^(dětská\s+)?(helma|přilba)\b/i, tretry: /^(zimní\s+)?tretry\b/i }[typ];
+    return res.filter(function (x) { return (!druh || druh.test(x.nazev)) && (!sk || x.dost === 'Skladem') && (!sl || x.old > x.price); });
   }
   function kresli() {
     var f = filtr(), uz = {};
@@ -139,14 +141,15 @@
         '<span class="d' + (x.dost === 'Skladem' ? ' ok' : '') + '">' + esc(x.dost) + '</span></button>';
     }).join('');
     var n = Object.keys(vybrane).length;
-    if (res.length) $('#cv-hinfo').textContent = 'Nalezeno ' + res.length + (f.length !== res.length ? ', po filtru ' + f.length : '') + ' · vybráno ' + n;
+    var nazvy = { kola: 'kol', prilby: 'přileb', tretry: 'tretr' }[typ];
+    if (res.length) $('#cv-hinfo').textContent = f.length ? 'Nalezeno ' + f.length + ' ' + nazvy + ' · vybráno ' + n : 'Žádné ' + ({ kola: 'kolo', prilby: 'přilba', tretry: 'tretry' }[typ]) + ' (nalezeno jiné zboží: ' + res.length + ')';
     else if (hq.value.trim().length >= 2 && !produktOdkazy(hq.value).length) $('#cv-hinfo').textContent = 'Nic nenalezeno.';
     $('.cv-resbar').hidden = !f.length && !produktOdkazy(hq.value).length;
     $('#cv-pridat').textContent = n ? 'Přidat vybrané (' + n + ')' : 'Přidat vybrané';
   }
   hq.addEventListener('input', function () { clearTimeout(htm); htm = setTimeout(hledat, 450); });
   hq.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); clearTimeout(htm); hledat(); } });
-  ['#cv-f-sklad', '#cv-f-sleva', '#cv-f-ramy'].forEach(function (s) { var el = $(s); if (el) el.addEventListener('change', kresli); });
+  ['#cv-f-sklad', '#cv-f-sleva'].forEach(function (s) { var el = $(s); if (el) el.addEventListener('change', kresli); });
   $('#cv-res').addEventListener('click', function (e) {
     var b = e.target.closest('.cv-r'); if (!b) return;
     var u = b.dataset.u; if (vybrane[u]) delete vybrane[u]; else vybrane[u] = 1;
