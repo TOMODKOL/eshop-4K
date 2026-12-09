@@ -27,8 +27,9 @@
 .cv-kola .cv-old::after{content:'';position:absolute;left:-.5mm;right:-.5mm;top:40%;border-top:.3mm solid #000;transform:rotate(11deg)}
 .cv-kola .cv-price{font-family:CvS;font-size:15mm;line-height:.85;white-space:nowrap}
 .cv-kola .cv-q{display:flex;align-items:flex-start;gap:2.5mm}
-.cv-kola .cv-qt{align-self:flex-end;font-size:3mm;line-height:1.25;text-align:right}
-.cv-kola .cv-q{align-items:flex-end}
+.cv-kola .cv-qt{align-self:flex-end;font-size:3mm;line-height:1.25;text-align:right;white-space:nowrap}
+.cv-kola .cv-q{align-items:flex-end;flex:none}
+.cv-kola .cv-pr{min-width:0}
 .cv-kola .cv-qr{height:23mm;width:23mm;display:block;flex:none;margin-bottom:-.6mm}
 
 /* ---------- PŘILBY (100 × 50 mm) a TRETRY (100 × 70 mm): logo s linkou, model, cena, QR ---------- */
