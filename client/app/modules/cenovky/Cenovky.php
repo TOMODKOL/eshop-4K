@@ -246,13 +246,27 @@ final class Cenovky
             $v = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags(str_replace(['<br>', '<br/>', '<br />'], ' ', $v)), ENT_QUOTES, 'UTF-8')));
             $l = rtrim($l, ': ');
             if ($l === '' || $v === '' || mb_strlen($l) > 40 || mb_strlen($v) > 160 || isset($out[$l])) return;
-            if (preg_match('/^(Model|Kód|Výrobce|SKU|EAN)$/u', $l)) return;
+            if (preg_match('/^(Model|Kód|Výrobce|SKU|EAN|Poznámka|Platforma|\*|GPSR.*)$/u', $l) || preg_match('/\d{3}/', $l)) return;
             $out[$l] = $v;
         };
         if (preg_match_all('#<span[^>]*>([^<]{1,40})</span>\s*<strong[^>]*>(.*?)</strong>#su', $h, $m, PREG_SET_ORDER)) foreach ($m as $x) $add($x[1], $x[2]);
         if (preg_match_all('#<tr[^>]*>\s*<t[hd][^>]*>(.*?)</t[hd]>\s*<td[^>]*>(.*?)</td>\s*</tr>#su', $h, $m, PREG_SET_ORDER)) foreach ($m as $x) $add($x[1], $x[2]);
         if (preg_match_all('#<dt[^>]*>(.*?)</dt>\s*<dd[^>]*>(.*?)</dd>#su', $h, $m, PREG_SET_ORDER)) foreach ($m as $x) $add($x[1], $x[2]);
+        // převody, když je e-shop nemá jako jeden údaj: převodník z klik + rozsah kazety → „46/30 × 11–36“
+        if (!isset($out['Převody']) && ($p = self::prevody($out)) !== '') $out['Převody'] = $p;
         return $out;
+    }
+
+    public static function prevody(array $v): string
+    {
+        $kl = (string) ($v['Převodník'] ?? $v['Kliky'] ?? '');
+        $ka = (string) ($v['Kazeta'] ?? $v['Pastorky'] ?? '');
+        if (!preg_match('#(\d{1,2})\s*[-–]\s*(\d{2})#u', $ka, $mz)) return '';
+        // převodník: „46/30“ nebo „40T“, jinak samostatné číslo 26–58 (ne délka klik v mm ani velikost v cm)
+        if (preg_match('#\b(\d{2}(?:/\d{2}){1,2})\b|\b(\d{2})\s*T\b#u', $kl, $m)) $zub = ($m[1] ?? '') !== '' ? $m[1] : $m[2];
+        elseif (preg_match('#\b(2[6-9]|[3-5]\d)\b(?!\s*(?:mm|cm|°|\.))#u', $kl, $m)) $zub = $m[1];
+        else return '';
+        return $zub . ' × ' . $mz[1] . '–' . $mz[2];
     }
 
     public static function vyplnDlazdice(array $labels, array $vybava, string $kat = ''): array

@@ -209,7 +209,17 @@
   function hodnota(it, lab) {
     var z = D.zdroje[lab] || [lab], v = it.vybava || {};
     for (var k = 0; k < z.length; k++) if (v[z[k]]) { var s = v[z[k]]; var c = s.indexOf(','); return (c > 2 && ['Věk', 'Výška'].indexOf(lab) < 0) ? s.slice(0, c) : s; }
+    if (lab === 'Převody') return prevody(v);
     return '';
+  }
+  function prevody(v) {
+    var kl = v['Převodník'] || v['Kliky'] || '', ka = v['Kazeta'] || v['Pastorky'] || '';
+    var m = ka.match(/(\d{1,2})\s*[-–]\s*(\d{2})/), z;
+    if (!m) return '';
+    var t = kl.match(/\b(\d{2}(?:\/\d{2}){1,2})\b|\b(\d{2})\s*T\b/);
+    if (t) z = t[1] || t[2];
+    else { var b = kl.match(/\b(2[6-9]|[3-5]\d)\b(?!\s*(?:mm|cm|°|\.))/); if (!b) return ''; z = b[1]; }
+    return z + ' × ' + m[1] + '–' + m[2];
   }
 
   // ---- tlačítka
@@ -255,6 +265,8 @@
     touch = null;
   });
 
+  // prázdné dlaždice doplnit, pokud už jde hodnotu dopočítat (např. převody z klik a kazety)
+  items.forEach(function (it) { (it.dlazdice || []).forEach(function (d) { if (!d[1]) d[1] = hodnota(it, d[0]); }); });
   draw();
   if (document.fonts) Promise.all(['10px CvS', '10px CvSS', '10px CvG', '500 10px CvG'].map(function (f) { return document.fonts.load(f); })).then(draw);
 })();
