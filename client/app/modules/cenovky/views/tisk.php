@@ -19,9 +19,9 @@ html,body{margin:0;background:#e9e9e6;font-family:CvG,Arial,sans-serif;color:#23
 .bar a{color:#fff}
 .bar .tip{opacity:.85}
 #archy{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}
-#archy .cv-page{box-shadow:0 2px 10px #0003;background:#d8b98f}
+#archy .cv-page{box-shadow:0 2px 10px #0003;background:#d8b98f;--cv-papir:#d8b98f}
 #archy .cv-tag{background:transparent}
-@media print{html,body{background:#fff}.bar{display:none}#archy{display:block;padding:0}#archy .cv-page{box-shadow:none;background:#fff}}
+@media print{html,body{background:#fff}.bar{display:none}#archy{display:block;padding:0}#archy .cv-page{box-shadow:none;background:#fff;--cv-papir:#fff}}
 </style></head>
 <body>
 <div class="bar">

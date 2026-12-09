@@ -22,7 +22,8 @@
 .cv-kola .cv-bottom{display:flex;align-items:stretch;justify-content:space-between;gap:3mm}
 .cv-kola .cv-pr{display:flex;flex-direction:column;gap:1.5mm}
 .cv-kola .cv-sale{display:flex;align-items:center;gap:2.5mm}
-.cv-kola .cv-badge{background:#000;color:#fff;font-family:CvS;font-size:5.5mm;line-height:1;padding:.8mm 2mm .5mm}
+/* štítek slevy: bílé písmo = nepotištěný papír (v náhledu barva kraftu, při tisku se netiskne) */
+.cv-kola .cv-badge{background:#000;color:var(--cv-papir,#fff);font-family:CvS;font-size:5.5mm;line-height:1;padding:.35mm 2mm .85mm;display:inline-flex;align-items:center}
 .cv-kola .cv-old{font-size:4.5mm;position:relative;display:inline-block}
 /* přeškrtnutí jako na e-shopu: šikmo zleva zdola doprava nahoru (-14°) */
 .cv-kola .cv-old{padding:0 .7mm}
