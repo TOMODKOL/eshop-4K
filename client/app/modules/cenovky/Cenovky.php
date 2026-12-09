@@ -221,6 +221,7 @@ final class Cenovky
             $kat = self::kategorieKola($crumbs);
             $it['kategorie'] = $kat;
             $it['dlazdice'] = self::vyplnDlazdice(self::dlazdiceKategorie($kat), $vybava, $kat);
+            $it['navrhy'] = self::navrhy($vybava, $kat);
             $it['qr'] = $path;
             $it['barvy'] = 1;
         } else {
@@ -271,16 +272,64 @@ final class Cenovky
 
     public static function vyplnDlazdice(array $labels, array $vybava, string $kat = ''): array
     {
-        $out = [];
-        foreach ($labels as $l) {
-            $v = '';
-            foreach (self::ZDROJE[$l] ?? [$l] as $src) {
-                if (isset($vybava[$src])) { $v = $vybava[$src]; break; }
+        $n = self::navrhy($vybava, $kat);
+        return array_map(fn($l) => [$l, $n[$l] ?? self::zkrat($l, self::najdi($l, $vybava))], $labels);
+    }
+
+    private static function najdi(string $l, array $v): string
+    {
+        foreach (self::ZDROJE[$l] ?? [$l] as $src) if (isset($v[$src]) && $v[$src] !== '') return (string) $v[$src];
+        return '';
+    }
+
+    /** Hodnoty dlaždic podle pravidel cenovek (krátce, se značkou, zdvih za tečkou). Kolega je může přepsat. */
+    public static function navrhy(array $v, string $kat = ''): array
+    {
+        $n = [];
+        $odpr = str_contains($kat, 'celoodpružen');
+        $zdvih = self::najdi('Zdvih', $v);                       // „120/120 mm“ = vpředu / vzadu
+        $zz = preg_match('#(\d{2,3})\s*/\s*(\d{2,3})#', $zdvih, $m) ? [(int) $m[1], (int) $m[2]] : (preg_match('#(\d{2,3})#', $zdvih, $m) ? [(int) $m[1], (int) $m[1]] : [0, 0]);
+        // rám: materiál, u celoodpružených i zadní zdvih
+        $ram = self::zkrat('Rám', self::najdi('Rám', $v));
+        if ($ram !== '' && $odpr && $zz[1]) $ram .= ' · ' . $zz[1] . ' mm';
+        if ($ram !== '') $n['Rám'] = $ram;
+        // vidlice: model + zdvih
+        $vr = self::najdi('Vidlice', $v);
+        if ($vr !== '') {
+            $nm = self::zkrat('Vidlice', $vr);
+            $t = 0;
+            if (preg_match('#\s(\d{2,3})$#', $nm, $m)) {   // „Lefty Ocho Alloy 120“
+                $t = (int) $m[1];
+                $nm = trim((string) preg_replace('#\s+(Alloy|Carbon)$#i', '', trim(substr($nm, 0, -strlen($m[0])))));
+            } elseif (preg_match('#\b(\d{2,3})\s*mm\b(?!\s*(?:offset|steerer|axle))#i', $vr, $m) && (int) $m[1] >= 60) {
+                $t = (int) $m[1];
             }
-            if ($v === '' && $l === 'Převody' && $kat === 'Dětská') $v = 'Bez převodů';
-            $out[] = [$l, self::zkrat($l, $v)];
+            $nm = trim((string) preg_replace('#\s*\b\d{2,3}\s*mm\b#', '', $nm));
+            if (!$t && $zz[0] && !preg_match('#carbon|rigid|pevn#i', $nm)) $t = $zz[0];
+            $n['Vidlice'] = $nm . ($t && $t >= 40 ? ' · ' . $t . ' mm' : '');
         }
-        return $out;
+        // sada / přehazovačka: značka + skupina, bez doplňků
+        foreach (['Sada' => ['Řazení', 'Sada', 'Skupina', 'Přehazovačka'], 'Přehazovačka' => ['Přehazovačka', 'Řazení']] as $l => $src) {
+            foreach ($src as $k) if (!empty($v[$k])) { $n[$l] = self::cistitSkupinu(self::zkrat($l, (string) $v[$k])); break; }
+        }
+        $mot = self::najdi('Motor', $v);
+        if ($mot !== '') $n['Motor'] = self::zkrat('Motor', $mot);
+        $bat = self::najdi('Baterie', $v);
+        if ($bat !== '') $n['Baterie'] = preg_match('#(\d{3,4})\s*Wh#i', $bat, $m) ? $m[1] . ' Wh' : self::zkrat('Baterie', $bat);
+        $raf = self::najdi('Ráfky', $v);
+        if ($raf !== '') $n['Ráfky'] = trim((string) preg_replace('#,.*$#u', '', $raf));
+        $p = (string) ($v['Převody'] ?? '');
+        if ($p === '') $p = self::prevody($v);
+        if ($p === '' && in_array($kat, ['Dětská', 'Odrážedla'], true)) $p = 'Bez převodů';
+        if ($p !== '') $n['Převody'] = $p;
+        return $n;
+    }
+
+    private static function cistitSkupinu(string $s): string
+    {
+        $s = (string) preg_replace('#\b(GS|SGS|SS|LinkGlide|T-Type|Shadow RD\+|wireless|electronic|Di2 electronic|\d{1,2}-speed|\d{1,2}s)\b#iu', '', $s);
+        $s = (string) preg_replace('#\bSram\b#iu', 'SRAM', $s);
+        return trim((string) preg_replace('#\s+#u', ' ', $s), " ,");
     }
 
     /** Hrubé zkrácení hodnoty pro dlaždici – kolega ji pak doladí. */

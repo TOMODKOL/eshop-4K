@@ -207,6 +207,7 @@
     redrawOne(i); ulozit();
   });
   function hodnota(it, lab) {
+    if (it.navrhy && it.navrhy[lab]) return it.navrhy[lab];
     var z = D.zdroje[lab] || [lab], v = it.vybava || {};
     for (var k = 0; k < z.length; k++) if (v[z[k]]) { var s = v[z[k]]; var c = s.indexOf(','); return (c > 2 && ['Věk', 'Výška'].indexOf(lab) < 0) ? s.slice(0, c) : s; }
     if (lab === 'Převody') return prevody(v);
