@@ -1,6 +1,6 @@
 <?php
 /** @var array $users */
-$MODS = array_filter(\App\Core\App::MODULES, fn($k) => cfg('modules.' . $k), ARRAY_FILTER_USE_KEY);
+$MODS = array_filter(\App\Core\App::MODULES, fn($v, $k) => cfg('modules.' . $k) && empty($v['admin']), ARRAY_FILTER_USE_BOTH);
 $me = \App\Core\Auth::user();
 ?>
 <style>

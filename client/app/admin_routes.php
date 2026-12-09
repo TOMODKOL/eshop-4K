@@ -81,6 +81,9 @@ Http::get('/admin', function () {
                 $cen = count(array_filter($d['zmeny'] ?? [], fn($x) => !isset($pr[$sid($x['d'] . '_' . $x['id'])])));
                 $parts = array_filter([$nov ? $nov . ' k rozhodnutí' : '', $cen ? $cen . ' k přecenění' : '']);
                 [$t['badge'], $t['tone']] = $parts ? [implode(' · ', $parts), 'todo'] : ['vše vyřízeno', 'ok'];
+            } elseif ($m === 'ukoly') {
+                $n = \App\Modules\Ukoly\Ukoly::cekaNaVas(\App\Modules\Ukoly\Ukoly::data());
+                [$t['badge'], $t['tone']] = $n ? [$n . ' čeká na vás', 'todo'] : ['nic na vás nečeká', 'ok'];
             }
         } catch (\Throwable) {}
         $tiles[] = $t;

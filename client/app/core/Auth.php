@@ -68,6 +68,7 @@ final class Auth
     {
         if (!isset(App::MODULES[$module]) || !Config::module($module)) return false;
         if (($u['role'] ?? '') === 'admin') return true;
+        if (!empty(App::MODULES[$module]['admin'])) return false;   // modul jen pro správce
         return in_array($module, self::grantedModules($u), true);
     }
 

@@ -21,6 +21,7 @@ return [
         'vratky' => true,
         'hlidac' => true,
         'cenovky' => true,
+        'ukoly' => true,
         'servis' => false,
     ],
 
