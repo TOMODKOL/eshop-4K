@@ -46,6 +46,11 @@
 #AttributeTabsFilter .SimpleFilter label.onlyOnStore::before,#AttributeTabsFilter .SimpleFilter label.onlyOnAnyStore::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#1f7a3a}
 #AttributeTabsFilter .SimpleFilter label.onlyOnAnyStore::before{background:#a85200}
 #AttributeTabsFilter .SimpleFilter label.onlyOnStore:has(input:checked)::before,#AttributeTabsFilter .SimpleFilter label.onlyOnAnyStore:has(input:checked)::before{box-shadow:0 0 0 2px #fff}
+/* Vyprodej (flag03): zluty jako stitek slevy, zapnuty naopak cerny se zlutym pismem; text uprostred (BSSHOP dava spanu margin-left 7,5px) - 9. 12. 2026 */
+#AttributeTabsFilter .SimpleFilter label.flag03{background:#FFC524;border-color:#FFC524;color:#231F20}
+#AttributeTabsFilter .SimpleFilter label.flag03:hover{border-color:#231F20}
+#AttributeTabsFilter .SimpleFilter label.flag03:has(input:checked){background:#231F20;border-color:#231F20;color:#FFC524}
+#AttributeTabsFilter .SimpleFilter label.flag03 span{margin:0!important}
 
 /* panel pod tlačítky (bílá karta) */
 #AttributeTabsFilter .page:not([data-pageid="0"]),#AttributeTabsFilter #PriceFilter{order:3!important;flex:0 1 720px;box-sizing:border-box;width:100%;max-width:720px;margin:6px 0 0!important;padding:22px!important;border:1px solid #e6e6e3!important;border-radius:10px!important;background:#fff!important;box-shadow:0 12px 32px rgba(35,31,32,.10)!important}
