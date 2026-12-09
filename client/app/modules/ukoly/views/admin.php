@@ -3,52 +3,50 @@
 $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP;
 ?>
 <style>
-#uk{gap:16px}
-#uk #uk-obsah{display:flex;flex-direction:column;gap:14px}
+#uk{gap:14px}
 #uk .hd{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:flex-end;justify-content:space-between}
-#uk .meta{color:var(--muted);font-size:13px}
-#uk .meta.stare{color:var(--red);font-weight:700}
-#uk h2{margin:0;font-family:"FK Screamer",Impact,sans-serif;font-weight:400;font-size:26px;line-height:1;letter-spacing:.01em}
-#uk .sec{display:flex;flex-direction:column;gap:10px}
-#uk .sec>.sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-#uk .sec>.sh .cnt{color:var(--muted);font-size:13px}
-#uk .ukol{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0;border-top:1px solid var(--line2)}
-#uk .ukol:first-of-type{border-top:0}
-#uk .ukol .p{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--line)}
-#uk .ukol .p.p4{background:var(--red)}#uk .ukol .p.p3{background:#e8a33d}#uk .ukol .p.p2{background:#4a7fd1}
-#uk .ukol a.n{font-weight:700;color:var(--ink);text-decoration:none}
-#uk .ukol a.n:hover{text-decoration:underline}
-#uk .ukol .d{color:var(--text);font-size:13px;line-height:1.45;grid-column:2;margin-top:2px}
-#uk .ukol .t{font-size:12px;font-weight:700;white-space:nowrap;color:var(--muted)}
-#uk .ukol .t.po{color:var(--red)}#uk .ukol .t.dnes{color:var(--ink)}
-#uk details>summary{cursor:pointer;color:var(--muted);font-size:14px;padding:6px 0;list-style:none}
+#uk .live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+#uk .live i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+#uk .live.stare{color:var(--red);border-color:var(--red)}#uk .live.stare i{background:var(--red)}
+#uk-obsah{display:flex;flex-direction:column;gap:14px}
+#uk .kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+#uk .kpi>div{padding:14px 16px;border-left:1px solid var(--line2);display:flex;flex-direction:column;gap:2px;min-width:0}
+#uk .kpi>div:first-child{border-left:0}
+#uk .kpi .l{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+#uk .kpi b{font-family:"FK Screamer",Impact,sans-serif;font-weight:400;font-size:44px;line-height:1.05;color:var(--ink)}
+#uk .kpi .s{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#uk .kpi .todo{background:var(--yel-soft);box-shadow:inset 0 3px 0 var(--yel)}
+#uk .kpi .bad{background:var(--red-soft);box-shadow:inset 0 3px 0 var(--red)}#uk .kpi .bad b{color:var(--red)}
+#uk .kpi .ok{box-shadow:inset 0 3px 0 var(--green)}
+#uk .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+#uk .pan{background:#fff;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+#uk .pan>h2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;padding:12px 16px;border-bottom:1px solid var(--line2);font-family:"FK Screamer",Impact,sans-serif;font-weight:400;font-size:22px;line-height:1;letter-spacing:.01em}
+#uk .pan>h2 small{font-family:inherit;font:12px/1.2 "Good Sans",sans-serif;color:var(--muted);letter-spacing:0}
+#uk table{width:100%;border-collapse:collapse;font-size:14px}
+#uk th{text-align:left;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:8px 16px;background:var(--soft);border-bottom:1px solid var(--line2)}
+#uk td{padding:9px 16px;border-bottom:1px solid var(--line2);vertical-align:top;line-height:1.4}
+#uk tr:last-child td{border-bottom:0}
+#uk td.n{white-space:nowrap;text-align:right}
+#uk td.c{white-space:nowrap;color:var(--muted);font-size:13px;letter-spacing:0}
+#uk td a{color:var(--ink);font-weight:700;text-decoration:none}#uk td a:hover{text-decoration:underline}
+#uk td .sub{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}
+#uk .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--off);margin-right:8px;vertical-align:1px}
+#uk .dot.ok{background:var(--green)}#uk .dot.todo{background:var(--yel)}#uk .dot.bad{background:var(--red)}
+#uk .po{color:var(--red);font-weight:700}#uk .dnes{color:var(--ink);font-weight:700}
+#uk tr.hl td{background:var(--yel-soft)}
+#uk .empty{padding:14px 16px;color:var(--muted);font-size:14px;margin:0}
+#uk .empty.ok{color:var(--green);font-weight:700}
+#uk details>summary{cursor:pointer;color:var(--muted);font-size:13px;padding:9px 16px;list-style:none;border-top:1px solid var(--line2)}
 #uk details>summary::-webkit-details-marker{display:none}
 #uk details>summary::before{content:'▸ '}#uk details[open]>summary::before{content:'▾ '}
-#uk .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
-#uk .num{display:flex;flex-direction:column;gap:2px;background:var(--soft);border-radius:var(--r-ctl);padding:12px 14px}
-#uk .num b{font-family:"FK Screamer",Impact,sans-serif;font-weight:400;font-size:40px;line-height:1}
-#uk .num span{font-size:13px;color:var(--muted)}
-#uk .num.todo{background:var(--yel-soft)}
-#uk .banka{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:var(--r-card);padding:14px;background:#fff}
-#uk .banka .bh{display:flex;justify-content:space-between;gap:8px;align-items:center}
-#uk .banka .bh b{font-size:16px}
-#uk .banka .bt{font-size:13px;color:var(--text);line-height:1.45}
-#uk .banka .bs{font-size:12px;color:var(--muted)}
-#uk .banka.todo{border-color:var(--yel);box-shadow:inset 0 0 0 1px var(--yel)}
-#uk .banka.bad{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
-#uk .tb.bad{background:#fdecea;color:var(--red)}
-#uk .row{padding:10px 0;border-top:1px solid var(--line2);font-size:14px;line-height:1.45}
-#uk .row:first-of-type{border-top:0}
-#uk .row .mut{color:var(--muted);font-size:12px}
-#uk .empty{color:var(--muted);font-size:14px;margin:0}
-#uk .ok-all{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--green)}
 #uk a:focus-visible,#uk summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-@media(max-width:640px){#uk .ukol{grid-template-columns:auto minmax(0,1fr)}#uk .ukol .t{grid-column:2}}
+@media(max-width:900px){#uk .two{grid-template-columns:1fr}#uk .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}#uk .kpi>div{border-top:1px solid var(--line2)}}
+@media(max-width:560px){#uk td,#uk th{padding-left:12px;padding-right:12px}#uk .hide-s{display:none}}
 </style>
 <div class="col wide" id="uk">
   <div class="hd">
     <?= claim('ŘEŠÍ') ?>
-    <span class="meta" id="uk-cas" aria-live="polite"></span>
+    <span class="live" id="uk-cas" aria-live="polite"><i></i><span></span></span>
   </div>
   <div id="uk-obsah"></div>
 </div>
@@ -70,88 +68,92 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
   };
   function ukoly(d) { return (d && d.todoist) || []; }
   function najdi(re) { return ukoly(data).filter(function (t) { return re.test(t.nazev); }); }
-  function ukol(t) {
-    var dn = dnesD(), tc = !t.termin ? '' : t.termin < dn ? 'po' : t.termin === dn ? 'dnes' : '';
-    var tt = !t.termin ? 'bez termínu' : t.termin < dn ? 'po termínu (' + dm(t.termin) + ')' : t.termin === dn ? 'dnes' : dm(t.termin);
-    return '<div class="ukol"><span class="p p' + (t.priorita || 1) + '" title="Priorita ' + (5 - (t.priorita || 1)) + '"></span>' +
-      '<a class="n" href="https://app.todoist.com/app/task/' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener">' + esc(t.nazev) + '</a>' +
-      '<span class="t ' + tc + '">' + tt + (t.komentare ? ' · 💬 ' + t.komentare : '') + '</span>' +
-      (t.popis ? '<div class="d">' + esc(t.popis) + '</div>' : '') + '</div>';
+  var TD = function (t) { return 'https://app.todoist.com/app/task/' + encodeURIComponent(t.id); };
+  function termin(t) {
+    var dn = dnesD();
+    if (!t.termin) return '<span class="c">bez termínu</span>';
+    if (t.termin < dn) return '<span class="po">' + dm(t.termin) + '</span>';
+    if (t.termin === dn) return '<span class="dnes">dnes</span>';
+    return dm(t.termin);
   }
-  // „2026-12-08 06:43 – výpisy v Pohodě…“ → „Výpisy v Pohodě… (ověřeno 8. 12. 6:43)“
-  function hezky(t) {
+  function radekUkol(t) {
+    var pd = t.priorita >= 4 ? 'bad' : t.priorita === 3 ? 'todo' : '';
+    return '<tr><td><span class="dot ' + pd + '"></span><a href="' + TD(t) + '" target="_blank" rel="noopener">' + esc(t.nazev) + '</a>' +
+      (t.popis ? '<span class="sub">' + esc(t.popis.length > 140 ? t.popis.slice(0, 140) + '…' : t.popis) + '</span>' : '') + '</td>' +
+      '<td class="n">' + termin(t) + (t.komentare ? '<span class="sub">💬 ' + t.komentare + '</span>' : '') + '</td></tr>';
+  }
+  function hezky(t) { // „2026-12-08 06:43 – výpisy…“ → [text, „8. 12. 6:43“]
     var m = /^(\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))? [–-] (.*)$/.exec(t || '');
-    if (!m) return esc(t);
-    var x = m[3].charAt(0).toUpperCase() + m[3].slice(1);
-    return esc(x) + ' <span class="bs">(ověřeno ' + (m[1] === dnesD() ? 'dnes' : dm(m[1])) + (m[2] ? ' ' + m[2] : '') + ')</span>';
+    if (!m) return [t || '', ''];
+    return [m[3].charAt(0).toUpperCase() + m[3].slice(1), (m[1] === dnesD() ? 'dnes' : dm(m[1])) + (m[2] ? ' ' + m[2] : '')];
   }
   function banky() {
-    var b = (data && data.banky) || {}, dn = dnesD(), h = new Date().getHours(), out = [];
-    function karta(nazev, o, stav, txt, ceka) {
-      var tone = ceka.length ? 'todo' : stav;
-      var badge = ceka.length ? '<span class="tb todo">čeká na vás</span>' : stav === 'bad' ? '<span class="tb bad">pozor</span>' : stav === 'ok' ? '<span class="tb ok">v Pohodě</span>' : '<span class="tb">čeká</span>';
-      out.push('<div class="banka ' + tone + '"><div class="bh"><b>' + nazev + '</b>' + badge + '</div>' +
-        '<div class="bt">' + hezky(txt) + '</div>' + (ceka.length ? ceka.map(function (t) { return '<div class="bt">→ <a href="https://app.todoist.com/app/task/' + encodeURIComponent(t.id) + '" target="_blank" rel="noopener">' + esc(t.nazev) + '</a></div>'; }).join('') : '') +
-        (o && o.soubor ? '<div class="bs">Poslední soubor: ' + kdy(o.soubor) + '</div>' : '') + '</div>');
-    }
-    var fio = b.fio || {};
-    karta('Fio', fio, fio.datum === dn ? 'ok' : (pracDnyZpet(fio.datum) <= 1 && h < 8 ? 'ok' : (fio.datum ? 'todo-x' : '')),
-      fio.text || 'Načítá se ráno a večer v pracovní dny (6:53 a 18:53).', najdi(/fio/i));
-    var ob = b.oberbank || {};
-    karta('Oberbank', ob, ob.datum === dn || pracDnyZpet(ob.datum) <= 1 ? 'ok' : 'bad', ob.text || 'Zatím žádná kontrola.', najdi(/oberbank/i));
-    var gp = b.gp || {};
-    karta('Global Payments', gp, gp.datum === dn || (h < 7 && pracDnyZpet(gp.datum) <= 1) ? 'ok' : 'todo-x', gp.text || 'Avíza se načítají v 6:47 a 17:47.', najdi(/uzavřít prodejky|global|GP\b/i));
-    var zs = b.zasilkovna || {};
-    karta('Zásilkovna', zs, zs.datum && pracDnyZpet(zs.datum) <= 6 ? 'ok' : 'todo-x', zs.text || 'Týdenní faktura s dobírkami (út–so v 9:27).', najdi(/zásilkovn/i));
-    var rv = b.revolut || {};
-    karta('Revolut', rv, rv.datum && rv.datum.slice(0, 7) === dn.slice(0, 7) ? 'ok' : '', rv.text || 'Výpis jednou měsíčně (kontrola 2.–6. den v měsíci).', najdi(/revolut/i));
-    return out.join('');
+    var b = (data && data.banky) || {}, dn = dnesD(), h = new Date().getHours();
+    var def = [
+      ['Fio', b.fio, /fio/i, function (o) { return o.datum === dn || (h < 8 && pracDnyZpet(o.datum) <= 1); }, 'Import po–pá 6:53 a 18:53'],
+      ['Oberbank', b.oberbank, /oberbank/i, function (o) { return o.datum === dn || pracDnyZpet(o.datum) <= 1; }, 'Kontrola po–pá 6:37 a 16:37'],
+      ['Global Payments', b.gp, /uzavřít prodejky|global payments/i, function (o) { return o.datum === dn || (h < 7 && pracDnyZpet(o.datum) <= 1); }, 'Avíza 6:47 a 17:47'],
+      ['Zásilkovna', b.zasilkovna, /zásilkovn/i, function (o) { return o.datum && pracDnyZpet(o.datum) <= 6; }, 'Týdenní faktura út–so 9:27'],
+      ['Revolut', b.revolut, /revolut/i, function (o) { return o.datum && o.datum.slice(0, 7) === dn.slice(0, 7); }, 'Výpis za měsíc, 2.–6. den']
+    ];
+    var ok = 0, rows = def.map(function (d) {
+      var o = d[1] || {}, ceka = najdi(d[2]), jeOk = !!d[3](o), x = hezky(o.text);
+      var st = ceka.length ? 'todo' : jeOk ? 'ok' : (o.datum ? 'bad' : '');
+      if (st === 'ok') ok++;
+      var txt = ceka.length ? ceka.map(function (t) { return '<a href="' + TD(t) + '" target="_blank" rel="noopener">' + esc(t.nazev) + '</a>'; }).join('<br>') + (x[0] ? '<span class="sub">' + esc(x[0]) + '</span>' : '')
+        : esc(x[0] || d[4]) + (!x[0] ? '' : '');
+      return '<tr' + (ceka.length ? ' class="hl"' : '') + '><td style="white-space:nowrap"><span class="dot ' + st + '"></span><b>' + d[0] + '</b><span class="sub" style="margin-left:17px">' + (x[1] ? 'ověřeno ' + x[1] : 'zatím bez záznamu') + '</span></td><td>' + txt + '</td></tr>';
+    });
+    return { ok: ok, html: '<table><thead><tr><th>Banka</th><th>Stav</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' };
   }
   function render() {
     var el = document.getElementById('uk-obsah');
-    if (!data) { el.innerHTML = '<div class="card"><p class="empty">Zatím žádná data. Pomocník na KANCL je posílá každých 5 minut (D:\\Pomocnik\\stav-ukoly.ps1).</p></div>'; return; }
+    if (!data) { el.innerHTML = '<div class="pan"><p class="empty">Zatím žádná data. Pomocník na KANCL je posílá každých 5 minut.</p></div>'; return; }
     var dn = dnesD(), vse = ukoly(data).slice().sort(function (a, b) {
       var ka = a.termin || '9', kb = b.termin || '9'; return ka < kb ? -1 : ka > kb ? 1 : (b.priorita || 1) - (a.priorita || 1);
     });
-    var hned = vse.filter(function (t) { return t.termin && t.termin <= dn; }), bez = vse.filter(function (t) { return !t.termin; }), pozdeji = vse.filter(function (t) { return t.termin && t.termin > dn; });
-    var f = data.faktury || {}, html = '';
-    // 1) čeká na vás
-    html += '<section class="card sec"><div class="sh"><h2>Čeká na vás</h2><span class="cnt">' + (hned.length + bez.length) + ' úkolů v Todoistu · projekt Otík</span></div>';
-    if (!hned.length && !bez.length) html += '<div class="ok-all">✓ Nic nečeká – Otík zvládá vše sám.</div>';
-    else html += hned.map(ukol).join('') + (bez.length ? '<details' + (hned.length ? '' : ' open') + '><summary>Bez termínu (' + bez.length + ')</summary>' + bez.map(ukol).join('') + '</details>' : '');
-    if (pozdeji.length) html += '<details><summary>Později (' + pozdeji.length + ')</summary>' + pozdeji.map(ukol).join('') + '</details>';
-    if ((f.odlozene || []).length) html += '<div class="row"><b>Faktury čekají na odpověď: ' + f.odlozene.length + '</b> <span class="mut">– seznam níže v části Faktury</span></div>';
-    html += '</section>';
-    // 2) faktury
-    html += '<section class="card sec"><div class="sh"><h2>Faktury dnes</h2><span class="cnt">' + esc(f.bezi && f.bezi !== 'hotovo' ? 'Otík právě zpracovává (od ' + f.bezi + ')' : 'Zpracování nových faktur běží každou hodinu po–so') + '</span></div>' +
-      '<div class="grid"><div class="num"><b>' + (f.navedeno || 0) + '</b><span>navedeno do Pohody</span></div>' +
-      '<div class="num' + ((f.odlozene || []).length ? ' todo' : '') + '"><b>' + (f.odlozene || []).length + '</b><span>čeká na odpověď (celkem)</span></div>' +
-      '<div class="num"><b>' + (f.fronta || 0) + '</b><span>nových ve frontě</span></div>' +
-      '<div class="num"><b>' + ((f.nefaktura || 0) + (f.uz || 0)) + '</b><span>dnes ne-faktury / už v Pohodě</span></div></div>';
-    if ((f.odlozene || []).length) html += '<details open><summary>Odložené – Otík potřebuje odpověď (' + f.odlozene.length + ')</summary>' + f.odlozene.map(function (o) {
-      return '<div class="row">' + esc(o.text) + (o.od ? ' <span class="mut">od ' + dm(o.od) + '</span>' : '') + '</div>'; }).join('') + '</details>';
-    if ((f.polozky || []).length) html += '<details><summary>Navedeno dnes (' + f.polozky.length + ')</summary>' + f.polozky.map(function (p) {
-      return '<div class="row">' + esc(p.text) + '</div>'; }).join('') + '</details>';
-    html += '</section>';
-    // 3) banky
-    html += '<section class="card sec"><div class="sh"><h2>Banky a platby</h2></div><div class="grid">' + banky() + '</div></section>';
-    // 4) pomocník
-    var ul = (data.ulohy || []), spatne = ul.filter(function (u) { return u.vysledek && u.vysledek !== 267009 && u.vysledek !== 267011 && u.vysledek !== 267014; });
-    var ms = data.mserver || {}, ch = data.chyby || [];
-    html += '<section class="card sec"><div class="sh"><h2>Pomocník na KANCL</h2><span class="cnt">' + ul.length + ' úloh v Plánovači · poslední odpověď mServeru ' + kdy(ms.posledni_odpoved) + '</span></div>';
-    if (!spatne.length && !ms.chyby_dnes && !ch.length) html += '<div class="ok-all">✓ Všechny úlohy doběhly bez chyby.</div>';
-    spatne.forEach(function (u) { html += '<div class="row"><span class="tb bad">chyba</span> <b>' + esc(u.nazev) + '</b> – poslední běh ' + kdy(u.posledni) + ', kód ' + u.vysledek + '</div>'; });
-    if (ms.chyby_dnes) html += '<div class="row"><span class="tb bad">mServer</span> dnes ' + ms.chyby_dnes + ' chybových odpovědí (složka mServer\\chyby)</div>';
-    ch.forEach(function (c) { html += '<div class="row"><span class="tb bad">chyba</span> ' + esc(c) + '</div>'; });
-    html += '<details><summary>Všechny úlohy</summary>' + ul.map(function (u) { return '<div class="row"><b>' + esc(u.nazev) + '</b> <span class="mut">poslední ' + kdy(u.posledni) + ' · další ' + kdy(u.dalsi) + ' · ' + esc(u.stav) + '</span></div>'; }).join('') + '</details></section>';
-    el.innerHTML = html;
+    var hned = vse.filter(function (t) { return !t.termin || t.termin <= dn; }), pozdeji = vse.filter(function (t) { return t.termin && t.termin > dn; });
+    var po = vse.filter(function (t) { return t.termin && t.termin < dn; }).length;
+    var f = data.faktury || {}, odl = f.odlozene || [], bk = banky();
+    var ul = data.ulohy || [], spatne = ul.filter(function (u) { return u.vysledek && [267009, 267011, 267014].indexOf(u.vysledek) < 0; });
+    var ms = data.mserver || {}, ch = data.chyby || [], chyb = spatne.length + (ms.chyby_dnes ? 1 : 0) + ch.length;
+    var h = '';
+    // KPI
+    h += '<div class="kpi">' +
+      '<div class="' + (hned.length ? 'todo' : 'ok') + '"><span class="l">Čeká na vás</span><b>' + hned.length + '</b><span class="s">' + (po ? po + ' po termínu' : hned.length ? 'úkolů v Todoistu' : 'nic nečeká') + '</span></div>' +
+      '<div class="ok"><span class="l">Faktury dnes</span><b>' + (f.navedeno || 0) + '</b><span class="s">navedeno do Pohody</span></div>' +
+      '<div class="' + (odl.length ? 'todo' : 'ok') + '"><span class="l">Faktury k odpovědi</span><b>' + odl.length + '</b><span class="s">' + (f.fronta ? f.fronta + ' nových ve frontě' : 'fronta prázdná') + '</span></div>' +
+      '<div class="' + (bk.ok === 5 ? 'ok' : 'todo') + '"><span class="l">Banky v pořádku</span><b>' + bk.ok + ' / 5</b><span class="s">Fio · Oberbank · GP · ZAS · Revolut</span></div>' +
+      '<div class="' + (chyb ? 'bad' : 'ok') + '"><span class="l">Pomocník KANCL</span><b>' + (chyb ? chyb : 'OK') + '</b><span class="s">' + (chyb ? 'chyb k řešení' : ul.length + ' úloh bez chyby') + '</span></div></div>';
+    // úkoly + banky
+    h += '<div class="two"><section class="pan"><h2>Čeká na vás <small>Todoist · projekt Otík</small></h2>';
+    h += hned.length ? '<table><thead><tr><th>Úkol</th><th class="n">Termín</th></tr></thead><tbody>' + hned.map(radekUkol).join('') + '</tbody></table>' : '<p class="empty ok">✓ Nic nečeká – Otík zvládá vše sám.</p>';
+    if (pozdeji.length) h += '<details><summary>Později (' + pozdeji.length + ')</summary><table><tbody>' + pozdeji.map(radekUkol).join('') + '</tbody></table></details>';
+    h += '</section><section class="pan"><h2>Banky a platby</h2>' + bk.html + '</section></div>';
+    // faktury + pomocník
+    h += '<div class="two"><section class="pan"><h2>Faktury <small>' + esc(f.bezi && f.bezi !== 'hotovo' ? 'Otík právě zpracovává (od ' + f.bezi + ')' : 'zpracování každou hodinu po–so') + '</small></h2>';
+    if (odl.length) h += '<table><thead><tr><th>Čeká na vaši odpověď</th><th class="n">Od</th></tr></thead><tbody>' + odl.map(function (o) {
+      return '<tr class="hl"><td><span class="dot todo"></span>' + esc(o.text) + '</td><td class="c n">' + (o.od ? dm(o.od) : '') + '</td></tr>'; }).join('') + '</tbody></table>';
+    var pol = f.polozky || [];
+    h += pol.length ? '<table><thead><tr><th>Navedeno dnes (' + pol.length + ')</th></tr></thead><tbody>' + pol.map(function (p) { return '<tr><td><span class="dot ok"></span>' + esc(p.text) + '</td></tr>'; }).join('') + '</tbody></table>'
+      : '<p class="empty">Dnes zatím nic navedeno.</p>';
+    if ((f.nefaktura || 0) + (f.uz || 0)) h += '<p class="empty">Další dokumenty dnes: ' + (f.nefaktura || 0) + '× není faktura, ' + (f.uz || 0) + '× už v Pohodě.</p>';
+    h += '</section><section class="pan"><h2>Pomocník na KANCL <small>mServer odpověděl ' + kdy(ms.posledni_odpoved) + '</small></h2>';
+    var rows = spatne.map(function (u) { return '<tr class="hl"><td><span class="dot bad"></span><b>' + esc(u.nazev) + '</b><span class="sub">kód ' + u.vysledek + '</span></td><td class="c n">' + kdy(u.posledni) + '</td></tr>'; });
+    if (ms.chyby_dnes) rows.push('<tr class="hl"><td><span class="dot bad"></span><b>mServer</b><span class="sub">' + ms.chyby_dnes + ' chybových odpovědí dnes</span></td><td></td></tr>');
+    ch.forEach(function (c) { rows.push('<tr class="hl"><td colspan="2"><span class="dot bad"></span>' + esc(c) + '</td></tr>'); });
+    h += rows.length ? '<table><thead><tr><th>Chyba</th><th class="n">Kdy</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' : '<p class="empty ok">✓ Všechny úlohy doběhly bez chyby.</p>';
+    h += '<details><summary>Všechny úlohy (' + ul.length + ')</summary><table><thead><tr><th>Úloha</th><th class="n hide-s">Poslední</th><th class="n">Další</th></tr></thead><tbody>' + ul.map(function (u) {
+      var st = u.stav === 'Running' ? 'todo' : (u.vysledek && [267009, 267011, 267014].indexOf(u.vysledek) < 0) ? 'bad' : 'ok';
+      return '<tr><td><span class="dot ' + st + '"></span>' + esc(u.nazev) + '</td><td class="c n hide-s">' + kdy(u.posledni) + '</td><td class="c n">' + kdy(u.dalsi) + '</td></tr>'; }).join('') + '</tbody></table></details></section></div>';
+    el.innerHTML = h;
     stari();
   }
   function stari() {
-    var c = document.getElementById('uk-cas'); if (!data) { c.textContent = ''; return; }
+    var c = document.getElementById('uk-cas'); if (!data) return;
     var t = new Date(data.vytvoreno), min = Math.round((Date.now() - t.getTime()) / 60000);
-    c.textContent = 'Aktualizováno ' + kdy(data.vytvoreno) + (min >= 1 ? ' (před ' + min + ' min)' : '') + (min > 15 ? ' – pomocník data neposílá, je KANCL zapnutý?' : '');
-    c.className = 'meta' + (min > 15 ? ' stare' : '');
+    c.querySelector('span').textContent = min > 15 ? 'Data z ' + kdy(data.vytvoreno) + ' – pomocník neposílá, je KANCL zapnutý?' : 'Aktualizováno ' + kdy(data.vytvoreno) + ' · obnovuje se samo';
+    c.className = 'live' + (min > 15 ? ' stare' : '');
   }
   function obnov() {
     fetch(URL_DATA, { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); })
