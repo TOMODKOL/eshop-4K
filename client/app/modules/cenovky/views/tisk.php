@@ -4,7 +4,7 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
 $typ = (string) $sada['typ'];
 $loga = array_map(fn($f) => basename($f, '.png'), glob(APP_ROOT . '/assets/cenovky/loga/*.png') ?: []);
 $size = $typ === 'kola' ? '297mm 210mm' : '210mm 297mm';
-$papir = $typ === 'kola' ? 'A4 na šířku, kraftový papír' : 'A4 na výšku';
+$papir = $typ === 'kola' ? 'A4 na šířku, kraftový papír' : 'A4 na výšku, kraftový papír';
 ?><!doctype html>
 <html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title><?= e($sada['nazev']) ?> – tisk cenovek</title>
@@ -19,8 +19,9 @@ html,body{margin:0;background:#e9e9e6;font-family:CvG,Arial,sans-serif;color:#23
 .bar a{color:#fff}
 .bar .tip{opacity:.85}
 #archy{display:flex;flex-direction:column;align-items:center;gap:16px;padding:20px}
-#archy .cv-page{box-shadow:0 2px 10px #0003}
-@media print{html,body{background:#fff}.bar{display:none}#archy{display:block;padding:0}#archy .cv-page{box-shadow:none}}
+#archy .cv-page{box-shadow:0 2px 10px #0003;background:#d8b98f}
+#archy .cv-tag{background:transparent}
+@media print{html,body{background:#fff}.bar{display:none}#archy{display:block;padding:0}#archy .cv-page{box-shadow:none;background:#fff}}
 </style></head>
 <body>
 <div class="bar">

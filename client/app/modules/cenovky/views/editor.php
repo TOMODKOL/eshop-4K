@@ -60,9 +60,10 @@ $data = [
 #cv-ed .cv-ia button.del{color:var(--red)}
 #cv-ed .cv-ib{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
 #cv-ed .cv-prev{position:relative;overflow:hidden;background:#c9a77c;border-radius:6px}
-#cv-ed .cv-prev-prilby,#cv-ed .cv-prev-tretry{background:#fff;max-width:420px}
+#cv-ed .cv-prev-prilby,#cv-ed .cv-prev-tretry{max-width:420px;background:none}
 #cv-ed .cv-sc{transform-origin:top left;width:max-content}
-#cv-ed .cv-prev-kola .cv-tag{background:#d8b98f}
+#cv-ed .cv-prev .cv-tag{background:#d8b98f}
+#cv-ed .cv-prev .cv-prilby,#cv-ed .cv-prev .cv-tretry{outline-color:#8a6d4a}
 #cv-ed .cv-form{display:flex;flex-direction:column;gap:10px}
 #cv-ed .cv-row{display:flex;gap:8px;flex-wrap:wrap}
 #cv-ed .cv-g{display:grid;gap:8px;align-items:end}

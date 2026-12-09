@@ -17,8 +17,8 @@ final class Cenovky
 
     public const TYPY = [
         'kola'   => ['nazev' => 'Kola',   'popis' => 'A6 na šířku, 4 ks na A4, kraftový papír'],
-        'prilby' => ['nazev' => 'Přilby', 'popis' => '10 × 5 cm, 10 ks na A4'],
-        'tretry' => ['nazev' => 'Tretry', 'popis' => '10 × 7 cm, 8 ks na A4'],
+        'prilby' => ['nazev' => 'Přilby', 'popis' => '10 × 5 cm, 10 ks na A4, kraftový papír'],
+        'tretry' => ['nazev' => 'Tretry', 'popis' => '10 × 7 cm, 8 ks na A4, kraftový papír'],
     ];
 
     /** Výchozí dlaždice podle kategorie kola (INSTRUKCE.md v repozitáři cenovky-4k). */
