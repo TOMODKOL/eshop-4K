@@ -175,3 +175,31 @@ CREATE TABLE IF NOT EXISTS card_payments (
   UNIQUE KEY card_order (order_number),
   KEY card_return (return_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+-- 4K Admin: Hlídač novinek a cen (data jsou v storage/hlidac/data.json, tady volby kolegů a stav zpracování)
+CREATE TABLE IF NOT EXISTS hlidac_volby (
+  id VARCHAR(160) NOT NULL PRIMARY KEY,
+  k VARCHAR(190) NOT NULL,
+  v VARCHAR(10) NOT NULL,
+  z VARCHAR(40) NOT NULL DEFAULT '',
+  zn VARCHAR(190) NOT NULL DEFAULT '',
+  n VARCHAR(500) NOT NULL DEFAULT '',
+  kdo VARCHAR(100) NOT NULL DEFAULT '',
+  kdy DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+CREATE TABLE IF NOT EXISTS hlidac_preceneno (
+  id VARCHAR(160) NOT NULL PRIMARY KEY,
+  kdo VARCHAR(100) NOT NULL DEFAULT '',
+  kdy DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+CREATE TABLE IF NOT EXISTS hlidac_zpracovani (
+  id VARCHAR(160) NOT NULL PRIMARY KEY,
+  stav VARCHAR(20) NOT NULL,
+  kdo VARCHAR(100) NOT NULL DEFAULT '',
+  pozn TEXT NULL,
+  karta VARCHAR(20) NOT NULL DEFAULT '',
+  url VARCHAR(500) NOT NULL DEFAULT '',
+  kdy DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;

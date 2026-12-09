@@ -30,13 +30,19 @@ final class Installer
     }
 
     /** Doplnění sloupců do už nainstalované databáze (na Forpsi). Značka v storage/ zajistí, že se to spustí jen jednou. */
-    public const SCHEMA = 18;
+    public const SCHEMA = 19;
 
     /** Tabulka plateb kartou (GP webpay) z sql/mysql.sql – pro doplnění do už nainstalované databáze. */
     public static function cardPaymentsSql(): string
     {
+        return self::tableSql('card_payments');
+    }
+
+    /** CREATE TABLE jedné tabulky z sql/mysql.sql – pro doplnění do už nainstalované databáze. */
+    public static function tableSql(string $table): string
+    {
         $sql = (string) file_get_contents(APP_ROOT . '/sql/mysql.sql');
-        if (!preg_match('/CREATE TABLE IF NOT EXISTS card_payments \(.*?\) ENGINE=InnoDB[^;]*;/s', $sql, $m)) throw new \RuntimeException('Chybí card_payments v mysql.sql');
+        if (!preg_match('/CREATE TABLE IF NOT EXISTS ' . preg_quote($table, '/') . ' \(.*?\) ENGINE=InnoDB[^;]*;/s', $sql, $m)) throw new \RuntimeException('Chybí ' . $table . ' v mysql.sql');
         return (string) Db::pdo()->getAttribute(\PDO::ATTR_DRIVER_NAME) === 'sqlite' ? self::toSqlite($m[0]) : $m[0];
     }
     public static function migrate(): void
@@ -103,6 +109,10 @@ final class Installer
             'ALTER TABLE orders ADD COLUMN shipping_paid DECIMAL(12,2) NOT NULL DEFAULT 0',
             // v18: 4K Admin – přístup kolegů po modulech (stávající kolegové mají Vratky)
             "ALTER TABLE users ADD COLUMN modules VARCHAR(255) NOT NULL DEFAULT 'vratky'",
+            // v19: modul Hlídač novinek a cen
+            self::tableSql('hlidac_volby'),
+            self::tableSql('hlidac_preceneno'),
+            self::tableSql('hlidac_zpracovani'),
         ];
         foreach ($cols as $sql) {
             try { Db::exec($sql); } catch (\Throwable $e) {
