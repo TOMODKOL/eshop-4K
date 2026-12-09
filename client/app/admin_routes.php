@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 
+use App\Core\App;
 use App\Core\Auth;
 use App\Core\Config;
 use App\Core\Db;
@@ -57,10 +58,21 @@ Http::post('/admin/odhlaseni', function () {
     Http::redirect('/admin/prihlaseni');
 });
 
+// ---- rozcestník 4K Admin: dlaždice modulů, do kterých kolega smí
 Http::get('/admin', function () {
-    Auth::require();
-    if (Config::module('vratky')) Http::redirect('/admin/vratky');
-    View::page('layout/message', ['title' => 'Administrace', 'text' => 'Zatím tu není zapnutý žádný modul.'], 'admin');
+    $u = Auth::require();
+    $tiles = [];
+    foreach (Auth::modulesFor($u) as $m) {
+        $t = App::MODULES[$m] + ['key' => $m, 'badge' => null];
+        if ($m === 'vratky') {
+            try {
+                $n = (int) Db::value("SELECT COUNT(*) FROM returns WHERE status NOT IN ('vyrizeno','zamitnuto')");
+                $t['badge'] = $n ? $n . ' rozpracovaných' : 'nic nečeká';
+            } catch (\Throwable) {}
+        }
+        $tiles[] = $t;
+    }
+    View::page('admin/home', ['title' => 'Přehled', 'tiles' => $tiles, 'active' => 'home'], 'admin');
 });
 
 // ---- kolegové (jen správce)
@@ -88,7 +100,7 @@ Http::get('/admin/emaily', function () {
 
 Http::get('/admin/uzivatele', function () {
     Auth::require('admin');
-    $users = Db::all('SELECT id, name, email, role, active, last_login FROM users ORDER BY active DESC, name');
+    $users = Db::all('SELECT id, name, email, role, modules, active, last_login FROM users ORDER BY active DESC, name');
     View::page('admin/users', ['title' => 'Kolegové', 'users' => $users, 'active' => 'users'], 'admin');
 });
 Http::post('/admin/uzivatele', function () {
@@ -102,13 +114,21 @@ Http::post('/admin/uzivatele', function () {
         } elseif (Db::one('SELECT id FROM users WHERE email = ?', [$email])) {
             Session::flash('Kolega s tímto e-mailem už existuje.', 'err');
         } else {
-            Auth::createUser(Http::input('name'), $email, (string) $_POST['pass'], Http::input('role') === 'admin' ? 'admin' : 'staff');
+            Auth::createUser(Http::input('name'), $email, (string) $_POST['pass'], Http::input('role') === 'admin' ? 'admin' : 'staff', (array) ($_POST['mods'] ?? []));
             Session::flash('Kolega přidán. Heslo mu předejte osobně, ať si ho po přihlášení změní.');
         }
     } elseif ($act === 'toggle') {
         $id = (int) Http::input('id');
         if ($id === (int) $me['id']) Session::flash('Sám sebe vypnout nemůžete.', 'err');
         else { Db::exec('UPDATE users SET active = 1 - active WHERE id = ?', [$id]); Session::flash('Uloženo.'); }
+    } elseif ($act === 'access') {
+        $id = (int) Http::input('id');
+        $role = Http::input('role') === 'admin' ? 'admin' : 'staff';
+        if ($id === (int) $me['id'] && $role !== 'admin') Session::flash('Sám sebe správcem odebrat nemůžete.', 'err');
+        else {
+            Db::exec('UPDATE users SET role = ?, modules = ? WHERE id = ?', [$role, Auth::normalizeModules((array) ($_POST['mods'] ?? [])), $id]);
+            Session::flash('Přístup uložen.');
+        }
     } elseif ($act === 'pass') {
         $id = (int) Http::input('id');
         if (mb_strlen($_POST['pass'] ?? '') < 10) Session::flash('Heslo musí mít aspoň 10 znaků.', 'err');

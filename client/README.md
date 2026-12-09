@@ -7,6 +7,16 @@ Jedna aplikace pro zákazníky i pro nás:
 
 Moduly se zapínají v `config/config.php` (`modules`). Nedokončený modul nikdo neuvidí.
 
+## 4K Admin (od 9. 12. 2026)
+
+Client je jeden portál pro všechny nástroje kolegů. Pravidlo: každý nový nástroj pro kolegy je modul tady, chat jen na jednorázové věci.
+
+- Registr modulů je v `app/core/App.php` (`MODULES`: název, adresa, popis). Moduly: vratky, hlidac, cenovky, servis.
+- Po přihlášení vidí kolega na `/admin` dlaždice jen těch modulů, ke kterým má přístup. Stejně tak menu nahoře.
+- Přístup se nastavuje v části Kolegové: zaškrtnutí modulů u každého kolegy. Správce vidí všechny zapnuté moduly.
+- Trasy modulu chrání `Auth::require('<modul>')`, správu `Auth::require('admin')`.
+- Stávající kolegové dostali při aktualizaci databáze (v18) přístup k Vratkám.
+
 Stav 20. 11. 2026: hotový základ a modul **Vratky** (fáze 1). Zatím běží jen na zkoušku, na serveru ještě není.
 
 ## Co umí modul Vratky

@@ -19,6 +19,8 @@ return [
     // Které části aplikace jsou zapnuté. Nedokončené moduly nechte false.
     'modules' => [
         'vratky' => true,
+        'hlidac' => false,
+        'cenovky' => false,
         'servis' => false,
     ],
 

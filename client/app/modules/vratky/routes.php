@@ -261,7 +261,7 @@ Http::post('/vratky/kontrola/{no}', function (string $no) use ($checkPage) {
 // ================= administrace =================
 
 Http::get('/admin/vratky', function () {
-    Auth::require();
+    Auth::require('vratky');
     // tři oddělené přehledy: reklamace / vratky / výměny (smíšená žádost patří k „nejtěžší“ části)
     $TYP = "CASE WHEN EXISTS (SELECT 1 FROM return_lines l WHERE l.return_id = r.id AND l.action = 'reklamovat') THEN 'reklamace'"
         . " WHEN EXISTS (SELECT 1 FROM return_lines l WHERE l.return_id = r.id AND l.action = 'vymenit') THEN 'vymena' ELSE 'vratka' END";
@@ -317,17 +317,17 @@ Http::get('/admin/vratky', function () {
 });
 
 Http::get('/admin/napoveda', function () {
-    Auth::require();
+    Auth::require('vratky');
     View::page('vratky:help', ['title' => 'Nápověda', 'active' => 'napoveda'], 'admin');
 });
 
 Http::get('/admin/vratky/foto/{id}', function (string $id) {
-    Auth::require();
+    Auth::require('vratky');
     Photos::output((int) $id);
 });
 
 Http::get('/admin/vratky/{no}', function (string $no) {
-    Auth::require();
+    Auth::require('vratky');
     $ret = Service::byNo($no);
     if (!$ret) { http_response_code(404); View::page('layout/notfound', ['title' => 'Vratka nenalezena'], 'admin'); return; }
     $lines = Service::lines((int) $ret['id']);
@@ -338,7 +338,7 @@ Http::get('/admin/vratky/{no}', function (string $no) {
 });
 
 Http::post('/admin/vratky/{no}', function (string $no) {
-    $u = Auth::require();
+    $u = Auth::require('vratky');
     Session::checkCsrf();
     $ret = Service::byNo($no);
     if (!$ret) Http::redirect('/admin/vratky');

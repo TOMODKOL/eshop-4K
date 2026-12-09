@@ -456,3 +456,13 @@ span.ai-img{background:var(--soft)}
   .tabs{overflow-x:auto;scrollbar-width:none}
   .tabs a{padding:8px 12px 7px;font-size:14px;white-space:nowrap;flex-shrink:0}
 }
+
+/* 4K Admin – rozcestník modulů */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.tile{text-decoration:none;color:var(--ink);min-height:132px;border:1px solid transparent;transition:border-color .15s}
+.tile:hover,.tile:focus-visible{border-color:var(--yel);outline:none}
+.tile strong{font-size:18px}
+.tile .d{color:var(--text);font-size:14px;line-height:1.45}
+.tile .b{margin-top:auto;align-self:flex-start;background:var(--yel-soft);color:var(--yel-ink);font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
+.mods{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+.mods label{display:inline-flex;align-items:center;gap:6px;min-height:32px}

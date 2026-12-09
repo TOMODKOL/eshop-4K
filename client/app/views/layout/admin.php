@@ -16,8 +16,11 @@ $u = \App\Core\Auth::user(); $active = $active ?? ''; ?>
   <a class="logo" href="<?= url('/admin') ?>" aria-label="Administrace"><img src="<?= asset('logo-white.png') ?>" alt="4 KLUCI OD KOL" width="187" height="28"></a>
   <?php if ($u): ?>
   <nav class="adminnav" aria-label="Administrace">
-    <?php if (cfg('modules.vratky')): ?><a href="<?= url('/admin/vratky') ?>" class="<?= $active === 'vratky' ? 'on' : '' ?>">Reklamace a vratky</a><?php endif; ?>
-    <?php if (cfg('modules.vratky')): ?><a href="<?= url('/admin/napoveda') ?>" class="<?= $active === 'napoveda' ? 'on' : '' ?>">Nápověda</a><?php endif; ?>
+    <a href="<?= url('/admin') ?>" class="<?= $active === 'home' ? 'on' : '' ?>">Přehled</a>
+    <?php foreach (\App\Core\Auth::modulesFor($u) as $m): $mm = \App\Core\App::MODULES[$m]; ?>
+      <a href="<?= url($mm['path']) ?>" class="<?= $active === $m ? 'on' : '' ?>"><?= e($mm['label']) ?></a>
+    <?php endforeach; ?>
+    <?php if (\App\Core\Auth::canUser($u, 'vratky')): ?><a href="<?= url('/admin/napoveda') ?>" class="<?= $active === 'napoveda' ? 'on' : '' ?>">Nápověda</a><?php endif; ?>
     <?php if ($u['role'] === 'admin'): ?><a href="<?= url('/admin/uzivatele') ?>" class="<?= $active === 'users' ? 'on' : '' ?>">Kolegové</a><?php endif; ?>
     <?php if ($u['role'] === 'admin'): ?><a href="<?= url('/admin/emaily') ?>" class="<?= $active === 'emaily' ? 'on' : '' ?>">E-maily</a><?php endif; ?>
     <span><?= e($u['name']) ?></span>

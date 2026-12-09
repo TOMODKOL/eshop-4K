@@ -5,8 +5,22 @@ namespace App\Core;
 
 final class App
 {
-    /** Moduly, které aplikace zná. Každý má app/modules/<název>/routes.php */
-    public const MODULES = ['vratky' => 'Vratky a reklamace', 'servis' => 'Servis'];
+    /**
+     * Moduly, které aplikace zná. Každý má app/modules/<název>/routes.php a v administraci
+     * vlastní dlaždici na rozcestníku a položku v menu. Zapínají se v config.php (modules),
+     * kolegům se přidělují v části Kolegové. Nový nástroj pro kolegy = nový modul tady.
+     */
+    public const MODULES = [
+        'vratky'  => ['label' => 'Vratky a reklamace', 'path' => '/admin/vratky',  'desc' => 'Vrácení, výměny a reklamace zákazníků. Doklady se vystaví v Pohodě samy.'],
+        'hlidac'  => ['label' => 'Hlídač novinek',     'path' => '/admin/hlidac',  'desc' => 'Nové zboží ve feedech dodavatelů a změny prodejních cen.'],
+        'cenovky' => ['label' => 'Cenovky',            'path' => '/admin/cenovky', 'desc' => 'Cenovky kol na A4 a štítky na zboží pro Brother QL-700.'],
+        'servis'  => ['label' => 'Servis',             'path' => '/admin/servis',  'desc' => 'Servisní zakázky a kalendář servisáků.'],
+    ];
+
+    public static function moduleLabel(string $m): string
+    {
+        return self::MODULES[$m]['label'] ?? $m;
+    }
 
     public static function boot(): void
     {

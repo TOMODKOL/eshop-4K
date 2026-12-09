@@ -30,7 +30,7 @@ final class Installer
     }
 
     /** Doplnění sloupců do už nainstalované databáze (na Forpsi). Značka v storage/ zajistí, že se to spustí jen jednou. */
-    public const SCHEMA = 17;
+    public const SCHEMA = 18;
 
     /** Tabulka plateb kartou (GP webpay) z sql/mysql.sql – pro doplnění do už nainstalované databáze. */
     public static function cardPaymentsSql(): string
@@ -101,6 +101,8 @@ final class Installer
             // v17: doprava k zákazníkovi z faktury (vrácení dopravy při odstoupení od celé objednávky)
             "ALTER TABLE orders ADD COLUMN shipping_name VARCHAR(190) NOT NULL DEFAULT ''",
             'ALTER TABLE orders ADD COLUMN shipping_paid DECIMAL(12,2) NOT NULL DEFAULT 0',
+            // v18: 4K Admin – přístup kolegů po modulech (stávající kolegové mají Vratky)
+            "ALTER TABLE users ADD COLUMN modules VARCHAR(255) NOT NULL DEFAULT 'vratky'",
         ];
         foreach ($cols as $sql) {
             try { Db::exec($sql); } catch (\Throwable $e) {

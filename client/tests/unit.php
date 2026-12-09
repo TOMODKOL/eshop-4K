@@ -39,6 +39,19 @@ $c = Service::calc([['action' => 'vratit', 'qty' => 1, 'item' => $it]], 'zbox', 
 t($c['ship_refund'] == 79.0 && $c['balance'] == 1790.0, 'vrácení celé objednávky: 1790 − 79 poštovné + 79 doprava = 1790 (je ' . $c['balance'] . ')');
 
 
+// 4K Admin – přístup po modulech
+use App\Core\Auth;
+$cfgM = Config::get('modules');
+t(Auth::canUser(['role' => 'staff', 'modules' => 'vratky'], 'vratky'), 'kolega s Vratkami smí do Vratek');
+t(!Auth::canUser(['role' => 'staff', 'modules' => 'vratky'], 'servis'), 'kolega bez Servisu do Servisu nesmí');
+t(Auth::canUser(['role' => 'admin', 'modules' => ''], 'vratky'), 'správce smí do všech zapnutých');
+t(!Auth::canUser(['role' => 'admin', 'modules' => 'servis'], 'servis'), 'vypnutý modul nevidí ani správce');
+t(!Auth::canUser(['role' => 'staff', 'modules' => 'vratky,neznamy'], 'neznamy'), 'neznámý modul neexistuje');
+t(Auth::normalizeModules(['servis', 'xx', 'vratky']) === 'vratky,servis', 'uložené moduly v pořadí menu, bez neznámých');
+t(Auth::modulesFor(['role' => 'staff', 'modules' => 'vratky,servis']) === ['vratky'], 'menu jen ze zapnutých a přidělených');
+$uid = Auth::createUser('Test Kolega', 'kolega@example.cz', 'heslo-1234567', 'staff', ['vratky', 'cenovky']);
+t(\App\Core\Db::value('SELECT modules FROM users WHERE id = ?', [$uid]) === 'vratky,cenovky', 'nový kolega dostane zvolené moduly');
+
 // účet
 t(Service::validAccount('123456789/0800') && Service::validAccount('19-2000145399/0800') && Service::validAccount('CZ6508000000192000145399'), 'platné účty');
 t(!Service::validAccount('12345') && !Service::validAccount('abc/0800'), 'neplatné účty');
