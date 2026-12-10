@@ -1853,12 +1853,22 @@
   ]
  },
  {
+  "nazev": "Woom – světlo na helmu READY",
+  "podminka": "(SKz.Nazev LIKE '%woom%' OR SKz.Vyrobce LIKE 'WOOM%') AND SKz.Nazev LIKE 'sv_tlo na helmu%'",
+  "odkazy": [
+   {
+    "popis": "Návod k použití (i česky)",
+    "soubor": "Woom/woom-ready-svetlo-na-helmu-navod.pdf"
+   }
+  ]
+ },
+ {
   "nazev": "Woom – dětská helma READY",
   "podminka": "(SKz.Nazev LIKE '%woom%' OR SKz.Vyrobce LIKE 'WOOM%') AND SKz.Nazev LIKE '%helma%' AND SKz.Nazev LIKE '%Ready%'",
   "odkazy": [
    {
-    "popis": "Návod k použití (i česky)",
-    "soubor": "Woom/woom-ready-helma-navod.pdf"
+    "popis": "Návod k použití",
+    "soubor": "Woom/woom-ready-helma-navod-cz.pdf"
    },
    {
     "popis": "Prohlášení o shodě (český překlad)",
