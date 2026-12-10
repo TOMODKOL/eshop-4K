@@ -479,29 +479,41 @@ input[type=checkbox],input[type=radio]{accent-color:var(--ink)}
 .tb.ok{background:var(--ok-soft);color:var(--green)}
 .tb.bad{background:var(--red-soft);color:var(--red)}
 .tb.ink{background:var(--ink);color:#fff}
-/* hlavička administrace: moduly písmem FK Screamer jako menu webu, účet malým písmem, na mobilu hamburger */
-header.top.adm .in{max-width:1000px}
-.adm-nav{display:flex;align-items:center;gap:22px}
-.adm-mods{display:flex;align-items:center;gap:18px}
-.adm-mods a{color:#fff;text-decoration:none;font-family:"FK Screamer",Impact,sans-serif;font-size:22px;line-height:1;text-transform:uppercase;letter-spacing:.01em;padding:6px 0;border-bottom:2px solid transparent}
-.adm-mods a:hover{color:var(--yel)}
-.adm-mods a.on{color:var(--yel);border-bottom-color:var(--yel)}
-.adm-acc{display:flex;align-items:center;gap:14px;font-size:13px;color:#bdbdb8}
+/* hlavička 4K Admin ve stylu e-shopu (10. 12. 2026): černý pruh s velkým logem, pod ním šedá lišta modulů jako kategorie
+   na webu; aby bylo poznat, že jsme v Clientu: žlutý štítek ADMIN u loga a žlutá linka pod lištou. Šířka jako web. */
+body.adm{--pad:clamp(16px,3.4vw,80px)}
+header.top.adm{padding:0;background:none}
+header.top.adm .in{max-width:none;background:var(--ink);padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px}
+header.top.adm .brand{display:flex;align-items:center;gap:14px;min-width:0}
+header.top.adm .logo img{height:34px}
+.adm-badge{font-family:"FK Screamer",Impact,sans-serif;font-size:20px;line-height:1;letter-spacing:.04em;color:var(--ink);background:var(--yel);border-radius:6px;padding:5px 9px 4px;white-space:nowrap}
+.adm-acc{display:flex;align-items:center;gap:18px;font-size:14px;color:#bdbdb8;white-space:nowrap}
 .adm-acc a{color:#fff;text-decoration:none;font-weight:700}
+.adm-acc a:hover{color:var(--yel)}
 .adm-acc a.on{color:var(--yel)}
-.adm-acc button{background:none;border:0;padding:0;color:#fff;font-size:13px;text-decoration:underline}
-.burger{display:none;width:44px;height:44px;border:0;border-radius:var(--r-ctl);background:#1f1f1f;color:#fff;align-items:center;justify-content:center}
+.adm-acc .me{font-weight:400;color:#bdbdb8}
+.adm-acc button{background:none;border:0;padding:0;color:#fff;font:inherit;text-decoration:underline;cursor:pointer}
+.adm-bar{background:#f1f1ef;border-bottom:4px solid var(--yel)}
+.adm-mods{display:flex;align-items:stretch;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none}
+.adm-mods::-webkit-scrollbar{display:none}
+.adm-mods a{position:relative;display:flex;align-items:center;padding:16px 26px;color:var(--ink);text-decoration:none;font-size:17px;white-space:nowrap;border-right:1px solid #e2e2de}
+.adm-mods a:first-child{padding-left:22px}
+.adm-mods a:hover{background:#e7e7e3}
+.adm-mods a.on{background:var(--ink);color:#fff}
+.adm-mods a.on::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.adm-mods{overflow-y:visible}
+body.adm .wrap{padding-left:var(--pad);padding-right:var(--pad);padding-top:28px}
+body.adm .col.wide{max-width:none}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:var(--r-ctl);background:#1f1f1f;color:#fff;align-items:center;justify-content:center;flex:none}
+@media (min-width:900px){header.top.adm .logo img{height:52px}header.top.adm .in{padding-top:18px;padding-bottom:18px}.adm-badge{font-size:24px}}
 @media (max-width:899px){
   header.top.adm .in{flex-wrap:wrap}
   .burger{display:inline-flex}
-  .adm-nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0}
-  header.top.adm.open .adm-nav{display:flex}
-  .adm-mods,.adm-acc{flex-direction:column;align-items:stretch;gap:0}
-  .adm-mods a{font-size:24px;padding:12px 0;border-top:1px solid #3a3536;border-bottom:0}
-  .adm-mods a.on{border-bottom:0}
-  .adm-acc{font-size:15px;border-top:1px solid #3a3536;padding-top:6px}
+  .adm-acc{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;font-size:15px;border-top:1px solid #3a3536;padding-top:6px}
   .adm-acc>*{padding:9px 0}
-  .adm-acc button{font-size:15px;text-align:left}
+  .adm-acc button{text-align:left}
+  header.top.adm.open .adm-acc{display:flex}
+  .adm-mods a{padding:13px 18px;font-size:16px}
 }
 /* 4K Admin – rozcestník modulů */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
