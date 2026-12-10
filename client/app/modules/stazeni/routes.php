@@ -20,6 +20,22 @@ Http::get('/admin/ke-stazeni/navody.json', function () {
     echo Stazeni::navodyJson() ?? '{"polozky":[],"dok":{}}';
 });
 
+// návod, který je zatím jen v OneDrivu: požádá pomocníka o nahrání a počká na něj
+Http::get('/admin/ke-stazeni/soubor', function () {
+    Auth::require('stazeni');
+    $s = (string) ($_GET['s'] ?? '');
+    if ($s === '' || str_contains($s, '..')) Http::redirect('/admin/ke-stazeni');
+    if ($u = Stazeni::hotovo($s)) { header('Location: ' . $u, true, 302); exit; }
+    if (!Stazeni::jeVRejstriku($s)) Http::redirect('/admin/ke-stazeni');
+    Stazeni::vyzadat($s);
+    header('Content-Type: text/html; charset=utf-8');
+    echo View::render('stazeni:cekani', ['s' => $s]);
+});
+Http::get('/admin/ke-stazeni/soubor/stav', function () {
+    Auth::require('stazeni');
+    Http::json(['url' => Stazeni::hotovo((string) ($_GET['s'] ?? ''))]);
+});
+
 // e-mailové podpisy (stránka převzatá z Claude artefaktu)
 Http::get('/admin/ke-stazeni/podpisy', function () {
     Auth::require('stazeni');
@@ -48,6 +64,16 @@ Http::get('/admin/ke-stazeni/reklamace', function () {
     Auth::require('stazeni');
     header('Content-Type: text/html; charset=utf-8');
     echo View::render('stazeni:tisk', ['title' => 'Reklamační protokol', 'co' => 'reklamace']);
+});
+
+// pomocník na KANCL každou minutu (navody\navody-fronta.ps1): co nahrát a co už je nahrané
+Http::get('/api/sync/navody-fronta', function () {
+    Api::auth();
+    Http::json(['ok' => true, 'soubory' => Stazeni::fronta()]);
+});
+Http::post('/api/sync/navody-hotovo', function () {
+    $d = Api::auth();
+    Http::json(['ok' => true, 'n' => Stazeni::nahrano((array) ($d['soubory'] ?? []))]);
 });
 
 // pomocník na KANCL jednou denně (navody\navody-index.ps1)

@@ -32,6 +32,62 @@ final class Stazeni
         return ['ok' => true, 'polozek' => count($d['polozky'])];
     }
 
+    public const PDF_WEB = 'https://cdn.4kluciodkol.cz/data/user-content/Obr%C3%A1zky/Eshop/Navody/pdf/';
+
+    private static function readJson(string $name): array
+    {
+        $f = self::dir() . '/' . $name;
+        $d = is_file($f) ? json_decode((string) file_get_contents($f), true) : null;
+        return is_array($d) ? $d : [];
+    }
+    private static function writeJson(string $name, array $d): void
+    {
+        $f = self::dir() . '/' . $name;
+        file_put_contents($f . '.tmp', json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+        rename($f . '.tmp', $f);
+    }
+
+    /** Veřejná adresa PDF na FTP e-shopu. */
+    public static function pdfUrl(string $soubor): string
+    {
+        return self::PDF_WEB . implode('/', array_map('rawurlencode', explode('/', $soubor)));
+    }
+
+    /** Je soubor v rejstříku jako „zatím jen v OneDrivu“ (ftp:…)? */
+    public static function jeVRejstriku(string $soubor): bool
+    {
+        $d = json_decode((string) self::navodyJson(), true);
+        return is_array($d) && in_array('ftp:' . $soubor, (array) ($d['dok'] ?? []), true);
+    }
+
+    /** Adresa, když už je soubor na webu (nahrál ho pomocník), jinak null. */
+    public static function hotovo(string $soubor): ?string
+    {
+        return isset(self::readJson('hotove.json')[$soubor]) ? self::pdfUrl($soubor) : null;
+    }
+
+    /** Požadavek pro pomocníka: nahrát soubor z OneDrivu na web. */
+    public static function vyzadat(string $soubor): void
+    {
+        $q = self::readJson('fronta.json');
+        $q[$soubor] ??= date('c');
+        self::writeJson('fronta.json', $q);
+    }
+
+    public static function fronta(): array
+    {
+        return array_keys(self::readJson('fronta.json'));
+    }
+
+    /** Pomocník hlásí nahrané soubory. */
+    public static function nahrano(array $soubory): int
+    {
+        $h = self::readJson('hotove.json'); $q = self::readJson('fronta.json'); $n = 0;
+        foreach ($soubory as $s) { $s = (string) $s; if ($s === '') continue; $h[$s] = date('c'); unset($q[$s]); $n++; }
+        self::writeJson('hotove.json', $h); self::writeJson('fronta.json', $q);
+        return $n;
+    }
+
     /** Ceník servisu z e-shopu (CSV, které každou hodinu obnovuje pomocník z Pohody). [skupiny, cas] nebo null. */
     public static function cenikServisu(): ?array
     {

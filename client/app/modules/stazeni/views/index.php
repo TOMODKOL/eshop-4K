@@ -62,6 +62,7 @@
   'use strict';
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  var SOUBOR = <?= json_encode(url('/admin/ke-stazeni/soubor') . '?s=') ?>;
   var data = null, items = [], flt = '', limit = 60;
   var q = document.getElementById('ks-q'), list = document.getElementById('ks-list'), cnt = document.getElementById('ks-cnt');
   function chybi(it) {
@@ -79,7 +80,7 @@
     list.innerHTML = res.slice(0, limit).map(function (it) {
       return '<div class="it"><div><b>' + esc(it.n) + '</b>' + (it.chybi ? '<span class="chyb">' + (it.d.some(function (x) { return /návod/i.test(x[0]); }) ? 'chybí prohlášení o shodě' : 'chybí návod') + '</span>' : '') + '</div>' +
         (it.k.length ? '<div class="k">Kód ' + esc(it.k.slice(0, 6).join(', ')) + (it.k.length > 6 ? ' a dalších ' + (it.k.length - 6) : '') + '</div>' : '') +
-        '<div class="d">' + it.d.map(function (x) { var u = data.dok[x[1]] || x[1]; return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join('') + '</div></div>';
+        '<div class="d">' + it.d.map(function (x) { var u = data.dok[x[1]] || x[1]; if (u.indexOf('ftp:') === 0) u = SOUBOR + encodeURIComponent(u.slice(4)); return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a>'; }).join('') + '</div></div>';
     }).join('') + (res.length > limit ? '<button type="button" class="more" id="ks-more">Zobrazit dalších ' + Math.min(60, res.length - limit) + '</button>' : '');
     var m = document.getElementById('ks-more'); if (m) m.onclick = function () { limit += 60; render(); };
   }
