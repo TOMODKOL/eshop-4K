@@ -47,6 +47,11 @@ textarea{border:1px solid #9a9a96;border-radius:4px;min-height:20mm;resize:verti
 .sig div{border-top:1px solid #231F20;padding-top:3px;font-size:8.5pt;color:#555}
 .cut{border-top:1px dashed #9a9a96;margin:12px 0 0;padding-top:4px}
 .small{font-size:8.5pt;color:#555}
+.cen{display:grid;grid-template-columns:1fr 1fr;column-gap:9mm;align-items:start;font-size:8.2pt;line-height:1.25}
+.cen section{break-inside:avoid;margin:0 0 3mm}
+.cen h3{font-family:"FK Screamer",Impact,sans-serif;font-weight:400;font-size:14pt;line-height:1;margin:0 0 1mm;letter-spacing:.01em}
+.cen .ci{display:flex;justify-content:space-between;gap:3mm;padding:.6mm 0;border-bottom:1px solid #e3e3df}
+.cen .ci b{white-space:nowrap}
 /* obchodní podmínky z e-shopu */
 .k4-op{padding-right:0!important;max-width:none!important;font-size:9.5pt!important}
 .k4-op>.k4-obsah{position:static!important;width:auto!important}
@@ -78,6 +83,29 @@ textarea{border:1px solid #9a9a96;border-radius:4px;min-height:20mm;resize:verti
     <h1>OBCHODNÍ PODMÍNKY</h1>
     <p class="small">Vytištěno <?= date('j. n. Y') ?> z www.4kluciodkol.cz/obchodni-podminky (stav k <?= date('j. n. Y H:i', (int) $op[1]) ?>).</p>
     <?= $op[0] ?>
+  <?php endif; ?>
+
+<?php elseif ($co === 'servis'): ?>
+  <h1>CENÍK SERVISU</h1>
+  <p class="lead">Postaráme se o každé kolo, i když jste ho koupili jinde. Ceny jsou za práci včetně DPH. Náhradní díly a materiál účtujeme zvlášť podle ceníku prodejny.</p>
+  <?php if (!$cenik): ?><p>Ceník se nepodařilo načíst z e-shopu. Zkuste to za chvíli znovu.</p>
+  <?php else: ?>
+  <?php $w = fn($g) => 2 + array_sum(array_map(fn($x) => mb_strlen($x['n']) > 40 ? 2 : 1, $g['i']));
+    $tot = array_sum(array_map($w, $cenik[0])); $sl = [[], []]; $acc = 0; $c = 0;
+    foreach ($cenik[0] as $g) { if ($c === 0 && $sl[0] && $acc + $w($g) / 2 > $tot / 2) $c = 1; $sl[$c][] = $g; if ($c === 0) $acc += $w($g); } ?>
+  <div class="cen">
+    <?php foreach ($sl as $col): ?><div>
+    <?php foreach ($col as $g): ?>
+    <section><h3><?= e(mb_strtoupper($g['n'])) ?></h3>
+      <?php foreach ($g['i'] as $x): ?><div class="ci"><span><?= e($x['n']) ?></span><b><?= number_format($x['c'], 0, ',', "\u{00A0}") ?>&nbsp;Kč<?= $x['j'] !== '' ? '&nbsp;/&nbsp;' . e($x['j']) : '' ?></b></div><?php endforeach; ?>
+    </section>
+    <?php endforeach; ?>
+    <?php if ($col === $sl[0]): ?>
+    <div class="box" style="margin-top:4mm"><b style="font-size:10pt">Objednejte si servis: 604 998 800</b><br>U Vlečky 726/5c, Brno-Komárov<br>Po–Pá 9.00–17.00 · So 9.00–13.00</div>
+    <p class="small" style="margin:0">Platné k <?= date('j. n. Y') ?> (ceník z Pohody, stav k <?= date('j. n. Y H:i', (int) $cenik[1]) ?>).</p>
+    <?php endif; ?>
+    </div><?php endforeach; ?>
+  </div>
   <?php endif; ?>
 
 <?php elseif ($co === 'odstoupeni'): ?>

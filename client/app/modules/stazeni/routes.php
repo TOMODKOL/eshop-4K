@@ -34,6 +34,11 @@ Http::get('/admin/ke-stazeni/obchodni-podminky', function () {
     header('Content-Type: text/html; charset=utf-8');
     echo View::render('stazeni:tisk', ['title' => 'Obchodní podmínky', 'co' => 'op', 'op' => $op]);
 });
+Http::get('/admin/ke-stazeni/cenik-servisu', function () {
+    Auth::require('stazeni');
+    header('Content-Type: text/html; charset=utf-8');
+    echo View::render('stazeni:tisk', ['title' => 'Ceník servisu', 'co' => 'servis', 'cenik' => Stazeni::cenikServisu()]);
+});
 Http::get('/admin/ke-stazeni/odstoupeni', function () {
     Auth::require('stazeni');
     header('Content-Type: text/html; charset=utf-8');

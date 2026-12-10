@@ -32,6 +32,37 @@ final class Stazeni
         return ['ok' => true, 'polozek' => count($d['polozky'])];
     }
 
+    /** Ceník servisu z e-shopu (CSV, které každou hodinu obnovuje pomocník z Pohody). [skupiny, cas] nebo null. */
+    public static function cenikServisu(): ?array
+    {
+        $f = self::dir() . '/servis-cenik.csv';
+        if (!is_file($f) || filemtime($f) < time() - 1800) {
+            $ch = curl_init('https://www.4kluciodkol.cz/data/user-content/Obr%C3%A1zky/Eshop/Servis/servis-cenik.csv?t=' . time());
+            curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 20, CURLOPT_USERAGENT => '4K Admin']);
+            $csv = curl_exec($ch);
+            $ok = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE) === 200;
+            curl_close($ch);
+            if ($ok && is_string($csv) && str_contains($csv, 'Skupina')) file_put_contents($f, $csv);
+        }
+        if (!is_file($f)) return null;
+        $fp = fopen($f, 'r');
+        $h = fgetcsv($fp, 0, ';', '"', '');
+        if (!$h) return null;
+        $h[0] = trim((string) preg_replace('/^\xEF\xBB\xBF/', '', (string) $h[0]), '"');
+        $ix = array_flip($h);
+        $sk = [];
+        while (($r = fgetcsv($fp, 0, ';', '"', '')) !== false) {
+            $c = (float) str_replace(',', '.', (string) ($r[$ix['Cena']] ?? ''));
+            $n = trim((string) ($r[$ix['Nazev']] ?? ''));
+            if ($n === '' || $c <= 0) continue;
+            $s = (string) ($r[$ix['Skupina']] ?? '');
+            $sk[$s] ??= ['n' => $s, 'p' => (string) ($r[$ix['Popis']] ?? ''), 'i' => []];
+            $sk[$s]['i'][] = ['n' => $n, 'c' => $c, 'j' => (string) ($r[$ix['Jednotka']] ?? '')];
+        }
+        fclose($fp);
+        return $sk ? [array_values($sk), filemtime($f)] : null;
+    }
+
     /** Obchodní podmínky z e-shopu (blok .k4-op i se stylem), hodinu v mezipaměti. Vrací [html, cas] nebo null. */
     public static function obchodniPodminky(bool $znovu = false): ?array
     {

@@ -37,6 +37,7 @@
     <h2>Pro zákazníky k tisku <small>vždy aktuální podle webu</small></h2>
     <div class="tiles">
       <a class="tile" href="<?= url('/admin/ke-stazeni/obchodni-podminky') ?>" target="_blank" rel="noopener"><b>Obchodní podmínky</b><span>Celé obchodní podmínky tak, jak jsou teď na e-shopu, připravené k tisku nebo uložení do PDF.</span><i>Tisk / PDF ↗</i></a>
+      <a class="tile" href="<?= url('/admin/ke-stazeni/cenik-servisu') ?>" target="_blank" rel="noopener"><b>Ceník servisu</b><span>Aktuální ceník práce v dílně (z Pohody, stejný jako na webu), na jednu stránku A4 – na nástěnku nebo pro zákazníka.</span><i>Tisk / PDF ↗</i></a>
       <a class="tile" href="<?= url('/admin/ke-stazeni/odstoupeni') ?>" target="_blank" rel="noopener"><b>Odstoupení od smlouvy</b><span>Vzorový formulář z obchodních podmínek. Jde vyplnit na obrazovce, nebo vytisknout prázdný.</span><i>Tisk / PDF ↗</i></a>
       <a class="tile" href="<?= url('/admin/ke-stazeni/reklamace') ?>" target="_blank" rel="noopener"><b>Reklamační protokol</b><span>Potvrzení o uplatnění reklamace pro zákazníka: zboží, vada, požadované vyřízení, lhůta 30 dnů.</span><i>Tisk / PDF ↗</i></a>
       <a class="tile" href="<?= url('/admin/ke-stazeni/podpisy') ?>" target="_blank" rel="noopener"><b>E-mailové podpisy</b><span>Hotový firemní podpis pro každého a návod, jak ho vložit do eM Clientu, Outlooku a telefonu.</span><i>Otevřít ↗</i></a>
