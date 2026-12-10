@@ -2,6 +2,9 @@
 /** @var array $users */
 $MODS = array_filter(\App\Core\App::MODULES, fn($v, $k) => cfg('modules.' . $k) && empty($v['admin']), ARRAY_FILTER_USE_BOTH);
 $me = \App\Core\Auth::user();
+$on = array_filter(\App\Core\App::MODULES, fn($v, $k) => cfg('modules.' . $k), ARRAY_FILTER_USE_BOTH);
+$PROD = implode(', ', array_map(fn($m) => $m['label'], array_filter($on, fn($m) => empty($m['admin'])))) . ' (a každý nový modul pro prodejnu)';
+$ADM = implode(', ', array_map(fn($m) => $m['label'], array_filter($on, fn($m) => !empty($m['admin'])))) . ' a správa kolegů';
 ?>
 <style>
 .ulist{display:flex;flex-direction:column;gap:10px}
@@ -33,9 +36,7 @@ $me = \App\Core\Auth::user();
       <summary>
         <span class="nm"><strong><?= e($u['name']) ?><?= $u['active'] ? '' : ' (vypnutý)' ?></strong><?= e($u['email']) ?></span>
         <span class="acc">
-          <?php if ($adm): ?><span class="tb todo">správce · vše</span>
-          <?php else: foreach ($MODS as $k => $m): if (in_array($k, $has, true)): ?><span class="tb"><?= e($m['short'] ?? $m['label']) ?></span><?php endif; endforeach; ?>
-            <?php if (!array_intersect(array_keys($MODS), $has)): ?><span class="tb bad">bez přístupu</span><?php endif; endif; ?>
+          <?= $adm ? '<span class="tb todo">správce</span>' : '<span class="tb">prodejna</span>' ?>
           <span style="font-size:12px;color:var(--muted);align-self:center"><?= $u['last_login'] ? 'naposledy ' . e(date_cz($u['last_login'], true)) : ($u['invite_expires'] ? (strtotime($u['invite_expires']) > time() ? 'pozvánka odeslána, čeká na nastavení hesla' : 'pozvánka vypršela – pošlete znovu') : 'zatím nepřihlášen') ?></span>
         </span>
         <span class="ed">Upravit</span>
@@ -45,8 +46,8 @@ $me = \App\Core\Auth::user();
           <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $u['id'] ?>"><input type="hidden" name="act" value="access">
           <h3>Přístup</h3>
           <div class="mods">
-            <label><input type="checkbox" name="role" value="admin" <?= $adm ? 'checked' : '' ?>> <strong>správce (vidí vše)</strong></label>
-            <?php foreach ($MODS as $k => $m): ?><label><input type="checkbox" name="mods[]" value="<?= e($k) ?>" <?= in_array($k, $has, true) ? 'checked' : '' ?>> <?= e($m['label']) ?></label><?php endforeach; ?>
+            <label><input type="radio" name="role" value="staff" <?= $adm ? '' : 'checked' ?>> <strong>Prodejna</strong> – <?= e($PROD) ?></label>
+            <label><input type="radio" name="role" value="admin" <?= $adm ? 'checked' : '' ?>> <strong>Správce</strong> – vše, navíc <?= e($ADM) ?></label>
           </div>
           <button class="btn" style="height:44px;align-self:flex-start">Uložit přístup</button>
         </form>
@@ -82,10 +83,12 @@ $me = \App\Core\Auth::user();
     <div class="grid2">
       <div class="field"><label class="l" for="n">Jméno</label><input class="f" id="n" name="name" required></div>
       <div class="field"><label class="l" for="m">E-mail</label><input class="f" id="m" name="email" type="email" required></div>
-      <div class="field"><label class="l" for="r">Role</label><select class="f" id="r" name="role"><option value="staff">kolega</option><option value="admin">správce (vidí vše)</option></select></div>
     </div>
-    <div class="field"><span class="l">Přístup do částí</span>
-      <div class="mods"><?php foreach ($MODS as $k => $m): ?><label><input type="checkbox" name="mods[]" value="<?= e($k) ?>" <?= $k === 'vratky' ? 'checked' : '' ?>> <?= e($m['label']) ?></label><?php endforeach; ?></div>
+    <div class="field"><span class="l">Přístup</span>
+      <div class="mods">
+        <label><input type="radio" name="role" value="staff" checked> <strong>Prodejna</strong> – <?= e($PROD) ?></label>
+        <label><input type="radio" name="role" value="admin"> <strong>Správce</strong> – vše, navíc <?= e($ADM) ?></label>
+      </div>
     </div>
     <p style="margin:0;font-size:14px;color:var(--muted)">Kolegovi přijde e-mail s pozvánkou a heslo si nastaví sám (odkaz platí <?= \App\Core\Auth::INVITE_DAYS ?> dní).</p>
     <button class="btn" style="align-self:flex-start">Přidat kolegu a poslat pozvánku</button>

@@ -151,7 +151,7 @@ Http::post('/admin/uzivatele', function () {
         $role = Http::input('role') === 'admin' ? 'admin' : 'staff';
         if ($id === (int) $me['id'] && $role !== 'admin') Session::flash('Sám sebe správcem odebrat nemůžete.', 'err');
         else {
-            Db::exec('UPDATE users SET role = ?, modules = ? WHERE id = ?', [$role, Auth::normalizeModules((array) ($_POST['mods'] ?? [])), $id]);
+            Db::exec('UPDATE users SET role = ? WHERE id = ?', [$role, $id]);
             Session::flash('Přístup uložen.');
         }
     } elseif ($act === 'pass') {

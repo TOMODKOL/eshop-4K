@@ -63,13 +63,12 @@ final class Auth
         return array_values(array_intersect(array_keys(App::MODULES), $list));
     }
 
-    /** Smí kolega do modulu? Modul musí být zapnutý; správce smí do všech zapnutých. */
+    /** Smí kolega do modulu? Dvě úrovně: Prodejna = všechny zapnuté moduly kromě těch jen pro správce (i nové), Správce = vše. */
     public static function canUser(array $u, string $module): bool
     {
         if (!isset(App::MODULES[$module]) || !Config::module($module)) return false;
         if (($u['role'] ?? '') === 'admin') return true;
-        if (!empty(App::MODULES[$module]['admin'])) return false;   // modul jen pro správce
-        return in_array($module, self::grantedModules($u), true);
+        return empty(App::MODULES[$module]['admin']);   // modul jen pro správce
     }
 
     public static function can(string $module): bool
