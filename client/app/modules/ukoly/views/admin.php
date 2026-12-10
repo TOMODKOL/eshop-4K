@@ -36,9 +36,17 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
 #uk td a{color:var(--ink);font-weight:700;text-decoration:none}#uk td a:hover{text-decoration:underline}
 #uk td .sub{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:2px}
 #uk .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--off);margin-right:8px;vertical-align:1px}
-#uk .dot.ok{background:var(--green)}#uk .dot.todo{background:var(--yel)}#uk .dot.bad{background:var(--red)}
+#uk .dot.ok{background:var(--green)}#uk .dot.wait{background:#4a7fd1}#uk .dot.todo{background:var(--yel)}#uk .dot.bad{background:var(--red)}
 #uk .po{color:var(--red);font-weight:700}#uk .dnes{color:var(--ink);font-weight:700}
 #uk tr.hl td{background:var(--yel-soft)}
+#uk tbody.bkr{cursor:pointer}#uk tbody.bkr:hover>tr:first-child td{background:var(--soft)}#uk tbody.bkr:hover>tr.hl td{background:var(--yel-soft)}
+#uk tbody.bkr .more{display:block;font-size:12px;color:var(--muted);margin-top:3px;text-decoration:underline}
+#uk tbody.bkr tr.dr{display:none}#uk tbody.bkr.open tr.dr{display:table-row}
+#uk tbody.bkr tr.dr td{background:var(--soft);padding-top:4px}
+#uk .det{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45}
+#uk .det .k{display:inline-block;min-width:150px;color:var(--muted);font-weight:700}
+#uk .leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:10px 16px;border-top:1px solid var(--line2);font-size:12px;color:var(--muted)}
+#uk .leg .dot{margin-right:5px}
 #uk .empty{padding:14px 16px;color:var(--muted);font-size:14px;margin:0}
 #uk .empty.ok{color:var(--green);font-weight:700}
 #uk details>summary{cursor:pointer;color:var(--muted);font-size:13px;padding:9px 16px;list-style:none;border-top:1px solid var(--line2)}
@@ -92,25 +100,42 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
     if (!m) return [t || '', ''];
     return [m[3].charAt(0).toUpperCase() + m[3].slice(1), (m[1] === dnesD() ? 'dnes' : dm(m[1])) + (m[2] ? ' ' + m[2] : '')];
   }
+  var otevrene = {};
   function banky() {
     var b = (data && data.banky) || {}, dn = dnesD(), h = new Date().getHours();
     var def = [
-      ['Fio', b.fio, /fio/i, function (o) { return o.datum === dn || (h < 8 && pracDnyZpet(o.datum) <= 1); }, 'Import po–pá 6:53 a 18:53'],
-      ['Oberbank', b.oberbank, /oberbank/i, function (o) { return o.datum === dn || pracDnyZpet(o.datum) <= 1; }, 'Kontrola po–pá 6:37 a 16:37'],
-      ['Global Payments', b.gp, /uzavřít prodejky|global payments/i, function (o) { return o.datum === dn || (h < 7 && pracDnyZpet(o.datum) <= 1); }, 'Avíza 6:47 a 17:47'],
-      ['Zásilkovna', b.zasilkovna, /zásilkovn/i, function (o) { return o.datum && pracDnyZpet(o.datum) <= 6; }, 'Týdenní faktura út–so 9:27'],
-      ['Revolut', b.revolut, /revolut/i, function (o) { return o.datum && o.datum.slice(0, 7) === dn.slice(0, 7); }, 'Výpis za měsíc, 2.–6. den']
+      ['fio', 'Fio', b.fio, /fio/i, function (o) { return o.datum === dn || (h < 8 && pracDnyZpet(o.datum) <= 1); }, 'po–pá v 6:53 a 18:53 (stažení z Fio API 6:41 a 18:11)', 'Nové pohyby z Fio (CZK i EUR) načte do Pohody a spáruje s fakturami.', 'stažení dat z Fio'],
+      ['oberbank', 'Oberbank', b.oberbank, /oberbank/i, function (o) { return o.datum === dn || pracDnyZpet(o.datum) <= 1; }, 'po–pá v 6:37 a 16:37', 'Výpisy, které uložíte do Pomocnik\\Oberbank, načte do Pohody a spáruje; chybějící výpis vám připomene úkolem.', 'výpis uložen do složky Oberbank'],
+      ['gp', 'Global Payments', b.gp, /uzavřít prodejky|global payments/i, function (o) { return o.datum === dn || (h < 7 && pracDnyZpet(o.datum) <= 1); }, 'denně v 6:47 a 17:47', 'Denní avízo plateb kartou načte na účet GP a spáruje s prodejkami a fakturami.', 'avízo GP v poště'],
+      ['zas', 'Zásilkovna', b.zasilkovna, /zásilkovn/i, function (o) { return o.datum && pracDnyZpet(o.datum) <= 6; }, 'út–so v 9:27', 'Týdenní fakturu Zásilkovny zúčtuje s dobírkami na účtu ZAS a spáruje výplatu na Oberbank.', 'faktura Zásilkovny'],
+      ['rev', 'Revolut', b.revolut, /revolut/i, function (o) { return o.datum && o.datum.slice(0, 7) === dn.slice(0, 7); }, '2.–6. den v měsíci v 7:41', 'Měsíční výpis Revolut načte do Pohody; když chybí, připomene vám ho úkolem.', 'výpis Revolut']
     ];
+    var POPIS = { ok: 'v pořádku', todo: 'čeká na vás', wait: 'čeká na další běh Otíka', bad: 'pozor – kontrola delší dobu neprošla', '': 'zatím bez záznamu' };
     var ok = 0, rows = def.map(function (d) {
-      var o = d[1] || {}, ceka = najdi(d[2]), jeOk = !!d[3](o), x = hezky(o.text);
-      var st = ceka.length ? 'todo' : jeOk ? 'ok' : (o.datum ? 'bad' : '');
+      var o = d[2] || {}, ceka = najdi(d[3]), x = hezky(o.text), st, stav;
+      var novy = o.soubor && (!o.zmeneno || o.soubor > o.zmeneno) && !(o.datum === dn);
+      if (ceka.length) { st = 'todo'; stav = ceka.map(function (t) { return '<a href="' + TD(t) + '" target="_blank" rel="noopener">' + esc(t.nazev) + '</a>'; }).join('<br>'); }
+      else if (d[4](o)) { st = 'ok'; stav = esc(x[0]); }
+      else if (!o.datum) { st = ''; stav = 'Otík zatím stav nezapsal – zapisuje ho po každém úspěšném běhu (' + esc(d[5]) + ').'; }
+      else if (novy) { st = 'wait'; stav = 'Nový podklad (' + esc(d[7]) + ' ' + kdy(o.soubor) + ') – Otík ho zpracuje při dalším běhu.'; }
+      else { st = 'bad'; stav = 'Od ' + esc(x[1]) + ' se kontrola nepodařila dokončit a nový podklad nepřišel. Napište Otíkovi, ať se podívá.'; }
       if (st === 'ok') ok++;
-      var txt = ceka.length ? ceka.map(function (t) { return '<a href="' + TD(t) + '" target="_blank" rel="noopener">' + esc(t.nazev) + '</a>'; }).join('<br>') + (x[0] ? '<span class="sub">' + esc(x[0]) + '</span>' : '')
-        : esc(x[0] || d[4]) + (!x[0] ? '' : '');
-      return '<tr' + (ceka.length ? ' class="hl"' : '') + '><td><span class="dot ' + st + '"></span><b>' + d[0] + '</b><span class="sub" style="margin-left:17px">' + (x[1] ? 'ověřeno ' + x[1] : 'zatím bez záznamu') + '</span></td><td>' + txt + '</td></tr>';
+      var det = '<div class="det"><div><span class="k">Stav</span>' + POPIS[st] + '</div>' +
+        '<div><span class="k">Poslední úspěšný běh</span>' + (x[1] ? esc(x[1]) + ' – ' + esc(x[0]) : 'zatím žádný záznam') + '</div>' +
+        '<div><span class="k">Poslední podklad</span>' + (o.soubor ? esc(d[7].charAt(0).toUpperCase() + d[7].slice(1)) + ' ' + kdy(o.soubor) : '—') + '</div>' +
+        '<div><span class="k">Kdy Otík běží</span>' + esc(d[5]) + '</div>' +
+        '<div><span class="k">Co dělá</span>' + esc(d[6]) + '</div></div>';
+      return '<tbody class="bkr' + (otevrene[d[0]] ? ' open' : '') + '" data-k="' + d[0] + '"><tr' + (st === 'todo' ? ' class="hl"' : '') + '><td><span class="dot ' + st + '"></span><b>' + d[1] + '</b><span class="sub" style="margin-left:17px">' + (x[1] ? 'ověřeno ' + x[1] : 'zatím bez záznamu') + '</span></td><td>' + stav + '<span class="more">' + (otevrene[d[0]] ? 'méně ▴' : 'podrobnosti ▾') + '</span></td></tr>' +
+        '<tr class="dr"><td colspan="2">' + det + '</td></tr></tbody>';
     });
-    return { ok: ok, html: '<table class="bk"><thead><tr><th>Banka</th><th>Stav</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' };
+    return { ok: ok, html: '<table class="bk"><thead><tr><th>Banka</th><th>Stav</th></tr></thead>' + rows.join('') + '</table>' +
+      '<p class="leg"><span><i class="dot ok"></i>v pořádku</span><span><i class="dot todo"></i>čeká na vás</span><span><i class="dot wait"></i>čeká na další běh</span><span><i class="dot bad"></i>pozor</span><span><i class="dot"></i>bez záznamu</span></p>' };
   }
+  document.addEventListener('click', function (e) {
+    var tb = e.target.closest && e.target.closest('#uk tbody.bkr');
+    if (!tb || e.target.closest('a')) return;
+    var k = tb.getAttribute('data-k'); otevrene[k] = !otevrene[k]; render();
+  });
   function render() {
     var el = document.getElementById('uk-obsah');
     if (!data) { el.innerHTML = '<div class="pan"><p class="empty">Zatím žádná data. Pomocník na KANCL je posílá každých 5 minut.</p></div>'; return; }
