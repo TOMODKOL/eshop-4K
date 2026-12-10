@@ -40,3 +40,4 @@ Aplikace kontroluje aktualizace sama. Ručně: Customize → Plugins → u marke
 - 1.0.69 (8. 12. 2026): pohoda – slevy a zpětné bonusy po nákupu do VNC (příjemka −X/+X, způsob B), zpětný bonus Aspire čtvrtletně, faktury Meta a Google Ads (přes Vilman) navádí Claude, Enduro i od Protocycles, Agora bez feedu; bsadmin – vlastní galerie přes celou obrazovku (web/galerie).
 - 1.0.73 (9. 12. 2026): bsadmin, pohoda – Hlídač novinek a cen přestěhován do 4K Admin (client.4kluciodkol.cz/admin/hlidac): volby a stav zpracování v databázi Clientu, API /api/hlidac/vyber a /api/hlidac/zpracovani pro Otíka.
 - 1.0.76 (9. 12. 2026): pohoda – data nových karet Garmin z B2B dealers.garmin.com, staré karty Enduro EB… dohledat na endurobearings.cz/shop; bsadmin – přeškrtnutá cena šikmo zleva zdola doprava nahoru (asi −14°).
+- 1.0.81 (10. 12. 2026): bsadmin – anglické prohlášení o shodě: český překlad + originál v jednom PDF (česky první), jeden odkaz pro zákazníka.
