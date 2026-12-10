@@ -1,6 +1,6 @@
 """Index pro vyhledávání 4K: z produkty.json (crawl výpisů kategorií) udělá kompaktní index.json.
 python build_index.py produkty.json index.json
-p = [url, název, obrázek "hash|soubor", cena, dostupnost 0/1/2, značka, kategorie, kód, EAN, skupina barev]
+p = [url, název, obrázek "hash|soubor", cena, dostupnost 0 není / 1 skladem / 2 u dodavatele, značka, kategorie, kód, EAN, skupina barev]
 c = [cesta "Eshop > …", url kategorie], b = [značky]"""
 import json, os, re, sys, unicodedata, datetime
 
@@ -45,6 +45,11 @@ for p in d['products']:
     if isinstance(off, list):
         off = off[0] if off else {}
     av = AV.get(str(off.get('availability', '')).rsplit('/', 1)[-1], 2)
+    # štítek z výpisu má přednost: „Skladem u dodavatele“ je v JSON-LD OutOfStock (10. 12. 2026)
+    lb = (p.get('_dost') or '').lower()
+    if 'dodavatel' in lb: av = 2
+    elif lb.startswith('skladem'): av = 1
+    elif lb: av = 0
     im = p.get('image') or ''
     if isinstance(im, list):
         im = im[0] if im else ''

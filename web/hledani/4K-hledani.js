@@ -206,7 +206,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function cena(n) { return n ? String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' Kč' : ''; }
   function img(p, size) { return p[2] ? CDN + p[2].replace('|', '/' + size + '/') : ''; }
-  var DOST = ['', 'Skladem', 'Skladem u dodavatele'];   // 0 = není skladem: nic nepsat („Na objednávku“ neuvádíme, 26. 11. 2026); web v datech nerozliší „u dodavatele“ od „není“
+  var DOST = ['', 'Skladem', 'Skladem u dodavatele'];   // 0 = není skladem: nic nepsat („Na objednávku“ neuvádíme, 26. 11. 2026); 2 = u dodavatele (ze štítku výpisu, crawl.py od 10. 12. 2026)
   function dost(p) { return DOST[p[4]] ? '<span class="k4h-s k4h-s' + p[4] + '">' + DOST[p[4]] + '</span>' : ''; }
   function skupina(i) {   // barvy téhož výrobku ve stejném rozměru
     var g = D.p[i][9]; if (g == null || !GRP[g]) return [];
@@ -241,8 +241,8 @@
   function dlazdice(ids, cur) {
     return '<div class="k4h-vt">' + ids.map(function (j) {
       var p = D.p[j];
-      return '<a href="' + esc(p[0]) + '" title="' + esc(p[1]) + '"' + (j === cur ? ' class="k4h-cur"' : '') + '><span class="k4h-vi" style="background-image:url(\'' + esc(img(p, 0)) + '\')"></span><span class="k4h-vl">' + esc(LAB[j] || p[1]).replace(/\//g, '/<wbr>') + '</span>' +
-        (p[4] === 1 || !DOST[p[4]] ? '' : '<span class="k4h-vn">' + DOST[p[4]] + '</span>') + '</a>';
+      // tečka dostupnosti (10. 12. 2026): zelená = skladem u nás i u dodavatele, červená = není skladem; slovy jen v popisku po najetí
+      return '<a href="' + esc(p[0]) + '" title="' + (DOST[p[4]] || 'Není skladem') + '"' + (j === cur ? ' class="k4h-cur"' : '') + '><span class="k4h-dot k4h-dot' + (p[4] ? 1 : 0) + '"></span><span class="k4h-vi" style="background-image:url(\'' + esc(img(p, 0)) + '\')"></span><span class="k4h-vl">' + esc(LAB[j] || p[1]).replace(/\//g, '/<wbr>') + '</span></a>';
     }).join('') + '</div>';
   }
   function vKat(i, path) { var c = D.c[D.p[i][6]]; return !!c && (c[0] === path || c[0].lastIndexOf(path + ' > ', 0) === 0); }
@@ -326,6 +326,7 @@
     '.k4h-vt a.k4h-cur{border:2px solid #231F20;padding:5px 3px}',
     '.k4h-vi{width:64px;height:64px;background:#fff center/contain no-repeat}',
     '.k4h-vn{color:#6a6a66;font-size:11px}',
+    '.k4h-vt a{position:relative}.k4h-dot{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%}.k4h-dot1{background:#1F7A3A}.k4h-dot0{background:#C4122F}',
     '.k4h-vbtn{display:inline-block;margin:0 0 4px 82px;padding:2px 0;border:0;background:none;font:inherit;font-size:12px;color:#231F20;text-decoration:underline;cursor:pointer}',
     '.k4h-itw .k4h-vt{margin:4px 6px 10px 82px;grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}',
     '.k4h-card .k4h-vbtn{margin:8px 0 0;text-align:left}',

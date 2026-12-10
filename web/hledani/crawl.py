@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 BASE = 'https://www.4kluciodkol.cz'
 UA = {'User-Agent': 'Mozilla/5.0 4K-hledani-index'}
 
-import hashlib, os
+import hashlib, os, html
 os.makedirs('cache', exist_ok=True)
 CACHE = '--cache' in sys.argv
 def get(url, tries=3):
@@ -40,6 +40,16 @@ def parse(h):
                     crumbs = [e['item']['@id'] if isinstance(e.get('item'), dict) else e.get('item') for e in x['itemListElement']]
             except Exception:
                 pass
+    # dostupnost podle štítku ve výpisu: JSON-LD dává „Skladem u dodavatele“ jako OutOfStock (10. 12. 2026)
+    dost = {}
+    for blk in h.split('class="productHolder')[1:]:
+        m1 = re.search(r'-p(\d+)/', blk); m2 = re.search(r'aria-label="Dostupnost: ([^"]+)"', blk)
+        if m1 and m2 and m1.group(1) not in dost:
+            dost[m1.group(1)] = html.unescape(m2.group(1)).strip()
+    for it in items:
+        m1 = re.search(r'-p(\d+)/', it.get('url', ''))
+        if m1 and m1.group(1) in dost:
+            it['_dost'] = dost[m1.group(1)]
     c = re.search(r'(\d[\d ]*)\s*produkt', re.sub(r'<[^>]+>', ' ', h.split('ProductsHost')[0] if 'ProductsHost' in h else h).replace('&nbsp;', ' '))
     return items, crumbs, int(re.sub(r'\s', '', c.group(1))) if c else 0
 
