@@ -14,6 +14,7 @@ final class App
         'vratky'  => ['label' => 'Vratky a reklamace', 'short' => 'Vratky', 'claim' => 'VRACÍ', 'path' => '/admin/vratky',  'desc' => 'Vrácení, výměny a reklamace zákazníků. Doklady se vystaví v Pohodě samy.'],
         'hlidac'  => ['label' => 'Hlídač novinek',     'short' => 'Hlídač', 'claim' => 'HLÍDAJÍ', 'path' => '/admin/hlidac',  'desc' => 'Nové zboží ve feedech dodavatelů a změny prodejních cen.'],
         'cenovky' => ['label' => 'Cenovky',            'short' => 'Cenovky', 'claim' => 'TISKNOU', 'path' => '/admin/cenovky', 'desc' => 'Cenovky kol na A4 a štítky na zboží pro Brother QL-700.'],
+        'stazeni' => ['label' => 'Ke stažení',         'short' => 'Ke stažení', 'claim' => 'KE STAŽENÍ', 'path' => '/admin/ke-stazeni', 'desc' => 'Návody a prohlášení o shodě podle kódu, obchodní podmínky a formuláře k tisku, e-mailové podpisy.'],
         'ukoly'   => ['label' => 'Úkoly Otíka',        'short' => 'Úkoly', 'claim' => 'ŘEŠÍ', 'path' => '/admin/ukoly', 'desc' => 'Co čeká na vás, faktury a banky dnes, stav pomocníka. Jen pro správce.', 'admin' => true],
         'servis'  => ['label' => 'Servis',             'short' => 'Servis', 'claim' => 'V DÍLNĚ', 'path' => '/admin/servis',  'desc' => 'Servisní zakázky a kalendář servisáků.'],
     ];
