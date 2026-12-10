@@ -180,6 +180,16 @@ Http::post('/admin/heslo/{token}', function (string $token) {
     Session::flash('Heslo nastaveno. Vítejte v 4K Admin!');
     Http::redirect('/admin');
 });
+// ---- zkušební pozvánka (jen s klíčem pomocníka, vždy na adresu odesílatele pozvánek – ověření, že Forpsi pustí odesílatele tomas@)
+Http::post('/api/sync/test-pozvanka', function () {
+    \App\Core\Api::auth();
+    $as = Auth::inviteFrom();
+    $u = ['name' => 'Tomáš', 'email' => $as['from']];
+    $html = View::render('admin/email_invite', ['u' => $u, 'url' => rtrim((string) Config::get('app_url'), '/') . '/admin/prihlaseni', 'nove' => true, 'odKoho' => 'Tomáš (ZKOUŠKA)', 'dni' => Auth::INVITE_DAYS]);
+    $ok = \App\Core\Mailer::send($as['from'], '[ZKOUŠKA] Pozvánka do 4K Admin – nastavte si heslo', $html, null, [], $as);
+    header('Content-Type: application/json'); echo json_encode(['ok' => $ok]);
+});
+
 // ---- zapomenuté heslo
 Http::get('/admin/zapomenute-heslo', function () {
     View::page('admin/forgot', ['title' => 'Zapomenuté heslo'], 'admin');

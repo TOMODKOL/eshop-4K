@@ -107,7 +107,13 @@ final class Auth
         if (!$u) return false;
         $url = self::inviteLink($id);
         $html = View::render('admin/email_invite', ['u' => $u, 'url' => $url, 'nove' => $nove, 'odKoho' => $odKoho, 'dni' => self::INVITE_DAYS]);
-        return Mailer::send($u['email'], $nove ? 'Pozvánka do 4K Admin – nastavte si heslo' : '4K Admin – nastavení nového hesla', $html);
+        return Mailer::send($u['email'], $nove ? 'Pozvánka do 4K Admin – nastavte si heslo' : '4K Admin – nastavení nového hesla', $html, null, [], self::inviteFrom());
+    }
+
+    /** Pozvánky a odkazy na heslo chodí od Tomáše (odpověď přijde jemu), odesílá se přes účet eshop@. */
+    public static function inviteFrom(): array
+    {
+        return ['from' => (string) Config::get('mail.invite_from', 'tomas@4kluciodkol.cz'), 'name' => (string) Config::get('mail.invite_from_name', 'Tom | 4 KLUCI OD KOL')];
     }
 
     /** Uživatel podle tokenu z odkazu (platný, nevypršelý, aktivní účet). */
