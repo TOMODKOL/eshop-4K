@@ -51,7 +51,7 @@ Tento soubor je živý. Po každé značce (nebo když Tomáš opraví chybu) do
 
 - **Výběr řádků:** klik na první řádek + `shift+Down` (Ctrl/Shift+klik přes vzdálenou plochu nefunguje). V mřížce Zásob nikdy Esc ani Ctrl+A.
 - **SQL filtr** platí jen v aktuálně vybrané kategorii stromu. Ve stromu vybrat kategorii, kde karty leží, nebo zrušit „Jen položky z hlavní kategorie“.
-- **Seskupit:** pravé tlačítko na řádku → Seskupení → Seskupit položky. Při přidání karet k existujícímu masteru označit i master.
+- **Mastery nových karet:** CSV `mastery…csv` (`"Kod";"Skupina"`) do Fotky\Importy – viz SKILL.md, Karty, mastery, seskupení (od 10. 12. 2026). Ruční seskupení jen výjimečně: pravé tlačítko na řádku → Seskupení → Seskupit položky. Při přidání karet k existujícímu masteru označit i master.
 - **Uložit** tlačítkem v levé liště detailu (první ikona „Uložit všechny změny“), ne v kontextovém menu – v menu je hned pod ním „Vytvořit novou položku“ (29. 11. omylem vznikla prázdná karta „Nová“, poslána do koše).
 - **Hláška „Některé produkty byly změněny jiným uživatelem“** = mezitím zapisoval mServer. Ano = přepíše; potom znovu poslat XML parametrů.
 - **Oddělit položky** (od masteru) je ve stejném podmenu.
