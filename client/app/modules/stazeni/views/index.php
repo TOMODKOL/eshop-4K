@@ -40,6 +40,12 @@
       <a class="tile" href="<?= url('/admin/ke-stazeni/cenik-servisu') ?>" target="_blank" rel="noopener"><b>Ceník servisu</b><span>Aktuální ceník práce v dílně (z Pohody, stejný jako na webu), na jednu stránku A4 – na nástěnku nebo pro zákazníka.</span><i>Tisk / PDF ↗</i></a>
       <a class="tile" href="<?= url('/admin/ke-stazeni/odstoupeni') ?>" target="_blank" rel="noopener"><b>Odstoupení od smlouvy</b><span>Vzorový formulář z obchodních podmínek. Jde vyplnit na obrazovce, nebo vytisknout prázdný.</span><i>Tisk / PDF ↗</i></a>
       <a class="tile" href="<?= url('/admin/ke-stazeni/reklamace') ?>" target="_blank" rel="noopener"><b>Reklamační protokol</b><span>Potvrzení o uplatnění reklamace pro zákazníka: zboží, vada, požadované vyřízení, lhůta 30 dnů.</span><i>Tisk / PDF ↗</i></a>
+    </div>
+  </section>
+
+  <section class="pan">
+    <h2>Pro nás <small>firemní věci pro kolegy</small></h2>
+    <div class="tiles">
       <a class="tile" href="<?= url('/admin/ke-stazeni/podpisy') ?>" target="_blank" rel="noopener"><b>E-mailové podpisy</b><span>Hotový firemní podpis pro každého a návod, jak ho vložit do eM Clientu, Outlooku a telefonu.</span><i>Otevřít ↗</i></a>
     </div>
   </section>
