@@ -180,6 +180,18 @@ Http::post('/admin/heslo/{token}', function (string $token) {
     Session::flash('Heslo nastaveno. Vítejte v 4K Admin!');
     Http::redirect('/admin');
 });
+// ---- pozvat kolegu z pomocníka (klíč pomocníka): založí účet úrovně Prodejna a pošle pozvánku; existující účet jen dostane novou pozvánku
+Http::post('/api/sync/pozvat', function () {
+    $d = \App\Core\Api::auth();
+    $email = mb_strtolower(trim((string) ($d['email'] ?? '')));
+    $name = trim((string) ($d['name'] ?? ''));
+    if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) Http::json(['ok' => false, 'error' => 'jméno a e-mail'], 400);
+    $u = Db::one('SELECT id FROM users WHERE email = ?', [$email]);
+    $id = $u ? (int) $u['id'] : Auth::createUser($name, $email, bin2hex(random_bytes(24)), 'staff', []);
+    $ok = Auth::sendInvite($id, true, 'Tomáš');
+    Http::json(['ok' => $ok, 'id' => $id, 'novy' => !$u]);
+});
+
 // ---- zkušební pozvánka (jen s klíčem pomocníka, vždy na adresu odesílatele pozvánek – ověření, že Forpsi pustí odesílatele tomas@)
 Http::post('/api/sync/test-pozvanka', function () {
     \App\Core\Api::auth();
