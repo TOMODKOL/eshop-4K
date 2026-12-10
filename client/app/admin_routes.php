@@ -116,7 +116,7 @@ Http::get('/admin/emaily', function () {
 
 Http::get('/admin/uzivatele', function () {
     Auth::require('admin');
-    $users = Db::all('SELECT id, name, email, role, modules, active, last_login FROM users ORDER BY active DESC, name');
+    $users = Db::all('SELECT id, name, email, role, modules, active, last_login, invite_expires FROM users ORDER BY active DESC, name');
     View::page('admin/users', ['title' => 'Kolegové', 'users' => $users, 'active' => 'users'], 'admin');
 });
 Http::post('/admin/uzivatele', function () {
@@ -125,14 +125,23 @@ Http::post('/admin/uzivatele', function () {
     $act = Http::input('act');
     if ($act === 'add') {
         $email = mb_strtolower(Http::input('email'));
-        if (Http::input('name') === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($_POST['pass'] ?? '') < 10) {
-            Session::flash('Vyplňte jméno, platný e-mail a heslo aspoň 10 znaků.', 'err');
+        if (Http::input('name') === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            Session::flash('Vyplňte jméno a platný e-mail.', 'err');
         } elseif (Db::one('SELECT id FROM users WHERE email = ?', [$email])) {
             Session::flash('Kolega s tímto e-mailem už existuje.', 'err');
         } else {
-            Auth::createUser(Http::input('name'), $email, (string) $_POST['pass'], Http::input('role') === 'admin' ? 'admin' : 'staff', (array) ($_POST['mods'] ?? []));
-            Session::flash('Kolega přidán. Heslo mu předejte osobně, ať si ho po přihlášení změní.');
+            // heslo si kolega nastaví sám z pozvánky; do té doby náhodné, které nikdo nezná
+            $id = Auth::createUser(Http::input('name'), $email, bin2hex(random_bytes(24)), Http::input('role') === 'admin' ? 'admin' : 'staff', (array) ($_POST['mods'] ?? []));
+            Session::flash(Auth::sendInvite($id, true, (string) $me['name'])
+                ? 'Kolega přidán. Na ' . $email . ' jsme poslali pozvánku – heslo si nastaví sám (odkaz platí ' . Auth::INVITE_DAYS . ' dní).'
+                : 'Kolega přidán, ale pozvánku se nepodařilo odeslat. Zkuste u něj „Poslat pozvánku znovu“.');
         }
+    } elseif ($act === 'invite') {
+        $id = (int) Http::input('id');
+        $u = Db::one('SELECT email, last_login FROM users WHERE id = ? AND active = 1', [$id]);
+        if (!$u) Session::flash('Účet je vypnutý – nejdřív ho zapněte.', 'err');
+        elseif (Auth::sendInvite($id, $u['last_login'] === null, (string) $me['name'])) Session::flash('Odkaz pro nastavení hesla odeslán na ' . $u['email'] . '.');
+        else Session::flash('E-mail se nepodařilo odeslat.', 'err');
     } elseif ($act === 'toggle') {
         $id = (int) Http::input('id');
         if ($id === (int) $me['id']) Session::flash('Sám sebe vypnout nemůžete.', 'err');
@@ -151,6 +160,38 @@ Http::post('/admin/uzivatele', function () {
         else { Db::exec('UPDATE users SET pass_hash = ? WHERE id = ?', [password_hash((string) $_POST['pass'], PASSWORD_DEFAULT), $id]); Session::flash('Heslo změněno.'); }
     }
     Http::redirect('/admin/uzivatele');
+});
+
+// ---- nastavení hesla z odkazu v e-mailu (pozvánka / zapomenuté heslo)
+Http::get('/admin/heslo/{token}', function (string $token) {
+    $u = Auth::byInvite($token);
+    View::page('admin/set_password', ['title' => 'Nastavení hesla', 'u' => $u, 'token' => $token], 'admin');
+});
+Http::post('/admin/heslo/{token}', function (string $token) {
+    Session::checkCsrf();
+    if (!RateLimit::hit('invite', 20, 900)) { http_response_code(429); exit('Příliš mnoho pokusů.'); }
+    $u = Auth::byInvite($token);
+    if (!$u) Http::redirect('/admin/heslo/' . rawurlencode($token));
+    $p = (string) ($_POST['pass'] ?? '');
+    if (mb_strlen($p) < 10) { Session::flash('Heslo musí mít aspoň 10 znaků.', 'err'); Http::redirect('/admin/heslo/' . $token); }
+    if ($p !== (string) ($_POST['pass2'] ?? '')) { Session::flash('Hesla se neshodují.', 'err'); Http::redirect('/admin/heslo/' . $token); }
+    Db::exec('UPDATE users SET pass_hash = ?, invite_hash = NULL, invite_expires = NULL WHERE id = ?', [password_hash($p, PASSWORD_DEFAULT), $u['id']]);
+    Auth::login((int) $u['id']);
+    Session::flash('Heslo nastaveno. Vítejte v 4K Admin!');
+    Http::redirect('/admin');
+});
+// ---- zapomenuté heslo
+Http::get('/admin/zapomenute-heslo', function () {
+    View::page('admin/forgot', ['title' => 'Zapomenuté heslo'], 'admin');
+});
+Http::post('/admin/zapomenute-heslo', function () {
+    Session::checkCsrf();
+    if (RateLimit::hit('forgot', 5, 3600)) {
+        $u = Db::one('SELECT id, last_login FROM users WHERE email = ? AND active = 1', [mb_strtolower(trim(Http::input('email')))]);
+        if ($u) Auth::sendInvite((int) $u['id'], $u['last_login'] === null);
+    }
+    Session::flash('Pokud u nás takový účet je, poslali jsme na něj odkaz pro nastavení hesla. Podívejte se do pošty (i do spamu).');
+    Http::redirect('/admin/prihlaseni');
 });
 
 // ---- vlastní heslo

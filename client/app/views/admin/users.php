@@ -36,7 +36,7 @@ $me = \App\Core\Auth::user();
           <?php if ($adm): ?><span class="tb todo">správce · vše</span>
           <?php else: foreach ($MODS as $k => $m): if (in_array($k, $has, true)): ?><span class="tb"><?= e($m['short'] ?? $m['label']) ?></span><?php endif; endforeach; ?>
             <?php if (!array_intersect(array_keys($MODS), $has)): ?><span class="tb bad">bez přístupu</span><?php endif; endif; ?>
-          <span style="font-size:12px;color:var(--muted);align-self:center"><?= $u['last_login'] ? 'naposledy ' . e(date_cz($u['last_login'], true)) : 'zatím nepřihlášen' ?></span>
+          <span style="font-size:12px;color:var(--muted);align-self:center"><?= $u['last_login'] ? 'naposledy ' . e(date_cz($u['last_login'], true)) : ($u['invite_expires'] ? (strtotime($u['invite_expires']) > time() ? 'pozvánka odeslána, čeká na nastavení hesla' : 'pozvánka vypršela – pošlete znovu') : 'zatím nepřihlášen') ?></span>
         </span>
         <span class="ed">Upravit</span>
       </summary>
@@ -52,11 +52,18 @@ $me = \App\Core\Auth::user();
         </form>
         <div class="box">
           <h3>Heslo a účet</h3>
+          <?php if ($u['active']): ?>
+          <form method="post" action="<?= url('/admin/uzivatele') ?>" style="margin:0">
+            <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $u['id'] ?>">
+            <button class="btn" name="act" value="invite" style="height:44px"><?= $u['last_login'] ? 'Poslat odkaz na nové heslo' : 'Poslat pozvánku znovu' ?></button>
+          </form>
+          <?php endif; ?>
+          <details><summary style="cursor:pointer;font-size:13px;color:var(--muted)">Nastavit heslo ručně</summary>
           <form class="row" method="post" action="<?= url('/admin/uzivatele') ?>" style="margin:0">
             <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $u['id'] ?>">
             <input class="f" name="pass" type="password" placeholder="nové heslo (aspoň 10 znaků)" minlength="10" autocomplete="new-password" aria-label="Nové heslo pro <?= e($u['name']) ?>">
             <button class="pill" name="act" value="pass" style="min-height:44px">Nastavit heslo</button>
-          </form>
+          </form></details>
           <?php if ((int) $u['id'] !== (int) $me['id']): ?>
           <form method="post" action="<?= url('/admin/uzivatele') ?>" style="margin:0">
             <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int) $u['id'] ?>">
@@ -75,12 +82,12 @@ $me = \App\Core\Auth::user();
     <div class="grid2">
       <div class="field"><label class="l" for="n">Jméno</label><input class="f" id="n" name="name" required></div>
       <div class="field"><label class="l" for="m">E-mail</label><input class="f" id="m" name="email" type="email" required></div>
-      <div class="field"><label class="l" for="p">Heslo (aspoň 10 znaků)</label><input class="f" id="p" name="pass" type="password" minlength="10" autocomplete="new-password" required></div>
       <div class="field"><label class="l" for="r">Role</label><select class="f" id="r" name="role"><option value="staff">kolega</option><option value="admin">správce (vidí vše)</option></select></div>
     </div>
     <div class="field"><span class="l">Přístup do částí</span>
       <div class="mods"><?php foreach ($MODS as $k => $m): ?><label><input type="checkbox" name="mods[]" value="<?= e($k) ?>" <?= $k === 'vratky' ? 'checked' : '' ?>> <?= e($m['label']) ?></label><?php endforeach; ?></div>
     </div>
-    <button class="btn" style="align-self:flex-start">Přidat kolegu</button>
+    <p style="margin:0;font-size:14px;color:var(--muted)">Kolegovi přijde e-mail s pozvánkou a heslo si nastaví sám (odkaz platí <?= \App\Core\Auth::INVITE_DAYS ?> dní).</p>
+    <button class="btn" style="align-self:flex-start">Přidat kolegu a poslat pozvánku</button>
   </form>
 </div>

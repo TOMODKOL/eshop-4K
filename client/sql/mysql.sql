@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS users (
   modules VARCHAR(255) NOT NULL DEFAULT 'vratky',
   active TINYINT(1) NOT NULL DEFAULT 1,
   last_login DATETIME NULL,
+  invite_hash VARCHAR(64) NULL,
+  invite_expires DATETIME NULL,
   created_at DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
 

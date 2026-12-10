@@ -89,6 +89,42 @@ final class Auth
         return implode(',', array_values(array_intersect(array_keys(App::MODULES), array_map('strval', $mods))));
     }
 
+    public const INVITE_DAYS = 7;
+
+    /** Odkaz pro nastavení hesla (pozvánka nového kolegy i zapomenuté heslo). V databázi je jen otisk tokenu. */
+    public static function inviteLink(int $id): string
+    {
+        $token = bin2hex(random_bytes(24));
+        Db::exec('UPDATE users SET invite_hash = ?, invite_expires = ? WHERE id = ?',
+            [hash('sha256', $token), date('Y-m-d H:i:s', time() + self::INVITE_DAYS * 86400), $id]);
+        return rtrim((string) Config::get('app_url'), '/') . '/admin/heslo/' . $token;
+    }
+
+    /** Pošle e-mail s odkazem. $nove = pozvánka nového kolegy, jinak nastavení nového hesla. */
+    public static function sendInvite(int $id, bool $nove, string $odKoho = ''): bool
+    {
+        $u = Db::one('SELECT id, name, email FROM users WHERE id = ? AND active = 1', [$id]);
+        if (!$u) return false;
+        $url = self::inviteLink($id);
+        $html = View::render('admin/email_invite', ['u' => $u, 'url' => $url, 'nove' => $nove, 'odKoho' => $odKoho, 'dni' => self::INVITE_DAYS]);
+        return Mailer::send($u['email'], $nove ? 'Pozvánka do 4K Admin – nastavte si heslo' : '4K Admin – nastavení nového hesla', $html);
+    }
+
+    /** Uživatel podle tokenu z odkazu (platný, nevypršelý, aktivní účet). */
+    public static function byInvite(string $token): ?array
+    {
+        if (!preg_match('/^[a-f0-9]{48}$/', $token)) return null;
+        $u = Db::one('SELECT id, name, email, invite_expires, last_login FROM users WHERE invite_hash = ? AND active = 1', [hash('sha256', $token)]);
+        return $u && strtotime((string) $u['invite_expires']) > time() ? $u : null;
+    }
+
+    public static function login(int $id): void
+    {
+        session_regenerate_id(true);
+        Session::set('uid', $id);
+        Db::exec('UPDATE users SET last_login = ? WHERE id = ?', [Db::now(), $id]);
+    }
+
     public static function createUser(string $name, string $email, string $pass, string $role = 'staff', array $modules = ['vratky']): int
     {
         return Db::insert('users', [
