@@ -48,11 +48,13 @@ function Feed([string]$zdroj, [string]$soubor, [string]$prvek) {
     try {
         while ($r.ReadToFollowing($prvek)) {
             $d = @{}
-            $sub = $r.ReadSubtree(); [void]$sub.Read()
-            while ($sub.Read()) {
-                if ($sub.NodeType -eq 'Element' -and $sub.Depth -eq 1) { $n = $sub.Name; $v = $sub.ReadElementContentAsString(); if (-not $d.ContainsKey($n)) { $d[$n] = $v } }
+            $x = New-Object Xml.XmlDocument
+            $x.Load($r.ReadSubtree())
+            foreach ($c in $x.DocumentElement.ChildNodes) {
+                if ($c.NodeType -ne 'Element' -or $d.ContainsKey($c.LocalName)) { continue }
+                if ($c.SelectSingleNode('*')) { continue }   # vnořené (parametry, obrázky) přeskočit
+                $d[$c.LocalName] = $c.InnerText
             }
-            $sub.Close()
             $nazev = Prvni $d @('PRODUCTNAME', 'PRODUCT_NAME', 'nazev', 'PRODUCT')
             $var = Prvni $d @('VARIANT')
             if ($var -and $nazev -notlike "*$var*") { $nazev = "$nazev $var" }
