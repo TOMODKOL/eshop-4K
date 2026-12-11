@@ -503,6 +503,14 @@ Http::get('/api/sync/vymeny', function () use ($syncAuth) {
     Http::json(['ok' => true, 'returns' => Service::xorderPending(Http::input('navrhy') === '1'), 'reminders' => $rem]);
 });
 
+// okamžitá kontrola zpětných zásilek bez hodinového odstupu (ruční zásah / po nasazení)
+Http::get('/api/sync/zasilkovna-ted', function () use ($syncAuth) {
+    $syncAuth();
+    $n = Service::trackReturns(50, true);
+    $pob = Db::all("SELECT no, packeta_branch, packeta_branch_at FROM returns WHERE packeta_branch_at IS NOT NULL AND status IN ('novy','na_ceste')");
+    Http::json(['ok' => true, 'zmen' => $n, 'na_pobocce' => $pob]);
+});
+
 Http::post('/api/sync/vymeny', function () use ($syncAuth) {
     $d = $syncAuth();
     $n = 0;

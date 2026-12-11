@@ -839,12 +839,12 @@ final class Service
     }
 
     /** Zpětné zásilky Zásilkovny: podáno → „Na cestě k nám“, doručeno → „Dorazilo“ + prodejně e-mail ke kontrole. Každá vratka nejvýš 1× za hodinu. */
-    public static function trackReturns(int $limit = 15): int
+    public static function trackReturns(int $limit = 15, bool $now = false): int
     {
         if (!Packeta::enabled()) return 0;
         $n = 0;
         $rows = Db::all("SELECT * FROM returns WHERE packeta_id IS NOT NULL AND packeta_id <> '' AND status IN ('novy','na_ceste')
-            AND (packeta_checked_at IS NULL OR packeta_checked_at < ?) ORDER BY packeta_checked_at LIMIT " . (int) $limit, [date('Y-m-d H:i:s', time() - 3600)]);
+            AND (packeta_checked_at IS NULL OR packeta_checked_at < ?) ORDER BY packeta_checked_at LIMIT " . (int) $limit, [date('Y-m-d H:i:s', $now ? time() + 60 : time() - 3600)]);
         foreach ($rows as $r) {
             $st = Tracking::packetaReturn((string) $r['packeta_id']);
             Db::exec('UPDATE returns SET packeta_checked_at = ? WHERE id = ?', [Db::now(), $r['id']]);
