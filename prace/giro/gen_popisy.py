@@ -291,6 +291,26 @@ C['Escape MIPS'] = dict(line='Giro Escape MIPS · městská helma se světly', t
           RLSPORT_M, ('Reflexní pásky', 'Do pásků jsou vetkaná reflexní vlákna, takže jste vidět i z boku.'), ('Skořepina z ABS', 'Odolná skořepina s hlubokým krytím vydrží každodenní ježdění.')],
     params=[('Hmotnost', '450 g (velikost M)'), ('Velikosti', 'S, M, L'), ('Certifikace', 'CE EN 1078')])
 
+
+C['Aerohead MIPS'] = dict(line='Giro Aerohead MIPS · časovkářská helma', title='AEROHEAD MIPS – OVĚŘENÁ RYCHLOST',
+    intro='Časovkářská helma navržená ve větrném tunelu a prověřená rekordními časy na Tour de France i na mistrovství světa Ironman. Štít s optikou ZEISS® drží na magnetech.',
+    tiles=[('Hmotnost', '450 g', 'Velikost M.'), ('Štít', 'ZEISS®', 'Magnetické uchycení.'), ('Ochrana', 'MIPS®', 'Integrovaný.')],
+    ideal='Na časovky a triatlon – i pro rychlé přechody v depu.',
+    para='Aerohead MIPS má aerodynamický profil s lehkou polykarbonátovou skořepinou a větrání Wind Tunnel s vnitřními kanály, které chladí, když závod přitvrdí. Štít s optikou ZEISS® dává nerušený výhled a drží na magnetech – snadno ho sundáte nebo odklopíte nahoru, což oceníte při přechodu na kolo v triatlonu.',
+    tech=[HARDBODY, MIPS_INT, ('Roc Loc® 5 Air', 'Jemné nastavení obvodu i výšky. Systém drží helmu kousek nad hlavou, aby pod ní proudil vzduch.'),
+          ('Štít s optikou ZEISS®', 'Obepínající štít dává nerušený výhled a ostrý obraz. Drží na magnetech a jde odklopit nahoru.'),
+          ('Větrání Wind Tunnel', 'Otvory ve skořepině a kanály uvnitř helmy ženou chladný vzduch přes hlavu a odvádějí teplo.'), IONIC],
+    params=[('Hmotnost', '450 g (velikost M)'), ('Velikosti', 'S, M, L'), ('Certifikace', 'CE EN 1078'), ('Materiál', '55 % EPS, 29 % polykarbonát, 9 % nylon, 3 % polyester, 2 % POM, 2 % PU')])
+C['Ethos MIPS Shield'] = dict(line='Giro Ethos MIPS Shield · městská helma se světly a blinkry', title='ETHOS MIPS SHIELD – VIDĚT A BÝT VIDĚT',
+    intro='Městská helma se zabudovanými LED světly vpředu i vzadu a s blinkry, které ovládáte z řídítek. Čirý štít chrání oči před větrem a deštěm a vejdou se pod něj i vaše brýle.',
+    tiles=[('Světla', 'LED + blinkry', 'Ovladač na řídítka.'), ('Výdrž', '10 hodin', 'Nabíjení přes USB-C.'), ('Ochrana', 'MIPS®', 'Integrovaný v seřízení.')],
+    ideal='Na každodenní dojíždění, cestu s dětmi na nákladním elektrokole i večerní jízdy po městě.',
+    para='Ethos MIPS Shield má vpředu bílá a vzadu červená LED světla a oranžové blinkry, které zapnete ovladačem na řídítkách. Vše se nabíjí přes USB-C: světla vydrží zhruba 10 hodin v úsporném blikání a 5 hodin v jasném režimu (45 lm vpředu, 30 lm vzadu), helmu nabijete za 2 hodiny a ovladač za hodinu. In-Mold konstrukce drží nízkou hmotnost a seřízení Roc Loc City MIPS s rozsahem 6 cm se ovládá pogumovaným kolečkem.',
+    tech=[('Blinkry', 'Oranžová světla ukazují ostatním účastníkům provozu, kam odbočujete.'), ('Ovladač na řídítka', 'Přepínáte jím světla, jejich jas i blinkry, aniž byste pustili řídítka.'),
+          ('Integrovaná LED světla', 'Dvě bílá světla vpředu a dvě červená vzadu, nabíjení přes USB-C.'), ('Čirý štít', 'Chrání oči před větrem a deštěm a vejdou se pod něj i vaše brýle.'),
+          MIPS_INT, ('Roc Loc® City MIPS', 'Pogumované kolečko, tři polohy výšky a rozsah 6 cm.'), ('Reflexní pásky', 'Do pásků jsou vetkaná reflexní vlákna, takže jste vidět i z boku.')],
+    params=[('Světla', 'vpředu 45 lm, vzadu 30 lm, blinkry'), ('Výdrž', 'asi 10 h v úsporném blikání, 5 h v jasném režimu'), ('Nabíjení', 'USB-C, helma 2 h, ovladač 1 h'), ('Certifikace', 'CE EN 1078')])
+
 # ---------- šablony existujících popisů (jen výměna barvy a fotek) ----------
 SABLONY = {'Agilis MIPS': 'agilis', 'Aries Spherical': 'aries', 'Artex MIPS': 'artex', 'Cielo MIPS': 'cielo', 'Eclipse Pro Spherical': 'eclipse',
            'Fixture II MIPS': 'fixture2mips', 'Isode II MIPS': 'isode2mips', 'Radix MIPS': 'radix', 'Source MIPS': 'source', 'Syntax MIPS': 'syntax'}
@@ -366,14 +386,15 @@ KRATKY = {
  'Quarter FS MIPS': 'Odolná helma ve stylu skate s MIPS na dirt i pumptrack.', 'Dime FS': 'Dětská helma ve stylu skate na kolo, odrážedlo i brusle.',
  'Scamp II': 'Nejmenší helma Giro pro děti od 1 roku.', 'Scamp II MIPS': 'Nejmenší helma Giro s MIPS pro děti od 1 roku.',
  'Tremor Child': 'Dětská MTB helma s kšiltem, univerzální velikost 47–54 cm.', 'Tremor Child MIPS': 'Dětská MTB helma s MIPS a kšiltem, velikost 47–54 cm.',
- 'Escape MIPS': 'Městská helma se zabudovanými nabíjecími světly a MIPS.', 'Agilis MIPS': 'Lehká silniční helma s MIPS.',
+ 'Escape MIPS': 'Městská helma se zabudovanými nabíjecími světly a MIPS.', 'Aerohead MIPS': 'Časovkářská helma se štítem ZEISS a MIPS.', 'Ethos MIPS Shield': 'Městská helma se světly, blinkry, štítem a MIPS.', 'Agilis MIPS': 'Lehká silniční helma s MIPS.',
  'Aries Spherical': 'Závodní silniční helma se Spherical Technology.', 'Artex MIPS': 'MTB helma s kšiltem a MIPS.', 'Cielo MIPS': 'Silniční a gravelová helma s MIPS Evolve Core.',
  'Eclipse Pro Spherical': 'Aerodynamická silniční helma se Spherical Technology.', 'Radix MIPS': 'Trailová helma s kšiltem a MIPS.', 'Source MIPS': 'Trailová helma s hlubokým krytím a MIPS.',
  'Syntax MIPS': 'Silniční helma s MIPS a výbornou ventilací.'}
 KLIC = {'S': 'silniční helma, helma na kolo, cyklistická helma', 'M': 'MTB helma, helma s kšiltem, helma na horské kolo, cyklistická helma', 'D': 'dětská helma, helma pro děti, cyklistická helma'}
 KAT = {'Agilis MIPS': 'S', 'Aries Spherical': 'S', 'Cielo MIPS': 'S', 'Eclipse Pro Spherical': 'S', 'Syntax MIPS': 'S', 'Isode II': 'S', 'Isode II MIPS': 'S', 'Aerohead MIPS II': 'S',
-       'Quarter FS': 'S', 'Quarter FS MIPS': 'S', 'Escape MIPS': 'S'}
+       'Quarter FS': 'S', 'Quarter FS MIPS': 'S', 'Escape MIPS': 'S', 'Aerohead MIPS': 'S', 'Ethos MIPS Shield': 'S'}
 
+EU_KEY = json.load(open('/home/claude/giroweb/eu_key.json'))
 out = {}
 POZN = []
 for model, barva, hit in shody:
@@ -396,7 +417,7 @@ for model, barva, hit in shody:
         continue
     # fotky z jiné verze (s MIPS / bez MIPS) -> šedý popisek pod řadou fotek
     gm = hit[0]
-    if ('MIPS' in model) != ('MIPS' in gm):
+    if key not in EU_KEY and ('MIPS' in model) != ('MIPS' in gm):
         pozn = ('Fotky ukazují verzi s MIPS – tato helma MIPS nemá, jinak vypadá stejně.' if 'MIPS' in gm
                 else 'Fotky ukazují verzi bez MIPS – tato helma má navíc MIPS, jinak vypadá stejně.')
         m0 = None

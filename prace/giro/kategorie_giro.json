@@ -1,0 +1,43 @@
+{
+ "Silniční helmy Giro": {
+  "titulek": "Silniční helmy Giro – Aries, Eclipse, Helios, Cielo, Syntax",
+  "meta": "Silniční helmy Giro s MIPS a Spherical Technology: Aries, Eclipse Pro, Helios, Cielo, Syntax, Agilis, Isode i časovkářská Aerohead. Vyzkoušení v Brně.",
+  "id": "silnicni-helmy-giro",
+  "intro": "Silniční helmy Giro bez kšiltu – od lehké Isode a Agilis přes oblíbený Syntax a Cielo až po závodní Aries, Eclipse Pro a časovkářskou Aerohead. Většina modelů má ochranu MIPS nebo Spherical Technology.",
+  "faq": [
+   ["Jaký je rozdíl mezi MIPS a Spherical Technology?", "MIPS je tenká kluzná vrstva, která při šikmém nárazu snižuje rotační síly. Spherical Technology jde dál: helmu tvoří dvě vrstvy pěny, které se proti sobě pootočí jako kloub. Najdete ji u závodních modelů Aries, Eclipse Pro a Helios."],
+   ["Jakou velikost helmy Giro vybrat?", "Obtočte krejčovský metr kolem hlavy nad obočím a ušima a podle obvodu vyberte velikost v záložce Tabulka velikostí. Helmu si můžete vyzkoušet na prodejně v Brně, při nákupu na e-shopu ji do 14 dnů vyměníme."]
+  ]
+ },
+ "MTB helmy Giro": {
+  "titulek": "MTB helmy Giro – Fixture, Register, Montaro, Source, Radix",
+  "meta": "MTB helmy Giro s kšiltem: Fixture II, Register II, Radix, Source, Artex, Montaro, Montaro Pro a integrální Coalition a Insurgent. Vyzkoušení v Brně.",
+  "id": "mtb-helmy-giro",
+  "intro": "MTB a trailové helmy Giro s kšiltem – od nejprodávanější Fixture II a rekreační Register II přes trailové Radix, Source, Artex a Montaro až po integrální Coalition a Insurgent na enduro a sjezd.",
+  "faq": [
+   ["Kterou MTB helmu Giro vybrat?", "Na výlety a lesní cesty stačí Fixture II nebo Register II v univerzální velikosti. Na trail se hodí Radix, Source nebo Artex, na enduro a elektrokola Montaro a Montaro Pro s certifikací NTA. Pro bikepark a sjezd je integrální Coalition nebo Insurgent."],
+   ["Co je univerzální velikost?", "Helmy Fixture II a Register II se vyrábějí v jedné velikosti pro obvod hlavy 54–61 cm, kterou dotáhnete kolečkem. Pro větší hlavy je verze XL (58–65 cm), pro menší dámská W (50–57 cm)."]
+  ]
+ },
+ "Dětské helmy Giro": {
+  "titulek": "Dětské helmy Giro – Scamp, Tremor, Fixture Youth, Register Youth",
+  "meta": "Dětské helmy Giro pro nejmenší i juniory: Scamp II od 1 roku, Tremor, Dime a Fixture II nebo Register II ve velikosti Youth. Vyzkoušení v Brně.",
+  "id": "detske-helmy-giro",
+  "intro": "Dětské helmy Giro od nejmenší Scamp II pro děti od 1 roku přes Tremor a Dime až po Fixture II a Register II ve velikosti Youth pro větší děti a juniory. Řada modelů má i ochranu MIPS.",
+  "faq": [
+   ["Jakou dětskou helmu vybrat?", "Pro nejmenší do vozíku a na odrážedlo je Scamp II (XS od 1 roku, S od 5 let). Menší děti ocení Tremor v univerzální dětské velikosti 47–54 cm, větší děti a junioři Fixture II nebo Register II Youth (50–57 cm)."],
+   ["Jak má dětská helma sedět?", "Helma má sedět rovně nízko nad obočím, po dotažení kolečka se nesmí kývat a pod bradou má zůstat místo zhruba na jeden prst. Dětem helmu na prodejně v Brně vyzkoušíme a nastavíme."]
+  ]
+ },
+ "Isode II": {"titulek": "Helma Giro Isode II a Isode MIPS II", "meta": "Lehká silniční helma Giro Isode II v univerzální velikosti 54–61 cm, i ve verzi s MIPS. Na silnici, po městě i pro začátečníky."},
+ "Aerohead": {"titulek": "Časovkářská helma Giro Aerohead MIPS II", "meta": "Giro Aerohead MIPS II – nejaerodynamičtější časovkářská helma Giro s magnetickým štítem a MIPS Air Node. Na časovky a triatlon."},
+ "Quarter": {"titulek": "Helma Giro Quarter a Quarter MIPS", "meta": "Odolná helma Giro Quarter ve stylu skate s tvrdou skořepinou a nárazníkem, i ve verzi s MIPS. Na dirt, pumptrack a skatepark."},
+ "Escape": {"titulek": "Městská helma Giro Escape MIPS se světly", "meta": "Městská helma Giro Escape MIPS se zabudovanými nabíjecími světly vpředu i vzadu a ochranou MIPS. Na cestu do práce i po městě."},
+ "Ethos": {"titulek": "Městská helma Giro Ethos MIPS Shield", "meta": "Městská helma Giro Ethos MIPS Shield se štítem na oči a ochranou MIPS."},
+ "Montaro Pro": {"titulek": "Trailová helma Giro Montaro Pro Spherical", "meta": "Giro Montaro Pro Spherical – prémiová trailová helma se Spherical Technology, výztuhou Aura II a certifikací NTA pro elektrokola."},
+ "Coalition": {"titulek": "Integrální helma Giro Coalition Spherical", "meta": "Lehká integrální helma Giro Coalition Spherical, 810 g, se Spherical Technology a bradovým obloukem Halo System. Na enduro a bikepark."},
+ "Insurgent": {"titulek": "Integrální helma Giro Insurgent Spherical", "meta": "Sjezdová integrální helma Giro Insurgent Spherical se Spherical Technology. Na sjezd, bikepark, freeride a enduro závody."},
+ "Hoxton": {"titulek": "Helma Giro Hoxton", "meta": "Městská helma Giro Hoxton s kšiltem."},
+ "Caden II": {"titulek": "Helma Giro Caden II", "meta": "Městská helma Giro Caden II s kšiltem."},
+ "Giro (Dětské helmy)": {"titulek": "Dětské helmy Giro", "meta": "Dětské helmy Giro: Scamp II od 1 roku, Tremor, Dime a Fixture II nebo Register II Youth pro větší děti a juniory."}
+}
