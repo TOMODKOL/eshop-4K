@@ -42,9 +42,10 @@ $max = fn(array $a) => max(1, ...array_values($a) ?: [1]);
   <div class="stat">
     <div><b><?= (int) $s['conv'] ?></b><span>rozhovorů · <?= e((string) $s['perConv']) ?> dotazu na rozhovor</span></div>
     <div><b><?= $pct((int) $s['handover'], (int) $s['conv']) ?></b><span>předáno kolegům (<?= (int) $s['handover'] ?>)</span></div>
-    <div><b><?= $s['rated'] ? $pct((int) $s['good'], (int) $s['rated']) : '–' ?></b><span>pomohlo (hodnotilo <?= (int) $s['rated'] ?>)</span></div>
+    <div><b><?= ($s['msgGood'] + $s['msgBad']) ? $pct((int) $s['msgGood'], (int) ($s['msgGood'] + $s['msgBad'])) : '–' ?></b><span>odpovědí pomohlo (hodnoceno <?= (int) ($s['msgGood'] + $s['msgBad']) ?>)</span></div>
     <div><b><?= $pct((int) $s['closed'], (int) $s['userMsgs']) ?></b><span>dotazů mimo otevírací dobu</span></div>
     <div><b><?= $pct((int) $s['convWithClick'], (int) $s['conv']) ?></b><span>rozhovorů skončilo klikem na zboží</span></div>
+    <div><b><?= (int) $s['carts'] ?></b><span>vloženo do košíku z chatu</span></div>
     <div><b><?= e(number_format((float) $s['costCzk'], 0, ',', ' ')) ?>&nbsp;Kč</b><span>náklady · <?= e(number_format((float) $s['costPerMsg'], 2, ',', ' ')) ?> Kč na dotaz</span></div>
   </div>
 
@@ -103,10 +104,20 @@ $max = fn(array $a) => max(1, ...array_values($a) ?: [1]);
   </div>
 
   <div class="card">
+    <p class="ttl">Odpovědi, které zákazníkům nepomohly</p>
+    <p class="sub">Palec dolů u odpovědi. Podle nich doplňte znalosti v Nastavení, ať se chyba neopakuje.</p>
+    <?php if (!$s['bad']): ?><span class="hint">Zatím nic.</span><?php else: ?>
+    <table class="t"><?php foreach ($s['bad'] as $b): ?><tr><td><strong><?= e(mb_strimwidth((string) $b['q'], 0, 120, '…')) ?></strong><br>
+      <span class="hint"><?= e(mb_strimwidth(trim((string) preg_replace('/\[\[[^\]]+\]\]/u', '', (string) $b['content'])), 0, 200, '…')) ?></span></td>
+      <td class="n" style="width:90px"><a href="<?= url('/admin/chatbot/' . (int) $b['conversation_id']) ?>">Rozhovor</a></td></tr><?php endforeach; ?></table>
+    <?php endif; ?>
+  </div>
+
+  <div class="card">
     <p class="ttl">Zboží, na které zákazníci z chatu klikli</p>
-    <p class="sub">Ke kterému zboží chat zákazníky dovedl. Za <?= (int) $s['days'] ?> dní <?= (int) $s['orders'] ?>× ověřený stav objednávky<?= $s['errors'] ? ', ' . (int) $s['errors'] . '× chyba spojení s AI' : '' ?>.</p>
+    <p class="sub">Ke kterému zboží chat zákazníky dovedl, v závorce kolikrát rovnou do košíku. Za <?= (int) $s['days'] ?> dní dále <?= (int) $s['orders'] ?>× ověřený stav objednávky, <?= (int) $s['pageReads'] ?>× čtení živého webu, <?= (int) $s['supplier'] ?>× dotaz na sklad dodavatele<?= $s['errors'] ? ', ' . (int) $s['errors'] . '× chyba spojení s AI' : '' ?>.</p>
     <?php if (!$s['clicks']): ?><span class="hint">Zatím nic.</span><?php else: ?>
-    <table class="t"><?php foreach ($s['clicks'] as $u => $v): ?><tr><td><a href="<?= e($u) ?>" target="_blank" rel="noopener"><?= e($v['name']) ?></a></td><td class="n"><?= (int) $v['n'] ?>×</td></tr><?php endforeach; ?></table>
+    <table class="t"><?php foreach ($s['clicks'] as $u => $v): ?><tr><td><a href="<?= e($u) ?>" target="_blank" rel="noopener"><?= e($v['name']) ?></a></td><td class="n" style="width:90px"><?= (int) $v['n'] ?>×<?= !empty($v['cart']) ? ' <span class="hint">(' . (int) $v['cart'] . ')</span>' : '' ?></td></tr><?php endforeach; ?></table>
     <?php endif; ?>
   </div>
 </div>

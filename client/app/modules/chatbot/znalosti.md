@@ -1,4 +1,4 @@
-# Prodejna 4 KLUCI OD KOL
+# Prodejna 4 KLUCI OD KOL (zdroj: https://www.4kluciodkol.cz/kontakt/)
 
 - Kamenná cykloprodejna se servisem v Brně a e-shop www.4kluciodkol.cz. Firma 4 KLUCI OD KOL s.r.o.
 - Adresa: U Vlečky 726/5c, 617 00 Brno-Komárov. Před prodejnou je 6 parkovacích míst.
@@ -20,7 +20,7 @@
 - Zaplétáme kola na míru.
 - Na kola i na pohony je možný nákup na splátky přes ESSOX (www.4kluciodkol.cz/essox/).
 
-# Servis
+# Servis (zdroj: https://www.4kluciodkol.cz/servis/)
 
 - Opravujeme jakákoli kola, i koupená jinde, včetně e-kol. Záruční i pozáruční servis kol Cannondale, servis vidlic Lefty, Fatty a Ocho, tlumičů RockShox, Fox a DT Swiss, teleskopických sedlovek.
 - Objednání: telefonem na 604 998 800, nebo kolo přivezte na prodejnu v otevírací době. Online rezervace servisu zatím není.
@@ -36,7 +36,7 @@
 - Ostatní: výměna ložiska 150 Kč/ks; servis pedálů 450; promazání Speedplay (pár) 350; omotání řídítek 550; aktualizace softwaru e-kola nebo elektronického řazení (AXS, Di2) 450; ostatní práce 1 190 Kč/h.
 - Jak dlouho servis trvá, záleží na vytížení dílny a dostupnosti dílů. Přesný termín řekne prodejna na 604 998 800.
 
-# Doprava (platí od 6. 12. 2026)
+# Doprava (platí od 6. 12. 2026) (zdroj: https://www.4kluciodkol.cz/obchodni-podminky/)
 
 - Česko: GLS výdejní místo (Parcel Shop/Box) 79 Kč; Zásilkovna výdejní místo nebo Z-BOX 89 Kč; GLS na adresu 119 Kč; Zásilkovna na adresu 129 Kč; PPL na adresu 149 Kč; osobní odběr na prodejně zdarma.
 - Slovensko: Zásilkovna výdejní místo 99 Kč; GLS výdejní místo 129 Kč; GLS na adresu 149 Kč; PPL na adresu 270 Kč. Ceny zboží jsou pro Slovensko stejné, v Kč.
@@ -44,18 +44,18 @@
 - Zboží skladem obvykle odesíláme do 24 hodin v pracovní dny (při platbě převodem od připsání platby). Zboží „Skladem u dodavatele“ obvykle za 3–6 pracovních dní. Nejpozději do 30 dní.
 - Kola před odesláním složíme, seřídíme, zkontrolujeme a zabalíme co nejméně rozložená. Před odesláním kola vždy zákazníkovi zavoláme a domluvíme se (velikost, jestli je to správné kolo, doprava). Nadrozměrné zboží (kola v krabici, ráfky, velké pumpy, trenažéry) posíláme jen GLS na adresu. E-kola posíláme na paletě.
 
-# Platba
+# Platba (zdroj: https://www.4kluciodkol.cz/obchodni-podminky/)
 
 - Kartou online (platební brána), převodem na účet 2071163455/8040 (variabilní symbol = číslo objednávky), na dobírku (69 Kč v Česku, 149 Kč na Slovensko), kryptoměnou, na splátky přes ESSOX, při osobním odběru hotově nebo kartou na prodejně.
 - Kromě dobírky jsou všechny platby zdarma.
 
-# Objednávky
+# Objednávky (zdroj: https://www.4kluciodkol.cz/obchodni-podminky/)
 
 - Objednávka je závazná po kliknutí na „Objednávka zavazující k platbě“. Smlouva vzniká potvrzením objednávky e-mailem.
 - Změna nebo zrušení objednávky: co nejdřív na 604 998 800 nebo eshop@4kluciodkol.cz.
 - Dárkový poukaz: na objednávce napište číslo poukazu do poznámky, poukaz odečteme. Poukazy jsou tištěné, 500–10 000 Kč (jiná částka po domluvě), bez omezení platnosti, platí na prodejně, na e-shopu i na servis.
 
-# Vrácení zboží (odstoupení od smlouvy)
+# Vrácení zboží (odstoupení od smlouvy) (zdroj: https://www.4kluciodkol.cz/obchodni-podminky/)
 
 - Jen pro nákupy na e-shopu, ne pro nákupy na prodejně. Firmy (nákup na IČO) odstoupit jako spotřebitel nemohou.
 - Lhůta 14 dní od převzetí zásilky. Stačí odeslat oznámení do konce lhůty.
@@ -66,7 +66,7 @@
 - Zboží lze vyzkoušet jako v kamenném obchodě. Za opotřebení, poškození, praní nebo chybějící visačky může být vrácená částka snížena.
 - Vrátit nelze: zboží na míru (kolo postavené na rámové sadě, sedlo Fizik One-to-One), zboží s krátkou trvanlivostí a otevřené zapečetěné zboží z hygienických důvodů (např. otevřená výživa).
 
-# Výměna velikosti nebo za jiné zboží
+# Výměna velikosti nebo za jiné zboží (zdroj: https://www.4kluciodkol.cz/obchodni-podminky/)
 
 - Do 14 dní od převzetí přes formulář na https://client.4kluciodkol.cz/vratky. Ve formuláři si zákazník vybere novou velikost nebo jiné zboží (jen skladem nebo skladem u dodavatele).
 - Doprava při výměně přes formulář je zdarma. Podací kód Zásilkovny přijde e-mailem, nové zboží pošleme stejným dopravcem po doručení vráceného.
@@ -78,7 +78,7 @@
 
 - Dárky koupené 1.–24. 12. 2026 na e-shopu i na prodejně lze bez udání důvodu vrátit nebo vyměnit až do 15. 1. 2027. Na prodejně je potřeba účtenka.
 
-# Reklamace
+# Reklamace (zdroj: https://www.4kluciodkol.cz/obchodni-podminky/)
 
 - Záruka 24 měsíců od převzetí (u použitého zboží, např. testovacích kol, 12 měsíců, pokud je to uvedeno). Delší záruky výrobců (např. na rámy) platí navíc podle jejich podmínek.
 - Za vadu se nepovažuje běžné opotřebení (pláště, brzdové destičky, řetězy, kazety, podrážky tretr), nesprávné použití, nehoda ani zanedbaná údržba.

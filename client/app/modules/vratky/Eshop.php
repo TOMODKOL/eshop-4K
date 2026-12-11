@@ -135,7 +135,7 @@ final class Eshop
             $cls = '';
             if ($av instanceof \DOMElement) foreach (preg_split('/\s+/', $av->getAttribute('class')) as $c) if ($c !== '' && $c !== 'availabilityInfo') $cls = $c;
             $sizes[] = ['value' => $value, 'avail' => trim((string) $av?->textContent), 'cls' => preg_replace('/[^a-z0-9_-]/i', '', $cls),
-                'sku' => '', 'price' => null, 'current' => (bool) preg_match('/(^|\s)selected(\s|$)/', $t->getAttribute('class'))];
+                'sku' => '', 'price' => null, 'id' => null, 'current' => (bool) preg_match('/(^|\s)selected(\s|$)/', $t->getAttribute('class'))];
         }
         if (count($sizes) < 2) return null;
 
@@ -149,7 +149,7 @@ final class Eshop
             $sku = trim((string) ($v['sku'] ?? ''));
             if ($sku === '') continue;
             $i = self::matchSize($sizes, (string) ($v['name'] ?? ''), (string) ($v['image'] ?? ''));
-            if ($i !== null && $sizes[$i]['sku'] === '') { $sizes[$i]['sku'] = $sku; $sizes[$i]['price'] = self::price($v); }
+            if ($i !== null && $sizes[$i]['sku'] === '') { $sizes[$i]['sku'] = $sku; $sizes[$i]['price'] = self::price($v); $sizes[$i]['id'] = (int) ($v['identifier'] ?? 0) ?: null; }
         }
         return ['sizes' => $sizes];
     }
@@ -248,7 +248,7 @@ final class Eshop
         if (($ld['@type'] ?? '') === 'ProductGroup') {
             $v = self::parse($html);
             if (!$v) return null;
-            $opts = array_map(fn($o) => ['value' => $o['value'], 'avail' => $o['avail'], 'cls' => $o['cls'], 'sku' => $o['sku'], 'price' => $o['price']], $v['sizes']);
+            $opts = array_map(fn($o) => ['value' => $o['value'], 'avail' => $o['avail'], 'cls' => $o['cls'], 'sku' => $o['sku'], 'price' => $o['price'], 'id' => $o['id'] ?? null], $v['sizes']);
             foreach ($opts as &$o) $o['ok'] = $ok($o);
             unset($o);
             return $base + ['single' => false, 'options' => $opts];
@@ -256,7 +256,8 @@ final class Eshop
         $av = $xp->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' PDAvailabilityInfo ')]")->item(0);
         $cls = '';
         if ($av instanceof \DOMElement && preg_match('/\bcs_([a-z0-9_-]+)/i', $av->getAttribute('class'), $m)) $cls = $m[1];
-        $o = ['value' => '', 'avail' => trim((string) $av?->textContent), 'cls' => $cls, 'sku' => trim((string) ($ld['sku'] ?? '')), 'price' => self::price($ld)];
+        $o = ['value' => '', 'avail' => trim((string) $av?->textContent), 'cls' => $cls, 'sku' => trim((string) ($ld['sku'] ?? '')), 'price' => self::price($ld),
+            'id' => preg_match('~-p(\d+)/?$~', (string) parse_url($url, PHP_URL_PATH), $pm) ? (int) $pm[1] : null];
         $o['ok'] = $ok($o);
         return $base + ['single' => true, 'options' => [$o]];
     }

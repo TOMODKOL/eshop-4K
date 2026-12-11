@@ -45,7 +45,7 @@ final class Stats
         $searches = [];   // dotaz → [n, nenalezeno]
         $viewed = [];     // url → počet otevření detailu
         $clicks = [];     // url → [name, n]
-        $orders = 0; $errors = 0; $converted = []; $czk = 0.0;
+        $orders = 0; $errors = 0; $converted = []; $czk = 0.0; $carts = 0; $pageReads = 0; $supplier = 0;
 
         foreach ($msgs as $m) {
             if ($m['role'] === 'user') {
@@ -64,8 +64,9 @@ final class Stats
             $meta = $m['meta'] ? (json_decode((string) $m['meta'], true) ?: []) : [];
             if ($m['role'] === 'click') {
                 $u = (string) $m['content'];
-                $clicks[$u] ??= ['name' => (string) ($meta['name'] ?? $u), 'n' => 0];
+                $clicks[$u] ??= ['name' => (string) ($meta['name'] ?? $u), 'n' => 0, 'cart' => 0];
                 $clicks[$u]['n']++;
+                if (!empty($meta['cart'])) { $carts++; $clicks[$u]['cart']++; }
                 $converted[$m['conversation_id']] = true;
                 continue;
             }
@@ -82,6 +83,8 @@ final class Stats
                     $viewed[(string) $t['in']['url']] = ($viewed[(string) $t['in']['url']] ?? 0) + 1;
                 }
                 if ($t['tool'] === 'stav_objednavky') $orders++;
+                if ($t['tool'] === 'nacist_stranku') $pageReads++;
+                if ($t['tool'] === 'dostupnost_u_dodavatele') $supplier++;
             }
         }
         arsort($topics);
@@ -111,6 +114,15 @@ final class Stats
             'convWithClick' => count($converted),
             'orders' => $orders,
             'errors' => $errors,
+            'carts' => $carts,
+            'pageReads' => $pageReads,
+            'supplier' => $supplier,
+            'bad' => Db::all("SELECT b.id, b.conversation_id, b.content, b.created_at,
+                (SELECT u.content FROM chat_messages u WHERE u.conversation_id = b.conversation_id AND u.role = 'user' AND u.id < b.id ORDER BY u.id DESC LIMIT 1) AS q
+                FROM chat_messages b JOIN chat_conversations c ON c.id = b.conversation_id
+                WHERE b.role = 'bot' AND b.rating = -1 AND c.created_at >= ? ORDER BY b.id DESC LIMIT 20", [$from]),
+            'msgGood' => (int) Db::value("SELECT COUNT(*) FROM chat_messages m JOIN chat_conversations c ON c.id = m.conversation_id WHERE m.role = 'bot' AND m.rating = 1 AND c.created_at >= ?", [$from]),
+            'msgBad' => (int) Db::value("SELECT COUNT(*) FROM chat_messages m JOIN chat_conversations c ON c.id = m.conversation_id WHERE m.role = 'bot' AND m.rating = -1 AND c.created_at >= ?", [$from]),
             'costCzk' => round($czk, 2),
             'costPerMsg' => $userMsgs ? round($czk / $userMsgs, 2) : 0,
         ];

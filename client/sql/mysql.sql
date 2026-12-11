@@ -228,6 +228,7 @@ CREATE TABLE IF NOT EXISTS chat_messages (
   role VARCHAR(10) NOT NULL,
   content TEXT NOT NULL,
   meta TEXT NULL,
+  rating TINYINT NULL,
   created_at DATETIME NOT NULL,
   KEY k_chatmsg_conv (conversation_id),
   CONSTRAINT fk_chatmsg_conv FOREIGN KEY (conversation_id) REFERENCES chat_conversations(id) ON DELETE CASCADE
@@ -238,4 +239,18 @@ CREATE TABLE IF NOT EXISTS chat_settings (
   v MEDIUMTEXT NOT NULL,
   updated_by VARCHAR(120) NOT NULL DEFAULT '',
   updated_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+-- Zboží ve feedech dodavatelů pro chatbota (dostupnost u dodavatele). Plní pomocník na KANCL (POST /api/sync/dodavatele).
+CREATE TABLE IF NOT EXISTS supplier_items (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  zdroj VARCHAR(40) NOT NULL,
+  kod VARCHAR(80) NOT NULL DEFAULT '',
+  ean VARCHAR(20) NOT NULL DEFAULT '',
+  nazev VARCHAR(255) NOT NULL,
+  vyrobce VARCHAR(120) NOT NULL DEFAULT '',
+  sklad INT NOT NULL DEFAULT 0,
+  dny INT NULL,
+  hledat VARCHAR(600) NOT NULL DEFAULT '',
+  KEY k_sup_ean (ean)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;

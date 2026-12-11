@@ -9,7 +9,6 @@ $tab = 'set'; ?>
       <span class="hint">Po vypnutí bublina z e-shopu zmizí (do 5 minut).</span>
     </div>
     <div class="card">
-      <div class="field"><label class="l" for="title">Nadpis v okně</label><input class="f" id="title" name="title" value="<?= e($s['title']) ?>" maxlength="60"><span class="hint">Zobrazí se jako „4 KLUCI → <?= e(mb_strtoupper($s['title'])) ?>“.</span></div>
       <div class="field"><label class="l" for="greeting">Pozdrav</label><textarea class="f" id="greeting" name="greeting" rows="3" maxlength="600"><?= e($s['greeting']) ?></textarea></div>
       <div class="field"><label class="l" for="quick">Rychlé dotazy</label><textarea class="f" id="quick" name="quick" rows="5" maxlength="600"><?= e($s['quick']) ?></textarea><span class="hint">Jeden na řádek. Zákazník je uvidí jako tlačítka pod pozdravem.</span></div>
     </div>

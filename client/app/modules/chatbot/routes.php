@@ -11,6 +11,8 @@ use App\Core\View;
 use App\Modules\Chatbot\Bot;
 use App\Modules\Chatbot\Settings;
 use App\Modules\Chatbot\Stats;
+use App\Modules\Chatbot\Suppliers;
+use App\Core\Api;
 
 // ================= veřejné API pro widget na e-shopu =================
 // Widget posílá POST s Content-Type text/plain (JSON v těle) → prohlížeč nedělá preflight (OPTIONS) a stačí hlavička CORS.
@@ -54,7 +56,8 @@ Http::post('/chat/zprava', function () use ($cors, $body, $conv) {
     if (!RateLimit::hit('chat', (int) Config::get('chatbot.per_ip', 30), 600)) {
         Http::json(['ok' => true, 'parts' => [['t' => 'text', 'v' => 'Posíláte zprávy moc rychle za sebou. Zkuste to prosím za pár minut, nebo volejte ' . Config::get('shop.phone') . '.']]]);
     }
-    $page = ['url' => mb_substr((string) ($d['page']['url'] ?? ''), 0, 500), 'title' => mb_substr((string) ($d['page']['title'] ?? ''), 0, 200)];
+    $page = ['url' => mb_substr((string) ($d['page']['url'] ?? ''), 0, 500), 'title' => mb_substr((string) ($d['page']['title'] ?? ''), 0, 200),
+        'lang' => in_array($d['lang'] ?? '', ['cs', 'sk', 'en', 'de'], true) ? $d['lang'] : 'cs'];
     if ($page['url'] !== '' && !preg_match('~^https://(www\.)?4kluciodkol\.cz/|^https://client\.4kluciodkol\.cz/~', $page['url'])) $page['url'] = '';
 
     $c = $conv((string) ($d['token'] ?? ''));
@@ -77,12 +80,12 @@ Http::post('/chat/zprava', function () use ($cors, $body, $conv) {
         $r = (new Bot($c, $page))->reply();
     }
     $meta = ($r['meta'] ?? []) + ['parts' => $r['parts']];
-    Db::insert('chat_messages', ['conversation_id' => $c['id'], 'role' => 'bot', 'content' => $r['text'],
+    $botId = Db::insert('chat_messages', ['conversation_id' => $c['id'], 'role' => 'bot', 'content' => $r['text'],
         'meta' => json_encode($meta, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), 'created_at' => Db::now()]);
     Db::exec('UPDATE chat_conversations SET msg_count = msg_count + 1, tokens_in = tokens_in + ?, tokens_out = tokens_out + ?, updated_at = ?'
         . ($page['url'] !== '' ? ', page_url = ?' : '') . ' WHERE id = ?',
         array_merge([(int) ($meta['tin'] ?? 0), (int) ($meta['tout'] ?? 0), Db::now()], $page['url'] !== '' ? [$page['url']] : [], [$c['id']]));
-    Http::json(['ok' => true, 'token' => $c['token'], 'parts' => $r['parts'], 'handover' => (bool) ($r['handover'] ?? false)]);
+    Http::json(['ok' => true, 'token' => $c['token'], 'id' => $botId, 'parts' => $r['parts'], 'handover' => (bool) ($r['handover'] ?? false)]);
 });
 
 // obnovení rozhovoru po přechodu na jinou stránku e-shopu
@@ -91,10 +94,11 @@ Http::post('/chat/historie', function () use ($cors, $body, $conv) {
     $c = $conv((string) ($body()['token'] ?? ''));
     if (!$c || strtotime((string) $c['updated_at']) < time() - 86400 * 2) Http::json(['ok' => true, 'messages' => []]);
     $out = [];
-    foreach (Db::all("SELECT role, content, meta FROM chat_messages WHERE conversation_id = ? AND role IN ('user','bot','system') ORDER BY id DESC LIMIT 40", [$c['id']]) as $m) {
+    foreach (Db::all("SELECT id, role, content, meta, rating FROM chat_messages WHERE conversation_id = ? AND role IN ('user','bot','system') ORDER BY id DESC LIMIT 40", [$c['id']]) as $m) {
         if ($m['role'] === 'system') { $out[] = ['role' => 'info', 'parts' => [['t' => 'text', 'v' => 'Dotaz jsme předali kolegům. Ozvou se vám e-mailem.']]]; continue; }
         $meta = $m['meta'] ? json_decode((string) $m['meta'], true) : null;
-        $out[] = ['role' => $m['role'], 'parts' => $m['role'] === 'bot' && !empty($meta['parts']) ? $meta['parts'] : [['t' => 'text', 'v' => (string) $m['content']]]];
+        $out[] = ['role' => $m['role'], 'id' => $m['role'] === 'bot' ? (int) $m['id'] : null, 'rating' => $m['rating'] !== null ? (int) $m['rating'] : null,
+            'parts' => $m['role'] === 'bot' && !empty($meta['parts']) ? $meta['parts'] : [['t' => 'text', 'v' => (string) $m['content']]]];
     }
     Http::json(['ok' => true, 'messages' => array_reverse($out), 'rating' => $c['rating'] !== null ? (int) $c['rating'] : null]);
 });
@@ -129,7 +133,8 @@ Http::post('/chat/klik', function () use ($cors, $body, $conv) {
     $u = \App\Modules\Vratky\Eshop::productUrl((string) ($d['url'] ?? ''));
     if ($c && $u && RateLimit::hit('chat-klik', 60, 600)) {
         Db::insert('chat_messages', ['conversation_id' => $c['id'], 'role' => 'click', 'content' => $u,
-            'meta' => json_encode(['name' => mb_substr((string) ($d['name'] ?? ''), 0, 200)], JSON_UNESCAPED_UNICODE), 'created_at' => Db::now()]);
+            'meta' => json_encode(array_filter(['name' => mb_substr((string) ($d['name'] ?? ''), 0, 200), 'cart' => !empty($d['cart']),
+                'size' => mb_substr((string) ($d['size'] ?? ''), 0, 20)]), JSON_UNESCAPED_UNICODE), 'created_at' => Db::now()]);
     }
     http_response_code(204);
     exit;
@@ -141,7 +146,13 @@ Http::post('/chat/hodnoceni', function () use ($cors, $body, $conv) {
     $d = $body();
     $c = $conv((string) ($d['token'] ?? ''));
     $v = (int) ($d['rating'] ?? 0);
-    if ($c && in_array($v, [1, -1], true)) Db::exec('UPDATE chat_conversations SET rating = ? WHERE id = ?', [$v, $c['id']]);
+    if ($c && in_array($v, [1, -1, 0], true)) {
+        // hodnocení jedné odpovědi (palec u zprávy); rozhovor má hodnocení poslední ohodnocené odpovědi
+        $mid = (int) ($d['msg'] ?? 0);
+        if ($mid) Db::exec("UPDATE chat_messages SET rating = ? WHERE id = ? AND conversation_id = ? AND role = 'bot'", [$v ?: null, $mid, $c['id']]);
+        $last = Db::value("SELECT rating FROM chat_messages WHERE conversation_id = ? AND role = 'bot' AND rating IS NOT NULL ORDER BY id DESC LIMIT 1", [$c['id']]);
+        Db::exec('UPDATE chat_conversations SET rating = ? WHERE id = ?', [$mid ? $last : ($v ?: null), $c['id']]);
+    }
     Http::json(['ok' => true]);
 });
 
@@ -149,6 +160,16 @@ Http::post('/chat/hodnoceni', function () use ($cors, $body, $conv) {
 Http::get('/chat/ukazka', function () {
     header('X-Robots-Tag: noindex');
     echo View::render('chatbot:demo', []);
+});
+
+// ================= API pro pomocníka na KANCL =================
+
+// zboží ve feedech dodavatelů (každé ráno po Hlídači): {"items":[{zdroj, kod, ean, nazev, vyrobce, sklad, dny}]}
+Http::post('/api/sync/dodavatele', function () {
+    $d = Api::auth();
+    if (!isset($d['items']) || !is_array($d['items'])) Http::json(['ok' => false, 'error' => 'chybí items'], 400);
+    @set_time_limit(300);
+    Http::json(['ok' => true, 'polozek' => Suppliers::replace($d['items'])]);
 });
 
 // ================= administrace =================
@@ -187,7 +208,7 @@ Http::post('/admin/chatbot/nastaveni', function () {
     Session::checkCsrf();
     $by = (string) $u['name'];
     Settings::set('enabled', Http::input('enabled') === '1' ? '1' : '0', $by);
-    foreach (['title' => 60, 'greeting' => 600, 'quick' => 600] as $k => $max) Settings::set($k, mb_substr((string) ($_POST[$k] ?? ''), 0, $max), $by);
+    foreach (['greeting' => 600, 'quick' => 600] as $k => $max) Settings::set($k, mb_substr((string) ($_POST[$k] ?? ''), 0, $max), $by);
     $kn = str_replace("\r\n", "\n", trim((string) ($_POST['knowledge'] ?? '')));
     // beze změny proti výchozímu souboru → neukládat (další úpravy souboru v kódu se pak projeví)
     Settings::set('knowledge', $kn === trim(str_replace("\r\n", "\n", Settings::defaultKnowledge())) ? '' : mb_substr($kn, 0, 60000), $by);

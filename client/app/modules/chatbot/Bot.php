@@ -23,6 +23,8 @@ final class Bot
 
     /** Karty zboží z nástrojů v tomto kole: url → {name, url, image, price, avail}. */
     private array $products = [];
+    /** Stránky webu, ze kterých pomocník v tomto kole četl: url → název (odkaz „Zdroj“). */
+    private array $sources = [];
     private array $conv;
     private array $page;
     /** Co se v kole dělo (pro administraci). */
@@ -124,6 +126,9 @@ final class Bot
         $dyn = 'Dnes je ' . self::dayCz() . ' ' . date('j. n. Y') . ', ' . date('G:i') . ' (čas v Brně).';
         $open = self::openNow();
         $dyn .= $open ? ' Prodejna je teď otevřená.' : ' Prodejna je teď zavřená.';
+        $lang = (string) ($this->page['lang'] ?? 'cs');
+        $langs = ['cs' => 'češtině', 'sk' => 'slovenštině', 'en' => 'angličtině', 'de' => 'němčině'];
+        if ($lang !== 'cs' && isset($langs[$lang])) $dyn .= "\nProhlížeč zákazníka je v {$langs[$lang]}. Odpovídej v jazyce, kterým zákazník píše; když nevíš, tak v {$langs[$lang]}.";
         $url = (string) ($this->page['url'] ?? '');
         if ($url !== '') {
             $dyn .= "\nZákazník právě prohlíží stránku: " . mb_substr((string) ($this->page['title'] ?? ''), 0, 160) . ' (' . mb_substr($url, 0, 300) . ').';
@@ -168,6 +173,12 @@ final class Bot
             ['name' => 'detail_zbozi',
              'description' => 'Detail zboží podle adresy z e-shopu: velikosti a varianty s dostupností a cenou, popis. Použij, když se zákazník ptá na velikosti, dostupnost konkrétní velikosti nebo podrobnosti.',
              'input_schema' => ['type' => 'object', 'properties' => ['url' => ['type' => 'string', 'description' => 'Adresa zboží na www.4kluciodkol.cz (…-p12345/)']], 'required' => ['url']]],
+            ['name' => 'nacist_stranku',
+             'description' => 'Načte aktuální text stránky z www.4kluciodkol.cz (živý web). Použij, když potřebuješ přesné znění pravidel nebo ceny služeb, které ve znalostech nejsou nebo si jimi nejsi jistý: obchodní podmínky (doprava, platba, vrácení, reklamace), ceník servisu, kontakt, nákup na splátky. Známé stránky: ' . implode(', ', array_map(fn($u, $n) => $n . ' ' . $u, array_keys(Web::PAGES), Web::PAGES)) . '.',
+             'input_schema' => ['type' => 'object', 'properties' => ['url' => ['type' => 'string', 'description' => 'Adresa stránky na www.4kluciodkol.cz']], 'required' => ['url']]],
+            ['name' => 'dostupnost_u_dodavatele',
+             'description' => 'Hledá zboží ve skladech našich dodavatelů (feedy). Použij, když hledat_zbozi nic nenajde nebo zákazník chce velikost či model, který na e-shopu skladem není. Vrací název, kolik kusů má dodavatel a za kolik dní obvykle dorazí. Cenu dodavatele neříkej, cenu a objednání potvrdí kolegové (nabídni predat_kolegum).',
+             'input_schema' => ['type' => 'object', 'properties' => ['dotaz' => ['type' => 'string', 'description' => 'Výrobce a model, případně velikost, kód nebo EAN']], 'required' => ['dotaz']]],
             ['name' => 'stav_objednavky',
              'description' => 'Stav objednávky z e-shopu. Potřebuje číslo objednávky (8810…) nebo faktury A e-mail, na který byla objednávka vytvořena. Vrací, jestli je vyfakturovaná a odeslaná, dopravce, číslo zásilky s odkazem na sledování a případné vratky. Nikdy nehádej e-mail ani číslo, zeptej se zákazníka.',
              'input_schema' => ['type' => 'object', 'properties' => [
@@ -189,6 +200,8 @@ final class Bot
             $out = match ($name) {
                 'hledat_zbozi' => $this->toolSearch((string) ($in['dotaz'] ?? '')),
                 'detail_zbozi' => $this->toolDetail((string) ($in['url'] ?? '')),
+                'nacist_stranku' => $this->toolPage((string) ($in['url'] ?? '')),
+                'dostupnost_u_dodavatele' => $this->toolSupplier((string) ($in['dotaz'] ?? '')),
                 'stav_objednavky' => $this->toolOrder((string) ($in['cislo'] ?? ''), (string) ($in['email'] ?? '')),
                 'predat_kolegum' => $this->toolHandover($in),
                 default => ['chyba' => 'Neznámý nástroj.'],
@@ -257,8 +270,33 @@ final class Bot
         }
         $img = (string) ($p['image'] ?? '');
         $img = (string) preg_replace('~(/images/\d+/[0-9a-f]+/)\d+/~', '${1}0/', $img);
-        $this->products[$url] = ['name' => (string) ($p['name'] ?? ''), 'url' => $url, 'image' => str_starts_with($img, 'https://') ? $img : '',
-            'price' => $price !== null ? money($price) : '', 'avail' => $avail];
+        $prev = $this->products[$url] ?? [];
+        $opts = [];
+        foreach ($p['options'] ?? [] as $o) if (!empty($o['id'])) $opts[] = ['v' => (string) $o['value'], 'id' => (int) $o['id'], 'ok' => !empty($o['ok'])];
+        $this->products[$url] = ['name' => (string) ($p['name'] ?? ''), 'url' => $url, 'image' => str_starts_with($img, 'https://') ? $img : ($prev['image'] ?? ''),
+            'price' => $price !== null ? money($price) : '', 'avail' => $avail, 'opts' => $opts ?: ($prev['opts'] ?? [])];
+    }
+
+    private function toolPage(string $url): array
+    {
+        $u = Web::allowed($url);
+        if (!$u) return ['chyba' => 'Číst jde jen stránky www.4kluciodkol.cz (ne zboží, košík ani účet).'];
+        $p = Web::page($u);
+        if (!$p) return ['chyba' => 'Stránku se nepodařilo načíst.'];
+        $this->sources[$p['url']] = $p['nazev'];
+        return ['url' => $p['url'], 'nazev' => $p['nazev'], 'text' => $p['text'], 'poznamka' => 'Když z toho odpovídáš, dej na konec odpovědi [[zdroj:' . $p['url'] . ']].'];
+    }
+
+    private function toolSupplier(string $q): array
+    {
+        if (mb_strlen(trim($q)) < 2) return ['chyba' => 'Příliš krátký dotaz.'];
+        if (Suppliers::count() === 0) return ['chyba' => 'Data dodavatelů teď nejsou k dispozici. Nabídni předání kolegům.'];
+        $r = Suppliers::search($q, 10);
+        return ['pocet' => count($r), 'zbozi' => array_map(fn($i) => array_filter([
+            'nazev' => trim(($i['vyrobce'] && stripos($i['nazev'], $i['vyrobce']) === false ? $i['vyrobce'] . ' ' : '') . $i['nazev']),
+            'u_dodavatele' => (int) $i['sklad'] > 0 ? ((int) $i['sklad'] > 5 ? 'víc než 5 ks' : (int) $i['sklad'] . ' ks') : 'není skladem',
+            'doruceni_k_nam' => $i['dny'] !== null ? 'obvykle ' . (int) $i['dny'] . ' prac. dní' : 'obvykle 3–6 prac. dní',
+        ]), $r), 'poznamka' => count($r) ? 'Zboží lze objednat přes kolegy (predat_kolegum). K době u dodavatele připočti 1–2 dny na odeslání zákazníkovi.' : 'U dodavatelů nenalezeno. Nabídni předání kolegům, zjistí to.'];
     }
 
     private function toolOrder(string $no, string $email): array
@@ -335,17 +373,26 @@ final class Bot
     {
         $parts = [];
         $cards = [];
-        foreach (preg_split('/(\[\[p:[^\]\s]+\]\])/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE) as $chunk) {
-            if (preg_match('/^\[\[p:([^\]\s]+)\]\]$/u', $chunk, $m)) {
-                $u = Eshop::productUrl($m[1]);
-                if ($u && isset($this->products[$u])) $cards[$u] = $this->products[$u];
+        $srcs = [];
+        foreach (preg_split('/(\[\[(?:p|zdroj):[^\]]+\]\])/u', $text, -1, PREG_SPLIT_DELIM_CAPTURE) as $chunk) {
+            if (preg_match('/^\[\[zdroj:\s*([^\]\s]+)\s*\]\]$/u', $chunk, $m)) {
+                $u = Web::allowed($m[1]) ?? (str_starts_with($m[1], 'https://client.4kluciodkol.cz/') ? $m[1] : null);
+                if ($u) $srcs[$u] = Web::PAGES[$u] ?? Web::PAGES[rtrim($u, '/')]
+                    ?? (isset($this->sources[$u]) ? (trim((string) preg_replace('/\s*[|–-]\s*4 KLUCI OD KOL.*$/iu', '', $this->sources[$u])) ?: 'Web 4 KLUCI OD KOL') : 'Web 4 KLUCI OD KOL');
                 continue;
             }
+            if (preg_match('/^\[\[p:([^\]|\s]+)(?:\|([^\]]*))?\]\]$/u', $chunk, $m)) {
+                $u = Eshop::productUrl($m[1]);
+                if ($u && isset($this->products[$u])) $cards[$u . '|' . trim($m[2] ?? '')] = self::card($this->products[$u], trim($m[2] ?? ''));
+                continue;
+            }
+            $chunk = (string) preg_replace('/\[\[[^\]]*\]\]/u', '', $chunk);   // rozbitá značka se zákazníkovi nikdy neukáže
             if (trim($chunk) === '') continue;
             if ($cards) { $parts[] = ['t' => 'products', 'v' => array_values($cards)]; $cards = []; }
             $parts[] = ['t' => 'text', 'v' => trim($chunk)];
         }
         if ($cards) $parts[] = ['t' => 'products', 'v' => array_values($cards)];
+        foreach ($srcs as $u => $n) $parts[] = ['t' => 'source', 'url' => $u, 'label' => $n];
         return $parts;
     }
 
@@ -365,6 +412,25 @@ final class Bot
     }
 
     public static function czk(float $usd): float { return round($usd * (float) self::price()['czk'], 4); }
+
+    /**
+     * Karta zboží pro widget. vid = ID zásoby pro košík: u zboží s velikostmi jen se zvolenou velikostí, která jde koupit.
+     * Bez vid widget ukáže „Vybrat velikost“ (odkaz na zboží).
+     */
+    public static function card(array $p, string $size = ''): array
+    {
+        $vid = null; $sz = '';
+        $opts = $p['opts'] ?? [];
+        if (count($opts) === 1 && $opts[0]['v'] === '' && $opts[0]['ok']) $vid = $opts[0]['id'];
+        elseif ($size !== '') {
+            $n = fn(string $x) => mb_strtolower(str_replace([' ', '.'], ['', ','], (string) preg_replace('/^vel\.?\s*/iu', '', $x)));
+            foreach ($opts as $o) if ($n($o['v']) === $n($size) && $o['ok']) { $vid = $o['id']; $sz = $o['v']; break; }
+        }
+        $c = ['name' => $p['name'], 'url' => $p['url'], 'image' => $p['image'], 'price' => $p['price'], 'avail' => $p['avail']];
+        if ($vid) { $c['vid'] = $vid; if ($sz !== '') $c['size'] = $sz; }
+        elseif (count($opts) > 1) $c['sizes'] = true;
+        return $c;
+    }
 
     // ---------------------------------------------------------------- API
 
