@@ -333,7 +333,7 @@ C['Caden II'] = dict(line='Giro Caden II · městská helma se štítkem', title
 # ---------- šablony existujících popisů (jen výměna barvy a fotek) ----------
 SABLONY = {'Agilis MIPS': 'agilis', 'Aries Spherical': 'aries', 'Artex MIPS': 'artex', 'Cielo MIPS': 'cielo', 'Eclipse Pro Spherical': 'eclipse',
            'Fixture II MIPS': 'fixture2mips', 'Isode II MIPS': 'isode2mips', 'Radix MIPS': 'radix', 'Source MIPS': 'source', 'Syntax MIPS': 'syntax',
-           'Register II MIPS W': 'register2mipsW'}
+           'Register II MIPS W': 'register2mipsW', 'Helios Spherical': 'helios'}
 
 def najdi_div(t, start):
     depth = 0
