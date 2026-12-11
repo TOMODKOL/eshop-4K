@@ -190,6 +190,10 @@ footer.foot strong{color:var(--text)}
 .stat a.on{background:#ffc524;border-color:#ffc524}
 .stat a.on span{color:var(--ink)}
 .stat a.hot{border-color:var(--ink)}
+.stat a.alarm{border-color:#d62b1f;animation:k4pulse 1.6s ease-in-out infinite}
+.stat a.alarm b{color:#d62b1f}
+@keyframes k4pulse{0%,100%{box-shadow:0 0 0 0 rgba(214,43,31,.55)}50%{box-shadow:0 0 0 7px rgba(214,43,31,0)}}
+@media (prefers-reduced-motion:reduce){.stat a.alarm{animation:none}}
 .stat b{font-family:"FK Screamer",Impact,sans-serif;font-size:34px;line-height:1;font-weight:400}
 .stat span{font-size:12px;color:var(--muted)}
 

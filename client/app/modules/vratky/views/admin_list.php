@@ -10,7 +10,7 @@ $typLabel = ['reklamace' => 'Reklamace', 'vymena' => 'Výměna', 'vratka' => 'Vr
   <nav class="stat" aria-label="Filtr podle stavu">
     <?php foreach (Service::DLAZDICE[$typ] as $k => $lab): $n = (int) ($counts[$typ][$k] ?? 0);
       $href = url('/admin/vratky?typ=' . $typ . ($k === '' ? '' : '&stav=' . $k)); ?>
-      <a href="<?= $href ?>" class="<?= $stav === $k ? 'on' : '' ?><?= in_array($k, ['proplatit', 'doplatek', 'pobocka'], true) && $n ? ' hot' : '' ?>" aria-current="<?= $stav === $k ? 'true' : 'false' ?>"><b><?= $n ?></b><span><?= e($lab ?? Service::STATUS[$k]) ?></span></a>
+      <a href="<?= $href ?>" class="<?= $stav === $k ? 'on' : '' ?><?= in_array($k, ['proplatit', 'doplatek'], true) && $n ? ' hot' : '' ?><?= $k === 'pobocka' && $n ? ' alarm' : '' ?>" aria-current="<?= $stav === $k ? 'true' : 'false' ?>"><b><?= $n ?></b><span><?= e($lab ?? Service::STATUS[$k]) ?></span></a>
     <?php endforeach; ?>
   </nav>
   <div class="hint legend"><?php foreach (['novy' => 'čeká na odeslání', 'na_ceste' => 'na cestě', 'dorazilo' => 'dorazilo', 'v_reseni' => 'u dodavatele', 'vyrizeno' => 'vyřízeno', 'zamitnuto' => 'zamítnuto'] as $k => $lab): ?><span><i style="background:<?= $colors[$k] ?>"></i><?= $lab ?></span><?php endforeach; ?></div>
