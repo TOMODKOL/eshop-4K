@@ -170,6 +170,15 @@ final class Bot
             ['name' => 'hledat_zbozi',
              'description' => 'Hledá zboží na e-shopu 4kluciodkol.cz (stejně jako vyhledávání na webu). Vrací jen zboží skladem nebo skladem u dodavatele: název, adresu, cenu, dostupnost. Hledej krátce a konkrétně (značka, typ, model), např. „Isadore dres“, „Cannondale Topstone“, „tretry Lake gravel“. Když nic nenajde, zkus jiná slova.',
              'input_schema' => ['type' => 'object', 'properties' => ['dotaz' => ['type' => 'string', 'description' => 'Hledaný text, 2–6 slov']], 'required' => ['dotaz']]],
+            ['name' => 'prochazet_kategorii',
+             'description' => 'Projde celou kategorii e-shopu a vrátí zboží s cenou, původní cenou, dostupností a krátkým popisem, seřazené podle ceny. Použij pro obecné výběry („kolo pro tatínka do 100 000“, „gravel do 60 tisíc“, „zimní rukavice“, „helma na silnici“), protože hledat_zbozi hledá jen podle slov v názvu a na obecné dotazy vrací nesmysly. Kategorie: ' . implode(', ', array_keys(Catalog::CATEGORIES)) . '. Jde zadat i adresa kategorie …-c123/. Slova zúží výběr podle názvu a popisu (např. „zimní rukavice“ v Oblečení, „Topstone“, „dámské“).',
+             'input_schema' => ['type' => 'object', 'properties' => [
+                 'kategorie' => ['type' => 'string', 'description' => 'Název kategorie ze seznamu nebo adresa …-c123/'],
+                 'cena_od' => ['type' => 'number'], 'cena_do' => ['type' => 'number'],
+                 'slova' => ['type' => 'string', 'description' => 'Volitelné zúžení podle slov v názvu nebo popisu'],
+                 'jen_dostupne' => ['type' => 'boolean', 'description' => 'Jen skladem nebo skladem u dodavatele (výchozí ano)'],
+                 'razeni' => ['type' => 'string', 'enum' => ['cena', 'cena_sestupne'], 'description' => 'cena = od nejlevnějšího, cena_sestupne = od nejdražšího (u „do X Kč“ obvykle nejlepší výbava za rozpočet)']],
+                 'required' => ['kategorie']]],
             ['name' => 'detail_zbozi',
              'description' => 'Detail zboží podle adresy z e-shopu: velikosti a varianty s dostupností a cenou, celý popis ze stránky včetně specifikace a tabulky velikostí (rozměry výrobce). Použij, když se zákazník ptá na velikosti, rozměry, materiál, hmotnost, kompatibilitu, dostupnost konkrétní velikosti nebo jiné podrobnosti.',
              'input_schema' => ['type' => 'object', 'properties' => ['url' => ['type' => 'string', 'description' => 'Adresa zboží na www.4kluciodkol.cz (…-p12345/)']], 'required' => ['url']]],
@@ -199,6 +208,7 @@ final class Bot
         try {
             $out = match ($name) {
                 'hledat_zbozi' => $this->toolSearch((string) ($in['dotaz'] ?? '')),
+                'prochazet_kategorii' => $this->toolCategory($in),
                 'detail_zbozi' => $this->toolDetail((string) ($in['url'] ?? '')),
                 'nacist_stranku' => $this->toolPage((string) ($in['url'] ?? '')),
                 'dostupnost_u_dodavatele' => $this->toolSupplier((string) ($in['dotaz'] ?? '')),
@@ -233,6 +243,25 @@ final class Bot
         return ['pocet' => count($res), 'zbozi' => array_map(fn($p) => [
             'nazev' => $p['name'], 'url' => $p['url'], 'cena' => $p['price'] !== null ? money($p['price']) : null, 'dostupnost' => $p['avail'],
         ], $res), 'poznamka' => count($res) ? 'Zobrazeno jen zboží skladem nebo skladem u dodavatele.' : 'Nic skladem nenalezeno. Zkus jiná slova, nebo nabídni předání kolegům (zboží lze často objednat).'];
+    }
+
+    private function toolCategory(array $in): array
+    {
+        $url = Catalog::resolve((string) ($in['kategorie'] ?? ''));
+        if (!$url) return ['chyba' => 'Neznámá kategorie. Použij název ze seznamu v popisu nástroje.'];
+        $c = Catalog::items($url);
+        if (!$c) return ['chyba' => 'Kategorii se nepodařilo načíst.'];
+        $od = isset($in['cena_od']) && is_numeric($in['cena_od']) ? (float) $in['cena_od'] : null;
+        $do = isset($in['cena_do']) && is_numeric($in['cena_do']) ? (float) $in['cena_do'] : null;
+        $list = Catalog::filter($c['items'], $od, $do, ($in['jen_dostupne'] ?? true) !== false, (string) ($in['slova'] ?? ''), (string) ($in['razeni'] ?? 'cena'));
+        $show = array_slice($list, 0, 15);
+        foreach ($show as $i) $this->remember(['name' => $i['name'], 'url' => $i['url'], 'image' => $i['image'], 'price' => $i['price'], 'avail' => $i['avail']]);
+        return ['kategorie' => $url, 'v_kategorii_celkem' => $c['celkem'], 'vyhovuje' => count($list), 'zobrazeno' => count($show),
+            'pocet' => count($list),
+            'zbozi' => array_map(fn($i) => array_filter(['nazev' => $i['name'], 'url' => $i['url'], 'cena' => $i['price'] ? money($i['price']) : null,
+                'puvodni_cena' => $i['old'] && $i['old'] > ($i['price'] ?? 0) ? money($i['old']) : null, 'dostupnost' => $i['avail'],
+                'popis' => mb_strimwidth($i['desc'], 0, 170, '…')]), $show),
+            'poznamka' => count($list) > 15 ? 'Zobrazeno prvních 15. Zužuj cenou nebo slovy, nebo otoč řazení.' : null];
     }
 
     private function toolDetail(string $url): array

@@ -1,5 +1,5 @@
 <?php /** Detail rozhovoru. @var array $c @var array $msgs */
-$toolName = ['hledat_zbozi' => 'hledal zboží', 'detail_zbozi' => 'načetl detail zboží', 'nacist_stranku' => 'četl web', 'dostupnost_u_dodavatele' => 'hledal u dodavatelů', 'stav_objednavky' => 'ověřil objednávku', 'predat_kolegum' => 'předal kolegům']; ?>
+$toolName = ['hledat_zbozi' => 'hledal zboží', 'detail_zbozi' => 'načetl detail zboží', 'nacist_stranku' => 'četl web', 'prochazet_kategorii' => 'procházel kategorii', 'dostupnost_u_dodavatele' => 'hledal u dodavatelů', 'stav_objednavky' => 'ověřil objednávku', 'predat_kolegum' => 'předal kolegům']; ?>
 <?php require __DIR__ . '/style.php'; ?>
 <div class="col" id="cb" style="max-width:760px">
   <a href="<?= url('/admin/chatbot') ?>" class="hint" style="font-weight:700;color:var(--ink)">← Zpět na rozhovory</a>
@@ -24,7 +24,7 @@ $toolName = ['hledat_zbozi' => 'hledal zboží', 'detail_zbozi' => 'načetl deta
           $cards = [];
           foreach ($meta['parts'] ?? [] as $p) if (($p['t'] ?? '') === 'products') foreach ($p['v'] as $x) $cards[] = $x;
           if ($cards): ?><span class="cards"><?php foreach ($cards as $x): ?><a href="<?= e($x['url']) ?>" target="_blank" rel="noopener"><?= e(mb_strimwidth((string) $x['name'], 0, 50, '…')) ?><?= $x['price'] ? ' · ' . e($x['price']) : '' ?></a><?php endforeach; ?></span><?php endif;
-          if (!empty($meta['tools'])): ?><span class="tools">Pomocník <?= e(implode(', ', array_map(fn($t) => ($toolName[$t['tool']] ?? $t['tool']) . (isset($t['in']['dotaz']) ? ' „' . $t['in']['dotaz'] . '“' : '') . ($t['tool'] === 'nacist_stranku' && isset($t['in']['url']) ? ' ' . preg_replace('~^https://(www\.)?~', '', (string) $t['in']['url']) : '') . (empty($t['ok']) ? ' (chyba)' : ''), $meta['tools']))) ?></span><?php endif;
+          if (!empty($meta['tools'])): ?><span class="tools">Pomocník <?= e(implode(', ', array_map(fn($t) => ($toolName[$t['tool']] ?? $t['tool']) . (isset($t['in']['dotaz']) ? ' „' . $t['in']['dotaz'] . '“' : '') . (isset($t['in']['kategorie']) ? ' ' . $t['in']['kategorie'] . (isset($t['in']['cena_do']) ? ' do ' . money($t['in']['cena_do']) : '') . (!empty($t['in']['slova']) ? ' „' . $t['in']['slova'] . '“' : '') : '') . ($t['tool'] === 'nacist_stranku' && isset($t['in']['url']) ? ' ' . preg_replace('~^https://(www\.)?~', '', (string) $t['in']['url']) : '') . (empty($t['ok']) ? ' (chyba)' : ''), $meta['tools']))) ?></span><?php endif;
           if (!empty($meta['error'])): ?><span class="tools" style="color:var(--red)">Chyba: <?= e(mb_strimwidth((string) $meta['error'], 0, 200, '…')) ?></span><?php endif; ?>
           <span class="tm"><?= e(date('G:i', strtotime((string) $m['created_at']))) ?><?= ($m['rating'] ?? null) !== null ? ((int) $m['rating'] > 0 ? ' · 👍 pomohlo' : ' · 👎 nepomohlo') : '' ?></span></div>
       <?php endif; ?>
