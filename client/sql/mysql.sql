@@ -91,6 +91,8 @@ CREATE TABLE IF NOT EXISTS returns (
   pay_reminded_at DATETIME NULL,
   packeta_checked_at DATETIME NULL,
   packeta_tries INT NOT NULL DEFAULT 0,
+  packeta_branch_at DATETIME NULL,
+  packeta_branch VARCHAR(160) NULL,
   checked_at DATETIME NULL,
   check_mail_at DATETIME NULL,
   pay_method VARCHAR(20) NOT NULL DEFAULT '',

@@ -286,6 +286,7 @@ Http::get('/admin/vratky', function () {
     if (!isset(Service::TYPY[$typ])) $typ = 'reklamace';
     $FILTR = [
         'proplatit' => "r.doc_type = 'odd' AND r.doc_state = 'hotovo' AND r.status NOT IN ('vyrizeno','zamitnuto')",
+        'pobocka'   => "r.packeta_branch_at IS NOT NULL AND r.status IN ('novy','na_ceste')",
         'doplatek'  => "r.zf_no IS NOT NULL AND r.zf_no <> '' AND r.zf_paid = 0 AND r.status NOT IN ('vyrizeno','zamitnuto')",
         ''          => "r.status NOT IN ('vyrizeno','zamitnuto')",
     ];
@@ -303,12 +304,12 @@ Http::get('/admin/vratky', function () {
     unset($r);
     // počty: po typech a stavech + zvláštní dlaždice
     $counts = [];
-    foreach (array_keys(Service::TYPY) as $t) $counts[$t] = ['' => 0, 'proplatit' => 0, 'doplatek' => 0];
+    foreach (array_keys(Service::TYPY) as $t) $counts[$t] = ['' => 0, 'proplatit' => 0, 'doplatek' => 0, 'pobocka' => 0];
     foreach (Db::all("SELECT ($TYP) t, r.status, COUNT(*) c FROM returns r GROUP BY t, r.status") as $c) {
         $counts[$c['t']][$c['status']] = (int) $c['c'];
         if (!in_array($c['status'], ['vyrizeno', 'zamitnuto'], true)) $counts[$c['t']][''] += (int) $c['c'];
     }
-    foreach (['proplatit', 'doplatek'] as $f) {
+    foreach (['proplatit', 'doplatek', 'pobocka'] as $f) {
         foreach (Db::all("SELECT ($TYP) t, COUNT(*) c FROM returns r WHERE {$FILTR[$f]} GROUP BY t") as $c) $counts[$c['t']][$f] = (int) $c['c'];
     }
     $lastSync = Db::one('SELECT * FROM sync_log ORDER BY id DESC LIMIT 1');

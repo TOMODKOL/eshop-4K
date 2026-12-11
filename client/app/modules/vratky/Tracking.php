@@ -53,7 +53,8 @@ final class Tracking
      * Zpětná zásilka (vratka k nám): kdy ji zákazník podal a kdy k nám dorazila.
      * Stavy packetTracking: 1 = jen data, 2–6 = v přepravě, 7 = doručeno, 10 = vráceno odesílateli, 11 = zrušeno.
      * Zpětná zásilka (vratka k nám) končí stavem 10 „Vrácena odesílateli“ (ověřeno 26. 11. 2026 na Z 499 5933 557) – i ten znamená „u nás“.
-     * @return array{sent:?string, delivered:?string}|null  null = nejde zjistit
+     * Na pobočce k vyzvednutí: poslední záznam je 5 (ready for pickup) nebo 2 „Příjem zásilky na výdejním místě …“ (ověřeno 10. 12. 2026 na Z 451 9904 005).
+     * @return array{sent:?string, delivered:?string, branch_at:?string, branch:?string}|null  null = nejde zjistit
      */
     public static function packetaReturn(string $packetId): ?array
     {
@@ -73,19 +74,25 @@ final class Tracking
         return is_string($body) ? self::parseReturn($body) : null;
     }
 
-    /** @return array{sent:?string, delivered:?string}|null */
+    /** @return array{sent:?string, delivered:?string, branch_at:?string, branch:?string}|null */
     public static function parseReturn(string $body): ?array
     {
         $prev = libxml_use_internal_errors(true);
         $r = simplexml_load_string($body);
         libxml_use_internal_errors($prev);
         if (!$r || (string) $r->status !== 'ok') return null;
-        $out = ['sent' => null, 'delivered' => null];
+        $out = ['sent' => null, 'delivered' => null, 'branch_at' => null, 'branch' => null];
+        $last = null;
         foreach ($r->result->record ?? [] as $rec) {
             $c = (int) $rec->statusCode; $t = strtotime((string) $rec->dateTime);
             if (!$t) continue;
-            if ((($c >= 2 && $c <= 7) || $c === 10) && $out['sent'] === null) $out['sent'] = date('Y-m-d H:i:s', $t);
+            if ((($c >= 2 && $c <= 7) || in_array($c, [10, 12, 15], true)) && $out['sent'] === null) $out['sent'] = date('Y-m-d H:i:s', $t);
             if ($c === 7 || $c === 10) $out['delivered'] = date('Y-m-d H:i:s', $t);
+            $last = ['c' => $c, 't' => $t, 'txt' => trim((string) $rec->statusText)];
+        }
+        if ($last && !$out['delivered'] && ($last['c'] === 5 || ($last['c'] === 2 && mb_stripos($last['txt'], 'výdejním míst') !== false))) {
+            $out['branch_at'] = date('Y-m-d H:i:s', $last['t']);
+            $out['branch'] = preg_match('/(?:výdejním místě|pobočce|pobočku|výdejní místo)\s+(.+?)\.?$/u', $last['txt'], $m) ? $m[1] : null;
         }
         return $out;
     }
