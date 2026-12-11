@@ -58,16 +58,39 @@ final class Web
         return preg_match('~<title>(.*?)</title>~is', $html, $m) ? trim(html_entity_decode(strip_tags($m[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8')) : '';
     }
 
-    /** Čistý text obsahu stránky s odstavci. Veřejné kvůli testům. */
-    public static function text(string $html): string
+    /**
+     * Celý popis zboží ze stránky produktu: záložky Popis, Specifikace, Tabulka velikostí (#PDTabsMaster).
+     * Drží se 30 minut. null = stránka nejde načíst.
+     */
+    public static function productText(string $url): ?string
+    {
+        $u = \App\Modules\Vratky\Eshop::productUrl($url);
+        if (!$u) return null;
+        $dir = APP_ROOT . '/storage/cache';
+        $file = $dir . '/web_pd_' . md5($u) . '.json';
+        if (is_file($file) && filemtime($file) > time() - 1800) {
+            $c = json_decode((string) file_get_contents($file), true);
+            if (is_array($c)) return $c['t'] ?? null;
+        }
+        $html = self::fetch($u);
+        $t = $html === null ? null : self::text($html, "//*[@id='PDTabsMaster']", 12000);
+        if ($t === '') $t = null;
+        if (!is_dir($dir)) @mkdir($dir, 0775, true);
+        @file_put_contents($file, json_encode(['t' => $t], JSON_UNESCAPED_UNICODE));
+        return $t;
+    }
+
+    /** Čistý text obsahu stránky s odstavci ($root = XPath části stránky, jinak bloky .userContent). Veřejné kvůli testům. */
+    public static function text(string $html, ?string $root = null, int $max = self::MAX): string
     {
         $d = new \DOMDocument();
         libxml_use_internal_errors(true);
         $d->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NONET | LIBXML_NOWARNING | LIBXML_NOERROR);
         libxml_clear_errors();
         $x = new \DOMXPath($d);
-        foreach (iterator_to_array($x->query('//script|//style|//noscript|//svg|//iframe')) as $n) $n->parentNode?->removeChild($n);
-        $nodes = $x->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' userContent ')]");
+        foreach (iterator_to_array($x->query('//script|//style|//noscript|//svg|//iframe|//video')) as $n) $n->parentNode?->removeChild($n);
+        $nodes = $root !== null ? $x->query($root) : null;
+        if (!$nodes || $nodes->length === 0) $nodes = $x->query("//*[contains(concat(' ', normalize-space(@class), ' '), ' userContent ')]");
         $parts = [];
         foreach ($nodes as $n) {
             $h = $d->saveHTML($n);
@@ -79,7 +102,7 @@ final class Web
             $t = implode("\n", $lines);
             if (mb_strlen($t) > 80) $parts[] = $t;
         }
-        return mb_substr(implode("\n\n", $parts), 0, self::MAX);
+        return mb_substr(implode("\n\n", $parts), 0, $max);
     }
 
     private static function fetch(string $url): ?string

@@ -171,7 +171,7 @@ final class Bot
              'description' => 'Hledá zboží na e-shopu 4kluciodkol.cz (stejně jako vyhledávání na webu). Vrací jen zboží skladem nebo skladem u dodavatele: název, adresu, cenu, dostupnost. Hledej krátce a konkrétně (značka, typ, model), např. „Isadore dres“, „Cannondale Topstone“, „tretry Lake gravel“. Když nic nenajde, zkus jiná slova.',
              'input_schema' => ['type' => 'object', 'properties' => ['dotaz' => ['type' => 'string', 'description' => 'Hledaný text, 2–6 slov']], 'required' => ['dotaz']]],
             ['name' => 'detail_zbozi',
-             'description' => 'Detail zboží podle adresy z e-shopu: velikosti a varianty s dostupností a cenou, popis. Použij, když se zákazník ptá na velikosti, dostupnost konkrétní velikosti nebo podrobnosti.',
+             'description' => 'Detail zboží podle adresy z e-shopu: velikosti a varianty s dostupností a cenou, celý popis ze stránky včetně specifikace a tabulky velikostí (rozměry výrobce). Použij, když se zákazník ptá na velikosti, rozměry, materiál, hmotnost, kompatibilitu, dostupnost konkrétní velikosti nebo jiné podrobnosti.',
              'input_schema' => ['type' => 'object', 'properties' => ['url' => ['type' => 'string', 'description' => 'Adresa zboží na www.4kluciodkol.cz (…-p12345/)']], 'required' => ['url']]],
             ['name' => 'nacist_stranku',
              'description' => 'Načte aktuální text stránky z www.4kluciodkol.cz (živý web). Použij, když potřebuješ přesné znění pravidel nebo ceny služeb, které ve znalostech nejsou nebo si jimi nejsi jistý: obchodní podmínky (doprava, platba, vrácení, reklamace), ceník servisu, kontakt, nákup na splátky. Známé stránky: ' . implode(', ', array_map(fn($u, $n) => $n . ' ' . $u, array_keys(Web::PAGES), Web::PAGES)) . '.',
@@ -241,7 +241,11 @@ final class Bot
         $p = Eshop::product($url);
         if (!$p) return ['chyba' => 'Zboží se nepodařilo načíst (možná už není v nabídce).'];
         $this->remember($p);
-        return self::productForModel($p);
+        $out = self::productForModel($p);
+        // celý popis, specifikace a tabulka velikostí ze stránky (krátké shrnutí z JSON-LD jen jako záloha)
+        $full = Web::productText($url);
+        if ($full) $out['popis'] = $full;
+        return $out;
     }
 
     /** Zboží pro model: název, adresa, velikosti s dostupností a cenou, kousek popisu. */
