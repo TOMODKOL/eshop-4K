@@ -13,6 +13,10 @@
   var l = document.createElement('link');
   l.rel = 'stylesheet'; l.href = 'https://cdn.jsdelivr.net/gh/TOMODKOL/eshop-4K@' + verze + '/web/galerie/4K-galerie.css';
   document.head.appendChild(l);
+  /* 11. 12. 2026: nedostupne zbozi na detailu (Hlidat dostupnost) - viz 4K-dostupnost.js */
+  var sd = document.createElement('script');
+  sd.src = 'https://cdn.jsdelivr.net/gh/TOMODKOL/eshop-4K@' + verze + '/web/galerie/4K-dostupnost.js';
+  document.head.appendChild(sd);
 
   function $(s) { return document.querySelector('#PDGallery ' + s); }
   function mobil() {
