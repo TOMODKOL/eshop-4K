@@ -1847,6 +1847,10 @@
   "podminka": "(SKz.Nazev LIKE '%Rascal%' OR SKz.Vyrobce LIKE 'RASCAL%') AND SKz.Nazev LIKE '%helma%'",
   "odkazy": [
    {
+    "popis": "Návod k použití",
+    "soubor": "Rascal/rascal-helma-detska-navod-cz.pdf"
+   },
+   {
     "popis": "Prohlášení o shodě",
     "soubor": "Rascal/rascal-helma-prohlaseni-o-shode.pdf"
    }
