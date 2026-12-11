@@ -30,6 +30,8 @@ final class Bot
     private bool $handedOver = false;
     private int $tin = 0;
     private int $tout = 0;
+    /** Cena odpovědi v USD podle usage (vstup, zápis a čtení cache, výstup). */
+    private float $usd = 0.0;
 
     public function __construct(array $conv, array $page = [])
     {
@@ -68,6 +70,7 @@ final class Bot
             $u = $r['usage'] ?? [];
             $this->tin += (int) ($u['input_tokens'] ?? 0) + (int) ($u['cache_read_input_tokens'] ?? 0) + (int) ($u['cache_creation_input_tokens'] ?? 0);
             $this->tout += (int) ($u['output_tokens'] ?? 0);
+            $this->usd += self::usd($u);
             $content = is_array($r['content'] ?? null) ? $r['content'] : [];
             $uses = array_values(array_filter($content, fn($b) => ($b['type'] ?? '') === 'tool_use'));
             $text = trim(implode("\n\n", array_map(fn($b) => (string) $b['text'], array_filter($content, fn($b) => ($b['type'] ?? '') === 'text'))));
@@ -83,7 +86,7 @@ final class Bot
         }
         if ($text === '') return $this->fallback('Prázdná odpověď modelu.');
         return ['parts' => $this->parts($text), 'text' => $text, 'handover' => $this->handedOver,
-            'meta' => ['tools' => $this->log, 'tin' => $this->tin, 'tout' => $this->tout]];
+            'meta' => ['tools' => $this->log, 'tin' => $this->tin, 'tout' => $this->tout, 'czk' => self::czk($this->usd)]];
     }
 
     private function fallback(string $why): array
@@ -91,7 +94,7 @@ final class Bot
         $t = 'Omlouvám se, teď vám neumím odpovědět. Napište prosím kolegům tlačítkem „Napsat kolegům“ dole, nebo volejte na prodejnu '
             . Config::get('shop.phone', '604 998 800') . ' (Po–Pá 9–17, So 9–13).';
         return ['parts' => [['t' => 'text', 'v' => $t]], 'text' => $t, 'handover' => false, 'error' => $why,
-            'meta' => ['tools' => $this->log, 'error' => $why, 'tin' => $this->tin, 'tout' => $this->tout]];
+            'meta' => ['tools' => $this->log, 'error' => $why, 'tin' => $this->tin, 'tout' => $this->tout, 'czk' => self::czk($this->usd)]];
     }
 
     // ---------------------------------------------------------------- prompt
@@ -345,6 +348,23 @@ final class Bot
         if ($cards) $parts[] = ['t' => 'products', 'v' => array_values($cards)];
         return $parts;
     }
+
+    // ---------------------------------------------------------------- náklady
+
+    /** Ceník za milion tokenů v USD a kurz – config chatbot.price (výchozí Sonnet 5.5, prosinec 2026). */
+    public static function price(): array
+    {
+        return (array) Config::get('chatbot.price', []) + ['in' => 2.0, 'cache_write' => 2.5, 'cache_read' => 0.10, 'out' => 10.0, 'czk' => 23.0];
+    }
+
+    public static function usd(array $u): float
+    {
+        $p = self::price();
+        return ((int) ($u['input_tokens'] ?? 0) * (float) $p['in'] + (int) ($u['cache_creation_input_tokens'] ?? 0) * (float) $p['cache_write']
+            + (int) ($u['cache_read_input_tokens'] ?? 0) * (float) $p['cache_read'] + (int) ($u['output_tokens'] ?? 0) * (float) $p['out']) / 1_000_000;
+    }
+
+    public static function czk(float $usd): float { return round($usd * (float) self::price()['czk'], 4); }
 
     // ---------------------------------------------------------------- API
 

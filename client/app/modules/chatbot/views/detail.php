@@ -16,6 +16,8 @@ $toolName = ['hledat_zbozi' => 'hledal zboží', 'detail_zbozi' => 'načetl deta
     <?php foreach ($msgs as $m): $meta = $m['meta'] ? (json_decode((string) $m['meta'], true) ?: []) : []; ?>
       <?php if ($m['role'] === 'system'): ?>
         <div class="msg system"><?= e($m['content']) ?></div>
+      <?php elseif ($m['role'] === 'click'): ?>
+        <div class="msg system">Zákazník otevřel <a href="<?= e($m['content']) ?>" target="_blank" rel="noopener"><?= e($meta['name'] ?? $m['content']) ?></a> · <?= e(date('G:i', strtotime((string) $m['created_at']))) ?></div>
       <?php else: ?>
         <div class="msg <?= $m['role'] === 'user' ? 'user' : 'bot' ?>"><?= preg_replace('/\*\*(.+?)\*\*/u', '<strong>$1</strong>', e(trim((string) preg_replace('/\[\[p:[^\]\s]+\]\]\s*/u', '', (string) $m['content'])))) ?><?php
           if (!empty($meta['form'])): ?><span class="tm">přes formulář „Napsat kolegům“</span><?php endif;

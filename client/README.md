@@ -35,7 +35,14 @@ Online pomocník na e-shopu, jako chetty.ai. Odpovídá zákazníkům v chatu vp
   `<script src="https://client.4kluciodkol.cz/assets/chat/widget.js" defer></script>`
   Zkušební stránka: `/chat/ukazka`.
 - **API pro widget:** `GET /chat/nastaveni`, `POST /chat/zprava`, `/chat/historie`, `/chat/kolegum`, `/chat/hodnoceni`. Posílá se `text/plain` s JSON, takže bez preflightu. Povolené weby jsou v `chatbot.origins`.
-- **Administrace:** `/admin/chatbot` (rozhovory, počty, předané dotazy, hodnocení, spotřeba tokenů), detail rozhovoru i s použitými nástroji, nastavení.
+- **Administrace:** `/admin/chatbot` (rozhovory, počty, předané dotazy, hodnocení), detail rozhovoru i s použitými nástroji, nastavení.
+- **Statistiky** (`/admin/chatbot/statistiky`, za 7/30/90 dní, `Stats.php`):
+  - témata dotazů podle slov;
+  - kdy zákazníci píšou a kolik mimo otevírací dobu;
+  - co hledali a nemáme skladem, nejčastější hledání;
+  - zboží, na které z chatu klikli (`POST /chat/klik`, role `click`);
+  - podíl předání kolegům a hodnocení;
+  - náklady v Kč, přesně z usage každé odpovědi (ceník v `chatbot.price`).
 - **Náklady:** `chatbot.daily_limit` (zpráv za den) a `chatbot.per_ip` (zpráv z jedné IP za 10 minut). Systémový prompt jde přes prompt caching.
 - **API klíč:** na KANCL `nastav-udaj.ps1 claude_api` (jméno `claude`, heslo = klíč z console.anthropic.com), `nasad-client.ps1` ho vloží do config.php. Bez klíče chatbot nabízí jen formulář pro kolegy a telefon.
 

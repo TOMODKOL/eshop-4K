@@ -110,6 +110,8 @@ return [
         'daily_limit' => 600,                        // nejvýš tolik zpráv zákazníků za den (strop nákladů)
         'per_ip'      => 30,                         // zpráv z jedné IP za 10 minut
         'handover_to' => 'eshop@4kluciodkol.cz',     // kam jdou dotazy pro kolegy
+        // Ceník za milion tokenů (USD) pro výpočet nákladů ve statistikách – Sonnet 5.5. U Haiku 5.5: in 0.10, cache_write 0.125, cache_read 0.01, out 0.50.
+        'price' => ['in' => 2.0, 'cache_write' => 2.5, 'cache_read' => 0.10, 'out' => 10.0, 'czk' => 23.0],
     ],
 
     // E-maily zákazníkům. enabled=false: e-maily se jen zapisují do storage/log/mail.log

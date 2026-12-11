@@ -6,6 +6,7 @@
 </div>
 <nav class="tabs" aria-label="Chatbot">
   <a href="<?= url('/admin/chatbot') ?>" class="<?= $tab === 'list' ? 'on' : '' ?>">Rozhovory</a>
+  <a href="<?= url('/admin/chatbot/statistiky') ?>" class="<?= $tab === 'stats' ? 'on' : '' ?>">Statistiky</a>
   <a href="<?= url('/admin/chatbot/nastaveni') ?>" class="<?= $tab === 'set' ? 'on' : '' ?>">Nastavení a znalosti</a>
 </nav>
 <?php if (!$ready): ?><div class="note"><strong>Chatbot zatím nemá API klíč</strong>, takže zákazníkům jen nabízí formulář pro kolegy a telefon. Klíč se doplní při nasazení (nastav-udaj.ps1 claude_api).</div><?php endif; ?>

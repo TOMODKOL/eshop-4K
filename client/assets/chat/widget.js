@@ -166,6 +166,11 @@
           var a = document.createElement('a');
           a.className = 'p';
           a.href = x.url;
+          a.addEventListener('click', function () {
+            var data = JSON.stringify({ token: store.token || '', url: x.url, name: x.name });
+            try { if (!navigator.sendBeacon(BASE + '/chat/klik', new Blob([data], { type: 'text/plain' }))) throw 0; }
+            catch (e) { post('/chat/klik', JSON.parse(data)).catch(function () {}); }
+          });
           a.innerHTML = '<span class="im">' + (x.image ? '<img src="' + esc(x.image) + '" alt="" loading="lazy">' : '') + '</span>' +
             '<span class="n">' + esc(x.name) + '</span>' + (x.price ? '<span class="pr">' + esc(x.price) + '</span>' : '') +
             (x.avail ? '<span class="av">' + esc(x.avail) + '</span>' : '');

@@ -10,6 +10,7 @@ use App\Core\Session;
 use App\Core\View;
 use App\Modules\Chatbot\Bot;
 use App\Modules\Chatbot\Settings;
+use App\Modules\Chatbot\Stats;
 
 // ================= veřejné API pro widget na e-shopu =================
 // Widget posílá POST s Content-Type text/plain (JSON v těle) → prohlížeč nedělá preflight (OPTIONS) a stačí hlavička CORS.
@@ -120,6 +121,20 @@ Http::post('/chat/kolegum', function () use ($cors, $body, $conv) {
     Http::json(['ok' => true, 'token' => $c['token']]);
 });
 
+// klik na kartu zboží v chatu (sendBeacon) → statistika, ke kterému zboží chat zákazníky dovedl
+Http::post('/chat/klik', function () use ($cors, $body, $conv) {
+    $cors();
+    $d = $body();
+    $c = $conv((string) ($d['token'] ?? ''));
+    $u = \App\Modules\Vratky\Eshop::productUrl((string) ($d['url'] ?? ''));
+    if ($c && $u && RateLimit::hit('chat-klik', 60, 600)) {
+        Db::insert('chat_messages', ['conversation_id' => $c['id'], 'role' => 'click', 'content' => $u,
+            'meta' => json_encode(['name' => mb_substr((string) ($d['name'] ?? ''), 0, 200)], JSON_UNESCAPED_UNICODE), 'created_at' => Db::now()]);
+    }
+    http_response_code(204);
+    exit;
+});
+
 // palec nahoru / dolů
 Http::post('/chat/hodnoceni', function () use ($cors, $body, $conv) {
     $cors();
@@ -153,6 +168,12 @@ Http::get('/admin/chatbot', function () {
         'palec' => (int) Db::value('SELECT COUNT(*) FROM chat_conversations WHERE rating = -1'),
     ];
     View::page('chatbot:admin', ['title' => 'Chatbot', 'active' => 'chatbot', 'list' => $list, 'stats' => $stats, 'f' => $f, 'ready' => Bot::ready()], 'admin');
+});
+
+Http::get('/admin/chatbot/statistiky', function () {
+    Auth::require('chatbot');
+    $days = in_array((int) Http::input('d'), [7, 30, 90], true) ? (int) Http::input('d') : 30;
+    View::page('chatbot:stats', ['title' => 'Chatbot – statistiky', 'active' => 'chatbot', 's' => Stats::data($days), 'ready' => Bot::ready()], 'admin');
 });
 
 Http::get('/admin/chatbot/nastaveni', function () {
