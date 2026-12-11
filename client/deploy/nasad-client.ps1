@@ -8,6 +8,7 @@
 #   (volitelně) .\nastav-udaj.ps1 smtp_client  (jméno = schránka, ze které se posílá, např. info@4kluciodkol.cz, a její heslo) – zapne odesílání e-mailů
 #   (volitelně) .\nastav-udaj.ps1 packeta_client  (jen API heslo; odesílatel je v config.example.php) – zapne podací kódy
 #   (volitelně) .\nastav-udaj.ps1 gpwebpay  (prostředí test/ostry, soubory klíčů a heslo ke klíči) – zapne doplatek kartou
+#   (volitelně) .\nastav-udaj.ps1 claude_api  (jméno = claude, heslo = API klíč z console.anthropic.com) – zapne odpovědi chatbota na e-shopu
 param(
     [string]$Server   = 'ftpx.forpsi.com',
     [string]$Cil      = 'subdoms/client',
@@ -28,6 +29,8 @@ $smtp = $null
 if (Test-Path -LiteralPath (Join-Path $TajneDir 'smtp_client.xml')) { $smtp = Nacti-Udaj 'smtp_client' }
 $packeta = $null
 if (Test-Path -LiteralPath (Join-Path $TajneDir 'packeta_client.xml')) { $packeta = Nacti-Udaj 'packeta_client' }
+$claude = $null
+if (Test-Path -LiteralPath (Join-Path $TajneDir 'claude_api.xml')) { $claude = Nacti-Udaj 'claude_api' }
 $gp = $null
 if (Test-Path -LiteralPath (Join-Path $TajneDir 'gpwebpay.xml')) {
     $gp = Nacti-Udaj 'gpwebpay'   # jméno = test | ostry, heslo = heslo k soukromému klíči
@@ -81,6 +84,9 @@ if ($gp) {
     $cfg = [regex]::Replace($cfg, "'key_password'\s*=>\s*''", { param($m) "'key_password'  => " + (PhpStr $gp.GetNetworkCredential().Password) })
     Copy-Item -LiteralPath (Join-Path $TajneDir 'gp_soukromy.pem') -Destination (Join-Path $tmp 'config\gp_private.pem') -Force
     Copy-Item -LiteralPath (Join-Path $TajneDir 'gp_verejny.pem') -Destination (Join-Path $tmp 'config\gp_public.pem') -Force
+}
+if ($claude) {
+    $cfg = [regex]::Replace($cfg, "'api_key'\s*=>\s*''", { param($m) "'api_key'   => " + (PhpStr $claude.GetNetworkCredential().Password) })
 }
 if ($cfg -match 'DOPLNIT') { throw 'V config.php zůstalo DOPLNIT – nasazení zastaveno.' }
 [IO.File]::WriteAllText((Join-Path $tmp 'config\config.php'), $cfg, (New-Object Text.UTF8Encoding($false)))

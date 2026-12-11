@@ -22,6 +22,7 @@ return [
         'hlidac' => true,
         'cenovky' => false,
         'servis' => false,
+        'chatbot' => true,
     ],
 
     // Tajný klíč aplikace (podpis odkazů v e-mailech). Vygenerujte: php bin/token.php
@@ -97,6 +98,18 @@ return [
         'api_password' => '',
         'eshop'        => '4 KLUCI OD KOL',  // označení odesílatele v klientské sekci Zásilkovny (doplní nasad-client.ps1)
         'endpoint'     => 'https://www.zasilkovna.cz/api/rest',
+    ],
+
+    // Chatbot na e-shopu (modul chatbot). API klíč doplní nasad-client.ps1 (nastav-udaj.ps1 claude_api). Bez klíče chatbot neodpovídá.
+    'chatbot' => [
+        'api_key'   => '',
+        'model'     => 'claude-sonnet-5-5',          // levnější varianta: claude-haiku-5-5
+        'api_url'   => 'https://api.anthropic.com/v1/messages',
+        // Weby, na kterých smí widget běžet (CORS)
+        'origins'   => ['https://www.4kluciodkol.cz', 'https://4kluciodkol.cz', 'https://client.4kluciodkol.cz'],
+        'daily_limit' => 600,                        // nejvýš tolik zpráv zákazníků za den (strop nákladů)
+        'per_ip'      => 30,                         // zpráv z jedné IP za 10 minut
+        'handover_to' => 'eshop@4kluciodkol.cz',     // kam jdou dotazy pro kolegy
     ],
 
     // E-maily zákazníkům. enabled=false: e-maily se jen zapisují do storage/log/mail.log

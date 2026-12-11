@@ -10,7 +10,7 @@ namespace App\Core;
 final class Mailer
 {
     /** @param array $attachments [['name' => 'Dobropis_260400266.pdf', 'mime' => 'application/pdf', 'data' => <bajty>], …] */
-    public static function send(string $to, string $subject, string $html, ?string $text = null, array $attachments = []): bool
+    public static function send(string $to, string $subject, string $html, ?string $text = null, array $attachments = [], ?string $replyTo = null): bool
     {
         // Testovací režim: všechno jen na jednu adresu (mail.redirect_to), původní příjemce v předmětu a v pruhu nahoře.
         $redirect = trim((string) Config::get('mail.redirect_to', ''));
@@ -26,7 +26,7 @@ final class Mailer
         $text ??= self::htmlToText($html);
         $from = (string) Config::get('mail.from');
         $fromName = (string) Config::get('mail.from_name', '');
-        $replyTo = (string) Config::get('mail.reply_to', '');
+        $replyTo = $replyTo !== null && filter_var($replyTo, FILTER_VALIDATE_EMAIL) ? $replyTo : (string) Config::get('mail.reply_to', '');
         $boundary = 'b' . bin2hex(random_bytes(8));
         $msgId = '<' . bin2hex(random_bytes(12)) . '@' . (explode('@', $from)[1] ?? 'localhost') . '>';
 

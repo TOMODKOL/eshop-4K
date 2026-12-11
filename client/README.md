@@ -19,6 +19,26 @@ Client je jeden portál pro všechny nástroje kolegů. Pravidlo: každý nový 
 
 Stav 20. 11. 2026: hotový základ a modul **Vratky** (fáze 1). Zatím běží jen na zkoušku, na serveru ještě není.
 
+## Modul Chatbot (od 11. 12. 2026)
+
+Online pomocník na e-shopu, jako chetty.ai. Odpovídá zákazníkům v chatu vpravo dole na www.4kluciodkol.cz.
+
+- **Mozek:** Claude API s nástroji (`app/modules/chatbot/Bot.php`):
+  - `hledat_zbozi`: hledání na e-shopu, jen skladem a skladem u dodavatele;
+  - `detail_zbozi`: velikosti, dostupnost a cena podle stránky zboží;
+  - `stav_objednavky`: číslo objednávky nebo faktury a e-mail, data z tabulky `orders` (faktury z Pohody), číslo zásilky a odkaz na sledování;
+  - `predat_kolegum`: e-mail na eshop@ s celým rozhovorem, Reply-To je zákazník.
+- **Znalosti:** výchozí text v `app/modules/chatbot/znalosti.md` (obchodní podmínky, doprava, servis, služby prodejny). Kolegové ho mění v 4K Admin → Chatbot → Nastavení a znalosti. Prázdné pole znamená výchozí soubor.
+- **Pravidla chování:** `app/modules/chatbot/views/prompt.php`.
+- **Karty zboží:** model píše `[[p:URL]]` a widget z toho udělá kartu s fotkou a cenou. Karta se ukáže jen pro zboží, které pomocník v rozhovoru opravdu našel.
+- **Widget:** `assets/chat/widget.js` (Shadow DOM, písma 4K). Na e-shop se vkládá do zápatí v BSADMIN:
+  `<script src="https://client.4kluciodkol.cz/assets/chat/widget.js" defer></script>`
+  Zkušební stránka: `/chat/ukazka`.
+- **API pro widget:** `GET /chat/nastaveni`, `POST /chat/zprava`, `/chat/historie`, `/chat/kolegum`, `/chat/hodnoceni`. Posílá se `text/plain` s JSON, takže bez preflightu. Povolené weby jsou v `chatbot.origins`.
+- **Administrace:** `/admin/chatbot` (rozhovory, počty, předané dotazy, hodnocení, spotřeba tokenů), detail rozhovoru i s použitými nástroji, nastavení.
+- **Náklady:** `chatbot.daily_limit` (zpráv za den) a `chatbot.per_ip` (zpráv z jedné IP za 10 minut). Systémový prompt jde přes prompt caching.
+- **API klíč:** na KANCL `nastav-udaj.ps1 claude_api` (jméno `claude`, heslo = klíč z console.anthropic.com), `nasad-client.ps1` ho vloží do config.php. Bez klíče chatbot nabízí jen formulář pro kolegy a telefon.
+
 ## Co umí modul Vratky
 
 **Zákazník:**
