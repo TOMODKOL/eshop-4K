@@ -311,9 +311,29 @@ C['Ethos MIPS Shield'] = dict(line='Giro Ethos MIPS Shield · městská helma se
           MIPS_INT, ('Roc Loc® City MIPS', 'Pogumované kolečko, tři polohy výšky a rozsah 6 cm.'), ('Reflexní pásky', 'Do pásků jsou vetkaná reflexní vlákna, takže jste vidět i z boku.')],
     params=[('Světla', 'vpředu 45 lm, vzadu 30 lm, blinkry'), ('Výdrž', 'asi 10 h v úsporném blikání, 5 h v jasném režimu'), ('Nabíjení', 'USB-C, helma 2 h, ovladač 1 h'), ('Certifikace', 'CE EN 1078')])
 
+C['Hoxton'] = dict(line='Giro Hoxton · městská helma se štítkem', title='HOXTON – ELEGANCE DO MĚSTA',
+    intro='Kompaktní městská helma s hlubokým krytím, odolnou skořepinou z ABS a seřízením Roc Loc Urban, které dotáhnete jedním otočením kolečka.',
+    tiles=[('Velikosti', 'S, M, L', '51–63 cm.'), ('Konstrukce', 'ABS', 'Odolná skořepina.'), ('Seřízení', 'Roc Loc® Urban', 'Kolečkem vzadu.')],
+    ideal='Na cestu do práce, do školy i po městě.',
+    para='Hoxton chrání v kompaktním a elegantním tvaru. Skořepina z odolného ABS sahá hluboko do týla, tři otvory s vnitřními vzduchovými kanály odvádějí teplo a vzadu je výřez pro culík. Krátký štítek stíní oči a reflexní prvky vás zviditelní za šera.',
+    tech=[('Skořepina z ABS', 'Odolná skořepina s hlubokým krytím vydrží každodenní ježdění po městě.'), ('Roc Loc® Urban', 'Pohodlné a stabilní seřízení kolečkem vzadu.'),
+          ('Větrání', 'Tři otvory a vnitřní vzduchové kanály odvádějí teplo.'), ('Výřez pro culík', 'Vzadu je místo pro culík, helma nikde netlačí.'),
+          ('Reflexní prvky', 'Reflexní detaily a pásky vás zviditelní za šera i v noci.')],
+    params=[('Velikosti', 'S (51–55 cm), M (55–59 cm), L (59–63 cm)'), ('Certifikace', 'CE EN 1078')])
+C['Caden II'] = dict(line='Giro Caden II · městská helma se štítkem', title='CADEN II – STYL DO MĚSTA',
+    intro='Městská helma na každý den: lehká In-Mold skořepina, seřízení Roc Loc City a štítek ve stylu cyklistické čepice.',
+    tiles=[('Hmotnost', '330 g', 'Velikost M.'), ('Větrání', '12 otvorů', 'S vnitřními kanály.'), ('Seřízení', 'Roc Loc® City', 'Rozsah 6 cm.')],
+    ideal='Na cestu do práce, po městě i na výlety na kole.',
+    para='Caden II spojuje lehkou In-Mold skořepinu s odolným spodním lemem a štítek ve stylu cyklistické čepice, který neubírá na větrání. Na helmě je otvor na zámek, takže ji zamknete spolu s kolem nebo taškou. Reflexní prvky vás zviditelní za šera.',
+    tech=[HARDBODY, ('Roc Loc® City', 'Pogumované kolečko, tři polohy výšky a rozsah 6 cm. Velké měkké vycpávky.'),
+          ('Větrání Wind Tunnel', '12 otvorů a vnitřní kanály ženou chladný vzduch přes hlavu a odvádějí teplo.'), ('Otvor na zámek', 'Helmu zamknete spolu s kolem nebo taškou.'),
+          ('Štítek', 'Krátký štítek ve stylu cyklistické čepice stíní oči.'), REFLEX],
+    params=[('Hmotnost', '330 g (velikost M)'), ('Velikosti', 'M (55–59 cm), L (59–63 cm)'), ('Materiál', '60 % EPS, 16 % polykarbonát, 11 % PP, 6 % nylon, 4 % POM, 3 % polyester, 1 % skelné vlákno, 1 % PU')])
+
 # ---------- šablony existujících popisů (jen výměna barvy a fotek) ----------
 SABLONY = {'Agilis MIPS': 'agilis', 'Aries Spherical': 'aries', 'Artex MIPS': 'artex', 'Cielo MIPS': 'cielo', 'Eclipse Pro Spherical': 'eclipse',
-           'Fixture II MIPS': 'fixture2mips', 'Isode II MIPS': 'isode2mips', 'Radix MIPS': 'radix', 'Source MIPS': 'source', 'Syntax MIPS': 'syntax'}
+           'Fixture II MIPS': 'fixture2mips', 'Isode II MIPS': 'isode2mips', 'Radix MIPS': 'radix', 'Source MIPS': 'source', 'Syntax MIPS': 'syntax',
+           'Register II MIPS W': 'register2mipsW'}
 
 def najdi_div(t, start):
     depth = 0
@@ -362,7 +382,7 @@ def vymen(model, sab, veta, files, altbase):
 # ---------- vstup: skupiny k popisu ----------
 shody = json.load(open('/home/claude/giroweb/shody.json'))
 webp = json.load(open('/home/claude/eshop-4k/prace/giro/webp_mapa.json'))
-GIRO_NAZEV = {'Fixture II MIPS': 'Fixture MIPS II', 'Isode II MIPS': 'Isode MIPS II', 'Register II MIPS': 'Register MIPS II'}
+GIRO_NAZEV = {'Register II MIPS W': 'Register MIPS II W', 'Fixture II MIPS': 'Fixture MIPS II', 'Isode II MIPS': 'Isode MIPS II', 'Register II MIPS': 'Register MIPS II'}
 
 def barva_veta(b):
     b0 = re.sub(r'^Mat ', '', b)
@@ -389,18 +409,24 @@ KRATKY = {
  'Escape MIPS': 'Městská helma se zabudovanými nabíjecími světly a MIPS.', 'Aerohead MIPS': 'Časovkářská helma se štítem ZEISS a MIPS.', 'Ethos MIPS Shield': 'Městská helma se světly, blinkry, štítem a MIPS.', 'Agilis MIPS': 'Lehká silniční helma s MIPS.',
  'Aries Spherical': 'Závodní silniční helma se Spherical Technology.', 'Artex MIPS': 'MTB helma s kšiltem a MIPS.', 'Cielo MIPS': 'Silniční a gravelová helma s MIPS Evolve Core.',
  'Eclipse Pro Spherical': 'Aerodynamická silniční helma se Spherical Technology.', 'Radix MIPS': 'Trailová helma s kšiltem a MIPS.', 'Source MIPS': 'Trailová helma s hlubokým krytím a MIPS.',
- 'Syntax MIPS': 'Silniční helma s MIPS a výbornou ventilací.'}
-KLIC = {'S': 'silniční helma, helma na kolo, cyklistická helma', 'M': 'MTB helma, helma s kšiltem, helma na horské kolo, cyklistická helma', 'D': 'dětská helma, helma pro děti, cyklistická helma'}
+ 'Syntax MIPS': 'Silniční helma s MIPS a výbornou ventilací.',
+ 'Hoxton': 'Kompaktní městská helma se štítkem a skořepinou z ABS.', 'Caden II': 'Lehká městská helma se štítkem a seřízením Roc Loc City.',
+ 'Register II MIPS W': 'Dámská helma s MIPS a snímatelným kšiltem, velikost 50–57 cm.'}
+KLIC = {'S': 'silniční helma, helma na kolo, cyklistická helma', 'M': 'MTB helma, helma s kšiltem, helma na horské kolo, cyklistická helma', 'D': 'dětská helma, helma pro děti, cyklistická helma', 'C': 'městská helma, helma do města, helma na kolo, cyklistická helma'}
 KAT = {'Agilis MIPS': 'S', 'Aries Spherical': 'S', 'Cielo MIPS': 'S', 'Eclipse Pro Spherical': 'S', 'Syntax MIPS': 'S', 'Isode II': 'S', 'Isode II MIPS': 'S', 'Aerohead MIPS II': 'S',
        'Quarter FS': 'S', 'Quarter FS MIPS': 'S', 'Escape MIPS': 'S', 'Aerohead MIPS': 'S', 'Ethos MIPS Shield': 'S'}
 
 EU_KEY = json.load(open('/home/claude/giroweb/eu_key.json'))
+MESTSKE = {'Escape MIPS', 'Ethos MIPS Shield', 'Hoxton', 'Caden II'}
+SKIP = {'Register II MIPS W|Mat Black/Stone', 'Register II MIPS W|Mat White/Chrome'}   # na webu už s vlastním popisem
 out = {}
 POZN = []
 for model, barva, hit in shody:
     if not hit:
         continue
     key = f'{model}|{barva}'
+    if key in SKIP:
+        continue
     files = webp[key]['popis']
     if model in SABLONY:
         alt = f'Giro {GIRO_NAZEV.get(model, model)} {barva}'
@@ -429,7 +455,7 @@ for model, barva, hit in shody:
             e = najdi_div(h, m0)
             h = h[:e] + f'<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: #6a6a66; text-align: center;">{pozn}</p>' + h[e:]
             POZN.append(key)
-    kat = 'D' if any(x in model for x in ['Youth', 'Child', 'Scamp', 'Dime', 'Tremor']) else KAT.get(model, 'M')
+    kat = 'D' if any(x in model for x in ['Youth', 'Child', 'Scamp', 'Dime', 'Tremor']) else ('C' if model in MESTSKE else KAT.get(model, 'M'))
     out[key] = {'popis': h, 'kratky': KRATKY.get(model, ''),
                 'klic': f'giro {model.lower()} {re.sub(r"^mat ", "", barva.lower()).replace("/", " ")}, {KLIC[kat]}'}
 
