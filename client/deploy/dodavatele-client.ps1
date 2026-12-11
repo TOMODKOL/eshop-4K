@@ -1,71 +1,110 @@
-# Posle zbozi z feedu dodavatelu (denni snimky Hlidace D:\Pomocnik\hlidac\snimky\feed_*.csv) do 4K Admin pro chatbota:
-# „u dodavatele je, dorazi za X dni“. Spousti se na konci hlidac.ps1 (po hlidac-client.ps1). Rucne:
-#   cd D:\Pomocnik\hlidac
-#   powershell -ExecutionPolicy Bypass -File .\dodavatele-client.ps1
-# Sloupce snimku se hledaji podle nazvu (kod, ean, nazev, vyrobce, sklad, dny). Pri nasazeni overit vypisem -Test.
+# Posle zbozi z feedu dodavatelu (OneDrive Pomocnik\Ceníky, stahuje uloha Feedy v 5:47) do 4K Admin pro chatbota:
+# „u dodavatele je X ks, dorazi za Y dni“. Ceny se neposilaji. Spousti se denne po Feedech (uloha \Pomocnik\Dodavatele-chatbot). Rucne:
+#   cd D:\Pomocnik
+#   powershell -ExecutionPolicy Bypass -File .\dodavatele-client.ps1          (odesle)
+#   powershell -ExecutionPolicy Bypass -File .\dodavatele-client.ps1 -Test    (jen vypise pocty a ukazky)
 param(
     [string]$Portal = 'https://client.4kluciodkol.cz',
-    [string]$Slozka = 'D:\Pomocnik\hlidac\snimky',
+    [string]$Ceniky = '',
     [switch]$Test
 )
 . D:\Pomocnik\spolecne.ps1
 $ErrorActionPreference = 'Stop'
+if (-not $Ceniky) {
+    $od = 'D:\User\OneDrive - 4 KLUCI OD KOL s.r.o\Pomocnik'
+    $Ceniky = (Get-ChildItem -LiteralPath $od -Directory | Where-Object { $_.Name -match '^Cen.ky$' } | Select-Object -First 1).FullName
+}
+if (-not $Ceniky -or -not (Test-Path -LiteralPath $Ceniky)) { throw "Nenalezena slozka Ceniky ($Ceniky)" }
 
-# mozne nazvy sloupcu (mala pismena, bez diakritiky)
-$Sloupce = @{
-    kod     = @('kod', 'code', 'productno', 'sku', 'katalogove_cislo', 'id')
-    ean     = @('ean', 'ean13', 'barcode', 'carovy_kod')
-    nazev   = @('nazev', 'name', 'productname', 'product', 'title', 'popis_kratky')
-    vyrobce = @('vyrobce', 'manufacturer', 'brand', 'znacka')
-    sklad   = @('sklad', 'stav_zasob', 'stock', 'qty', 'quantity', 'skladem', 'mnozstvi', 'stock_quantity')
-    dny     = @('dny', 'dostupnost_dny', 'delivery_days', 'dodani_dny', 'availability_days')
-}
-function Bez([string]$s) { ($s.Normalize([Text.NormalizationForm]::FormD) -replace '\p{Mn}', '').ToLower().Trim() }
-function Najdi($hlavicka, $klic) {
-    foreach ($kand in $Sloupce[$klic]) { foreach ($h in $hlavicka) { if ((Bez $h) -eq $kand) { return $h } } }
-    return $null
-}
+$polozky = New-Object System.Collections.Generic.List[object]
+$pocty = [ordered]@{}
+
 function Cislo($v) {
     if ($null -eq $v) { return $null }
     $t = ([string]$v) -replace '[^\d,.-]', '' -replace ',', '.'
-    if ($t -eq '') { return $null }
+    if ($t -eq '' -or $t -eq '-' -or $t -eq '.') { return $null }
     $n = 0.0
     if ([double]::TryParse($t, [Globalization.NumberStyles]::Float, [Globalization.CultureInfo]::InvariantCulture, [ref]$n)) { return [int][math]::Floor($n) }
     return $null
 }
-
-$polozky = New-Object System.Collections.Generic.List[object]
-foreach ($f in Get-ChildItem -LiteralPath $Slozka -Filter 'feed_*.csv') {
-    $zdroj = $f.BaseName -replace '^feed_', ''
-    $prvni = (Get-Content -LiteralPath $f.FullName -TotalCount 1 -Encoding UTF8)
-    $odd = if (($prvni -split ';').Count -gt ($prvni -split ',').Count) { ';' } else { ',' }
-    $radky = Import-Csv -LiteralPath $f.FullName -Delimiter $odd -Encoding UTF8
-    if (-not $radky) { continue }
-    $hl = $radky[0].PSObject.Properties.Name
-    $m = @{}; foreach ($k in $Sloupce.Keys) { $m[$k] = Najdi $hl $k }
-    if ($Test) { "$zdroj ($($radky.Count) radku, oddelovac '$odd'): " + (($Sloupce.Keys | ForEach-Object { "$_=" + $m[$_] }) -join ', '); "  hlavicka: " + ($hl -join ' | ') }
-    if (-not $m.nazev) { Write-Warning "$zdroj – nenasel jsem sloupec s nazvem, preskakuji"; continue }
-    foreach ($r in $radky) {
-        $n = [string]$r.($m.nazev)
-        if ([string]::IsNullOrWhiteSpace($n)) { continue }
-        $polozky.Add([ordered]@{
-            zdroj   = $zdroj
-            kod     = if ($m.kod) { [string]$r.($m.kod) } else { '' }
-            ean     = if ($m.ean) { [string]$r.($m.ean) } else { '' }
-            nazev   = $n.Trim()
-            vyrobce = if ($m.vyrobce) { [string]$r.($m.vyrobce) } else { '' }
-            sklad   = if ($m.sklad) { $s = Cislo $r.($m.sklad); if ($null -eq $s) { 0 } else { $s } } else { 0 }
-            dny     = if ($m.dny) { Cislo $r.($m.dny) } else { $null }
-        })
-    }
+function Prvni($d, [string[]]$klice) { foreach ($k in $klice) { if ($d.ContainsKey($k) -and "$($d[$k])".Trim() -ne '') { return "$($d[$k])".Trim() } }; return '' }
+function Pridej($zdroj, $kod, $ean, $nazev, $vyrobce, $sklad, $dny) {
+    if ([string]::IsNullOrWhiteSpace($nazev)) { return }
+    $polozky.Add([ordered]@{ zdroj = $zdroj; kod = $kod; ean = $ean; nazev = $nazev.Trim(); vyrobce = $vyrobce; sklad = $(if ($null -eq $sklad) { 0 } else { $sklad }); dny = $dny })
+    $pocty[$zdroj] = 1 + [int]$pocty[$zdroj]
 }
-"Polozek celkem: $($polozky.Count)"
-if ($Test) { $polozky | Select-Object -First 5 | ForEach-Object { $_ | ConvertTo-Json -Compress }; return }
+function Ctenar([string]$f) {
+    $s = [IO.File]::OpenRead($f)
+    if ($f -like '*.gz') { $s = New-Object IO.Compression.GZipStream($s, [IO.Compression.CompressionMode]::Decompress) }
+    $nas = New-Object Xml.XmlReaderSettings; $nas.IgnoreComments = $true; $nas.DtdProcessing = 'Ignore'
+    return [Xml.XmlReader]::Create($s, $nas)
+}
+
+# Obecny feed: kazda polozka je prvek $Prvek, udaje v primych potomcich.
+function Feed([string]$zdroj, [string]$soubor, [string]$prvek) {
+    $f = Join-Path $Ceniky $soubor
+    if (-not (Test-Path -LiteralPath $f)) { Write-Warning "$zdroj – chybi $soubor"; return }
+    $r = Ctenar $f
+    try {
+        while ($r.ReadToFollowing($prvek)) {
+            $d = @{}
+            $sub = $r.ReadSubtree(); [void]$sub.Read()
+            while ($sub.Read()) {
+                if ($sub.NodeType -eq 'Element' -and $sub.Depth -eq 1) { $n = $sub.Name; $v = $sub.ReadElementContentAsString(); if (-not $d.ContainsKey($n)) { $d[$n] = $v } }
+            }
+            $sub.Close()
+            $nazev = Prvni $d @('PRODUCTNAME', 'PRODUCT_NAME', 'nazev', 'PRODUCT')
+            $var = Prvni $d @('VARIANT')
+            if ($var -and $nazev -notlike "*$var*") { $nazev = "$nazev $var" }
+            $sklad = Cislo (Prvni $d @('STOCK_QUANTITY', 'STOCK_ITEM', 'IN_STOCK', 'STOCK', 'stav_zasob', 'QUANTITY'))
+            $dny = Cislo (Prvni $d @('dostupnost_dny', 'DELIVERY_DATE'))
+            Pridej $zdroj (Prvni $d @('CODE', 'kod', 'PRODUCTCODE', 'ITEM_ID', 'ID')) (Prvni $d @('EAN', 'ean')) $nazev (Prvni $d @('MANUFACTURER', 'vyrobce', 'BRAND')) $sklad $dny
+        }
+    } finally { $r.Close() }
+}
+
+# Aspire (SOAP katalog Benefit): polozka = KatalogPolozka, sklad po velikostech v Sortiment/SortimentPolozka (Mnozstvi, OznX1).
+function Aspire {
+    $f = Join-Path $Ceniky 'Aspire\Aspire_katalog.xml'
+    if (-not (Test-Path -LiteralPath $f)) { Write-Warning 'Aspire – chybi katalog'; return }
+    $r = Ctenar $f
+    try {
+        while ($r.ReadToFollowing('KatalogPolozka')) {
+            $x = New-Object Xml.XmlDocument
+            $x.Load($r.ReadSubtree())
+            $p = $x.DocumentElement
+            $nazev = "$($p['Nazev'].InnerText)"; $znacka = "$($p.SelectSingleNode('*[local-name()=''Znacka'']/*[local-name()=''Nazev'']').InnerText)"
+            $kar = "$($p.SelectSingleNode('*[local-name()=''Id'']/*[local-name()=''KarCislo'']').InnerText)"
+            $sorts = $p.SelectNodes('*[local-name()=''Sortiment'']/*[local-name()=''SortimentPolozka'']')
+            foreach ($s in $sorts) {
+                $vel = "$($s['OznX1'].InnerText)".Trim()
+                $n = if ($vel -and $vel -ne 'Uni' -and $sorts.Count -gt 1) { "$nazev vel. $vel" } else { $nazev }
+                Pridej 'Aspire' $kar '' $n $(if ($znacka -eq 'SERVIS') { '' } else { $znacka }) (Cislo $s['Mnozstvi'].InnerText) $null
+            }
+        }
+    } finally { $r.Close() }
+}
+
+Aspire
+Feed 'BikeBrothers' 'BikeBrothers\BikeBrothers_feed.xml' 'SHOPITEM'
+Feed 'Progress' 'Progress\Progress_feed.xml' 'SHOPITEM'
+Feed 'Schindler' 'Schindler\Schindler_feed.xml.gz' 'SHOPITEM'
+Feed 'Cyklomax' 'Cyklomax\Cyklomax_feed.xml' 'PRODUCT'
+Feed 'Cyklospeciality' 'Cyklospeciality\Cyklospeciality_feed.xml' 'SHOPITEM'
+Feed 'Rascal' 'Rascal\Rascal_feed.xml' 'SHOPITEM'
+Feed 'Levelsport' 'Levelsport\POC_ceny.xml' 'item'
+Feed 'Levelsport' 'Levelsport\LEZYNE_ceny.xml' 'item'
+
+"Polozek celkem: $($polozky.Count) (" + (($pocty.Keys | ForEach-Object { "$_ $($pocty[$_])" }) -join ', ') + ")"
+if ($Test) {
+    foreach ($z in $pocty.Keys) { $polozky | Where-Object { $_.zdroj -eq $z } | Select-Object -First 2 | ForEach-Object { $_ | ConvertTo-Json -Compress } }
+    return
+}
 
 $token = (Nacti-Udaj 'client_klice').GetNetworkCredential().Password
 $json = @{ items = $polozky } | ConvertTo-Json -Depth 4 -Compress
 $body = [Text.Encoding]::UTF8.GetBytes($json)
 $odp = Invoke-RestMethod -Uri ($Portal.TrimEnd('/') + '/api/sync/dodavatele') -Method Post -Body $body `
-       -ContentType 'application/json; charset=utf-8' -Headers @{ Authorization = "Bearer $token" } -TimeoutSec 300
+       -ContentType 'application/json; charset=utf-8' -Headers @{ Authorization = "Bearer $token" } -TimeoutSec 600
 if (-not $odp.ok) { throw ('Client odmitl data: ' + ($odp | ConvertTo-Json -Compress)) }
 "4K Admin chatbot: zbozi u dodavatelu $($odp.polozek)"

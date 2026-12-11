@@ -299,8 +299,9 @@ final class Bot
         return ['pocet' => count($r), 'zbozi' => array_map(fn($i) => array_filter([
             'nazev' => trim(($i['vyrobce'] && stripos($i['nazev'], $i['vyrobce']) === false ? $i['vyrobce'] . ' ' : '') . $i['nazev']),
             'u_dodavatele' => (int) $i['sklad'] > 0 ? ((int) $i['sklad'] > 5 ? 'víc než 5 ks' : (int) $i['sklad'] . ' ks') : 'není skladem',
-            'doruceni_k_nam' => $i['dny'] !== null ? 'obvykle ' . (int) $i['dny'] . ' prac. dní' : 'obvykle 3–6 prac. dní',
-        ]), $r), 'poznamka' => count($r) ? 'Zboží lze objednat přes kolegy (predat_kolegum). K době u dodavatele připočti 1–2 dny na odeslání zákazníkovi.' : 'U dodavatelů nenalezeno. Nabídni předání kolegům, zjistí to.'];
+            // dodání k zákazníkovi podle obchodních podmínek: skladem u dodavatele = obvykle 3–6 prac. dní; delší lhůta, když ji feed uvádí
+            'doruceni' => (int) ($i['dny'] ?? 0) > 3 ? 'obvykle ' . ((int) $i['dny'] + 2) . '–' . ((int) $i['dny'] + 4) . ' prac. dní' : 'obvykle 3–6 prac. dní',
+        ]), $r), 'poznamka' => count($r) ? 'Zboží lze objednat přes kolegy (predat_kolegum). Doba je odhad dodání k zákazníkovi, přesný termín potvrdí kolegové.' : 'U dodavatelů nenalezeno. Nabídni předání kolegům, zjistí to.'];
     }
 
     private function toolOrder(string $no, string $email): array
