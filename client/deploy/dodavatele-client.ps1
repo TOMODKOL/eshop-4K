@@ -58,9 +58,9 @@ function Feed([string]$zdroj, [string]$soubor, [string]$prvek) {
             $nazev = Prvni $d @('PRODUCTNAME', 'PRODUCT_NAME', 'nazev', 'PRODUCT')
             $var = Prvni $d @('VARIANT')
             if ($var -and $nazev -notlike "*$var*") { $nazev = "$nazev $var" }
-            $sklad = Cislo (Prvni $d @('STOCK_QUANTITY', 'STOCK_ITEM', 'IN_STOCK', 'STOCK', 'stav_zasob', 'QUANTITY'))
+            $sklad = Cislo (Prvni $d @('STOCK_QUANTITY', 'STOCK_ITEM', 'IN_STOCK', 'STOCK', 'STORE', 'stav_zasob', 'QUANTITY'))
             $dny = Cislo (Prvni $d @('dostupnost_dny', 'DELIVERY_DATE'))
-            Pridej $zdroj (Prvni $d @('CODE', 'kod', 'PRODUCTCODE', 'ITEM_ID', 'ID')) (Prvni $d @('EAN', 'ean')) $nazev (Prvni $d @('MANUFACTURER', 'vyrobce', 'BRAND')) $sklad $dny
+            Pridej $zdroj (Prvni $d @('CODE', 'kod', 'PRODUCTCODE', 'PRODUCTNO', 'ITEM_ID', 'ID')) (Prvni $d @('EAN', 'ean')) $nazev (Prvni $d @('MANUFACTURER', 'vyrobce', 'BRAND')) $sklad $dny
         }
     } finally { $r.Close() }
 }
