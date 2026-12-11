@@ -4,13 +4,17 @@ html,body{margin:0}
 @font-face{font-family:"FK Screamer Slanted";src:url("fonts/FKScreamer-Slanted.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Good Sans";src:url("fonts/GoodSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Good Sans";src:url("fonts/GoodSans-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
+/* 4K Admin: jemnější písmo – místo Bold se všude kreslí Good Sans Medium (Tomáš 9. 12. 2026) */
+@font-face{font-family:"Good Sans Admin";src:url("fonts/GoodSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Good Sans Admin";src:url("fonts/GoodSans-Medium.ttf") format("truetype");font-weight:500 900;font-display:swap}
 :root{
   --bg:#f2f2f2; --card:#ffffff; --ink:#231F20; --muted:#777777; --text:#444444; --line:#dcdcd8; --line2:#ececea;
   --yel:#ffc524; --yel-soft:#fff8e6; --yel-ink:#6b5a2a; --green:#1f7a3a; --off:#e6e6e2; --soft:#f7f7f7; --red:#c0392b;
   --ok-soft:#e3f1e7; --red-soft:#fbe4e1; --chip:#efefec; --r-card:10px; --r-ctl:6px;
   color-scheme:light;
 }
-body{background:var(--bg);color:var(--ink);font-family:"Good Sans",Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
+body{background:var(--bg);color:var(--ink);font-family:"Good Sans",Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body.adm{font-family:"Good Sans Admin","Good Sans",Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}
 button,input,textarea,select{font-family:inherit;color:var(--ink)}
 button{cursor:pointer}
@@ -170,6 +174,7 @@ footer.foot strong{color:var(--text)}
 .vcard .hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
 .vcard .no{font-family:"FK Screamer",Impact,sans-serif;font-size:26px;line-height:1}
 .st{white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--off)}
+.st.pob{background:#ffc524;color:var(--ink)}
 .st.s0{background:#fff3cc}.st.s1{background:#dbeafe}.st.s2{background:#ffc524}.st.s3{background:#d6f0de;color:#1d6b35}
 .vcard .li{font-size:14px;line-height:1.45}
 .vcard .li em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
@@ -185,6 +190,10 @@ footer.foot strong{color:var(--text)}
 .stat a.on{background:#ffc524;border-color:#ffc524}
 .stat a.on span{color:var(--ink)}
 .stat a.hot{border-color:var(--ink)}
+.stat a.alarm{border-color:#d62b1f;animation:k4pulse 1.6s ease-in-out infinite}
+.stat a.alarm b{color:#d62b1f}
+@keyframes k4pulse{0%,100%{box-shadow:0 0 0 0 rgba(214,43,31,.55)}50%{box-shadow:0 0 0 7px rgba(214,43,31,0)}}
+@media (prefers-reduced-motion:reduce){.stat a.alarm{animation:none}}
 .stat b{font-family:"FK Screamer",Impact,sans-serif;font-size:34px;line-height:1;font-weight:400}
 .stat span{font-size:12px;color:var(--muted)}
 
@@ -475,29 +484,41 @@ input[type=checkbox],input[type=radio]{accent-color:var(--ink)}
 .tb.ok{background:var(--ok-soft);color:var(--green)}
 .tb.bad{background:var(--red-soft);color:var(--red)}
 .tb.ink{background:var(--ink);color:#fff}
-/* hlavička administrace: moduly písmem FK Screamer jako menu webu, účet malým písmem, na mobilu hamburger */
-header.top.adm .in{max-width:1000px}
-.adm-nav{display:flex;align-items:center;gap:22px}
-.adm-mods{display:flex;align-items:center;gap:18px}
-.adm-mods a{color:#fff;text-decoration:none;font-family:"FK Screamer",Impact,sans-serif;font-size:22px;line-height:1;text-transform:uppercase;letter-spacing:.01em;padding:6px 0;border-bottom:2px solid transparent}
-.adm-mods a:hover{color:var(--yel)}
-.adm-mods a.on{color:var(--yel);border-bottom-color:var(--yel)}
-.adm-acc{display:flex;align-items:center;gap:14px;font-size:13px;color:#bdbdb8}
+/* hlavička 4K Admin ve stylu e-shopu (10. 12. 2026): černý pruh s velkým logem, pod ním šedá lišta modulů jako kategorie
+   na webu; aby bylo poznat, že jsme v Clientu: žlutý štítek ADMIN u loga a žlutá linka pod lištou. Šířka jako web. */
+body.adm{--pad:clamp(16px,3.4vw,80px)}
+header.top.adm{padding:0;background:none}
+header.top.adm .in{max-width:none;background:var(--ink);padding:14px var(--pad);display:flex;align-items:center;justify-content:space-between;gap:16px}
+header.top.adm .brand{display:flex;align-items:center;gap:14px;min-width:0}
+header.top.adm .logo img{height:34px}
+.adm-badge{font-family:"FK Screamer",Impact,sans-serif;font-size:20px;line-height:1;letter-spacing:.04em;color:var(--ink);background:var(--yel);border-radius:6px;padding:5px 9px 4px;white-space:nowrap}
+.adm-acc{display:flex;align-items:center;gap:18px;font-size:14px;color:#bdbdb8;white-space:nowrap}
 .adm-acc a{color:#fff;text-decoration:none;font-weight:700}
+.adm-acc a:hover{color:var(--yel)}
 .adm-acc a.on{color:var(--yel)}
-.adm-acc button{background:none;border:0;padding:0;color:#fff;font-size:13px;text-decoration:underline}
-.burger{display:none;width:44px;height:44px;border:0;border-radius:var(--r-ctl);background:#1f1f1f;color:#fff;align-items:center;justify-content:center}
+.adm-acc .me{font-weight:400;color:#bdbdb8}
+.adm-acc button{background:none;border:0;padding:0;color:#fff;font:inherit;text-decoration:underline;cursor:pointer}
+.adm-bar{background:#f1f1ef;border-bottom:4px solid var(--yel)}
+.adm-mods{display:flex;align-items:stretch;padding:0 var(--pad);overflow-x:auto;scrollbar-width:none}
+.adm-mods::-webkit-scrollbar{display:none}
+.adm-mods a{position:relative;display:flex;align-items:center;padding:16px 26px;color:var(--ink);text-decoration:none;font-size:17px;white-space:nowrap;border-right:1px solid #e2e2de}
+.adm-mods a:first-child{padding-left:22px}
+.adm-mods a:hover{background:#e7e7e3}
+.adm-mods a.on{background:var(--ink);color:#fff}
+.adm-mods a.on::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--ink)}
+.adm-mods{overflow-y:visible}
+body.adm .wrap{padding-left:var(--pad);padding-right:var(--pad);padding-top:28px}
+body.adm .col.wide{max-width:none}
+.burger{display:none;width:44px;height:44px;border:0;border-radius:var(--r-ctl);background:#1f1f1f;color:#fff;align-items:center;justify-content:center;flex:none}
+@media (min-width:900px){header.top.adm .logo img{height:52px}header.top.adm .in{padding-top:18px;padding-bottom:18px}.adm-badge{font-size:24px}}
 @media (max-width:899px){
   header.top.adm .in{flex-wrap:wrap}
   .burger{display:inline-flex}
-  .adm-nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0}
-  header.top.adm.open .adm-nav{display:flex}
-  .adm-mods,.adm-acc{flex-direction:column;align-items:stretch;gap:0}
-  .adm-mods a{font-size:24px;padding:12px 0;border-top:1px solid #3a3536;border-bottom:0}
-  .adm-mods a.on{border-bottom:0}
-  .adm-acc{font-size:15px;border-top:1px solid #3a3536;padding-top:6px}
+  .adm-acc{display:none;width:100%;flex-direction:column;align-items:stretch;gap:0;font-size:15px;border-top:1px solid #3a3536;padding-top:6px}
   .adm-acc>*{padding:9px 0}
-  .adm-acc button{font-size:15px;text-align:left}
+  .adm-acc button{text-align:left}
+  header.top.adm.open .adm-acc{display:flex}
+  .adm-mods a{padding:13px 18px;font-size:16px}
 }
 /* 4K Admin – rozcestník modulů */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
@@ -509,3 +530,6 @@ header.top.adm .in{max-width:1000px}
 .tile .tb{margin-top:auto}
 .mods{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
 .mods label{display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.alarm-card{border:2px solid #d62b1f;gap:8px;animation:k4pulse 1.6s ease-in-out infinite}
+.alarm-card>strong:first-child{color:#d62b1f}
+@media (prefers-reduced-motion:reduce){.alarm-card{animation:none}}

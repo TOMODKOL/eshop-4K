@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS users (
   modules VARCHAR(255) NOT NULL DEFAULT 'vratky',
   active TINYINT(1) NOT NULL DEFAULT 1,
   last_login DATETIME NULL,
+  invite_hash VARCHAR(64) NULL,
+  invite_expires DATETIME NULL,
   created_at DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
 
@@ -89,6 +91,8 @@ CREATE TABLE IF NOT EXISTS returns (
   pay_reminded_at DATETIME NULL,
   packeta_checked_at DATETIME NULL,
   packeta_tries INT NOT NULL DEFAULT 0,
+  packeta_branch_at DATETIME NULL,
+  packeta_branch VARCHAR(160) NULL,
   checked_at DATETIME NULL,
   check_mail_at DATETIME NULL,
   pay_method VARCHAR(20) NOT NULL DEFAULT '',
@@ -202,4 +206,26 @@ CREATE TABLE IF NOT EXISTS hlidac_zpracovani (
   karta VARCHAR(20) NOT NULL DEFAULT '',
   url VARCHAR(500) NOT NULL DEFAULT '',
   kdy DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+-- 4K Admin – modul Cenovky: uložené sady cenovek (kola, přilby, tretry)
+CREATE TABLE IF NOT EXISTS cenovky_sady (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nazev VARCHAR(190) NOT NULL,
+  typ VARCHAR(10) NOT NULL,
+  polozky MEDIUMTEXT NOT NULL,
+  vytvoril VARCHAR(100) NOT NULL DEFAULT '',
+  vytvoreno DATETIME NOT NULL,
+  upravil VARCHAR(100) NOT NULL DEFAULT '',
+  upraveno DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+-- schémata dlaždic na cenovkách kol (pořadí 4 údajů); kategorie = výchozí pro tuto kategorii kol
+CREATE TABLE IF NOT EXISTS cenovky_schemata (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nazev VARCHAR(120) NOT NULL,
+  kategorie VARCHAR(60) NOT NULL DEFAULT '',
+  dlazdice TEXT NOT NULL,
+  upravil VARCHAR(100) NOT NULL DEFAULT '',
+  upraveno DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;

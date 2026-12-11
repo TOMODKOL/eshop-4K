@@ -20,7 +20,9 @@ return [
     'modules' => [
         'vratky' => true,
         'hlidac' => true,
-        'cenovky' => false,
+        'cenovky' => true,
+        'stazeni' => true,
+        'ukoly' => true,
         'servis' => false,
     ],
 
@@ -97,6 +99,7 @@ return [
         'api_password' => '',
         'eshop'        => '4 KLUCI OD KOL',  // označení odesílatele v klientské sekci Zásilkovny (doplní nasad-client.ps1)
         'endpoint'     => 'https://www.zasilkovna.cz/api/rest',
+        'pickup_password' => 'R43NT3',               // heslo pro převzetí našich zásilek na pobočce (e-mail Zásilkovny „Nevyzvednuté zásilky…“)
     ],
 
     // E-maily zákazníkům. enabled=false: e-maily se jen zapisují do storage/log/mail.log

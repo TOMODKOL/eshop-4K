@@ -10,7 +10,8 @@ namespace App\Core;
 final class Mailer
 {
     /** @param array $attachments [['name' => 'Dobropis_260400266.pdf', 'mime' => 'application/pdf', 'data' => <bajty>], …] */
-    public static function send(string $to, string $subject, string $html, ?string $text = null, array $attachments = []): bool
+    /** $as = jiný odesílatel v hlavičce (např. ['from' => 'tomas@…', 'name' => 'Tom | 4 KLUCI OD KOL']); odesílá se dál přes účet mail.smtp_user. */
+    public static function send(string $to, string $subject, string $html, ?string $text = null, array $attachments = [], array $as = []): bool
     {
         // Testovací režim: všechno jen na jednu adresu (mail.redirect_to), původní příjemce v předmětu a v pruhu nahoře.
         $redirect = trim((string) Config::get('mail.redirect_to', ''));
@@ -27,12 +28,14 @@ final class Mailer
         $from = (string) Config::get('mail.from');
         $fromName = (string) Config::get('mail.from_name', '');
         $replyTo = (string) Config::get('mail.reply_to', '');
+        $hdrFrom = $from;
+        if (!empty($as['from'])) { $hdrFrom = (string) $as['from']; $fromName = (string) ($as['name'] ?? ''); $replyTo = (string) $as['from']; }
         $boundary = 'b' . bin2hex(random_bytes(8));
         $msgId = '<' . bin2hex(random_bytes(12)) . '@' . (explode('@', $from)[1] ?? 'localhost') . '>';
 
         $headers = [
             'Date: ' . date('r'),
-            'From: ' . self::addr($from, $fromName),
+            'From: ' . self::addr($hdrFrom, $fromName),
             'To: ' . $to,
             'Subject: ' . self::encodeHeader($subject),
             'Message-ID: ' . $msgId,

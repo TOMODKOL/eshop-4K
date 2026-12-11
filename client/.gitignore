@@ -12,3 +12,5 @@ storage/schema_v*
 storage/zalohy/*
 storage/prodejky/*
 storage/hlidac/*
+storage/ukoly/*
+storage/stazeni/*

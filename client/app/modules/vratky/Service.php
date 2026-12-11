@@ -16,10 +16,19 @@ final class Service
 
     /** Dlaždice přehledu pro každý typ: klíč filtru => popisek (null = název stavu). */
     public const DLAZDICE = [
-        'reklamace' => ['' => 'Otevřené', 'novy' => null, 'na_ceste' => null, 'dorazilo' => 'Dorazilo – posoudit', 'v_reseni' => 'U dodavatele', 'proplatit' => 'K proplacení', 'vyrizeno' => null, 'zamitnuto' => null],
-        'vratka'    => ['' => 'Otevřené', 'novy' => null, 'na_ceste' => null, 'dorazilo' => 'Dorazilo – zkontrolovat', 'proplatit' => 'K proplacení', 'vyrizeno' => null, 'zamitnuto' => null],
-        'vymena'    => ['' => 'Otevřené', 'novy' => null, 'doplatek' => 'Čeká na doplatek', 'na_ceste' => null, 'dorazilo' => 'Dorazilo – poslat nové', 'vyrizeno' => null, 'zamitnuto' => null],
+        'reklamace' => ['' => 'Otevřené', 'novy' => null, 'na_ceste' => null, 'pobocka' => 'Na pobočce – vyzvednout', 'dorazilo' => 'Dorazilo – posoudit', 'v_reseni' => 'U dodavatele', 'proplatit' => 'K proplacení', 'vyrizeno' => null, 'zamitnuto' => null],
+        'vratka'    => ['' => 'Otevřené', 'novy' => null, 'na_ceste' => null, 'pobocka' => 'Na pobočce – vyzvednout', 'dorazilo' => 'Dorazilo – zkontrolovat', 'proplatit' => 'K proplacení', 'vyrizeno' => null, 'zamitnuto' => null],
+        'vymena'    => ['' => 'Otevřené', 'novy' => null, 'doplatek' => 'Čeká na doplatek', 'na_ceste' => null, 'pobocka' => 'Na pobočce – vyzvednout', 'dorazilo' => 'Dorazilo – poslat nové', 'vyrizeno' => null, 'zamitnuto' => null],
     ];
+
+    /** Zpětná zásilka leží na pobočce zdarma tolik dní, pak Zásilkovna účtuje 15 Kč/den. */
+    public const BRANCH_DAYS = 7;
+
+    /** Heslo pro převzetí zásilek na pobočce (z e-mailu Zásilkovny „Nevyzvednuté zásilky připraveny k převzetí“). */
+    public static function pickupPassword(): string
+    {
+        return (string) (Config::get('packeta.pickup_password') ?: '—');
+    }
 
     /** Stavy vratky v pořadí, jak jdou za sebou. */
     public const STATUS = [
@@ -830,16 +839,19 @@ final class Service
     }
 
     /** Zpětné zásilky Zásilkovny: podáno → „Na cestě k nám“, doručeno → „Dorazilo“ + prodejně e-mail ke kontrole. Každá vratka nejvýš 1× za hodinu. */
-    public static function trackReturns(int $limit = 15): int
+    public static function trackReturns(int $limit = 15, bool $now = false): int
     {
         if (!Packeta::enabled()) return 0;
         $n = 0;
         $rows = Db::all("SELECT * FROM returns WHERE packeta_id IS NOT NULL AND packeta_id <> '' AND status IN ('novy','na_ceste')
-            AND (packeta_checked_at IS NULL OR packeta_checked_at < ?) ORDER BY packeta_checked_at LIMIT " . (int) $limit, [date('Y-m-d H:i:s', time() - 3600)]);
+            AND (packeta_checked_at IS NULL OR packeta_checked_at < ?) ORDER BY packeta_checked_at LIMIT " . (int) $limit, [date('Y-m-d H:i:s', $now ? time() + 60 : time() - 3600)]);
         foreach ($rows as $r) {
             $st = Tracking::packetaReturn((string) $r['packeta_id']);
             Db::exec('UPDATE returns SET packeta_checked_at = ? WHERE id = ?', [Db::now(), $r['id']]);
             if (!$st) continue;
+            // leží na pobočce Zásilkovny → dlaždice „Na pobočce – vyzvednout“ (7 dní zdarma, pak 15 Kč/den)
+            if (($st['branch_at'] ?? null) !== $r['packeta_branch_at'] || ($st['branch'] ?? null) !== $r['packeta_branch'])
+                Db::exec('UPDATE returns SET packeta_branch_at = ?, packeta_branch = ? WHERE id = ?', [$st['branch_at'] ?? null, $st['branch'] ?? null, $r['id']]);
             if ($st['delivered']) { self::arrived($r, 'Balík k nám dorazil.'); $n++; }
             elseif ($st['sent'] && $r['status'] === 'novy') {
                 self::setStatus($r, 'na_ceste', '', true, null);
@@ -1071,6 +1083,10 @@ final class Service
         if (($r['pohoda_state'] ?? '') === 'cekame') return $t('vy', 'Založit reklamaci v Pohodě', 'Údaje ke zkopírování a postup jsou u vratky. Client se s Pohodou propojí sám.');
         if ($doc === 'chyba' || ($r['xorder_state'] ?? '') === 'chyba') return $t('tomas', 'Doklad v Pohodě se nepovedl', 'Dejte vědět Tomášovi, technická zpráva je v Podrobnostech.');
         if ($packeta && ($r['packeta_error'] ?? '') !== '' && (string) ($r['packeta_password'] ?? '') === '') return $t('tomas', 'Zásilkovna nevytvořila podací kód', 'Dejte vědět Tomášovi, zákazník zatím nemá jak zboží poslat.');
+        if (in_array($st, ['novy', 'na_ceste'], true) && !empty($r['packeta_branch_at'])) {
+            $do = date_cz(date('Y-m-d', strtotime((string) $r['packeta_branch_at']) + self::BRANCH_DAYS * 86400));
+            return $t('vy', 'Vyzvednout na pobočce Zásilkovny', ($r['packeta_branch'] ?: 'Pobočka Zásilkovny') . ' · heslo ' . self::pickupPassword() . ' · zdarma do ' . $do . ', pak 15 Kč/den.');
+        }
         if ($claim) {
             if ($st === 'v_reseni') return $t('dodavatel', 'Posuzuje dodavatel', 'Až se dodavatel vyjádří, změňte stav reklamace v Pohodě.');
             if ($st === 'dorazilo') return $t('vy', 'Vyřídit reklamaci', 'Posuďte vadu a stav zapisujte v Pohodě (Reklamace). Zákazník dostává e-maily sám.');
