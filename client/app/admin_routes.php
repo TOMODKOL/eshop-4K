@@ -62,6 +62,10 @@ Http::post('/admin/odhlaseni', function () {
 Http::get('/admin', function () {
     $u = Auth::require();
     $tiles = [];
+    $pobocka = [];
+    if (in_array('vratky', Auth::modulesFor($u), true)) {
+        try { $pobocka = Db::all("SELECT no, packeta_branch, packeta_branch_at FROM returns WHERE packeta_branch_at IS NOT NULL AND status IN ('novy','na_ceste') ORDER BY packeta_branch_at"); } catch (\Throwable) {}
+    }
     foreach (Auth::modulesFor($u) as $m) {
         $t = App::MODULES[$m] + ['key' => $m, 'badge' => null, 'tone' => ''];
         try {
@@ -88,7 +92,7 @@ Http::get('/admin', function () {
         } catch (\Throwable) {}
         $tiles[] = $t;
     }
-    View::page('admin/home', ['title' => 'Přehled', 'tiles' => $tiles, 'active' => 'home'], 'admin');
+    View::page('admin/home', ['title' => 'Přehled', 'tiles' => $tiles, 'pobocka' => $pobocka, 'active' => 'home'], 'admin');
 });
 
 // ---- kolegové (jen správce)

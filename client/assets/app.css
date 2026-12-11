@@ -530,3 +530,6 @@ body.adm .col.wide{max-width:none}
 .tile .tb{margin-top:auto}
 .mods{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px}
 .mods label{display:inline-flex;align-items:center;gap:6px;min-height:32px}
+.alarm-card{border:2px solid #d62b1f;gap:8px;animation:k4pulse 1.6s ease-in-out infinite}
+.alarm-card>strong:first-child{color:#d62b1f}
+@media (prefers-reduced-motion:reduce){.alarm-card{animation:none}}
