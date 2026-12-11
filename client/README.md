@@ -29,13 +29,14 @@ Online pomocník na e-shopu, jako chetty.ai. Odpovídá zákazníkům v chatu vp
   - `stav_objednavky`: číslo objednávky nebo faktury a e-mail, data z tabulky `orders` (faktury z Pohody), číslo zásilky a odkaz na sledování;
   - `predat_kolegum`: e-mail na eshop@ s celým rozhovorem, Reply-To je zákazník.
   - `nacist_stranku`: živý text stránek www.4kluciodkol.cz (obchodní podmínky, servis, kontakt…), `Web.php`, cache hodinu;
-  - `dostupnost_u_dodavatele`: zboží ve feedech dodavatelů z tabulky `supplier_items` (`Suppliers.php`). Plní ji `deploy/dodavatele-client.ps1` po Hlídači (`POST /api/sync/dodavatele`). Při nasazení na KANCL: ověřit sloupce snímků (`-Test`) a přidat volání na konec `hlidac.ps1` za `hlidac-client.ps1`.
+  - `dostupnost_u_dodavatele`: zboží ve feedech dodavatelů z tabulky `supplier_items` (`Suppliers.php`). Plní ji `deploy/dodavatele-client.ps1` na KANCL (`D:\Pomocnik\dodavatele-client.ps1`, úloha `\Pomocnik\Dodavatele-chatbot` denně 6:25) z původních feedů v OneDrive Pomocnik\Ceníky: Aspire (po velikostech), BikeBrothers, Progress, Schindler, Cyklomax, Cyklospeciality, Rascal, Levelsport. Asi 50 tisíc položek, `POST /api/sync/dodavatele`.
 - **Znalosti:** výchozí text v `app/modules/chatbot/znalosti.md` (obchodní podmínky, doprava, servis, služby prodejny). Kolegové ho mění v 4K Admin → Chatbot → Nastavení a znalosti. Prázdné pole znamená výchozí soubor.
 - **Pravidla chování:** `app/modules/chatbot/views/prompt.php`.
 - **Karty zboží:** model píše `[[p:URL]]` nebo `[[p:URL|velikost]]` a widget z toho udělá kartu s fotkou a cenou. Karta se ukáže jen pro zboží, které pomocník v rozhovoru opravdu našel.
 - **Košík:** karta s ověřenou velikostí (nebo zboží bez velikostí) má tlačítko „Do košíku“. BSSHOP hlídá „Koupit“ zabezpečeným požadavkem vázaným na stránku, proto widget otevře zboží `?vid=<ID zásoby>#k4koupit` a sám klikne na `.PDAddToCart a.buy`. Pak v chatu ukáže potvrzení a odkaz do košíku. Vyzkoušeno 11. 12. 2026 na živém e-shopu.
 - **Zdroj:** model dává `[[zdroj:URL]]` a widget ukáže odkaz „Zdroj: Obchodní podmínky“. Názvy stránek jsou ve `Web::PAGES`.
 - **Hodnocení:** palce u každé odpovědi (`chat_messages.rating`). Ve statistikách je seznam odpovědí, které nepomohly.
+- **Popis zboží:** `detail_zbozi` čte celé záložky produktu (`#PDTabsMaster`: popis, specifikace, tabulka velikostí) přes `Web::productText`.
 - **Jazyk okna:** podle prohlížeče čeština, slovenština, angličtina nebo němčina. Pozdrav z nastavení je jen pro češtinu, ostatní jazyky mají vlastní. Model odpovídá jazykem zákazníka.
 - **Hlavička okna:** „4 KLUCI → RADÍ“ (FK Screamer, RADÍ obrysově).
 - **Widget:** `assets/chat/widget.js` (Shadow DOM, písma 4K). Na e-shop se vkládá do zápatí v BSADMIN:

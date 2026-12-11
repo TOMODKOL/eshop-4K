@@ -1,5 +1,5 @@
 # Posle zbozi z feedu dodavatelu (OneDrive Pomocnik\Ceníky, stahuje uloha Feedy v 5:47) do 4K Admin pro chatbota:
-# „u dodavatele je X ks, dorazi za Y dni“. Ceny se neposilaji. Spousti se denne po Feedech (uloha \Pomocnik\Dodavatele-chatbot). Rucne:
+# „u dodavatele je X ks, dorazi za Y dni“. Ceny se neposilaji. Spousti se denne v 6:25 po Feedech (uloha \Pomocnik\Dodavatele-chatbot, log logy\dodavatele_chatbot_RRRR-MM.log). Rucne:
 #   cd D:\Pomocnik
 #   powershell -ExecutionPolicy Bypass -File .\dodavatele-client.ps1          (odesle)
 #   powershell -ExecutionPolicy Bypass -File .\dodavatele-client.ps1 -Test    (jen vypise pocty a ukazky)
@@ -97,7 +97,8 @@ Feed 'Rascal' 'Rascal\Rascal_feed.xml' 'SHOPITEM'
 Feed 'Levelsport' 'Levelsport\POC_ceny.xml' 'item'
 Feed 'Levelsport' 'Levelsport\LEZYNE_ceny.xml' 'item'
 
-"Polozek celkem: $($polozky.Count) (" + (($pocty.Keys | ForEach-Object { "$_ $($pocty[$_])" }) -join ', ') + ")"
+$souhrn = "Polozek celkem: $($polozky.Count) (" + (($pocty.Keys | ForEach-Object { "$_ $($pocty[$_])" }) -join ', ') + ")"
+$souhrn
 if ($Test) {
     foreach ($z in $pocty.Keys) { $polozky | Where-Object { $_.zdroj -eq $z } | Select-Object -First 2 | ForEach-Object { $_ | ConvertTo-Json -Compress } }
     return
@@ -110,3 +111,4 @@ $odp = Invoke-RestMethod -Uri ($Portal.TrimEnd('/') + '/api/sync/dodavatele') -M
        -ContentType 'application/json; charset=utf-8' -Headers @{ Authorization = "Bearer $token" } -TimeoutSec 600
 if (-not $odp.ok) { throw ('Client odmitl data: ' + ($odp | ConvertTo-Json -Compress)) }
 "4K Admin chatbot: zbozi u dodavatelu $($odp.polozek)"
+Zapis-Log 'dodavatele_chatbot' ($souhrn + " → 4K Admin: $($odp.polozek)")
