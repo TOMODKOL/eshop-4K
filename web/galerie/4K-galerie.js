@@ -17,6 +17,10 @@
   var sd = document.createElement('script');
   sd.src = 'https://cdn.jsdelivr.net/gh/TOMODKOL/eshop-4K@' + verze + '/web/galerie/4K-dostupnost.js';
   document.head.appendChild(sd);
+  /* 11. 12. 2026: vyraznejsi zapnuty filtr ve vypisu kategorie - viz 4K-filtr-aktivni.css */
+  var lf = document.createElement('link');
+  lf.rel = 'stylesheet'; lf.href = 'https://cdn.jsdelivr.net/gh/TOMODKOL/eshop-4K@' + verze + '/web/galerie/4K-filtr-aktivni.css';
+  document.head.appendChild(lf);
 
   function $(s) { return document.querySelector('#PDGallery ' + s); }
   function mobil() {

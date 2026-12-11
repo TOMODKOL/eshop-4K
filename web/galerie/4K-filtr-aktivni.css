@@ -1,0 +1,20 @@
+/* 4K - vyraznejsi zapnuty filtr ve vypisu kategorie (11. 12. 2026)
+   Nacita ho 4K-galerie.js (stejna verze z GitHubu), prebiji styl "4K – vypis produktu".
+   Zakaznik casto prehledl, ze ma zapnuty filtr (jen zluta tecka u tlacitka).
+   1) tlacitko filtru se zapnutou hodnotou (Vyrobce, Velikost, ...) je cerne jako zapnute Skladem,
+   2) radek zapnutych filtru je ve zlutem ramecku s popiskem "Zapnutý filtr:" a vyraznym "Zrušit vše". */
+
+/* 1) tlacitko se zapnutou hodnotou: cerne, bila pisma, zluta tecka zustava */
+html body #AttributeTabsFilter .tab.hasSelectedValue{background:#231F20!important;border-color:#231F20!important;color:#fff!important}
+html body #AttributeTabsFilter .tab.hasSelectedValue:hover{background:#000!important}
+
+/* 2) radek zapnutych filtru */
+html body #AttributeFilterActiveValues:has(.attribute){box-sizing:border-box;width:100%!important;margin:16px 0 0!important;padding:10px 14px!important;background:#fff6d6!important;border:2px solid #FFC524!important;border-radius:8px!important}
+html body #AttributeFilterActiveValues:has(.attribute) .activeValuesCaption{font-size:0!important;display:inline-flex!important;margin:0!important;padding:0!important}
+html body #AttributeFilterActiveValues:has(.attribute) .activeValuesCaption::before{content:"Zapnutý filtr:";font:700 15px 'GoodSans-Bold','Good Sans',Arial,sans-serif;color:#231F20}
+html body #AttributeFilterActiveValues:has(.attribute) .attribute .name{color:#231F20!important}
+html body #AttributeFilterActiveValues:has(.attribute) .clearAll{font-weight:700!important}
+html body #AttributeFilterActiveValues:has(.attribute) .clearAll span::after{font-family:'GoodSans-Bold','Good Sans',Arial,sans-serif}
+@media (max-width:767px){
+  html body #AttributeFilterActiveValues:has(.attribute){padding:10px 12px!important}
+}
