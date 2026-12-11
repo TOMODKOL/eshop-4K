@@ -45,6 +45,9 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
 #uk tbody.bkr tr.dr td{background:var(--soft);padding-top:4px}
 #uk .det{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:1.45}
 #uk .det .k{display:inline-block;min-width:150px;color:var(--muted);font-weight:700}
+#uk .det ol.kroky{margin:4px 0 0;padding-left:20px}#uk .det ol.kroky li{margin:3px 0}#uk .det p{margin:2px 0}#uk .det .pozn{color:var(--muted);font-size:12px;margin-top:6px}
+#uk .det code.logx{display:block;font:12px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#fff;border:1px solid var(--line,#e4e4e0);border-radius:6px;padding:6px 8px;margin-top:4px;white-space:normal;word-break:break-word}
+#uk tbody.bkr .det>div>.k{display:block;margin-bottom:2px}
 #uk .leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:10px 16px;border-top:1px solid var(--line2);font-size:12px;color:var(--muted)}
 #uk .leg .dot{margin-right:5px}
 #uk .empty{padding:14px 16px;color:var(--muted);font-size:14px;margin:0}
@@ -136,6 +139,39 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
     if (!tb || e.target.closest('a')) return;
     var k = tb.getAttribute('data-k'); otevrene[k] = !otevrene[k]; render();
   });
+  var MS_OPRAVA = '<ol class="kroky"><li>Na KANCL otevřete okno <b>Připojení ke vzdálené ploše 4KLOK.ipodnik.com</b> (server iPodniku s Pohodou).</li>' +
+    '<li>Podívejte se, jestli Pohoda neukazuje chybová okna (např. ztráta spojení s databází). Odklikněte je všechna – může jich být hodně za sebou.</li>' +
+    '<li>Pohodu zavřete a znovu spusťte.</li>' +
+    '<li>Když chybová okna nejsou nebo to nepomůže: spusťte na serveru iPodniku <b>STOP</b> a potom <b>START</b> mServeru.</li>' +
+    '<li>Během pár minut by se tu mServer měl ukázat zeleně a ostatní úlohy se rozběhnou samy. Nic dalšího není potřeba.</li></ol>' +
+    '<p class="pozn">V noci (0:45–5:00) je mServer vypnutý schválně a při aktualizaci Pohody také – tehdy stačí počkat. Když si nevíte rady, napište Otíkovi.</p>';
+  var KODY = {
+    2147946720: ['předchozí běh ještě visí', 'Plánovač úlohu tentokrát nespustil, protože její předchozí běh ještě neskončil – visí a na něco čeká.'],
+    267014: ['běh byl přerušen', 'Běh úlohy byl ukončen dřív, než doběhl (např. restartem počítače nebo ručně).'],
+    1: ['skript skončil chybou', 'Skript úlohy skončil chybou. Co přesně se stalo, je v posledním záznamu níže.'],
+    2147942402: ['chybí soubor skriptu', 'Plánovač nenašel soubor skriptu, který má úloha spouštět.'],
+    2147942667: ['chybí složka', 'Plánovač nenašel pracovní složku úlohy.'],
+    2147943645: ['počítač nebyl připraven', 'Úloha se nespustila, protože uživatel User nebyl přihlášený (např. po restartu).']
+  };
+  function vysvetli(u, msDole) {
+    var k = KODY[u.vysledek] || ['kód ' + u.vysledek, 'Úloha skončila neobvyklým kódem ' + u.vysledek + '.'];
+    var log = (u.log || []).join(' '), pohoda = /vypršela|nelze připojit|nedostupn|mServer/i.test(log);
+    if (msDole && (pohoda || u.vysledek === 2147946720))
+      return { kratce: k[0] + ' · čeká na mServer', co: k[1] + ' Příčinou je, že neodpovídá mServer (Pohoda).', oprava: '<p>Samostatně nic neopravujte – stačí rozchodit mServer (první řádek tohoto seznamu). Úloha se pak rozběhne sama.</p>' };
+    if (pohoda)
+      return { kratce: k[0] + ' · spojení s Pohodou', co: k[1] + ' Podle záznamu se nepodařilo spojit s Pohodou (mServer), teď už ale odpovídá.', oprava: '<p>Nejspíš šlo o krátký výpadek. Když chyba při dalších bězích zmizí, není co řešit. Když zůstane, napište Otíkovi.</p>' };
+    if (u.vysledek === 2147943645) return { kratce: k[0], co: k[1], oprava: '<p>Zkontrolujte, že je KANCL zapnutý a přihlášený (účet User). Úloha se spustí při dalším plánovaném běhu.</p>' };
+    return { kratce: k[0], co: k[1], oprava: '<p>Když chyba při dalším běhu zmizí, není co řešit. Když tu zůstane, napište Otíkovi – podívá se do záznamu níže a opraví to.</p>' };
+  }
+  function chybaRadek(key, nazev, kratce, kdyTxt, co, oprava, log) {
+    var o = otevrene[key];
+    var det = '<div class="det"><div><span class="k">Co se stalo</span>' + esc(co) + '</div>' +
+      '<div><span class="k">Co s tím</span>' + oprava + '</div>' +
+      ((log && log.length) ? '<div><span class="k">Poslední záznam</span><code class="logx">' + log.map(esc).join('<br>') + '</code></div>' : '') + '</div>';
+    return '<tbody class="bkr' + (o ? ' open' : '') + '" data-k="' + esc(key) + '"><tr class="hl"><td><span class="dot bad"></span><b>' + esc(nazev) + '</b>' +
+      (kratce ? '<span class="sub">' + esc(kratce) + '</span>' : '') + '<span class="more">' + (o ? 'méně ▴' : 'co s tím ▾') + '</span></td><td class="c n">' + esc(kdyTxt) + '</td></tr>' +
+      '<tr class="dr"><td colspan="2">' + det + '</td></tr></tbody>';
+  }
   function render() {
     var el = document.getElementById('uk-obsah');
     if (!data) { el.innerHTML = '<div class="pan"><p class="empty">Zatím žádná data. Pomocník na KANCL je posílá každých 5 minut.</p></div>'; return; }
@@ -146,7 +182,7 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
     var po = vse.filter(function (t) { return t.termin && t.termin < dn; }).length;
     var f = data.faktury || {}, odl = f.odlozene || [], bk = banky();
     var ul = data.ulohy || [], spatne = ul.filter(function (u) { return u.vysledek && [267009, 267011, 267014].indexOf(u.vysledek) < 0; });
-    var ms = data.mserver || {}, ch = data.chyby || [], chyb = spatne.length + (ms.chyby_dnes ? 1 : 0) + ch.length;
+    var ms = data.mserver || {}, ch = data.chyby || [], chyb = spatne.length + (ms.chyby_dnes ? 1 : 0) + ch.length + (ms.stav === 'neodpovida' ? 1 : 0);
     var h = '';
     // KPI
     h += '<div class="kpi">' +
@@ -170,11 +206,19 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
       : '<p class="empty">Dnes zatím nic navedeno.</p>';
     if ((f.nefaktura || 0) + (f.uz || 0)) F += '<p class="empty">Další dokumenty dnes: ' + (f.nefaktura || 0) + '× není faktura, ' + (f.uz || 0) + '× už v Pohodě.</p>';
     F += '</section>';
-    var P = '<section class="pan"><h2>Pomocník na KANCL <small>mServer odpověděl ' + kdy(ms.posledni_odpoved) + '</small></h2>';
-    var rows = spatne.map(function (u) { return '<tr class="hl"><td><span class="dot bad"></span><b>' + esc(u.nazev) + '</b><span class="sub">kód ' + u.vysledek + '</span></td><td class="c n">' + kdy(u.posledni) + '</td></tr>'; });
-    if (ms.chyby_dnes) rows.push('<tr class="hl"><td><span class="dot bad"></span><b>mServer</b><span class="sub">' + ms.chyby_dnes + ' chybových odpovědí dnes</span></td><td></td></tr>');
-    ch.forEach(function (c) { rows.push('<tr class="hl"><td colspan="2"><span class="dot bad"></span>' + esc(c) + '</td></tr>'); });
-    P += rows.length ? '<table><thead><tr><th>Chyba</th><th class="n">Kdy</th></tr></thead><tbody>' + rows.join('') + '</tbody></table>' : '<p class="empty ok">✓ Všechny úlohy doběhly bez chyby.</p>';
+    var P = '<section class="pan"><h2>Pomocník na KANCL <small>' + (ms.stav === 'neodpovida' ? '<span style="color:#c0392b">mServer neodpovídá</span>' : 'mServer ' + (ms.stav ? 'běží' : 'odpověděl') + ' · poslední odpověď ' + kdy(ms.posledni_odpoved)) + '</small></h2>';
+    var msDole = ms.stav === 'neodpovida', rows = [];
+    if (msDole) rows.push(chybaRadek('ms', 'mServer neodpovídá', 'spojení s Pohodou', ms.posledni_odpoved ? 'naposledy ' + kdy(ms.posledni_odpoved) : '',
+      'Pomocník se nemůže spojit s Pohodou (mServer na serveru iPodniku). Proto teď padají i úlohy, které z Pohody čtou nebo do ní zapisují – stačí opravit tohle a ostatní se rozběhnou samy.', MS_OPRAVA, ms.posledni_log));
+    spatne.forEach(function (u) {
+      var v = vysvetli(u, msDole);
+      rows.push(chybaRadek('u-' + u.nazev, u.nazev, v.kratce, kdy(u.posledni), v.co, v.oprava, u.log));
+    });
+    if (ms.chyby_dnes) rows.push(chybaRadek('ms-chyby', 'mServer', ms.chyby_dnes + ' chybových odpovědí dnes', '',
+      'Pohoda dnes vrátila na některé požadavky chybu (např. doklad nešel uložit). Chybové odpovědi jsou ve složce Pomocnik\\mServer\\chyby.',
+      'Nic dělat nemusíte – Otík chybné doklady při dalším zpracování opraví nebo vám pošle úkol do Todoistu. Když se to opakuje, napište Otíkovi.', []));
+    ch.forEach(function (c, i) { rows.push(chybaRadek('ch-' + i, c, '', '', 'Pomocník při sběru stavu narazil na chybu.', 'Většinou jde o krátký výpadek spojení a při dalším běhu (do 5 minut) zmizí. Když tu zůstane, napište Otíkovi.', [])); });
+    P += rows.length ? '<table class="bk"><thead><tr><th>Chyba <small style="font-weight:400;text-transform:none;letter-spacing:0">– klikněte pro vysvětlení</small></th><th class="n">Kdy</th></tr></thead>' + rows.join('') + '</table>' : '<p class="empty ok">✓ Všechny úlohy doběhly bez chyby.</p>';
     P += '<details><summary>Všechny úlohy (' + ul.length + ')</summary><table><thead><tr><th>Úloha</th><th class="n hide-s">Poslední</th><th class="n">Další</th></tr></thead><tbody>' + ul.map(function (u) {
       var st = u.stav === 'Running' ? 'todo' : (u.vysledek && [267009, 267011, 267014].indexOf(u.vysledek) < 0) ? 'bad' : 'ok';
       return '<tr><td><span class="dot ' + st + '"></span>' + esc(u.nazev) + '</td><td class="c n hide-s">' + kdy(u.posledni) + '</td><td class="c n">' + kdy(u.dalsi) + '</td></tr>'; }).join('') + '</tbody></table></details></section>';
