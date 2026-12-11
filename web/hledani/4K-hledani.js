@@ -36,6 +36,7 @@
     zluta: 'yellow', zluty: 'yellow', zlute: 'yellow', ruzova: 'pink', ruzovy: 'pink', ruzove: 'pink', cerna: 'black', cerny: 'black', cerne: 'black',
     bila: 'white', bily: 'white', bile: 'white', modra: 'blue', modry: 'blue', modre: 'blue', cervena: 'red', cerveny: 'red', cervene: 'red',
     zelena: 'green', zeleny: 'green', zelene: 'green', seda: 'gray', sedy: 'gray', sede: 'gray', oranzova: 'orange', oranzovy: 'orange', oranzove: 'orange',
+    silva: 'silca', cyklocomputer: 'navigace', cyklopocitac: 'navigace', pocitac: 'navigace', computer: 'navigace', gps: 'navigace', tachometr: 'tachometry', tachacek: 'tachometry',
     fialova: 'purple', fialovy: 'purple', fialove: 'purple', hneda: 'brown', hnedy: 'brown', hnede: 'brown'
   };
   // dotazy, které nejsou zboží: místo „nic jsme nenašli“ nabídnout stránku
@@ -97,8 +98,11 @@
     })['catch'](function (e) { K4H.off = true; throw e; }));   // data nejdou načíst → vrátí se původní hledání BSSHOP
   }
 
-  function lev(a, b, max) {   // Damerau–Levenshtein s ořezem
-    if (Math.abs(a.length - b.length) > max) return max + 1;
+  // Damerau–Levenshtein s ořezem → { d: vzdálenost, cele: true = celé slovo, false = jen začátek slova b (pref) }
+  function lev(a, b, max, pref) {
+    var NE = { d: max + 1, cele: true };
+    var delka = b.length;
+    if (pref) b = b.slice(0, a.length + max); else if (Math.abs(a.length - b.length) > max) return NE;
     var p2 = null, p = [], c, i, j;
     for (j = 0; j <= b.length; j++) p[j] = j;
     for (i = 1; i <= a.length; i++) {
@@ -108,10 +112,13 @@
         if (p2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) x = Math.min(x, p2[j - 2] + 1);
         c[j] = x; if (x < lo) lo = x;
       }
-      if (lo > max) return max + 1;
+      if (lo > max) return NE;
       p2 = p; p = c;
     }
-    return p[b.length];
+    var d = p[b.length], cele = b.length === delka;
+    // začátek delšího slova: nejlepší shoda s prvními a.length ± max znaky
+    if (pref) for (j = Math.max(1, a.length - max); j < b.length; j++) if (p[j] < d) { d = p[j]; cele = false; }
+    return d <= max ? { d: d, cele: cele } : NE;
   }
 
   // pro jedno slovo dotazu: { index produktu: skóre }
@@ -141,14 +148,25 @@
         if (at > 0 && w.length > sz.length && PREDP[w.slice(0, at)] && !BIG[w]) take(w, 0.75);   // ne spojená dvě slova („Pro Dusk“)
       }
     }
-    if (s.length >= 5 && Object.keys(out).length < (cis ? 1 : 3)) {
-      var max = s.length >= 7 ? 2 : 1;
+    // překlepy (11. 12. 2026): „ellektrok“ → elektrokolo, „sedo“ → sedla, „cannodale“ → Cannondale.
+    // Běží vždy, když slovo samo v indexu není (dřív jen při méně než 3 výsledcích, a nedopsané slovo s překlepem nenašlo nic).
+    // Porovnává se i se začátkem delšího slova (dotaz bývá nedopsaný). Bere se jen nejbližší vzdálenost,
+    // krátká slova (4–5 znaků) jen na častá slova; jiné první písmeno jen u slov od 8 znaků nebo při prohození prvních dvou (druh zboží, ne náhodný model).
+    var presne = VOC[s] || VOC[q] || SYN[q];
+    if (cis ? !Object.keys(out).length && s.length >= 5 : !presne && s.length >= 4) {
+      var max = s.length >= 8 ? 2 : 1, kratke = s.length < 6, kand = [], best = max + 1;
       for (var m = 0; m < VKEYS.length; m++) {
         var u = VKEYS[m];
-        if (u[0] !== s[0] && max === 1) continue;
-        var dd = lev(s, u.length > s.length + 2 ? u.slice(0, s.length + 1) : u, max);
-        if (dd <= max) take(u, dd === 1 ? 0.7 : 0.5);
+        // jiné první písmeno jen u delších slov nebo když jsou prohozená první dvě („rbyle“ → brýle, „elzyne“ → Lezyne)
+        if (u === s || u.length < s.length - max || (u[0] !== s[0] && (kratke || max === 1) && !(u[0] === s[1] && u[1] === s[0]))) continue;
+        var dd = lev(s, u, max, s.length >= 5 && !cis), cele = dd.cele;
+        dd = dd.d;
+        if (dd > max || dd > best) continue;
+        if (kratke && Object.keys(VOC[u]).length < (s.length < 5 ? 15 : 5)) continue;
+        if (dd < best) { best = dd; kand = []; }
+        kand.push([u, cele]);
       }
+      kand.forEach(function (x) { take(x[0], (best === 1 ? 0.8 : 0.55) * (x[1] ? 1 : 0.9)); });
     }
     return out;
   }
