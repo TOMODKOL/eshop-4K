@@ -229,3 +229,54 @@ CREATE TABLE IF NOT EXISTS cenovky_schemata (
   upravil VARCHAR(100) NOT NULL DEFAULT '',
   upraveno DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+-- Chatbot na e-shopu (modul chatbot)
+CREATE TABLE IF NOT EXISTS chat_conversations (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  token VARCHAR(64) NOT NULL UNIQUE,
+  ip_hash VARCHAR(64) NOT NULL DEFAULT '',
+  page_url VARCHAR(500) NOT NULL DEFAULT '',
+  first_q VARCHAR(255) NOT NULL DEFAULT '',
+  msg_count INT NOT NULL DEFAULT 0,
+  handover TINYINT(1) NOT NULL DEFAULT 0,
+  handover_email VARCHAR(190) NOT NULL DEFAULT '',
+  rating TINYINT NULL,
+  tokens_in INT NOT NULL DEFAULT 0,
+  tokens_out INT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL,
+  updated_at DATETIME NOT NULL,
+  KEY k_chat_upd (updated_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+CREATE TABLE IF NOT EXISTS chat_messages (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  conversation_id INT UNSIGNED NOT NULL,
+  role VARCHAR(10) NOT NULL,
+  content TEXT NOT NULL,
+  meta TEXT NULL,
+  rating TINYINT NULL,
+  created_at DATETIME NOT NULL,
+  KEY k_chatmsg_conv (conversation_id),
+  CONSTRAINT fk_chatmsg_conv FOREIGN KEY (conversation_id) REFERENCES chat_conversations(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+CREATE TABLE IF NOT EXISTS chat_settings (
+  k VARCHAR(60) NOT NULL PRIMARY KEY,
+  v MEDIUMTEXT NOT NULL,
+  updated_by VARCHAR(120) NOT NULL DEFAULT '',
+  updated_at DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;
+
+-- Zboží ve feedech dodavatelů pro chatbota (dostupnost u dodavatele). Plní pomocník na KANCL (POST /api/sync/dodavatele).
+CREATE TABLE IF NOT EXISTS supplier_items (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  zdroj VARCHAR(40) NOT NULL,
+  kod VARCHAR(80) NOT NULL DEFAULT '',
+  ean VARCHAR(20) NOT NULL DEFAULT '',
+  nazev VARCHAR(255) NOT NULL,
+  vyrobce VARCHAR(120) NOT NULL DEFAULT '',
+  sklad INT NOT NULL DEFAULT 0,
+  dny INT NULL,
+  hledat VARCHAR(600) NOT NULL DEFAULT '',
+  KEY k_sup_ean (ean)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_czech_ci;

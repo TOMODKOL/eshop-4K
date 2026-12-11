@@ -16,6 +16,7 @@ final class App
         'cenovky' => ['label' => 'Cenovky',            'short' => 'Cenovky', 'claim' => 'TISKNOU', 'path' => '/admin/cenovky', 'desc' => 'Cenovky kol na A4 a štítky na zboží pro Brother QL-700.'],
         'stazeni' => ['label' => 'Ke stažení',         'short' => 'Ke stažení', 'claim' => 'KE STAŽENÍ', 'path' => '/admin/ke-stazeni', 'desc' => 'Návody a prohlášení o shodě podle kódu, obchodní podmínky a formuláře k tisku, e-mailové podpisy.'],
         'ukoly'   => ['label' => 'Úkoly Otíka',        'short' => 'Úkoly', 'claim' => 'ŘEŠÍ', 'path' => '/admin/ukoly', 'desc' => 'Co čeká na vás, faktury a banky dnes, stav pomocníka. Jen pro správce.', 'admin' => true],
+        'chatbot' => ['label' => 'Chatbot',            'short' => 'Chatbot', 'claim' => 'RADÍ',   'path' => '/admin/chatbot', 'desc' => 'Online pomocník na e-shopu: rozhovory se zákazníky, znalosti a nastavení.'],
         'servis'  => ['label' => 'Servis',             'short' => 'Servis', 'claim' => 'V DÍLNĚ', 'path' => '/admin/servis',  'desc' => 'Servisní zakázky a kalendář servisáků.'],
     ];
 

@@ -24,6 +24,7 @@ return [
         'stazeni' => true,
         'ukoly' => true,
         'servis' => false,
+        'chatbot' => true,
     ],
 
     // Tajný klíč aplikace (podpis odkazů v e-mailech). Vygenerujte: php bin/token.php
@@ -100,6 +101,20 @@ return [
         'eshop'        => '4 KLUCI OD KOL',  // označení odesílatele v klientské sekci Zásilkovny (doplní nasad-client.ps1)
         'endpoint'     => 'https://www.zasilkovna.cz/api/rest',
         'pickup_password' => 'R43NT3',               // heslo pro převzetí našich zásilek na pobočce (e-mail Zásilkovny „Nevyzvednuté zásilky…“)
+    ],
+
+    // Chatbot na e-shopu (modul chatbot). API klíč doplní nasad-client.ps1 (nastav-udaj.ps1 claude_api). Bez klíče chatbot neodpovídá.
+    'chatbot' => [
+        'api_key'   => '',
+        'model'     => 'claude-sonnet-5-5',          // levnější varianta: claude-haiku-5-5
+        'api_url'   => 'https://api.anthropic.com/v1/messages',
+        // Weby, na kterých smí widget běžet (CORS)
+        'origins'   => ['https://www.4kluciodkol.cz', 'https://4kluciodkol.cz', 'https://client.4kluciodkol.cz'],
+        'daily_limit' => 600,                        // nejvýš tolik zpráv zákazníků za den (strop nákladů)
+        'per_ip'      => 30,                         // zpráv z jedné IP za 10 minut
+        'handover_to' => 'eshop@4kluciodkol.cz',     // kam jdou dotazy pro kolegy
+        // Ceník za milion tokenů (USD) pro výpočet nákladů ve statistikách – Sonnet 5.5. U Haiku 5.5: in 0.10, cache_write 0.125, cache_read 0.01, out 0.50.
+        'price' => ['in' => 2.0, 'cache_write' => 2.5, 'cache_read' => 0.10, 'out' => 10.0, 'czk' => 23.0],
     ],
 
     // E-maily zákazníkům. enabled=false: e-maily se jen zapisují do storage/log/mail.log

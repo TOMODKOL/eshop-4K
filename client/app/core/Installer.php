@@ -30,7 +30,7 @@ final class Installer
     }
 
     /** Doplnění sloupců do už nainstalované databáze (na Forpsi). Značka v storage/ zajistí, že se to spustí jen jednou. */
-    public const SCHEMA = 22;
+    public const SCHEMA = 23;
 
     /** Tabulka plateb kartou (GP webpay) z sql/mysql.sql – pro doplnění do už nainstalované databáze. */
     public static function cardPaymentsSql(): string
@@ -122,6 +122,12 @@ final class Installer
             // v22: zpětná zásilka leží na pobočce Zásilkovny (dlaždice „Na pobočce – vyzvednout“)
             'ALTER TABLE returns ADD COLUMN packeta_branch_at DATETIME NULL',
             'ALTER TABLE returns ADD COLUMN packeta_branch VARCHAR(160) NULL',
+            // v23: modul Chatbot (rozhovory na e-shopu, nastavení a znalosti, hodnocení odpovědí, zboží u dodavatelů)
+            self::tableSql('chat_conversations'),
+            self::tableSql('chat_messages'),
+            self::tableSql('chat_settings'),
+            'ALTER TABLE chat_messages ADD COLUMN rating TINYINT NULL',
+            self::tableSql('supplier_items'),
         ];
         foreach ($cols as $sql) {
             try { Db::exec($sql); } catch (\Throwable $e) {
