@@ -163,9 +163,18 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
     if (u.vysledek === 2147943645) return { kratce: k[0], co: k[1], oprava: '<p>Zkontrolujte, že je KANCL zapnutý a přihlášený (účet User). Úloha se spustí při dalším plánovaném běhu.</p>' };
     return { kratce: k[0], co: k[1], oprava: '<p>Když chyba při dalším běhu zmizí, není co řešit. Když tu zůstane, napište Otíkovi – podívá se do záznamu níže a opraví to.</p>' };
   }
-  function chybaRadek(key, nazev, kratce, kdyTxt, co, oprava, log) {
+  function behText(u) {
+    var b = u.beh;
+    if (!b) return u.vysledek === 2147946720 ? 'Teď už žádný běh této úlohy nevisí – předchozí mezitím skončil. Při dalším spuštění by chyba měla zmizet.' : '';
+    var sk = String(b.skript || '').split(/[\\\/]/).pop();
+    return '<b>' + esc(sk) + '</b> – spuštěno ' + esc(kdy(b.od)) + ', běží už <b>' + b.minut + ' min</b> (proces PID ' + b.pid + ').' +
+      '<p class="pozn">Ověříte to na KANCL: <b>Správce úloh → Podrobnosti</b> → powershell.exe s PID ' + b.pid + ', nebo <b>Plánovač úloh → složka Pomocnik → ' + esc(u.nazev) + '</b> (stav „Spuštěno“). ' +
+      (b.minut >= 15 ? 'Běžné běhy trvají jednotky minut, takže tenhle nejspíš opravdu visí.' : 'Krátce běžící úloha může ještě normálně pracovat – počkejte pár minut.') + '</p>';
+  }
+  function chybaRadek(key, nazev, kratce, kdyTxt, co, oprava, log, beh) {
     var o = otevrene[key];
     var det = '<div class="det"><div><span class="k">Co se stalo</span>' + esc(co) + '</div>' +
+      (beh ? '<div><span class="k">Který běh visí</span>' + beh + '</div>' : '') +
       '<div><span class="k">Co s tím</span>' + oprava + '</div>' +
       ((log && log.length) ? '<div><span class="k">Poslední záznam</span><code class="logx">' + log.map(esc).join('<br>') + '</code></div>' : '') + '</div>';
     return '<tbody class="bkr' + (o ? ' open' : '') + '" data-k="' + esc(key) + '"><tr class="hl"><td><span class="dot bad"></span><b>' + esc(nazev) + '</b>' +
@@ -212,7 +221,7 @@ $J = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_A
       'Pomocník se nemůže spojit s Pohodou (mServer na serveru iPodniku). Proto teď padají i úlohy, které z Pohody čtou nebo do ní zapisují – stačí opravit tohle a ostatní se rozběhnou samy.', MS_OPRAVA, ms.posledni_log));
     spatne.forEach(function (u) {
       var v = vysvetli(u, msDole);
-      rows.push(chybaRadek('u-' + u.nazev, u.nazev, v.kratce, kdy(u.posledni), v.co, v.oprava, u.log));
+      rows.push(chybaRadek('u-' + u.nazev, u.nazev, v.kratce, kdy(u.posledni), v.co, v.oprava, u.log, behText(u)));
     });
     if (ms.chyby_dnes) rows.push(chybaRadek('ms-chyby', 'mServer', ms.chyby_dnes + ' chybových odpovědí dnes', '',
       'Pohoda dnes vrátila na některé požadavky chybu (např. doklad nešel uložit). Chybové odpovědi jsou ve složce Pomocnik\\mServer\\chyby.',
