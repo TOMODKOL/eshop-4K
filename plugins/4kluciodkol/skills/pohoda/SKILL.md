@@ -19,6 +19,7 @@ Stormware Pohoda SQL E1 běží v iPodnik Cloud (vzdálený server, bez Office, 
 - Zápis do Pohody: doklady dodavatelů (karty, příjemky, FP, úhrady) a bankovní výpisy Claude zapisuje SÁM a uživatel dostane přehled (od 15. 11. 2026, potvrzeno 27. 11.: „máš veškeré přístupy, nemusíš se ptát“). Ptát se jen u nejasností (kap. 4, bod 5) a před mazáním. Po každém XML zkontrolovat odpověď.
 - Čtení přes mServer (zda je doklad zaevidován, stav zásob, kontroly) dělat automaticky bez ptaní.
 - Vždy vyplnit „Datum KH DPH“ u faktur i pokladních dokladů.
+- **Středisko TOM** (Tomáš 11. 12. 2026): když Tomáš v chatu zadá, ať Claude něco udělá v Pohodě (přijaté objednávky, nabídky, faktury), vyplnit vždy středisko „TOM“ (v XML `ord:centre` / `ofr:centre` / `inv:centre` s `typ:ids` TOM). Neplatí pro automatické úlohy (e-shop = středisko 4kluciodko, doklady dodavatelů).
 - Předkontace: na dokladech, které Claude zakládá, vyplnit, pokud je zřejmá z dřívějších dokladů stejného dodavatele (zboží = „Zboží“, úhrada FP z pokladny = „1Pv“); jinak nechat prázdnou pro účetní. V bankovních kontrolách předkontace nekontrolovat ani nezmiňovat.
 - Příkazy pro PowerShell vždy psát včetně `cd D:\Pomocnik` jako prvního příkazu.
 - Uzavřené období: doklad s dnešním datem a poznámkou v textu.
