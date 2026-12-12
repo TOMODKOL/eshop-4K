@@ -41,3 +41,4 @@ Aplikace kontroluje aktualizace sama. Ručně: Customize → Plugins → u marke
 - 1.0.73 (9. 12. 2026): bsadmin, pohoda – Hlídač novinek a cen přestěhován do 4K Admin (client.4kluciodkol.cz/admin/hlidac): volby a stav zpracování v databázi Clientu, API /api/hlidac/vyber a /api/hlidac/zpracovani pro Otíka.
 - 1.0.76 (9. 12. 2026): pohoda – data nových karet Garmin z B2B dealers.garmin.com, staré karty Enduro EB… dohledat na endurobearings.cz/shop; bsadmin – přeškrtnutá cena šikmo zleva zdola doprava nahoru (asi −14°).
 - 1.0.81 (10. 12. 2026): bsadmin – anglické prohlášení o shodě: český překlad + originál v jednom PDF (česky první), jeden odkaz pro zákazníka.
+- 1.0.86 (12. 12. 2026): bsadmin – tlačítko „Zpracovat výběr“ v Hlídači spouští zpracování přímo (kdokoli, poznámka pro Otíka, průběh v Hlídači, bez přihlašování do Clientu), pravidlo pro kola Aspire NON_STANDARD (popis + upozornění, nákup + 20 %, Neaktualizovat ceny); popisy – odkaz na něj.
