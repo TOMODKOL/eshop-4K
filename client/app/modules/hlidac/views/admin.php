@@ -80,6 +80,11 @@ $pick = fn(array $rows, array $keys) => array_map(fn($r) => array_intersect_key(
       <select id="f-stav" aria-label="Stav"><option value="nove">K rozhodnutí</option><option value="ceka">Vybrané, nehotové</option><option value="hotovo">Hotové</option><option value="vse">Vše</option></select>
       <button type="button" class="go" id="b-zprac" disabled>Zpracovat výběr</button>
     </div>
+    <div class="card" id="zprac-box" style="gap:8px;padding:14px 16px">
+      <label for="zprac-pozn" style="font-weight:700;font-size:14px">Poznámka pro Otíka <span style="font-weight:400;color:var(--muted)">(nepovinné – zvláštní pokyny ke zpracování)</span></label>
+      <textarea id="zprac-pozn" rows="2" maxlength="2000" placeholder="Např. „Cannondale kola dej do kategorie Silniční, fotky z webu výrobce“" style="width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:8px;resize:vertical"></textarea>
+      <span class="hint" id="zprac-stav" style="font-size:13px">Tlačítkem „Zpracovat výběr“ pošlete výběr Otíkovi. Do 5 minut začne a stav se u výrobků bude průběžně měnit.</span>
+    </div>
     <div id="nov-info"></div>
     <div id="nov-seznam" style="display:flex;flex-direction:column;gap:12px"></div>
   </section>
@@ -102,22 +107,27 @@ $pick = fn(array $rows, array $keys) => array_map(fn($r) => array_intersect_key(
 <script type="application/json" id="hl-data"><?= json_encode($data, $J) ?></script>
 <script type="application/json" id="hl-volby"><?= json_encode((object) $pick($volby, ['v', 'kdo', 'kdy']), $J) ?></script>
 <script type="application/json" id="hl-prec"><?= json_encode((object) $pick($prec, ['kdo', 'kdy']), $J) ?></script>
+<script type="application/json" id="hl-poz"><?= json_encode($poz ?? null, $J) ?></script>
 <script type="application/json" id="hl-zpr"><?= json_encode((object) $pick($zpr, ['stav', 'kdo', 'pozn', 'karta', 'url', 'kdy']), $J) ?></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const J=id=>{try{return JSON.parse(document.getElementById(id).textContent)||{}}catch(e){return {}}};
 const D=J('hl-data');D.novinky=D.novinky||[];D.zmeny=D.zmeny||[];
-let volby=J('hl-volby'),prec=J('hl-prec'),zpr=J('hl-zpr');
+let volby=J('hl-volby'),prec=J('hl-prec'),zpr=J('hl-zpr'),poz=J('hl-poz');
 const CSRF=<?= json_encode(\App\Core\Session::csrf()) ?>;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kc=n=>Math.round(Number(n)||0).toLocaleString('cs-CZ')+' Kč';
+function pozStav(){const el=document.getElementById('zprac-stav');if(!el||!poz||!poz.kdo)return;
+  const kdy=String(poz.kdy||'').slice(11,16);
+  el.innerHTML=poz.prevzato?`Naposledy poslal ${esc(poz.kdo)} v ${esc(kdy)} – Otík převzal v ${esc(String(poz.prevzato).slice(11,16))}.${poz.pozn?' Poznámka: „'+esc(poz.pozn)+'“':''}`
+    :`<b>Čeká na Otíka</b> – poslal ${esc(poz.kdo)} v ${esc(kdy)}, začne do 5 minut.${poz.pozn?' Poznámka: „'+esc(poz.pozn)+'“':''}`}
+setTimeout(pozStav,0);
 const dt=s=>{if(!s)return '';const [y,m,d]=String(s).slice(0,10).split('-');return `${+d}. ${+m}. ${y}`};
 const sid=k=>String(k).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,140);
 const VOL=[['web','Na web'],['opravit','Jen opravit'],['nechat','Nechat']];
 const VT={web:'Na web',opravit:'Jen opravit'};
 const ZS={rozpracovano:['Rozpracováno','todo'],hotovo:['Hotovo','ok'],problem:['Problém','bad']};
-const CMD='Zpracuj výběr z hlídače. Data ber přes API Clientu z počítače KANCL (PowerShell: . D:\\Pomocnik\\spolecne.ps1, klíč Nacti-Udaj client_klice, GET https://client.4kluciodkol.cz/api/hlidac/vyber, stav zapisuj POST /api/hlidac/zpracovani) – nepřihlašuj se do Clientu v prohlížeči a nežádej o přihlášení. Postup je ve skillu bsadmin, část Hlídač novinek.';
 const st={f:'zaj',zdroj:'',q:'',vs:'nove',c:'vse',cq:'',cp:false};
 const info=(sel,h)=>{$(sel).innerHTML=h?`<div class="note">${h}</div>`:''};
 
@@ -189,8 +199,11 @@ $('#v-novinky').addEventListener('click',async e=>{
   if(b.dataset.v){const k=b.closest('.it').dataset.k,cur=volby[sid(k)]?.v;await uloz([k],cur===b.dataset.v?'':b.dataset.v);rNov();return}
   if(b.dataset.bulk){const ks=[...b.closest('.grp').querySelectorAll('.it')].map(i=>i.dataset.k);await uloz(ks,b.dataset.bulk);rNov();return}
   if(b.id==='b-zprac'){
-    let ok=false;try{await navigator.clipboard.writeText(CMD);ok=true}catch(err){}
-    info('#nov-info',`${ok?'Příkaz pro Otíka je zkopírovaný – vložte ho do chatu s Claudem, který má přístup ke KANCL, a odešlete.':'Zkopírujte tento příkaz a pošlete ho Otíkovi:<br><code style="user-select:all">'+esc(CMD)+'</code>'} Stav u výrobků se tu pak bude měnit podle toho, jak je Otík zpracuje.`)}
+    b.disabled=true;
+    try{const r=await post('<?= url('/admin/hlidac/zpracovat') ?>',{pozn:$('#zprac-pozn').value});poz=r.pozadavek;$('#zprac-pozn').value='';pozStav();
+      info('#nov-info','Odesláno. Otík začne do 5 minut – stav se u výrobků bude průběžně měnit. Stránku můžete zavřít.')}
+    catch(err){info('#nov-info','Odeslání se nepovedlo. Obnovte stránku a zkuste to znovu.')}
+    rNov()}
 });
 $('#v-ceny').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;

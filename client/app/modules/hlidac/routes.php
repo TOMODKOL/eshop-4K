@@ -13,7 +13,7 @@ use App\Modules\Hlidac\Hlidac;
 Http::get('/admin/hlidac', function () {
     Auth::require('hlidac');
     View::page('hlidac:admin', ['title' => 'Hlídač novinek', 'active' => 'hlidac', 'data' => Hlidac::data(),
-        'volby' => Hlidac::volby(), 'prec' => Hlidac::preceneno(), 'zpr' => Hlidac::zpracovani()], 'admin');
+        'volby' => Hlidac::volby(), 'prec' => Hlidac::preceneno(), 'zpr' => Hlidac::zpracovani(), 'poz' => Hlidac::pozadavek()], 'admin');
 });
 
 // volba u novinky: k = klíč (Zdroj|kód) nebo ks[] = víc najednou (celá značka), v = web | opravit | nechat | '' (zrušit)
@@ -44,7 +44,34 @@ Http::post('/admin/hlidac/preceneno', function () {
     Http::json(['ok' => true, 'saved' => count($ids)]);
 });
 
+// tlačítko „Zpracovat výběr“: požadavek pro Otíka (+ poznámka se zvláštními pokyny)
+Http::post('/admin/hlidac/zpracovat', function () {
+    $u = Auth::require('hlidac');
+    Session::checkCsrf();
+    $pozn = mb_substr(trim((string) Http::input('pozn')), 0, 2000);
+    $old = Hlidac::pozadavek();
+    // když už jeden čeká a ještě ho pomocník nevyzvedl, poznámky se spojí
+    if ($old && empty($old['prevzato']) && $old['pozn'] !== '' && $pozn !== '' && $old['pozn'] !== $pozn) $pozn = $old['pozn'] . "\n" . $pozn;
+    elseif ($old && empty($old['prevzato']) && $pozn === '') $pozn = (string) ($old['pozn'] ?? '');
+    $d = ['kdo' => (string) $u['name'], 'kdy' => date('Y-m-d H:i:s'), 'pozn' => $pozn, 'prevzato' => null];
+    Hlidac::setPozadavek($d);
+    Http::json(['ok' => true, 'pozadavek' => $d]);
+});
+
 // ================= API pro pomocníka a Otíka =================
+
+// pomocník na KANCL: čeká požadavek na zpracování? (GET) / převzal jsem ho a spustil Otíka (POST {"prevzato":true})
+Http::get('/api/hlidac/pozadavek', function () {
+    Api::auth();
+    $p = Hlidac::pozadavek();
+    Http::json(['ok' => true, 'pozadavek' => ($p && empty($p['prevzato'])) ? $p : null, 'posledni' => $p]);
+});
+Http::post('/api/hlidac/pozadavek', function () {
+    $d = Api::auth();
+    $p = Hlidac::pozadavek();
+    if ($p && !empty($d['prevzato'])) { $p['prevzato'] = date('Y-m-d H:i:s'); $p['relace'] = (string) ($d['relace'] ?? ''); Hlidac::setPozadavek($p); }
+    Http::json(['ok' => true]);
+});
 
 // ranní data z hlídače na KANCL (obsah data.json)
 Http::post('/api/sync/hlidac', function () {

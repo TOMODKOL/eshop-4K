@@ -17,6 +17,23 @@ final class Hlidac
 
     public static function file(): string { return APP_ROOT . '/storage/hlidac/data.json'; }
 
+    // požadavek na zpracování výběru (tlačítko v Hlídači) – vyzvedne ho pomocník na KANCL a spustí Otíka
+    public static function pozadavekFile(): string { return APP_ROOT . '/storage/hlidac/pozadavek.json'; }
+    public static function pozadavek(): ?array
+    {
+        $f = self::pozadavekFile();
+        if (!is_file($f)) return null;
+        $d = json_decode((string) file_get_contents($f), true);
+        return is_array($d) ? $d : null;
+    }
+    public static function setPozadavek(?array $d): void
+    {
+        $f = self::pozadavekFile();
+        if ($d === null) { if (is_file($f)) @unlink($f); return; }
+        if (!is_dir(dirname($f))) @mkdir(dirname($f), 0775, true);
+        file_put_contents($f, json_encode($d, JSON_UNESCAPED_UNICODE), LOCK_EX);
+    }
+
     /** Id záznamu: stejné jako na dřívější stránce v Claudovi (nepísmenné znaky → _). */
     public static function sid(string $k): string
     {
