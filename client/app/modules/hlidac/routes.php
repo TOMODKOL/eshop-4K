@@ -75,7 +75,12 @@ Http::get('/api/hlidac/pozadavek', function () {
 Http::post('/api/hlidac/pozadavek', function () {
     $d = Api::auth();
     $p = Hlidac::pozadavek();
-    if ($p && !empty($d['prevzato'])) { $p['prevzato'] = date('Y-m-d H:i:s'); $p['relace'] = (string) ($d['relace'] ?? ''); $p['konec'] = null; $p['vysledek'] = ''; $p['prubeh'] = []; Hlidac::setPozadavek($p); }
+    if ($p && !empty($d['prevzato'])) { $p['prevzato'] = date('Y-m-d H:i:s'); $p['relace'] = (string) ($d['relace'] ?? ''); $p['konec'] = null; $p['vysledek'] = ''; $p['prubeh'] = []; $p['chat'] = []; Hlidac::setPozadavek($p); }
+    // co Otík na KANCL neumí (potřebuje obrazovku): hotové zadání ke zkopírování do chatu {"chat":"…"}
+    if ($p && isset($d['chat']) && trim((string) $d['chat']) !== '') {
+        $p['chat'] = array_slice(array_merge((array) ($p['chat'] ?? []), [['kdy' => date('Y-m-d H:i:s'), 'text' => mb_substr(trim((string) $d['chat']), 0, 3000)]]), -20);
+        Hlidac::setPozadavek($p);
+    }
     // průběh: {"krok":"Načítám výběr – 6 kol Cannondale"}
     if ($p && isset($d['krok']) && trim((string) $d['krok']) !== '') {
         $p['prubeh'] = array_slice(array_merge((array) ($p['prubeh'] ?? []), [['kdy' => date('Y-m-d H:i:s'), 'text' => mb_substr(trim((string) $d['krok']), 0, 400)]]), -80);

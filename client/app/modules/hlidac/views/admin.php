@@ -84,6 +84,7 @@ $pick = fn(array $rows, array $keys) => array_map(fn($r) => array_intersect_key(
       <label for="zprac-pozn" style="font-weight:700;font-size:14px">Poznámka pro Otíka <span style="font-weight:400;color:var(--muted)">(nepovinné – zvláštní pokyny ke zpracování)</span></label>
       <textarea id="zprac-pozn" rows="2" maxlength="2000" placeholder="Např. „Cannondale kola dej do kategorie Silniční, fotky z webu výrobce“" style="width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:8px;resize:vertical"></textarea>
       <span class="hint" id="zprac-stav" style="font-size:13px">Tlačítkem „Zpracovat výběr“ pošlete výběr Otíkovi. Do 5 minut začne a stav se u výrobků bude průběžně měnit.</span>
+      <div id="zprac-chat" style="display:none"></div>
       <ol id="zprac-prubeh" style="margin:2px 0 0;padding-left:0;list-style:none;font-size:13px;line-height:1.5;max-height:260px;overflow:auto;display:none"></ol>
     </div>
     <div id="nov-info"></div>
@@ -127,7 +128,16 @@ function pozStav(){const el=document.getElementById('zprac-stav'),ol=document.ge
   const pr=Array.isArray(poz.prubeh)?poz.prubeh:[];
   ol.style.display=pr.length?'block':'none';
   ol.innerHTML=pr.map(x=>`<li style="display:flex;gap:10px;padding:3px 0;border-top:1px solid var(--line,#eee)"><span style="color:var(--muted);font-variant-numeric:tabular-nums;flex:none">${t(x.kdy)}</span><span>${esc(x.text)}</span></li>`).join('');
-  ol.scrollTop=ol.scrollHeight}
+  ol.scrollTop=ol.scrollHeight;
+  const ch=Array.isArray(poz.chat)?poz.chat:[],cb=document.getElementById('zprac-chat');
+  cb.style.display=ch.length?'block':'none';
+  cb.innerHTML=ch.length?`<div style="border:2px solid #ffc524;border-radius:10px;padding:10px 12px;margin-top:4px;background:#fffbea">
+    <b style="font-size:14px">Tohle Otík na KANCL neudělá – potřebuje obrazovku</b>
+    <div class="hint" style="font-size:12px;margin:2px 0 6px">Zkopírujte zadání do chatu s Claudem, který má přístup ke KANCL (nebo počkejte na plánovaný běh v 10:52 / 14:52).</div>
+    ${ch.map((x,i)=>`<div style="display:flex;gap:8px;align-items:flex-start;margin-top:6px"><pre style="flex:1;margin:0;white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.45;background:#fff;border:1px solid var(--line,#e4e4e0);border-radius:6px;padding:6px 8px">${esc(x.text)}</pre><button type="button" class="go" data-chat="${i}" style="flex:none">Kopírovat</button></div>`).join('')}</div>`:''}
+document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-chat]');if(!b)return;
+  const x=(poz.chat||[])[+b.dataset.chat];if(!x)return;try{await navigator.clipboard.writeText(x.text);b.textContent='Zkopírováno'}catch(err){b.textContent='Označte text'}
+  setTimeout(()=>{b.textContent='Kopírovat'},2500)});
 // během zpracování obnovovat průběh i stavy výrobků každých 15 s
 setInterval(async()=>{if((poz&&poz.konec&&Date.now()-new Date(String(poz.konec).replace(' ','T')).getTime()>120000)||document.hidden)return;
   try{const r=await fetch('<?= url('/admin/hlidac/pozadavek') ?>',{credentials:'same-origin',cache:'no-store'});const j=await r.json();
