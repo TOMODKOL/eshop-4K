@@ -44,6 +44,12 @@ Http::post('/admin/hlidac/preceneno', function () {
     Http::json(['ok' => true, 'saved' => count($ids)]);
 });
 
+// stav požadavku pro obnovování stránky (průběh zpracování)
+Http::get('/admin/hlidac/pozadavek', function () {
+    Auth::require('hlidac');
+    Http::json(['ok' => true, 'pozadavek' => Hlidac::pozadavek(), 'zpr' => Hlidac::zpracovani()]);
+});
+
 // tlačítko „Zpracovat výběr“: požadavek pro Otíka (+ poznámka se zvláštními pokyny)
 Http::post('/admin/hlidac/zpracovat', function () {
     $u = Auth::require('hlidac');
@@ -69,7 +75,12 @@ Http::get('/api/hlidac/pozadavek', function () {
 Http::post('/api/hlidac/pozadavek', function () {
     $d = Api::auth();
     $p = Hlidac::pozadavek();
-    if ($p && !empty($d['prevzato'])) { $p['prevzato'] = date('Y-m-d H:i:s'); $p['relace'] = (string) ($d['relace'] ?? ''); $p['konec'] = null; $p['vysledek'] = ''; Hlidac::setPozadavek($p); }
+    if ($p && !empty($d['prevzato'])) { $p['prevzato'] = date('Y-m-d H:i:s'); $p['relace'] = (string) ($d['relace'] ?? ''); $p['konec'] = null; $p['vysledek'] = ''; $p['prubeh'] = []; Hlidac::setPozadavek($p); }
+    // průběh: {"krok":"Načítám výběr – 6 kol Cannondale"}
+    if ($p && isset($d['krok']) && trim((string) $d['krok']) !== '') {
+        $p['prubeh'] = array_slice(array_merge((array) ($p['prubeh'] ?? []), [['kdy' => date('Y-m-d H:i:s'), 'text' => mb_substr(trim((string) $d['krok']), 0, 400)]]), -80);
+        Hlidac::setPozadavek($p);
+    }
     if ($p && !empty($d['konec'])) { $p['konec'] = date('Y-m-d H:i:s'); $p['vysledek'] = mb_substr((string) ($d['vysledek'] ?? ''), 0, 300); Hlidac::setPozadavek($p); }
     Http::json(['ok' => true]);
 });

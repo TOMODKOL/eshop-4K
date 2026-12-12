@@ -84,6 +84,7 @@ $pick = fn(array $rows, array $keys) => array_map(fn($r) => array_intersect_key(
       <label for="zprac-pozn" style="font-weight:700;font-size:14px">Poznámka pro Otíka <span style="font-weight:400;color:var(--muted)">(nepovinné – zvláštní pokyny ke zpracování)</span></label>
       <textarea id="zprac-pozn" rows="2" maxlength="2000" placeholder="Např. „Cannondale kola dej do kategorie Silniční, fotky z webu výrobce“" style="width:100%;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line,#ddd);border-radius:8px;resize:vertical"></textarea>
       <span class="hint" id="zprac-stav" style="font-size:13px">Tlačítkem „Zpracovat výběr“ pošlete výběr Otíkovi. Do 5 minut začne a stav se u výrobků bude průběžně měnit.</span>
+      <ol id="zprac-prubeh" style="margin:2px 0 0;padding-left:0;list-style:none;font-size:13px;line-height:1.5;max-height:260px;overflow:auto;display:none"></ol>
     </div>
     <div id="nov-info"></div>
     <div id="nov-seznam" style="display:flex;flex-direction:column;gap:12px"></div>
@@ -118,11 +119,19 @@ let volby=J('hl-volby'),prec=J('hl-prec'),zpr=J('hl-zpr'),poz=J('hl-poz');
 const CSRF=<?= json_encode(\App\Core\Session::csrf()) ?>;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kc=n=>Math.round(Number(n)||0).toLocaleString('cs-CZ')+' Kč';
-function pozStav(){const el=document.getElementById('zprac-stav');if(!el||!poz||!poz.kdo)return;
+function pozStav(){const el=document.getElementById('zprac-stav'),ol=document.getElementById('zprac-prubeh');if(!el||!poz||!poz.kdo)return;
   const t=x=>esc(String(x||'').slice(11,16)),pz=poz.pozn?' Poznámka: „'+esc(poz.pozn)+'“':'';
   if(!poz.prevzato)el.innerHTML=`<b>Čeká na Otíka</b> – poslal ${esc(poz.kdo)} v ${t(poz.kdy)}, začne do 5 minut.${pz}`;
-  else if(!poz.konec)el.innerHTML=`<b>Otík pracuje</b> od ${t(poz.prevzato)} (poslal ${esc(poz.kdo)}). Stav se u výrobků průběžně mění.${pz}`;
-  else el.innerHTML=`Otík dokončil v ${t(poz.konec)} (poslal ${esc(poz.kdo)} v ${t(poz.kdy)})${poz.vysledek?': '+esc(poz.vysledek):'.'} Co nezvládl (např. fotky z robota), dokončí plánovaný běh v 10:52 nebo 14:52.`}
+  else if(!poz.konec)el.innerHTML=`<b>Otík pracuje</b> od ${t(poz.prevzato)} (poslal ${esc(poz.kdo)}).${pz}`;
+  else el.innerHTML=`<b>Otík dokončil</b> v ${t(poz.konec)} (poslal ${esc(poz.kdo)} v ${t(poz.kdy)})${poz.vysledek?': '+esc(poz.vysledek):'.'} Co nezvládl (např. fotky z robota), dokončí plánovaný běh v 10:52 nebo 14:52.${pz}`;
+  const pr=Array.isArray(poz.prubeh)?poz.prubeh:[];
+  ol.style.display=pr.length?'block':'none';
+  ol.innerHTML=pr.map(x=>`<li style="display:flex;gap:10px;padding:3px 0;border-top:1px solid var(--line,#eee)"><span style="color:var(--muted);font-variant-numeric:tabular-nums;flex:none">${t(x.kdy)}</span><span>${esc(x.text)}</span></li>`).join('');
+  ol.scrollTop=ol.scrollHeight}
+// během zpracování obnovovat průběh i stavy výrobků každých 15 s
+setInterval(async()=>{if((poz&&poz.konec&&Date.now()-new Date(String(poz.konec).replace(' ','T')).getTime()>120000)||document.hidden)return;
+  try{const r=await fetch('<?= url('/admin/hlidac/pozadavek') ?>',{credentials:'same-origin',cache:'no-store'});const j=await r.json();
+    if(j.ok){poz=j.pozadavek||{};zpr=j.zpr||zpr;pozStav();rNov()}}catch(e){}},15000);
 setTimeout(pozStav,0);
 const dt=s=>{if(!s)return '';const [y,m,d]=String(s).slice(0,10).split('-');return `${+d}. ${+m}. ${y}`};
 const sid=k=>String(k).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,140);
