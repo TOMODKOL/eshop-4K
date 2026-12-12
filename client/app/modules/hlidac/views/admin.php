@@ -117,7 +117,7 @@ const sid=k=>String(k).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,140);
 const VOL=[['web','Na web'],['opravit','Jen opravit'],['nechat','Nechat']];
 const VT={web:'Na web',opravit:'Jen opravit'};
 const ZS={rozpracovano:['Rozpracováno','todo'],hotovo:['Hotovo','ok'],problem:['Problém','bad']};
-const CMD='zpracuj výběr z hlídače';
+const CMD='Zpracuj výběr z hlídače. Data ber přes API Clientu z počítače KANCL (PowerShell: . D:\\Pomocnik\\spolecne.ps1, klíč Nacti-Udaj client_klice, GET https://client.4kluciodkol.cz/api/hlidac/vyber, stav zapisuj POST /api/hlidac/zpracovani) – nepřihlašuj se do Clientu v prohlížeči a nežádej o přihlášení. Postup je ve skillu bsadmin, část Hlídač novinek.';
 const st={f:'zaj',zdroj:'',q:'',vs:'nove',c:'vse',cq:'',cp:false};
 const info=(sel,h)=>{$(sel).innerHTML=h?`<div class="note">${h}</div>`:''};
 
@@ -190,7 +190,7 @@ $('#v-novinky').addEventListener('click',async e=>{
   if(b.dataset.bulk){const ks=[...b.closest('.grp').querySelectorAll('.it')].map(i=>i.dataset.k);await uloz(ks,b.dataset.bulk);rNov();return}
   if(b.id==='b-zprac'){
     let ok=false;try{await navigator.clipboard.writeText(CMD);ok=true}catch(err){}
-    info('#nov-info',`${ok?'Příkaz „'+CMD+'“ je zkopírovaný.':'Napište Otíkovi „'+CMD+'“.'} Vložte ho do Clauda a odešlete. Stav u výrobků se tu pak bude měnit podle toho, jak je Otík zpracuje.`)}
+    info('#nov-info',`${ok?'Příkaz pro Otíka je zkopírovaný – vložte ho do chatu s Claudem, který má přístup ke KANCL, a odešlete.':'Zkopírujte tento příkaz a pošlete ho Otíkovi:<br><code style="user-select:all">'+esc(CMD)+'</code>'} Stav u výrobků se tu pak bude měnit podle toho, jak je Otík zpracuje.`)}
 });
 $('#v-ceny').addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
