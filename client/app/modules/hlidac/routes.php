@@ -69,7 +69,8 @@ Http::get('/api/hlidac/pozadavek', function () {
 Http::post('/api/hlidac/pozadavek', function () {
     $d = Api::auth();
     $p = Hlidac::pozadavek();
-    if ($p && !empty($d['prevzato'])) { $p['prevzato'] = date('Y-m-d H:i:s'); $p['relace'] = (string) ($d['relace'] ?? ''); Hlidac::setPozadavek($p); }
+    if ($p && !empty($d['prevzato'])) { $p['prevzato'] = date('Y-m-d H:i:s'); $p['relace'] = (string) ($d['relace'] ?? ''); $p['konec'] = null; $p['vysledek'] = ''; Hlidac::setPozadavek($p); }
+    if ($p && !empty($d['konec'])) { $p['konec'] = date('Y-m-d H:i:s'); $p['vysledek'] = mb_substr((string) ($d['vysledek'] ?? ''), 0, 300); Hlidac::setPozadavek($p); }
     Http::json(['ok' => true]);
 });
 

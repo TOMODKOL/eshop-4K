@@ -119,9 +119,10 @@ const CSRF=<?= json_encode(\App\Core\Session::csrf()) ?>;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kc=n=>Math.round(Number(n)||0).toLocaleString('cs-CZ')+' Kč';
 function pozStav(){const el=document.getElementById('zprac-stav');if(!el||!poz||!poz.kdo)return;
-  const kdy=String(poz.kdy||'').slice(11,16);
-  el.innerHTML=poz.prevzato?`Naposledy poslal ${esc(poz.kdo)} v ${esc(kdy)} – Otík převzal v ${esc(String(poz.prevzato).slice(11,16))}.${poz.pozn?' Poznámka: „'+esc(poz.pozn)+'“':''}`
-    :`<b>Čeká na Otíka</b> – poslal ${esc(poz.kdo)} v ${esc(kdy)}, začne do 5 minut.${poz.pozn?' Poznámka: „'+esc(poz.pozn)+'“':''}`}
+  const t=x=>esc(String(x||'').slice(11,16)),pz=poz.pozn?' Poznámka: „'+esc(poz.pozn)+'“':'';
+  if(!poz.prevzato)el.innerHTML=`<b>Čeká na Otíka</b> – poslal ${esc(poz.kdo)} v ${t(poz.kdy)}, začne do 5 minut.${pz}`;
+  else if(!poz.konec)el.innerHTML=`<b>Otík pracuje</b> od ${t(poz.prevzato)} (poslal ${esc(poz.kdo)}). Stav se u výrobků průběžně mění.${pz}`;
+  else el.innerHTML=`Otík dokončil v ${t(poz.konec)} (poslal ${esc(poz.kdo)} v ${t(poz.kdy)})${poz.vysledek?': '+esc(poz.vysledek):'.'} Co nezvládl (např. fotky z robota), dokončí plánovaný běh v 10:52 nebo 14:52.`}
 setTimeout(pozStav,0);
 const dt=s=>{if(!s)return '';const [y,m,d]=String(s).slice(0,10).split('-');return `${+d}. ${+m}. ${y}`};
 const sid=k=>String(k).replace(/[^A-Za-z0-9_-]/g,'_').slice(0,140);
