@@ -174,7 +174,9 @@ Na co dát pozor:
 - **Velikosti z feedu:** MLG → M/L, XSS → XS/S, XLX → XL/XXL, SML → S, LXL → L/XL, ONE → vynechat.
 - **Nejdřív se podívat na historické karty.** Než navrhneš nebo změníš název, podívej se na už vytvořené karty stejného typu a značky (na webu nebo v exportu BSADMIN) a drž se zavedené zvyklosti. Zavedené názvy nepřejmenovávat.
 - **Jen údaje od dodavatele** (28. 11. 2026). Název obsahuje jen to, co uvádí dodavatel; nic dopočítaného ani převedeného (např. žádné palce přepočtené na mm, když je dodavatel neuvádí).
+- **Název začíná tím, čím věc opravdu je** (Tomáš 13. 12. 2026), ne hromadnou předponou převzatou z kategorie feedu. Hlavně náhradní díly pojmenovat podle skutečného dílu; když není jasné, co díl je, podívat se do zahraničních obchodů (R2-bike, Bike24, bike-components).
 - **Náhradní díly** mají v názvu vždy kód dílu.
+- **Pláště: velikost také na konci** (14. 12. 2026). Stávající karty plášťů s rozměrem hned za modelem jsou chyba (správně jen Silca) – opravit na celém e-shopu.
 - **SRAM z Aspire** (30. 11. 2026): kód dílu SRAM (např. 00.6118.738.015) v názvu karty vždy zůstává, hlavně u náhradních dílů. Značka se píše **„Sram“** jako na webu (ne SRAM). Zatím se SRAM jen opravuje (názvy); co ze SRAM půjde na web, rozhodne Tomáš později.
 - **Barva v názvu podle typu zboží:**
   - **kola:** kód barvy výrobce, jak přijde z feedu (např. „kolo Cannondale Mavaro 1 DTE“, „kolo Cannondale FlyingV 1 SLV“). Nikdy ho nepřevádět na název barvy, zákazníci hledají kolo podle kódu.

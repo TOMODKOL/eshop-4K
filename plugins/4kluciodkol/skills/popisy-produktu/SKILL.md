@@ -65,10 +65,10 @@ Platí pro všechny: 1. HERO → 2. dlaždice → 3. video nebo fotky → 4. Ide
 ### Kola a e-kola (am4k) – vzor Cannondale Scalpel HT Carbon 2 (p163933), Whyte Kado RSX (p183387), Amflow PX (p187683)
 1. HERO: řádek „Model · typ kola“, nadpis „MODEL – POINTA“, úvodní odstavec.
 2. Dlaždice 4–5: Rám, Zdvih / Vidlice, Řazení nebo Motor + Baterie, Kola, Velikosti. Hodnota velkým písmenem („Karbon“), u řazení značka („Shimano Ultegra Di2“).
-3. Video výrobce (místo úvodní fotky).
+3. Video výrobce (místo úvodní fotky; fotky, které video odsunulo, v popisu zůstanou níž).
 4. Ideální pro.
 5. Sady: „Rám a technologie“ (karty s fotkou a textem), „Výbava“ (karty komponent), u e-kol „Motor a baterie“, „Proč <model>“, „Fotogalerie“ (posuvná galerie akčních fotek s „Posuňte do strany pro další fotky →“).
-6. Černý box záruky, jen když je skutečný bonus (doživotní záruka rámu Cannondale / rámu a ložisek Whyte).
+6. Černý box záruky, jen když je skutečný bonus (doživotní záruka rámu Cannondale / rámu a ložisek Whyte). Výjimka: **servisní rámové sety Cannondale** (rám s minimálním obsahem balení, např. jen sedlová objímka) mají podle dovozce záruku 2 roky – tak to v popisu uvést; běžné rámové sady mají doživotní záruku rámu (14. 12. 2026).
 7. Specifikace z webu výrobce: `h3` „Specifikace · <název>“ + seznam řádků (štítek 150 px, hodnota). U Whyte i srovnávací tabulka modelů v sadě.
 8. Box RADÍ: „Od nás neodjedete se špatnou velikostí.“ + vyzkoušení na prodejně, 14 dní na výměnu.
 - Kola mají 15–17 fotek v popisu, text 5 800–8 000 znaků.
@@ -95,6 +95,11 @@ Platí pro všechny: 1. HERO → 2. dlaždice → 3. video nebo fotky → 4. Ide
 ### Pláště (wo4k) – vzor Maxxis Dissector (p25297)
 1. HERO „Značka Model · MTB plášť 27,5 × 2,40″“, 2. dlaždice Rozměr, Použití, Hmotnost, Bezdušový, 3. karty technologií (směs 3C, ochrana EXO+…), 4. sady PARAMETRY, JAKÝ RÁFEK?, BEZDUŠOVÁ MONTÁŽ, CO ZNAMENÁ TPI?, 5. box „NEVÍTE, JAKÝ PLÁŠŤ VYBRAT? Přijeďte s kolem na prodejnu… namontujeme“.
 - Krátký popis = jedna věta: k čemu plášť je a jaký má rozměr (hotovo u všech 411 Maxxis a Michelin).
+
+### Díly a komponenty SRAM / RockShox / Zipp (13.–14. 12. 2026)
+- **Náhradní díly:** popis z oficiálních katalogů náhradních dílů SRAM. Rozkres (výkres z katalogu s vyznačeným dílem) je v popisu VŽDY a vždy také v galerii produktu – když jsou fotky Aspire, nejdřív ony (hlavní), pak rozkres.
+- **Celé komponenty** (vidlice, tlumiče, brzdy, kliky…): „top popisy“ se všemi dostupnými informacemi.
+- U vidlic, tlumičů a sedlovek zmínit, že servis vidlic, tlumičů a sedlovek děláme sami (autorizovaný servis, kompletní servis).
 
 ### Ložiska, středy a díly Enduro (wo4k) – vzor ložisko 3801 LLU MAX (p188600)
 1. HERO: nad nadpisem malým písmem kód, nadpis = název („PF30 TORQTITE PRO OSU 29 MM“), nikdy kód, 2. dlaždice Rozměr (d × D × B), Typ, Materiál, Těsnění, 3. karty k čemu je a technologie (MAX, LLU, Torqtite…) s obrázkem a vysvětlením, 4. sada PARAMETRY, 5. box „NEVÍTE, JAKÉ LOŽISKO POTŘEBUJETE? Přineste nám staré ložisko…“ (středy: „Nevíte, jaký střed pasuje?“, ostatní „Poradíme vám“).
@@ -186,7 +191,7 @@ Barvy jsou na webu samostatné produkty se stejným textem, což Google bere jak
 - Úprava (ffmpeg): `-vf "scale=1920:-2,fps=30,format=yuv420p" -c:v libx264 -preset veryfast -crf 25 -maxrate 4M -bufsize 8M -c:a aac -b:a 128k -movflags +faststart`. Dlouhé filmy zkrátit `-t 60` (Giro Eclipse Pro) nebo `-t 120` (Whyte Karve).
 - **Zvuk zachovat** (6. 12. 2026, mění dřívější „bez zvuku“ / `-an`): video se samo spouští ztlumené (`muted`) a zákazník si zvuk zapne. **Video s mluveným slovem musí mít české titulky** (Tomáš připomínal dvakrát u Osprey).
 - Náhled: snímek z videa jako `<název>-nahled.webp` (`-quality 82`).
-- Název: `<značka>-<model>-video.mp4`. Video patří nahoru místo úvodní fotky, ne doprostřed textu.
+- Název: `<značka>-<model>-video.mp4`. Video patří nahoru místo úvodní fotky, ne doprostřed textu. Fotky, které by video vytlačilo, se nevyhazují – zůstanou v popisu dál (Tomáš 14. 12. 2026).
 - Soubor přes 23 MB nejde zapsat na KANCL přímo: poslat přes SendUserFile a pak zapsat přes fileUuid, nebo překódovat menší.
 - Hotová videa (19. 11. 2026): Amflow PR, PX, TL, UE · Whyte Kado · Fizik (Kudo, Kudo Aero, Kassis, Kyros, Adaptive) · Maxxis Minion DHX · Woom OFF, OFF AIR · Cannondale 10 modelů · Giro Fixture II MIPS, Eclipse Pro, Aries Spherical · Lake tvarování paty, MX333. Whyte Karve čeká na nahrání na FTP. Cannondale Synapse: soubor „Road Reimagined“ má v názvu skrytý znak, je potřeba ho přejmenovat (např. synapse.mp4).
 
