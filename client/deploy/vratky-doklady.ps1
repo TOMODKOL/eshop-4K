@@ -8,7 +8,7 @@
 # Ostrý režim zapne Otík po schválení prvního dokladu: soubor stav\vratky_doklady.json  {"ostre": true}
 #
 # Výměny (od 21. 11. 2026): hned po odeslání vratky založí přijatou objednávku 991… (číslo dává Client, zboží se zarezervuje)
-# a při doplatku převodem zálohovou fakturu v řadě 2608 (VS = její číslo). Hlídá zaplacení zálohy (FA.KcLikv = 0).
+# a při doplatku převodem zálohovou fakturu v řadě 2608 (VS = její číslo). Ke každé platbě zálohy vystaví daňový doklad k přijaté platbě (26IN) s vazbou na likvidaci zálohy.
 # Konečná faktura pak vyřídí položky objednávky a odečte zaplacenou zálohu.
 # Spouští se z reklamace-sync.ps1 (každých 5 minut). Ručně:
 #   cd D:\Pomocnik ; powershell -ExecutionPolicy Bypass -File .\vratky-doklady.ps1
@@ -265,51 +265,78 @@ $(if ($stredisko) { "<inv:centre><typ:ids>$(X $stredisko)</typ:ids></inv:centre>
     Zapis-Log $uloha ('CHYBA objednávky {0}' -f $_.Exception.Message)
 }
 
-# ===== 1b. Daňový doklad k přijaté platbě (26IN) ke každé celé zaplacené zálohové faktuře 2608 =====
-# Jako ruční 26IN00321: text „Daňový doklad k přijaté platbě (zálohová faktura č. …)“, párový symbol = číslo zálohy,
-# DUZP = den platby (datum likvidace), položka „Zdanitelné plnění - přijetí úplaty“ podle sazeb zálohy, předkontace Nevím, členění UD.
-# Jen zálohy vystavené od $DdppOd (starší má prodejna vyřešené ručně). Když už k záloze 26IN s tímto párovým symbolem existuje, nic nedělá.
+# ===== 1b. Daňový doklad k přijaté platbě (26IN) ke každé platbě (likvidaci) zálohové faktury 2608 =====
+# Text „Daňový doklad k přijaté platbě (zálohová faktura č. …)“, párový symbol = číslo zálohy, DUZP = den platby (datum likvidace),
+# položka „Zdanitelné plnění - přijetí úplaty“ podle sazeb zálohy, předkontace 5Bp, členění UD.
+# VAZBA (Tomáš 15. 12. 2026, chyba u Hlavoně 260800111): doklad MUSÍ být navázaný na likvidaci zálohy – int:taxDocument/int:sourceLiquidation
+# s ID likvidace (export zálohy s restrictionData/liquidations). Bez vazby konečná faktura při odpočtu zálohy DPH neodečte → DPH dvakrát.
+# Likvidace s vyplněným taxReceiptDocument už daňový doklad má. Záloha, ke které existuje starý doklad BEZ vazby, se jen zapíše do logu (řeší ručně).
+# Jen zálohy vystavené od $DdppOd (starší má prodejna vyřešené ručně).
 $DdppOd = '2026-11-21'
+$DdppPredkontace = '5Bp'
 try {
-    $d = MServer 'ddpp_zalohy' ("<dat:dataPackItem id=`"zf`" version=`"2.0`"><lst:listInvoiceRequest version=`"2.0`" invoiceType=`"issuedAdvanceInvoice`" invoiceVersion=`"2.0`"><lst:requestInvoice><ftr:queryFilter><ftr:filter>FA.Datum &gt;= '$DdppOd' AND FA.KcLikv = 0</ftr:filter></ftr:queryFilter></lst:requestInvoice></lst:listInvoiceRequest></dat:dataPackItem>") 'Zaplacene zalohy - jen cteni'
+    $d = MServer 'ddpp_zalohy' ("<dat:dataPackItem id=`"zf`" version=`"2.0`"><lst:listInvoiceRequest version=`"2.0`" invoiceType=`"issuedAdvanceInvoice`" invoiceVersion=`"2.0`"><lst:requestInvoice><ftr:queryFilter><ftr:filter>FA.Datum &gt;= '$DdppOd'</ftr:filter></ftr:queryFilter></lst:requestInvoice><lst:restrictionData><lst:liquidations>true</lst:liquidations></lst:restrictionData></lst:listInvoiceRequest></dat:dataPackItem>") 'Zalohy s likvidacemi - jen cteni'
     $zalohy = @($d.SelectNodes("//*[local-name()='invoice' and namespace-uri()='http://www.stormware.cz/schema/version_2/list.xsd']"))
     if ($zalohy.Count -gt 0) {
         $di = MServer 'ddpp_interni' ("<dat:dataPackItem id=`"int`" version=`"2.0`"><lst:listIntDocRequest version=`"2.0`" intDocVersion=`"2.0`"><lst:requestIntDoc><ftr:filter><ftr:dateFrom>$DdppOd</ftr:dateFrom></ftr:filter></lst:requestIntDoc></lst:listIntDocRequest></dat:dataPackItem>") 'Interni doklady - jen cteni'
-        $maDdpp = @{}
-        foreach ($ih in $di.SelectNodes("//*[local-name()='intDocHeader']")) {
-            $sp = Text $ih 'symPar'; if ($sp) { $maDdpp[$sp] = $true }
-            if ((Text $ih 'text') -match 'zálohov\S* faktu\S* č\. ?(\d+)') { $maDdpp[$matches[1]] = $true }
+        $bezVazby = @{}   # číslo zálohy → starý daňový doklad bez vazby
+        foreach ($idoc in $di.SelectNodes("//*[local-name()='intDoc' and namespace-uri()='http://www.stormware.cz/schema/version_2/list.xsd']")) {
+            if (Uzel $idoc 'linkedDocuments') { continue }
+            $ih = Uzel $idoc 'intDocHeader'
+            if ((Text $ih 'text') -match 'zálohov\S* faktu\S* č\. ?(\d+)') { $bezVazby[$matches[1]] = Text $ih 'number/numberRequested' }
         }
         foreach ($zf in $zalohy) {
             $zh = Uzel $zf 'invoiceHeader'
             $zfNo = Text $zh 'number/numberRequested'
-            if (-not $zfNo -or $maDdpp.ContainsKey($zfNo)) { continue }
-            if ($hotove.ContainsKey("DDPP-$zfNo") -and (-not $OstreObj -or [string]$hotove["DDPP-$zfNo"] -ne 'navrh')) { continue }
-            try {
-                $den = Text $zh 'liquidation/date'; if (-not $den) { $den = (Get-Date).ToString('yyyy-MM-dd') }
-                $dnes = (Get-Date).ToString('yyyy-MM-dd')
-                # součet zálohy po sazbách DPH (ceny s DPH)
-                $sazby = [ordered]@{}
-                foreach ($zp in (Uzly $zf 'invoiceDetail/invoiceItem')) {
-                    $sz = Text $zp 'rateVAT'; if (-not $sz) { $sz = 'none' }
-                    $castka = [double]::Parse((Text $zp 'homeCurrency/priceSum'), [Globalization.CultureInfo]::InvariantCulture)
-                    if (-not $sazby.Contains($sz)) { $sazby[$sz] = 0.0 }
-                    $sazby[$sz] += $castka
+            if (-not $zfNo) { continue }
+            # součet zálohy po sazbách DPH (ceny s DPH)
+            $sazby = [ordered]@{}; $celkem = 0.0
+            foreach ($zp in (Uzly $zf 'invoiceDetail/invoiceItem')) {
+                $sz = Text $zp 'rateVAT'; if (-not $sz) { $sz = 'none' }
+                $castka = [double]::Parse((Text $zp 'homeCurrency/priceSum'), [Globalization.CultureInfo]::InvariantCulture)
+                if (-not $sazby.Contains($sz)) { $sazby[$sz] = 0.0 }
+                $sazby[$sz] += $castka; $celkem += $castka
+            }
+            foreach ($lq in (Uzly $zf 'liquidations/liquidation')) {
+                $lqId = Text $lq 'id'
+                if (-not $lqId -or (Text $lq 'taxReceiptDocument/id')) { continue }   # likvidace už daňový doklad má
+                $klic = "DDPP-$zfNo-$lqId"
+                if ($bezVazby.ContainsKey($zfNo)) {
+                    if (-not $hotove.ContainsKey($klic)) {
+                        Zapis-Log $uloha ("POZOR záloha {0}: platba {1} nemá navázaný daňový doklad, existuje {2} bez vazby – opravit ručně" -f $zfNo, $lqId, $bezVazby[$zfNo])
+                        $hotove[$klic] = 'bez vazby – ručně'
+                        Set-Content -LiteralPath $hotoveF -Value ($hotove | ConvertTo-Json) -Encoding UTF8
+                    }
+                    continue
                 }
-                $polozky = ($sazby.Keys | ForEach-Object { "<int:intDocItem><int:text>Zdanitelné plnění - přijetí úplaty</int:text><int:quantity>1</int:quantity><int:payVAT>true</int:payVAT><int:rateVAT>$_</int:rateVAT><int:homeCurrency><typ:unitPrice>$(Cislo $sazby[$_])</typ:unitPrice></int:homeCurrency></int:intDocItem>" }) -join "`n"
-                $partner = (Uzel $zh 'partnerIdentity').OuterXml -replace '<inv:partnerIdentity', '<int:partnerIdentity' -replace '</inv:partnerIdentity>', '</int:partnerIdentity>'
-                $stredisko = Text $zh 'centre/ids'; $cinnost = Text $zh 'activity/ids'; $stredisko = $StrediskoEshop   # vždy e-shop (vratkový portál = jen e-shop)
-                $ddppXml = @"
+                if ($hotove.ContainsKey($klic) -and (-not $OstreObj -or [string]$hotove[$klic] -ne 'navrh')) { continue }
+                try {
+                    $den = Text $lq 'date'; if (-not $den) { $den = (Get-Date).ToString('yyyy-MM-dd') }
+                    $dnes = (Get-Date).ToString('yyyy-MM-dd')
+                    $platba = [double]::Parse((Text $lq 'amount'), [Globalization.CultureInfo]::InvariantCulture)
+                    if ($platba -le 0 -or $celkem -le 0) { continue }
+                    # platba rozdělená poměrně podle sazeb zálohy, zbytek do poslední sazby
+                    $polozky = @(); $zbyva = $platba; $klice = @($sazby.Keys)
+                    for ($i = 0; $i -lt $klice.Count; $i++) {
+                        $c = if ($i -eq $klice.Count - 1) { $zbyva } else { [math]::Round($platba * $sazby[$klice[$i]] / $celkem, 2) }
+                        $zbyva -= $c
+                        $polozky += "<int:intDocItem><int:text>Zdanitelné plnění - přijetí úplaty</int:text><int:quantity>1</int:quantity><int:payVAT>true</int:payVAT><int:rateVAT>$($klice[$i])</int:rateVAT><int:homeCurrency><typ:unitPrice>$(Cislo $c)</typ:unitPrice></int:homeCurrency></int:intDocItem>"
+                    }
+                    $polozky = $polozky -join "`n"
+                    $partner = (Uzel $zh 'partnerIdentity').OuterXml -replace '<inv:partnerIdentity', '<int:partnerIdentity' -replace '</inv:partnerIdentity>', '</int:partnerIdentity>'
+                    $cinnost = Text $zh 'activity/ids'; $stredisko = $StrediskoEshop   # vždy e-shop (vratkový portál = jen e-shop)
+                    $ddppXml = @"
 <dat:dataPackItem id="ddpp_$zfNo" version="2.0"><int:intDoc version="2.0">
+<int:taxDocument><int:sourceLiquidation><typ:sourceItemId>$lqId</typ:sourceItemId></int:sourceLiquidation></int:taxDocument>
 <int:intDocHeader>
 <int:number><typ:ids>26IN</typ:ids></int:number>
 <int:symPar>$zfNo</int:symPar>
 <int:date>$dnes</int:date><int:dateTax>$den</int:dateTax><int:dateAccounting>$den</int:dateAccounting><int:dateKHDPH>$den</int:dateKHDPH>
-<int:accounting><typ:ids>Nevím</typ:ids></int:accounting><int:classificationVAT><typ:ids>UD</typ:ids></int:classificationVAT>
+<int:accounting><typ:ids>$DdppPredkontace</typ:ids></int:accounting><int:classificationVAT><typ:ids>UD</typ:ids></int:classificationVAT>
 <int:text>$(X "Daňový doklad k přijaté platbě (zálohová faktura č. $zfNo)")</int:text>
 $partner
 $(if ($stredisko) { "<int:centre><typ:ids>$(X $stredisko)</typ:ids></int:centre>" })$(if ($cinnost) { "<int:activity><typ:ids>$(X $cinnost)</typ:ids></int:activity>" })
-<int:intNote>Vystavil pomocník po zaplacení zálohy $zfNo</int:intNote>
+<int:intNote>Vystavil pomocník po zaplacení zálohy $zfNo (likvidace $lqId)</int:intNote>
 </int:intDocHeader>
 <int:intDocDetail>
 $polozky
@@ -317,21 +344,22 @@ $polozky
 <int:intDocSummary><int:roundingDocument>none</int:roundingDocument><int:roundingVAT>none</int:roundingVAT></int:intDocSummary>
 </int:intDoc></dat:dataPackItem>
 "@
-                if (-not $OstreObj) {
-                    Zajisti-Slozku $navrhDir
-                    [IO.File]::WriteAllText((Join-Path $navrhDir ("DDPP_{0}.xml" -f $zfNo)), $ddppXml, (New-Object Text.UTF8Encoding($true)))
-                    $hotove["DDPP-$zfNo"] = 'navrh'
+                    if (-not $OstreObj) {
+                        Zajisti-Slozku $navrhDir
+                        [IO.File]::WriteAllText((Join-Path $navrhDir ("DDPP_{0}_{1}.xml" -f $zfNo, $lqId)), $ddppXml, (New-Object Text.UTF8Encoding($true)))
+                        $hotove[$klic] = 'navrh'
+                        Set-Content -LiteralPath $hotoveF -Value ($hotove | ConvertTo-Json) -Encoding UTF8
+                        Zapis-Log $uloha ("NÁVRH daňový doklad k záloze {0} (platba {1}, likvidace {2})" -f $zfNo, $den, $lqId)
+                        continue
+                    }
+                    $odp = MServer ("ddpp_" + $zfNo) $ddppXml ("Danovy doklad k zaloze $zfNo")
+                    $cis = Vysledek $odp 'daňový doklad k přijaté platbě'
+                    $hotove[$klic] = $cis
                     Set-Content -LiteralPath $hotoveF -Value ($hotove | ConvertTo-Json) -Encoding UTF8
-                    Zapis-Log $uloha ("NÁVRH daňový doklad k záloze {0} (platba {1})" -f $zfNo, $den)
-                    continue
+                    Zapis-Log $uloha ("OK    daňový doklad {0} k záloze {1} (likvidace {2})" -f $cis, $zfNo, $lqId)
+                } catch {
+                    Zapis-Log $uloha ("CHYBA daňový doklad k záloze {0}: {1}" -f $zfNo, $_.Exception.Message)
                 }
-                $odp = MServer ("ddpp_" + $zfNo) $ddppXml ("Danovy doklad k zaloze $zfNo")
-                $cis = Vysledek $odp 'daňový doklad k přijaté platbě'
-                $hotove["DDPP-$zfNo"] = $cis
-                Set-Content -LiteralPath $hotoveF -Value ($hotove | ConvertTo-Json) -Encoding UTF8
-                Zapis-Log $uloha ("OK    daňový doklad {0} k záloze {1}" -f $cis, $zfNo)
-            } catch {
-                Zapis-Log $uloha ("CHYBA daňový doklad k záloze {0}: {1}" -f $zfNo, $_.Exception.Message)
             }
         }
     }
