@@ -403,5 +403,6 @@ Podrobnosti dohledat přes WebFetch v příslušné kapitole: Finance/Banka, Fin
 - **Textově prodané položky** (zboží bez faktury dodavatele, kolo složené z dílů): prodejka/FV s textovou položkou a k ní výdejka s textem „výdejka k faktuře č. …“. Výdejka se někdy zapomene – před inventurou dohledat textové položky v prodejkách a vydaných fakturách (i 2025) bez výdejky.
 - **Ceny servisu** jsou v Pohodě v členění „Práce“ (zdroj pro ceník servisu na webu).
 - Mzdy a odvody se platí příkazem .cfd z Oberbank (VS mzdy = IČO 08576726).
+- **Platby faktur dodavatelů** (od 15. 12. 2026, naplánovaná úloha „Faktury k úhradě“ na KANCL, ráno Po/St/Pá): seznam nezaplacených splatných přijatých faktur se zaškrtávátky → Tomáš vybere → Claude připraví hromadný příkaz Oberbank .cfd (stejný formát jako u mezd). Okna: Po = splatné Po+Út, St = St+Čt, Pá = Pá+víkend; navíc přehled splatných v příštích 7 dnech a starší nevybrané nezaplacené dole, nezaškrtnuté. Úkol do Todoistu se k tomu nezakládá.
 - Splátky půjčky společníka (z banky, po částech) jsou financování, ne náklad – ve výsledovce/zisku je nepočítat, v cashflow jako finanční tok (3. 12. 2026).
 - Mzdy jsou výhradně v rukou účetní: mzdové a odvodové pohyby v bance (VS 8576726) Claude nepáruje, nelikviduje ani jinak neupravuje (17. 11. 2026).
