@@ -45,3 +45,4 @@ Aplikace kontroluje aktualizace sama. Ručně: Customize → Plugins → u marke
 - 1.0.87 (13. 12. 2026): bsadmin – roboti Aspire (Products, Availability, stažení obrázků) párují podle kódu místo EAN, zakládají i položky bez EAN; důsledky pro karty, postup zkoušky definice náhledem.
 - 1.0.88 (14. 12. 2026): bsadmin – název začíná skutečným typem (náhradní díly podle dílu, ne předpona z feedu), velikost plášťů na konec; popisy – fotky odsunuté videem zůstávají, servisní rámové sety Cannondale 2 roky záruka, díly a komponenty SRAM (rozkres v popisu i galerii, top popisy, zmínka o našem servisu odpružení); pohoda – H&S Bike-Discount jako dodavatel zboží.
 - 1.0.90 (15. 12. 2026): pohoda – DDPP k vydaným zálohám s vazbou na likvidaci zálohy (5Bp); rutina plateb faktur dodavatelů Po/St/Pá (hromadný příkaz Oberbank .cfd).
+- 1.0.93 (17. 12. 2026): pohoda – Činnost (zdroj zákazníka) nesou i prodejky e-shopu, nejen objednávky a faktury.

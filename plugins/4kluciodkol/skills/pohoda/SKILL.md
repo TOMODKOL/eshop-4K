@@ -403,7 +403,7 @@ Podrobnosti dohledat přes WebFetch v příslušné kapitole: Finance/Banka, Fin
 
 ## 7. Exporty, analytika a další
 - E-shop = středisko „4kluciodko“, ostatní = kamenná prodejna. Doklady e-shopu (faktury, objednávky, zálohy, prodejky) se poznají podle tohoto střediska – doklady k vratkám (opravné doklady, výměny) musí mít středisko „4kluciodko“ VŽDY vyplněné (23. 11. 2026).
-- Činnost na objednávkách e-shopu = zdroj zákazníka; způsob doručení je volitelný parametr vydané faktury.
+- Činnost na objednávkách e-shopu = zdroj zákazníka (odkud zákazník přišel); nesou ji i faktury a prodejky e-shopu (prodejky ji MAJÍ – 17. 12. 2026); způsob doručení je volitelný parametr vydané faktury.
 - Výdejky označovat Činností: _VYD-PROD (prodej), _VYD-VRATK (vratka/reklamace/komis), _VYD-INTER (odpis).
 - Komis (sklad KOMIS) se nepočítá do tržeb a zisku (výjimka 2026). Pojmy: Zisk, Markup (ne „marže“). Když Tomáš nebo kolegové řeknou „marže“, myslí přirážku na nákupní cenu, ne podíl z prodejní: „20% marže“ = nákup × 1,2 (+ DPH) (1. 12. 2026).
 - **Textově prodané položky** (zboží bez faktury dodavatele, kolo složené z dílů): prodejka/FV s textovou položkou a k ní výdejka s textem „výdejka k faktuře č. …“. Výdejka se někdy zapomene – před inventurou dohledat textové položky v prodejkách a vydaných fakturách (i 2025) bez výdejky.
